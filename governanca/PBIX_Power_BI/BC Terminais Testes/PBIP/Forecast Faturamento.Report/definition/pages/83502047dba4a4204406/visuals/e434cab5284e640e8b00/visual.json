@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e434cab5284e640e8b00",
+  "position": {
+    "x": 67.103274559193949,
+    "y": 29.924433249370274,
+    "z": 0,
+    "height": 516.87657430730474,
+    "width": 418.0352644836272,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_df"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "forecast_df.tipo",
+              "nativeQueryRef": "tipo",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_df"
+                    }
+                  },
+                  "Property": "id_serv_contrato"
+                }
+              },
+              "queryRef": "forecast_df.id_serv_contrato",
+              "nativeQueryRef": "id_serv_contrato",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "forecast_df"
+                        }
+                      },
+                      "Property": "faturamento"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(forecast_df.faturamento)",
+              "nativeQueryRef": "Soma de faturamento"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "forecast_df"
+                      }
+                    },
+                    "Property": "faturamento"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

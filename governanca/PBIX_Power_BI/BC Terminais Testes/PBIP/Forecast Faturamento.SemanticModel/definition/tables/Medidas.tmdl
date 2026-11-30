@@ -1,0 +1,121 @@
+table Medidas
+	lineageTag: 0cc94644-4894-461f-b398-40044d826cda
+
+	measure faturamento = ```
+			
+			
+			VAR data_max = 
+			    CALCULATE(
+			        MAX(forecast_df[data]),
+			        forecast_df[tipo] = "Realizado"
+			    )
+			
+			RETURN
+			
+			CALCULATE(
+			    SUM(forecast_df[Faturamento_brl]),
+			    forecast_df[data] <= data_max
+			)
+			```
+		lineageTag: 0b127e9b-1629-4d39-a1f8-91715f99e3cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure faturamento_projetado = SUM(forecast_df[faturamento])
+		lineageTag: a6b2e417-356b-4eac-b948-c1643448db42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtd_os = COUNTROWS(bc_pbi_2017_2024)
+		formatString: 0
+		lineageTag: c947e467-9121-48d2-861b-2e10625551f2
+
+	measure brl/os = [faturamento]/[qtd_os]
+		lineageTag: a5036ba3-3320-402d-9eb3-3e2ea233df8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure brl/os_projetado_a1 = ```
+			
+			var data_max = MAX(Calendario[Date])
+			
+			var result1 = 
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([brl/os],
+			                DATEADD(Calendario2[Date],-1,YEAR)
+			                ),
+			                [brl/os]
+			            )
+			
+			            
+			return result1
+			```
+		lineageTag: 5c25987b-e0c5-4ecd-8257-197e7dd3a41b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure brl/os_projetado_a2 = ```
+			
+			var data_max = MAX(Calendario[Date])
+			
+			var result1 = 
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([brl/os_projetado_a1],
+			                DATEADD(Calendario2[Date],-1,YEAR)
+			                ),
+			                [brl/os_projetado_a1]
+			            )
+			
+			            
+			return result1
+			```
+		lineageTag: d70679bf-3af0-4f51-8291-fc739a0426be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure brl/os_projetado_a3 = ```
+			
+			var data_max = MAX(Calendario[Date])
+			
+			var result1 = 
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([brl/os_projetado_a2],
+			                DATEADD(Calendario2[Date],-1,YEAR)
+			                ),
+			                [brl/os_projetado_a2]
+			            )
+			
+			            
+			return result1
+			```
+		lineageTag: 3262af2f-ae05-4a8e-b7d2-7f4afeba87a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure predict_cntr =
+			CALCULATE(
+			    SUM(mov_predict_cntr[yhat]),
+			    mov_predict_cntr[ds] >= DATE(2026,1,1) && mov_predict_cntr[ds] <= DATE(2028,1,1)
+			)
+		lineageTag: a5609125-9846-4594-995e-16884ab1660f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column teste
+		isHidden
+		lineageTag: 5a1fd20f-c6f7-4857-89b0-4398191ccb09
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [teste]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("teste","teste")
+
+	annotation PBI_Id = 8945d123e46040448390398faf31a18f
+

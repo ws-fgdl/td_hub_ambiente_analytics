@@ -1,0 +1,29 @@
+table TabelaComparativa2_arm_fat
+	lineageTag: 77c1101c-9394-4051-9ce9-f0d0421f466d
+
+	column grupo_economico
+		lineageTag: a9c74d42-5367-4447-a2b4-8e29f1f5aad3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Salesforce[grupo_economico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo do cliente'
+		lineageTag: e7452a78-78e3-4b8a-89b6-c5a485c56aae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo do cliente]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaComparativa2_arm_fat = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    ALL(Salesforce[grupo_economico]),
+				    "Tipo do cliente",LASTNONBLANKVALUE(Salesforce[Armador/Cliente Carga],SELECTEDVALUE(Salesforce[Armador/Cliente Carga]))
+				)
+
+	annotation PBI_Id = b9428c05df6b47179360aff2f9661434
+

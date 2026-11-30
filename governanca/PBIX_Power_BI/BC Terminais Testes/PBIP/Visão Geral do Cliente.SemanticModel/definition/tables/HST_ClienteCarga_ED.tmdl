@@ -1,0 +1,76 @@
+table HST_ClienteCarga_ED
+	lineageTag: 8e9b683e-1214-4f52-9017-39e2880ad8e4
+
+	column hstmov_cli
+		lineageTag: c964bf18-8fcb-4daf-86be-7a9027e34c48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: bussola_comercial[hstmov_cli]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pb_grupo economico'
+		lineageTag: b243341f-0d70-406c-b96e-46d9d1fc3026
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: bussola_comercial[pb_grupo economico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column hstmv_id
+		formatString: 0
+		lineageTag: e35eeb07-1fbb-40df-a2b4-f46d938906cf
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: bussola_comercial[hstmv_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contagem =
+			
+			COUNTROWS(
+			    FILTER(
+			        'HST_ClienteCarga_ED',
+			        'HST_ClienteCarga_ED'[hstmv_id] = EARLIER('HST_ClienteCarga_ED'[hstmv_id])
+			    )
+			)
+		formatString: 0
+		lineageTag: 6ccaa6c0-6fe4-4a83-be2f-430f1d002c46
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column pb_cliente_carga =
+			
+			SWITCH(
+			    TRUE(),
+			    HST_ClienteCarga_ED[Contagem] = 1, HST_ClienteCarga_ED[pb_grupo economico],
+			    "Multicliente"
+			)
+		lineageTag: 1c6f2951-c0f9-4300-89cb-05982bd4dcfa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HST_ClienteCarga_ED = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZECOLUMNS(
+				    bussola_comercial[hstmov_cli],
+				    bussola_comercial[pb_grupo economico],
+				    bussola_comercial[hstmv_id],
+				    
+				    // FILTRO 1: Muda de "Armador" para "Cliente Carga"
+				    KEEPFILTERS( TREATAS( {"Cliente Carga"}, bussola_comercial[pb_tipo_cliente] )),
+				    
+				    // FILTRO 2: Mantemos a remoção de valores em branco
+				    KEEPFILTERS( FILTER( ALL( bussola_comercial[hstmv_id] ), NOT ISBLANK(bussola_comercial[hstmv_id]) )),
+				    
+				    // FILTRO 3: Nega a condição "Contém Box Rate" para "NÃO Contém Box Rate"
+				    KEEPFILTERS( FILTER( ALL( bussola_comercial[sub_categoria] ), NOT (SEARCH( "Box Rate", bussola_comercial[sub_categoria], 1, 0 ) >= 1) ))
+				)
+				```
+
+	annotation PBI_Id = fb73efc61d464459b1bcaf09fa67a8a3
+

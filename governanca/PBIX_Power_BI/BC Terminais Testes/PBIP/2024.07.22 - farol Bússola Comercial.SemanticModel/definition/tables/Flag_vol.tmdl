@@ -1,0 +1,20 @@
+table Flag_vol
+	lineageTag: 68adfccb-13ef-4192-beca-4b3849dc54c7
+
+	column Volume
+		lineageTag: 3cfaeae6-4c67-4e56-b82d-f0ef67f82ce2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Volume]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_vol = calculated
+		mode: import
+		source =
+				UNION(ROW("Volume", "Volume de Serviço")
+				, ROW("Volume", "Volume de Container")
+				)
+
+	annotation PBI_Id = a56ec35bc34f4902ab2dcccb4573db88
+

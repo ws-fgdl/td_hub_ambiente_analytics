@@ -1,0 +1,33 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+
+// Select "Run" to try this sample DAX query.
+EVALUATE
+  VAR vUltimoMesContexto = MAX(aws_bussola_comercial[inicio_vigencia contrato]) -- Último mês no contexto
+VAR vAnoContexto = YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])) -- Ano no contexto da linha
+
+-- Primeira data do mês no contexto da linha, garantindo unicidade
+VAR vPrimeiraDataContexto = 
+    CALCULATE(
+        MIN(aws_bussola_comercial[inicio_vigencia contrato]),
+        FILTER(
+            ALL(aws_bussola_comercial),
+            YEAR(aws_bussola_comercial[inicio_vigencia contrato]) = vAnoContexto 
+            && aws_bussola_comercial[MesContrato] = vUltimoMesContexto
+        )
+    )
+
+-- Data de início padrão e data de fim do intervalo de 12 meses
+VAR vDataInicio = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 1, 1), vPrimeiraDataContexto)
+VAR vDataFim = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 12, 31), EOMONTH(vDataInicio, 11))
+
+-- Verificar se um único mês está selecionado
+VAR MesSelecionado = HASONEVALUE(aws_bussola_comercial[MesContrato])
+
+RETURN 
+
+    DATESBETWEEN(
+        Cal_aux[inicio_vigencia contrato].[Date],
+        IF(NOT(MesSelecionado), DATE(vAnoContexto, 1, 1), vDataInicio), -- Início do intervalo
+        IF(NOT(MesSelecionado), DATE(vAnoContexto, 12, 31), vDataFim) -- Fim do intervalo
+    )

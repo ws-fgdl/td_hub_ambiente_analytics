@@ -1,0 +1,29 @@
+table TabelaComparativa1
+	lineageTag: 46a23ebd-28dc-4805-82ec-d4e40b34e1d6
+
+	column grupo_economico
+		lineageTag: d2317ecc-1372-4203-baa9-f2dc576dea41
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Salesforce[grupo_economico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo do cliente'
+		lineageTag: 80438dce-bca1-4847-860c-9893fbca013f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo do cliente]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaComparativa1 = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    ALL(Salesforce[grupo_economico]),
+				    "Tipo do cliente",LASTNONBLANKVALUE(Salesforce[Armador/Cliente Carga],SELECTEDVALUE(Salesforce[Armador/Cliente Carga]))
+				)
+
+	annotation PBI_Id = 6a77cdeeb1de4948af0bdd64abdde570
+

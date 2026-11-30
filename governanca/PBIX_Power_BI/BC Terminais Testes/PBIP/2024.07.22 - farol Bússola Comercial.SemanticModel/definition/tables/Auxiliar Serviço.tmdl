@@ -1,0 +1,53 @@
+table 'Auxiliar Serviço'
+	lineageTag: 9a14deb8-357c-4863-863e-43856c22798c
+
+	column servico
+		dataType: string
+		lineageTag: 62f02ec5-2d1c-4667-8ec2-35ba400c4fe8
+		summarizeBy: none
+		sourceColumn: servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SUBGRUPO 2'
+		dataType: string
+		lineageTag: e2036133-ad12-4ca3-98f9-965ba7feccbb
+		summarizeBy: none
+		sourceColumn: SUBGRUPO 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modalidade
+		dataType: string
+		lineageTag: 765a1af5-dee4-4119-8f9b-52748a5734ba
+		summarizeBy: none
+		sourceColumn: Modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 98a1f3e4-10bf-4003-8ae1-032d486663ad
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Auxiliar Serviço' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\E_SDSE\Documents\Serviço (1).xlsx"), null, true),
+				    Auxiliar_Sheet = Fonte{[Item="Auxiliar",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Auxiliar_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"servico", type text}, {"SUBGRUPO 2", type text}, {"Modalidade", type text}, {"Status", type text}, {"Column5", type any}, {"Column6", type any}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado", {"servico"}),
+				    #"Duplicatas Removidas1" = Table.Distinct(#"Duplicatas Removidas", {"servico"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Duplicatas Removidas1",{"Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

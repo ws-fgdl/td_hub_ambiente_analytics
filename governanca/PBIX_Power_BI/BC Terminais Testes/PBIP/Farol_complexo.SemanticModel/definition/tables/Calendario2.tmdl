@@ -1,0 +1,104 @@
+table Calendario2
+	lineageTag: 0df81965-0c2e-4565-9078-abee4fbeb05e
+
+	column Date
+		formatString: Short Date
+		lineageTag: b8e74154-7b9a-4d94-a284-8798bbdbb28c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 462bb614-b82e-453b-b4f6-66f1f991efc6
+			defaultHierarchy: LocalDateTable_04c0a583-478a-434b-a855-f7d1471360d0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		lineageTag: 48e752c5-90fe-43ca-8b55-2b358bdd8d64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês/Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Calendario'
+		formatString: 0
+		lineageTag: bcb3302e-db27-4463-8ab6-73b23962cecd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano Calendario]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Mes'
+		lineageTag: 553f8c65-15d4-4032-8123-c6bad031cc27
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Mes'
+		formatString: 0
+		lineageTag: 77075e1c-799f-4ab9-bea9-63bdf68f69e4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Numero Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		lineageTag: c4b084c6-10a3-4832-b431-77457855d034
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero do Dia da Semana'
+		formatString: 0
+		lineageTag: 39691729-4b14-4945-8052-161420902c93
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Numero do Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: ec9de368-ebc8-46de-9dbd-b14b18cbbbda
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_valor = Calendario2[Date]
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c486f17-6708-41e5-88b8-61dd5fe084d7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario2 = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2018, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Mês/Ano", FORMAT ( [Date], "YYYY/MM" ), 
+				    "Ano Calendario", YEAR([Date]),
+				    "Nome Mes", FORMAT([Date],"mmmm"),
+				    "Numero Mes", MONTH([Date]),
+				    "Dia da Semana", FORMAT([Date], "dddd"),
+				    "Numero do Dia da Semana", WEEKDAY([Date]),
+				    "Trimestre", "T" & TRUNC((MONTH([Date])-1)/3)+1
+				   
+				    
+				)
+				```
+
+	annotation PBI_Id = c98dcafd00ed44879949162e35d79332
+

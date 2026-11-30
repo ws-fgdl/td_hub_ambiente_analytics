@@ -1,0 +1,34 @@
+table 'tabela cod servico'
+	lineageTag: a3082c3d-f879-4e83-8b11-3fd6e679a1bd
+
+	column chave
+		lineageTag: 2e46fe7f-34d9-4989-bce2-9d0c84df1b13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: contratos[chave]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_servico
+		formatString: 0
+		lineageTag: d3cb2c6c-250a-4039-9f44-3bc61e7200d9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [cod_servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'tabela cod servico' = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'contratos',
+				    'contratos'[chave],
+				    "cod_servico", 
+				    LASTNONBLANK(contratos[cd_tipo_servico],[Faturamento])
+				)
+				```
+
+	annotation PBI_Id = 3d96b1c57e48482faf932fb0138104eb
+

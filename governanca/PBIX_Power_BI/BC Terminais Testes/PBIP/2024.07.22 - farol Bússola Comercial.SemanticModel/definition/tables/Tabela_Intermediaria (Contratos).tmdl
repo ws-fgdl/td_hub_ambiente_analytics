@@ -1,0 +1,50 @@
+table 'Tabela_Intermediaria (Contratos)'
+	lineageTag: 00a9151a-79d4-4ab7-b2cc-b17a7c924bf5
+
+	column contrato_id
+		formatString: 0
+		lineageTag: b9189465-05e9-40d0-9485-091302719ec2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: bussola_comercial[contrato_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tickets
+		lineageTag: 076096ba-5d1d-4eaf-a321-cd29c54d7921
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Tickets]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Volume CNTR'
+		lineageTag: aac637df-5d3d-4b14-86cb-8c7e460b3f84
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Volume CNTR]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Tabela_Intermediaria (Contratos)' = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    bussola_comercial,
+				    bussola_comercial[contrato_id],
+				    "Tickets", 
+				    AVERAGE(bussola_comercial[Ticket2]),  //nao deveria ser um avg??
+				    // "Ticket CNTR",
+				    // AVERAGE(bussola_comercial[Ticket_Mov]), // Temos que refazer essa conta
+				    "Volume CNTR",
+				    sum(Movimentacao_CNTR[Mov_CNTR])
+				)
+				```
+
+	annotation PBI_Id = 2e99aa44772d4a8087da6a8342104b39
+

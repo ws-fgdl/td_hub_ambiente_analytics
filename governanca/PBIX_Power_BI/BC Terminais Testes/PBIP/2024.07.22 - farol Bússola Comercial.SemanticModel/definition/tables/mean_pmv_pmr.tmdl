@@ -1,0 +1,188 @@
+table mean_pmv_pmr
+	lineageTag: f29e5036-28e3-41a1-94d4-beb0f8b63691
+
+	column empr
+		dataType: string
+		lineageTag: 7f1daca0-57a5-455f-89d0-f6951d84b2ad
+		summarizeBy: none
+		sourceColumn: empr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente
+		dataType: string
+		lineageTag: ee5aa846-fb37-499a-a15b-76c4e22160a0
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cliente_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bb53aef-76c4-49c5-aa5b-0de21d9f310e
+		summarizeBy: none
+		sourceColumn: cod_cliente_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_economico
+		dataType: string
+		lineageTag: 24f66fa8-b040-4873-b963-5e039069fd34
+		summarizeBy: none
+		sourceColumn: grupo_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_lancamento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d372f7b9-6072-4c97-ab16-3ca5d7eeccfd
+		summarizeBy: none
+		sourceColumn: data_lancamento
+
+		variation Variation
+			isDefault
+			relationship: 59e64f23-42b9-448f-9bf6-12a991acc6df
+			defaultHierarchy: LocalDateTable_c5df335c-8ee2-4ca4-8fdd-15ce930d07cc.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_documento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e3c205bb-9cae-48bb-b378-174a8056dde1
+		summarizeBy: none
+		sourceColumn: data_documento
+
+		variation Variation
+			isDefault
+			relationship: c1fbeb5b-63c3-4c94-9a87-c0cd3e616c0d
+			defaultHierarchy: LocalDateTable_718fb89e-8881-421c-91c6-0aa8219cef46.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_compensacao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c11711c4-cfbf-4b36-bcdf-a10a2b21c44e
+		summarizeBy: none
+		sourceColumn: data_compensacao
+
+		variation Variation
+			isDefault
+			relationship: 40b02e5f-d56e-4799-bfbe-42a544266358
+			defaultHierarchy: LocalDateTable_5ba2da2c-d8c3-477e-827d-06f12e0a4305.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_vencimento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1081eb10-2023-4265-9de7-8877e4076a6f
+		summarizeBy: none
+		sourceColumn: data_vencimento
+
+		variation Variation
+			isDefault
+			relationship: 8fbc879b-4ee7-4b45-b63a-3859acef2b2f
+			defaultHierarchy: LocalDateTable_a9577375-a6c6-4012-b247-b6c14898e354.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column moeda
+		dataType: string
+		lineageTag: a7297b59-c4fc-452e-adba-ab9c1d6ff8e5
+		summarizeBy: none
+		sourceColumn: moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column mont_em_mi
+		dataType: double
+		lineageTag: 1cbe9c5c-966c-4df7-bd3f-c5ff8003652d
+		summarizeBy: sum
+		sourceColumn: mont_em_mi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pmv
+		dataType: double
+		lineageTag: c72e70f0-ea80-45d5-8f93-af0ad5c50e77
+		summarizeBy: sum
+		sourceColumn: pmv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pmr
+		dataType: double
+		lineageTag: cd4dcdb6-8ac7-4857-acc5-5e029795900f
+		summarizeBy: sum
+		sourceColumn: pmr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ano_exercicio
+		dataType: int64
+		formatString: 0
+		lineageTag: 551afe66-5747-4ee9-8e90-2b70e82a2f28
+		summarizeBy: sum
+		sourceColumn: ano_exercicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column pmi = mean_pmv_pmr[pmr] - mean_pmv_pmr[pmv]
+		lineageTag: 149e5be2-8a65-4a1c-bdc2-c7b2d7c281d4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pmv_2 = IF(mean_pmv_pmr[data_vencimento]-mean_pmv_pmr[data_documento]<0,0,mean_pmv_pmr[data_vencimento]-mean_pmv_pmr[data_documento])
+		dataType: int64
+		formatString: 0
+		lineageTag: 17294c9b-c235-4dc9-9e99-2ed26abd4115
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column pmr_2 = IF(mean_pmv_pmr[data_vencimento]=BLANK(),BLANK(),IF(mean_pmv_pmr[data_compensacao]-mean_pmv_pmr[data_vencimento]<0,0,mean_pmv_pmr[data_compensacao]-mean_pmv_pmr[data_vencimento]))
+		lineageTag: 6bc389a5-ce02-4d7a-ab51-cdf1d7e51a87
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition mean_pmv_pmr = m
+		mode: import
+		source =
+				let
+				    Fonte = AmazonRedshift.Database("ws-bi-redshift-cluster-std-prod.cmtoqaehljjh.sa-east-1.redshift.amazonaws.com:5439","wsbi_database_prod"),
+				    wsbc = Fonte{[Name="wsbc"]}[Data],
+				    pmr_pmv1 = wsbc{[Name="pmr_pmv"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(pmr_pmv1,{{"cod_cliente_sap", Int64.Type}, {"data_lancamento", type date}, {"data_documento", type date}, {"data_compensacao", type date}, {"data_vencimento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

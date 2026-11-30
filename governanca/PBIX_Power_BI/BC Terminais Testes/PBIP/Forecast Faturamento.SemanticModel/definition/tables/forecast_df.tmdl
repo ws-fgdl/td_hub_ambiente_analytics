@@ -1,0 +1,238 @@
+table forecast_df
+	lineageTag: ed4f6911-84a9-457b-9033-92dc5028d87d
+
+	column id_serv_contrato
+		dataType: string
+		lineageTag: c3cd4ceb-cb81-476a-9d6a-6f8d18b4be84
+		summarizeBy: none
+		sourceColumn: id_serv_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1ce012de-cd90-46e0-9ee4-96f9abff5eb8
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column inicio_vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3c24e404-efec-4dc3-8dc1-23fd776c684b
+		summarizeBy: none
+		sourceColumn: inicio_vigencia
+
+		variation Variation
+			isDefault
+			relationship: 3031ac96-4787-4efc-9d5c-5768050c094e
+			defaultHierarchy: LocalDateTable_2220b463-3c63-42c2-9147-8989e9bc5b28.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fim_vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8572717f-3164-4065-a195-76aad933215d
+		summarizeBy: none
+		sourceColumn: fim_vigencia
+
+		variation Variation
+			isDefault
+			relationship: 04df458f-7540-491e-b59e-e0223eaa4413
+			defaultHierarchy: LocalDateTable_353ff7d6-3da4-4ac3-aeb3-7b8694c85e13.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valor_final
+		dataType: double
+		lineageTag: 95291cbb-5a44-4e6f-94f8-63a3b09fc0f4
+		summarizeBy: sum
+		sourceColumn: valor_final
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preco_ajustado
+		dataType: double
+		lineageTag: 86e5e34e-cdcf-4827-85a1-c4cc78682bfd
+		summarizeBy: sum
+		sourceColumn: preco_ajustado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume
+		dataType: double
+		formatString: #,0
+		lineageTag: e69afb06-8180-429b-8a80-08a2fabf7ff6
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column faturamento
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 99c9f114-6efc-452b-8c19-07cd9982034f
+		summarizeBy: sum
+		sourceColumn: faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column duracao_meses
+		dataType: double
+		lineageTag: 1c9a060e-9cdd-46a8-968a-2a218cd7bf7b
+		summarizeBy: sum
+		sourceColumn: duracao_meses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inflacao_aplicada = (forecast_df[preco_ajustado]-forecast_df[valor_final])/forecast_df[valor_final]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cdc407f5-71d2-4b0e-b1d0-75089e27baec
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN = RIGHT('forecast_df'[id_serv_contrato],3)
+		lineageTag: 5c297f5b-5ff8-4276-94d8-0c518c2dc2b8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_categoria =
+			
+			LOOKUPVALUE(
+			    sub_categoria_contratos[primeiro_sub_categoria],
+			    sub_categoria_contratos[id_serv_contrato],
+			    forecast_df[id_serv_contrato]
+			    )
+		lineageTag: 5e41ce28-61a4-42a1-b67a-85d78de1ebcf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_economico_ter =
+			
+			LOOKUPVALUE(
+			    sub_categoria_contratos[primeiro_grupoeco],
+			    sub_categoria_contratos[id_serv_contrato],
+			    forecast_df[id_serv_contrato]
+			    )
+		lineageTag: 4e801289-ca63-4533-8b31-58699094b06a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/ano = FORMAT ( forecast_df[data], "YYYY/MM" )
+		lineageTag: a488662e-6702-4107-b7c2-6e60ec8383f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_os
+		dataType: int64
+		formatString: 0
+		lineageTag: 932b8091-0837-4d24-bff0-e7060337fcfd
+		summarizeBy: sum
+		sourceColumn: qtd_os
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidade =
+			
+			LOOKUPVALUE(
+			    sub_categoria_contratos[primeiro_modalidade],
+			    sub_categoria_contratos[id_serv_contrato],
+			    forecast_df[id_serv_contrato]
+			    )
+		lineageTag: 6b582746-5553-4882-adc4-4d17bf2e3b53
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 3a4b257e-345b-4807-bdec-30fc29ecc458
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_serv_contrato_rf
+		dataType: string
+		lineageTag: eef904fb-dbb9-4806-816e-bbe44639ac89
+		summarizeBy: none
+		sourceColumn: id_serv_contrato_rf
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: double
+		lineageTag: 8542580a-badf-458d-a369-55e361fb07c0
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Faturamento_brl =
+			
+			SWITCH(
+			    TRUE(),
+			    AND(forecast_df[sub_categoria] = "Box Rate Cheio TRA", forecast_df[valor_final] < 100), forecast_df[valor_final] * 5.3843 * forecast_df[volume],
+			    [faturamento]
+			)
+		lineageTag: 2c9b08fa-1042-4438-bd38-f97ed71d7e7b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition forecast_df = m
+		mode: import
+		source = ```
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\BDPS\Desktop\Brian\WS TD\Forecast\Output\2. Fev2026\forecast_real_df2.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"data", type date}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"__index_level_0__"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each [data] > #date(2024, 9, 1)),
+				    
+				    // -->
+				
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "id_serv_contrato_rf", each [id_serv_contrato]&[tipo]),
+				    codigosParaRemover = {
+				// "346931332TSVForecast" // Contrato de carga geral estourando
+				// "3469313104TSVForecast", // Inciso, anomalia a ser analisada
+				// "3469315168TSVForecast" // Inciso, anomalia a ser analisada
+				    },
+				    Personalizar1 = Table.SelectRows(
+				        #"Personalização Adicionada",
+				        each not List.Contains(codigosParaRemover, [id_serv_contrato_rf])
+				    ),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(Personalizar1,{{"inicio_vigencia", type date}, {"fim_vigencia", type date}})
+				in
+				    #"Tipo Alterado1"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

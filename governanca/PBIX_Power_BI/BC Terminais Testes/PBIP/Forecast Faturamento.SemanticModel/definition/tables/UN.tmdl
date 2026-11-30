@@ -1,0 +1,17 @@
+table UN
+	lineageTag: 0385fa61-9c32-4d75-82bf-43f8db354bf8
+
+	column UN
+		lineageTag: e3440748-6677-4dc7-9a3d-1811d6736dbc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UN]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UN = calculated
+		mode: import
+		source = UNION(ROW("UN","TRG"),ROW("UN","TSV"))
+
+	annotation PBI_Id = 076d915392fb45a8b760679de6ecec38
+

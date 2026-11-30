@@ -1,0 +1,37 @@
+table unique_priceYOY
+	lineageTag: 44745601-8a66-4bb0-aec5-7b360b857f64
+
+	column valor
+		lineageTag: 0ffe6def-6f1f-4a32-8c7b-3c1cf9f6f93f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_price_yoy2
+		lineageTag: df938397-bc8b-4633-99e0-97c556b9f5d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: table_price_yoy[id_price_yoy2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_priceYOY = calculated
+		mode: import
+		source = ```
+				
+				    SUMMARIZE(
+				        'table_price_yoy',                    
+				        'table_price_yoy'[id_price_yoy2],        
+				        "valor",CALCULATE(
+				            AVERAGE(table_price_yoy[valor_negociado]),
+				            table_price_yoy[volume_total] = MAX(table_price_yoy[volume_total]))
+				            
+				        )
+				```
+
+	annotation PBI_Id = fcb56896b8f7456b85cfee9d970d9efd
+

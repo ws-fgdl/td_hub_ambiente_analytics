@@ -1,0 +1,46 @@
+table Salesforce
+	lineageTag: 9faf0be7-b744-4519-adda-ecc3202cb41f
+
+	column 'Grupo Economico'
+		dataType: string
+		lineageTag: 5ad31370-5ded-40d0-9574-5dc956e0ac5e
+		summarizeBy: none
+		sourceColumn: Grupo Economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Razão Social'
+		dataType: string
+		lineageTag: 2e5ddd8c-7681-4cb3-86c6-f5d00bde5d00
+		summarizeBy: none
+		sourceColumn: Razão Social
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Codigo SAP'
+		dataType: string
+		lineageTag: e5fabd1e-8fd0-4466-bb6e-dd508148f639
+		summarizeBy: none
+		sourceColumn: Codigo SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Salesforce = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8c5cc8ba-ed75-4d39-9606-af9ead89ca36" = Workspaces{[workspaceId="8c5cc8ba-ed75-4d39-9606-af9ead89ca36"]}[Data],
+				    #"0b55ab43-a56b-4734-b2b5-b43d6c4041ec" = #"8c5cc8ba-ed75-4d39-9606-af9ead89ca36"{[dataflowId="0b55ab43-a56b-4734-b2b5-b43d6c4041ec"]}[Data],
+				    salesforce_ = #"0b55ab43-a56b-4734-b2b5-b43d6c4041ec"{[entity="salesforce",version=""]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(salesforce_,{"Id", "ParentId", "Cidade", "País", "Código Postal", "Estado", "Endereço", "CNPJ", "CPF", "DUNS Number"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"Grupo Economico"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Duplicatas Removidas",{"Grupo Comercial"})
+				in
+				    #"Colunas Removidas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

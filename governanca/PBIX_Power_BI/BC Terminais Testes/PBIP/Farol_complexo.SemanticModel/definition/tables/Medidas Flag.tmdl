@@ -1,0 +1,220 @@
+table 'Medidas Flag'
+	lineageTag: c6d8aa9c-7a7c-4bf0-a74b-80f81e95ecb2
+
+	measure '24 Total Vendas Acumulado' =
+			
+			VAR vUltimoDiaContexto = MAXX(ALL(Calendario1),Calendario1[Date])
+			VAR data24MesesAnterior = EDATE(vUltimoDiaContexto, -24)
+			//VAR DataInicio = data24MesesAnterior - 365
+			VAR DataInicio = EDATE(data24MesesAnterior, -12)
+			VAR vAcumulado =
+			CALCULATE(
+			    [Faturamento],
+			    FILTER(
+			        ALL(Calendario1),
+			        Calendario1[Date] <= data24MesesAnterior &&
+			         Calendario1[Date] >= DataInicio
+			    )
+			)
+			RETURN vAcumulado
+		lineageTag: 04db1886-a234-41be-9724-2c55386894c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '2018 Total Vendas Acumulado' = ```
+			
+			VAR MinDate = MINX(ALL(Calendario1),Calendario1[Date]) 
+			VAR MaxDate = MAXX(ALL(Calendario1),Calendario1[Date])
+			VAR data_inicio = DATE(YEAR(MinDate) , MONTH(MaxDate), DAY(MaxDate))   
+			var data_fim = EDATE(data_inicio, 12)
+			VAR vAcumulado =
+			CALCULATE(
+			    [Faturamento],
+			    FILTER(
+			        ALL(Calendario1),
+			        Calendario1[Date] <= data_fim &&
+			        Calendario1[Date] >= data_inicio
+			
+			    )
+			)
+			RETURN vAcumulado
+			```
+		lineageTag: 8beac44b-bac0-4780-bf9a-ef60d30062d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '12 Total Vendas Acumulado' =
+			
+			VAR vUltimoDiaContexto = MAXX(ALL(Calendario1),Calendario1[Date])
+			VAR data12MesesAnterior = EDATE(vUltimoDiaContexto, -12)
+			VAR DataInicio = EDATE(data12MesesAnterior, - 12)
+			VAR vAcumulado =
+			CALCULATE(
+			    [Faturamento],
+			    FILTER(
+			        ALL(Calendario1),
+			        Calendario1[Date] <= data12MesesAnterior &&
+			         Calendario1[Date] >= DataInicio
+			    )
+			)
+			RETURN vAcumulado
+		lineageTag: 36f27f19-8db3-435b-8834-a8cfb145a3af
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _12_acum_IPCA = ```
+			
+			VAR vUltimoDiaContexto =  MAXX(ALL(Calendario1),Calendario1[Date]) 
+			VAR data12MesesAnterior = EDATE(vUltimoDiaContexto, -12)
+			VAR vAcumulado =
+			CALCULATE(
+			    SELECTEDVALUE( 'Índices de Mercado (2)'[Acum. 12 meses IPCA]),   
+			        Calendario1[Date] =  DATE(YEAR(data12MesesAnterior) , MONTH(data12MesesAnterior), 01)
+			    )
+			RETURN vAcumulado
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b616ab9f-73c4-4f1b-9a5d-112169517907
+
+	measure _24_acum_IPCA = ```
+			
+			VAR vUltimoDiaContexto =  MAXX(ALL(Calendario1),Calendario1[Date]) 
+			VAR data12MesesAnterior = EDATE(vUltimoDiaContexto, -12)
+			VAR vAcumulado =
+			CALCULATE(
+			    SELECTEDVALUE( 'Índices de Mercado (2)'[Acum. 24 meses IPCA]),   
+			        Calendario1[Date] =  DATE(YEAR(data12MesesAnterior) , MONTH(data12MesesAnterior), 01)
+			    )
+			RETURN vAcumulado
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 940d0047-70c3-4308-8d5b-3b46e858a7ee
+
+	measure _Inicio_acum_IPCA = ```
+			
+			VAR vUltimoDiaContexto =  MAXX(ALL(Calendario1),Calendario1[Date]) 
+			VAR data12MesesAnterior = EDATE(vUltimoDiaContexto, -12)
+			VAR vAcumulado =
+			CALCULATE(
+			    SELECTEDVALUE( 'Índices de Mercado (2)'[Acum. 60 meses IPCA]),   
+			        Calendario1[Date] =  DATE(YEAR(data12MesesAnterior) , MONTH(data12MesesAnterior), 01)    )
+			RETURN vAcumulado
+			
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 97307e5c-6785-422e-afae-87a4f5eb84f4
+
+	measure '% 12' = DIVIDE([Faturamento Acumulado] - [12 Total Vendas Acumulado], [12 Total Vendas Acumulado])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 839ee518-0e67-4e36-8559-c3126e24cd4b
+
+	measure 'Faturamento Acumulado' =
+			
+			VAR UltimaData = MAXX(ALL(Calendario1),'Calendario1'[Date])
+			VAR DataInicio = UltimaData - 365
+			RETURN
+			    CALCULATE(
+			        [Faturamento],
+			        FILTER(
+			            ALL('Calendario1'),
+			            'Calendario1'[Date] >= DataInicio &&
+			            'Calendario1'[Date] <= UltimaData
+			        )
+			    )
+		lineageTag: 80bf2790-9e08-430a-b3db-893da51d2d1e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% 24' = DIVIDE([Faturamento Acumulado] - [24 Total Vendas Acumulado], [24 Total Vendas Acumulado])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c4850a9e-01f9-4da0-ab48-f91864cbe23c
+
+	measure '% Inicio' = DIVIDE([Faturamento Acumulado] - [2018 Total Vendas Acumulado], [2018 Total Vendas Acumulado])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f2e39818-6f40-4891-9c3c-31b0e755ffa3
+
+	measure 'flag 12 meses' = IF([_12_acum_IPCA] < [% 12], 1, 0)
+		formatString: 0
+		lineageTag: 2f7fc8db-e818-4472-bbca-564c54656d06
+
+	measure 'flag 2018 meses' = IF([_Inicio_acum_IPCA] < [% Inicio], 1,0)
+		formatString: 0
+		lineageTag: 688a0324-31cf-417f-99b4-a7b18fa4d8a1
+
+	measure 'flag 24 meses' = IF([_24_acum_IPCA] < [% 24], 1, 0)
+		formatString: 0
+		lineageTag: 7c85deb3-20ef-43f1-a1a5-7bcccda9f3a0
+
+	measure 'Perda 12' = [Faturamento Acumulado] - ((1 + [_12_acum_IPCA]) * [12 Total Vendas Acumulado])
+		lineageTag: c7612608-53a4-456e-a843-7b64d5802e28
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Perda 2018' = [Faturamento Acumulado] - ([2018 Total Vendas Acumulado] * (1+[_Inicio_acum_IPCA]))
+		lineageTag: e422b13e-8902-4808-984d-c4abf65c1a23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Perda 24' = [Faturamento Acumulado] - ((1+ [_24_acum_IPCA]) * [24 Total Vendas Acumulado])
+		lineageTag: 826bf638-baae-4e7b-8d10-3a32142b404c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inicio Total Vendas Acumulado' =
+			
+			VAR vUltimoDiaContexto = MAXX(ALL(Calendario1),Calendario1[Date])
+			VAR data12MesesAnterior = EDATE(vUltimoDiaContexto, -60)
+			VAR DataInicio = EDATE(data12MesesAnterior, -12)
+			VAR vAcumulado =
+			CALCULATE(
+			    [Faturamento],
+			    FILTER(
+			        ALL(Calendario1),
+			        Calendario1[Date] <= data12MesesAnterior &&
+			         Calendario1[Date] >= DataInicio
+			    )
+			)
+			RETURN vAcumulado
+		lineageTag: c5f6242b-2a2a-480b-bab9-5cf68bf19de9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '2018 Total Vendas Acumulado teste' = ```
+			
+			VAR MinDate = MINX(ALL(Calendario1),Calendario1[Date]) 
+			VAR MaxDate = MAXX(ALL(Calendario1),Calendario1[Date])
+			VAR data_inicio = DATE(YEAR(MinDate) , MONTH(MaxDate), DAY(MaxDate))   
+			var data_fim = EDATE(data_inicio, 12)
+			VAR vAcumulado =
+			CALCULATE(
+			    [Faturamento],
+			    FILTER(
+			        ALL(Calendario1),
+			        Calendario1[Date] <= data_fim &&
+			        Calendario1[Date] >= data_inicio
+			
+			    )
+			)
+			RETURN vAcumulado
+			```
+		lineageTag: e6120f54-2d9d-4928-80e7-9226415886f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BC
+		isHidden
+		lineageTag: 568f6ef1-bc46-4e07-b02b-19dec9c2784f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Flag' = calculated
+		mode: import
+		source = ROW("BC", "FLAG")
+
+	annotation PBI_Id = cde86958ffdf4468b01a2b2ec1d60c70
+

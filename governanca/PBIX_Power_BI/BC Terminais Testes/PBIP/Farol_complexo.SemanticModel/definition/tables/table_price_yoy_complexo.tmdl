@@ -1,0 +1,125 @@
+table table_price_yoy_complexo
+	lineageTag: d482c134-d460-4aef-b814-171fe03a6a07
+
+	column ano_fim_evento
+		formatString: 0
+		lineageTag: 2b863e21-7dea-4cca-aa50-03ce181efd8e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ano_fim_evento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_total
+		lineageTag: 95bb6422-8af3-4d75-9a13-a8e1deb28ce5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [volume_total]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_group_eco
+		formatString: 0
+		lineageTag: 197f3483-8d2c-4960-81dd-a6a575123b4d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [id_group_eco]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_servico
+		formatString: 0
+		lineageTag: b8c05d42-b66b-4092-9edd-8dd6a3933e0f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [cod_servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rank
+		formatString: 0
+		lineageTag: c8449d4c-7673-47d3-8d5d-147a16136841
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Rank]
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_price_yoy2 = table_price_yoy_complexo[id_group_eco]&table_price_yoy_complexo[cod_servico]&table_price_yoy_complexo[un]&(table_price_yoy_complexo[ano_fim_evento])
+		lineageTag: 0ad9c155-538f-4737-a745-d62344add7f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN = RIGHT(LEFT(table_price_yoy_complexo[id_price_yoy],LEN(table_price_yoy_complexo[id_price_yoy])-4),3)
+		lineageTag: 681684f2-a3c8-4900-a5aa-245997e39b4b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço Consolidado Médio Complexo'
+		lineageTag: 9cc1ae88-ea3b-41dd-9a2c-971430238d6e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: aws_bussola_comercial[Preço Consolidado Médio Complexo]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_price_yoy
+		lineageTag: bada2a72-4513-4ffa-94e4-cda8c352eb7d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: aws_bussola_comercial[id_price_yoy]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition table_price_yoy_complexo = calculated
+		mode: import
+		source = ```
+				
+				VAR AnoAtual = YEAR(MAXX(ALLSELECTED('aws_bussola_comercial'), 'aws_bussola_comercial'[inicio_vigencia contrato]))
+				
+				-- 2. Agrupar os dados por serviço, grupo econômico, unidade, valor negociado e ano, 
+				-- e calcular o volume total (quantidade) para cada combinação
+				VAR TabelaAgrupada = 
+				    SUMMARIZE(
+				        'aws_bussola_comercial',                    -- Tabela fonte
+				        'aws_bussola_comercial'[id_price_yoy],           -- Coluna de serviço
+				        'aws_bussola_comercial'[Preço Consolidado Médio Complexo],
+				        "ano_fim_evento",YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])),-- Coluna de valor negociado
+				        
+				        "volume_total", SUM('aws_bussola_comercial'[volume]),  -- Calcula o volume total (soma de qtd) e armazena como volume_total
+				        "id_group_eco", MAX(aws_bussola_comercial[id_group_eco]), -- Retorna o ID do grupo Econômico do cliente
+				        "cod_servico", max(aws_bussola_comercial[cod_servico])
+				    )
+				
+				-- 3. Adicionar uma coluna "Rank" para classificar o volume total dentro de cada grupo 
+				-- (serviço, grupo econômico, unidade e ano) em ordem decrescente
+				VAR TabelaComRank = 
+				    ADDCOLUMNS(
+				        FILTER(TabelaAgrupada,aws_bussola_comercial[Preço Consolidado Médio Complexo]<>0),  -- Tabela agrupada criada anteriormente
+				        "Rank", 
+				        RANKX(
+				            FILTER(
+				                TabelaAgrupada,  -- Filtro para comparar registros no mesmo grupo
+				                [id_price_yoy] = EARLIER([id_price_yoy]) &&  
+				                [ano_fim_evento] = EARLIER([ano_fim_evento])   -- Comparação de ano
+				            ), 
+				            [volume_total],  -- Classifica baseado no volume total
+				            , DESC  -- Ordem decrescente (maior volume recebe Rank 1)
+				        )
+				    )
+				
+				-- 4. Retornar a tabela final, filtrando para manter apenas as linhas com Rank 1, 
+				-- ou seja, os maiores volumes para cada grupo de serviço, grupo econômico, unidade e ano
+				RETURN
+				    FILTER(TabelaComRank, 
+				    [Rank] = 1)
+				```
+
+	annotation PBI_Id = a281c226bd204592a517cab05d714dc9
+

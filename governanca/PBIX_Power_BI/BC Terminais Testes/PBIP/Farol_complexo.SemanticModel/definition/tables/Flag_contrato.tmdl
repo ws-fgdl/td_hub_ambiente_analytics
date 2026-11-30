@@ -1,0 +1,17 @@
+table Flag_contrato
+	lineageTag: ed5b023e-74c9-401e-bc4f-8d0508f68ee5
+
+	column Contrato
+		lineageTag: be30b8ec-95b1-4665-96a8-9a60856ab06e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Contrato]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_contrato = calculated
+		mode: import
+		source = UNION(ROW("Contrato", "Visão por Contrato"), ROW("Contrato", "Visão Mensal"))
+
+	annotation PBI_Id = 3bea97c7bf434a96aa4a37497197856d
+

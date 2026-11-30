@@ -1,0 +1,121 @@
+table 'Medidas Farol Consolidado'
+	lineageTag: 9abc01ed-32b8-4c66-864c-c4f7135d4bcf
+
+	measure 'Receita Calculada Consolidada' = [Fat calculado 3] + [receita calculada table]
+		lineageTag: c947e79f-149a-4f52-b3ea-79a3205b7611
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Projetada Consoidada' = [receita projetada table] + [receita projetada Complexa]
+		lineageTag: d39bc950-fbb7-4b6f-b562-4e197a3d4668
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Consolidada 12 Meses' = ```
+			
+			 
+			VAR vUltimoMesContexto = MAX(aws_bussola_comercial[MesContrato]) -- Último mês no contexto
+			VAR vAnoContexto = YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])) -- Ano no contexto da linha
+			
+			-- Primeira data do mês no contexto da linha, garantindo unicidade
+			VAR vPrimeiraDataContexto = 
+			    CALCULATE(
+			        MIN(aws_bussola_comercial[inicio_vigencia contrato]),
+			        FILTER(
+			            ALL(aws_bussola_comercial),
+			            YEAR(aws_bussola_comercial[inicio_vigencia contrato]) = vAnoContexto 
+			            && aws_bussola_comercial[MesContrato] = vUltimoMesContexto
+			        )
+			    )
+			
+			-- Data de início padrão e data de fim do intervalo de 12 meses
+			VAR vDataInicio = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 1, 1), vPrimeiraDataContexto)
+			VAR vDataFim = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 12, 31), EOMONTH(vDataInicio, 11))
+			
+			-- Verificar se um único mês está selecionado
+			VAR MesSelecionado = HASONEVALUE(aws_bussola_comercial[MesContrato])
+			
+			RETURN 
+			CALCULATE(
+			    [Receita Calculada Consolidada], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Cal_aux[inicio_vigencia contrato].[Date],
+			        IF(NOT(MesSelecionado), DATE(vAnoContexto, 1, 1), vDataInicio), -- Início do intervalo
+			        IF(NOT(MesSelecionado), DATE(vAnoContexto, 12, 31), vDataFim) -- Fim do intervalo
+			    )
+			)
+			
+			```
+		lineageTag: 040eb162-69e9-4305-b6c3-9835fa63c4a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Projetada Consolidada 12 Meses' = ```
+			
+			
+			
+			VAR vUltimoMesContexto = MAX(aws_bussola_comercial[MesContrato]) -- Último mês no contexto
+			VAR vAnoContexto = YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(aws_bussola_comercial), 
+			            YEAR(aws_bussola_comercial[inicio_vigencia contrato]) = vAnoContexto 
+			            && aws_bussola_comercial[MesContrato] = vUltimoMesContexto
+			        ), 
+			        aws_bussola_comercial[inicio_vigencia contrato]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(aws_bussola_comercial[MesContrato]) -- Verifica se há um único mês selecionado
+			
+			VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [Receita Projetada Consoidada], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Cal_aux[inicio_vigencia contrato].[Date],
+			        IF(NOT(MesSelecionado), vDataInicioPadrao, vPrimeiraDataContexto), -- Se nenhum mês for selecionado, usa janeiro
+			        IF(NOT(MesSelecionado), vUltimaDataPadrao, vDataFim) -- Se nenhum mês for selecionado, usa dezembro; caso contrário, usa o intervalo ajustado
+			    )
+			)
+			
+			```
+		lineageTag: 62b5ece9-42a3-4da3-9fd0-186942e60911
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Receita Consolidado' = ```
+			
+			IF(
+			    ([Receita Projetada Consolidada 12 Meses] - [Receita Consolidada 12 Meses]) / [Receita Consolidada 12 Meses] = -1, 
+			    BLANK(), 
+			    ([Receita Projetada Consolidada 12 Meses] - [Receita Consolidada 12 Meses]) / [Receita Consolidada 12 Meses]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: db3099ef-bb89-41b8-8d2b-4e2ca5977037
+
+	measure 'Δ Índice vs Receita Consolidado' =
+			
+			[Δ Receita Consolidado] - [Flag_índice_Farol]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b1204d8b-5630-44f5-92cd-bfbba57723e4
+
+	column BC
+		isHidden
+		lineageTag: 69b14928-2fde-4fbf-835b-811621d1b66a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Farol Consolidado' = calculated
+		mode: import
+		source = ROW("BC","Complexo")
+
+	annotation PBI_Id = 15a61c5ea4ab477ea42d6b65ac886b34
+

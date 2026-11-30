@@ -1,0 +1,61 @@
+table Tugsys
+	lineageTag: 037a0f66-474f-4da6-8912-3c3728164c7c
+
+	column cliente
+		dataType: string
+		lineageTag: 23b82e4c-ebb3-4d54-b676-200efdf06528
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_economico
+		dataType: string
+		lineageTag: c7c8e209-9087-4167-a212-7dc3bd0e98c4
+		summarizeBy: none
+		sourceColumn: grupo_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: 67f6abd9-194d-4888-b46a-c105e7f6587a
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column cobrar_de
+		dataType: string
+		lineageTag: d4be8bf9-f734-4d37-9e1c-78eb07120971
+		summarizeBy: none
+		sourceColumn: cobrar_de
+
+		annotation SummarizationSetBy = Automatic
+
+	column cobrar_de_sap
+		dataType: string
+		lineageTag: 3c549115-0e1b-428f-a1cc-24d00791dd8e
+		summarizeBy: none
+		sourceColumn: cobrar_de_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tugsys = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8c5cc8ba-ed75-4d39-9606-af9ead89ca36" = Workspaces{[workspaceId="8c5cc8ba-ed75-4d39-9606-af9ead89ca36"]}[Data],
+				    #"013c3717-1b61-4cc9-a21a-12e54b3bb608" = #"8c5cc8ba-ed75-4d39-9606-af9ead89ca36"{[dataflowId="013c3717-1b61-4cc9-a21a-12e54b3bb608"]}[Data],
+				    hml_bussola_comercial_mar_daily_ = #"013c3717-1b61-4cc9-a21a-12e54b3bb608"{[entity="hml_bussola_comercial_mar_daily",version=""]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(hml_bussola_comercial_mar_daily_,{"origem", "os", "data_do_inicio_do_evento", "inicio_operacao", "fim_operacao", "data_do_fim_do_evento", "tipo_doc", "n_doc_nf", "contrato_em_qual_moeda", "competencia", "filial", "navio", "servico", "rebocador", "commodity", "categoria", "valor_faturado_usd", "valor_faturado_brl", "volume", "oper_especial_seq_id", "op_especial", "faixa_dwt", "valor_nd_usd", "valor_nd_real", "porto", "cliente_sap", "dwt", "regional", "portcall", "divisao", "valor_tab_ref_dolar", "valor_desc_ref_dolar", "valor_tif", "duracao", "duracao_em_segundos", "operador", "dono_manobra", "duracao_em_horas", "remuneracao_hora_brl", "remuneracao_hora_usd", "manobra_especial", "imo", "faixa_dwt_min", "faixa_dwt_max", "Faixa_dwt_padronizada", "Ordenar_faixa_dwt"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"grupo_economico"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

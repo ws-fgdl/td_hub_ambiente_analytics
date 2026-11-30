@@ -1,0 +1,17 @@
+table Flag_table
+	lineageTag: 3fc35f73-4c37-4c1b-bde5-773e04eec669
+
+	column Índice
+		lineageTag: fca6ad62-5457-41eb-8780-7e787c9a7b55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Índice]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_table = calculated
+		mode: import
+		source = UNION(ROW("Índice", "IPCA"), ROW("Índice", "ITRG"), ROW("Índice", "IGPM"), ROW("Índice", "INPC"),ROW("Índice", "ITSV"),ROW("Índice", "IFAK"),ROW("Índice", "ITWS"),ROW("Índice", "IUSD"))
+
+	annotation PBI_Id = bb9530ef80e94f9295b5ce8242ef7491
+

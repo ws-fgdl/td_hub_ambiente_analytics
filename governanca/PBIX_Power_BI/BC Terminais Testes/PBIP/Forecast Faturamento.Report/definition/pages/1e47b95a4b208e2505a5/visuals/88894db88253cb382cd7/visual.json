@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "88894db88253cb382cd7",
+  "position": {
+    "x": 800,
+    "y": 672,
+    "z": 2000,
+    "height": 48,
+    "width": 480.00000000000006,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bc_pbi_2017_2024"
+                    }
+                  },
+                  "Property": "sub_categoria"
+                }
+              },
+              "queryRef": "bc_pbi_2017_2024.sub_categoria",
+              "nativeQueryRef": "sub_categoria",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bc_pbi_2017_2024"
+                        }
+                      },
+                      "Property": "valor_faturado_brl"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(bc_pbi_2017_2024.valor_faturado_brl)",
+              "nativeQueryRef": "Soma de valor_faturado_brl"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

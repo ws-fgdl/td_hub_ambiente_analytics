@@ -1,0 +1,63 @@
+table 'Medidas TC'
+	lineageTag: 438e13ec-519a-4e7e-8e36-b7ac975d97bb
+
+	measure 'Ticket Médio comparativo' =
+			
+			VAR v1 = SELECTEDVALUE(TabelaComparativa1[grupo_economico])
+			VAR v2 = SELECTEDVALUE(TabelaComparativa2[grupo_economico])
+			RETURN
+			CALCULATE(
+			    [Flag_T.M.],
+			    KEEPFILTERS(salesforce[grupo_economico] IN {v1,v2}))
+		lineageTag: c23cbe68-53d1-4230-86b8-dc4200fceffd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento comparativo' =
+			
+			VAR v1 = SELECTEDVALUE(TabelaComparativa1[grupo_economico])
+			VAR v2 = SELECTEDVALUE(TabelaComparativa2[grupo_economico])
+			RETURN
+			CALCULATE(
+			    [Faturamento],
+			    KEEPFILTERS(salesforce[grupo_economico] IN {v1,v2}))
+		formatString: #,0.0
+		lineageTag: 7231dcb7-ab25-47f6-93af-7353bd9f5a12
+
+	measure 'Volumetria comparativo' =
+			
+			VAR v1 = SELECTEDVALUE(TabelaComparativa1[grupo_economico])
+			VAR v2 = SELECTEDVALUE(TabelaComparativa2[grupo_economico])
+			RETURN
+			CALCULATE(
+			    [Flag_Vol],
+			    KEEPFILTERS(salesforce[grupo_economico] IN {v1,v2}))
+		formatString: #,0
+		lineageTag: 034354c2-0f39-4bdf-b7aa-e422c88e3909
+
+	measure 'Volume Container comparativo' =
+			
+			VAR v1 = SELECTEDVALUE(TabelaComparativa1[grupo_economico])
+			VAR v2 = SELECTEDVALUE(TabelaComparativa2[grupo_economico])
+			RETURN
+			CALCULATE(
+			    [Volume de Container],
+			    KEEPFILTERS(salesforce[grupo_economico] IN {v1,v2}))
+		formatString: 0
+		lineageTag: ba5b5353-f5d2-4f67-8ce9-d6bb84d434b8
+
+	column BC
+		isHidden
+		lineageTag: 41acc79d-f43d-4955-8394-3af7f9086337
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas TC' = calculated
+		mode: import
+		source = ROW("BC","TESTE")
+
+	annotation PBI_Id = 6365cff9b2284551be361780ca3b2e12
+

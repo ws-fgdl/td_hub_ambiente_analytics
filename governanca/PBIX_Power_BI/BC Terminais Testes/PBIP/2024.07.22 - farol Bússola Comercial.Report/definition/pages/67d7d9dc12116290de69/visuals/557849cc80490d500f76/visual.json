@@ -1,0 +1,280 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "557849cc80490d500f76",
+  "position": {
+    "x": 13.333333333333334,
+    "y": 371.66666666666669,
+    "z": 0,
+    "height": 326.66666666666669,
+    "width": 1251.6666666666667,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "contratos"
+                    }
+                  },
+                  "Property": "contrato"
+                }
+              },
+              "queryRef": "contratos.contrato",
+              "nativeQueryRef": "contrato",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "contratos"
+                    }
+                  },
+                  "Property": "cod_contrato"
+                }
+              },
+              "queryRef": "contratos.cod_contrato",
+              "nativeQueryRef": "cod_contrato",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "contratos"
+                        }
+                      },
+                      "Property": "cod_contrato"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "CountNonNull(contratos.cod_contrato)",
+              "nativeQueryRef": "Contagem de cod_contrato1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas BC"
+                    }
+                  },
+                  "Property": "Faturamento"
+                }
+              },
+              "queryRef": "Medidas BC.Faturamento",
+              "nativeQueryRef": "Faturamento"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "contratos"
+                        }
+                      },
+                      "Property": "dias_free_time"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(contratos.dias_free_time)",
+              "nativeQueryRef": "Média de dias_free_time"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "contratos"
+                        }
+                      },
+                      "Property": "dias_free_time"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Sum(contratos.dias_free_time)1",
+              "nativeQueryRef": "Máximo de dias_free_time"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "contratos"
+                        }
+                      },
+                      "Property": "dias_free_time"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Sum(contratos.dias_free_time)2",
+              "nativeQueryRef": "Mínimo de dias_free_time"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "contratos"
+                      }
+                    },
+                    "Property": "cod_contrato"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "contratos.contrato"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "contratos"
+                    }
+                  },
+                  "Property": "contrato"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "contratos.cod_contrato"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "685.3675468725875D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "contratos.contrato"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88.70543101611109D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CountNonNull(contratos.cod_contrato)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96.33333992663648D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(contratos.dias_free_time)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102.33332472700295D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(contratos.dias_free_time)1"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.7357274562978D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(contratos.dias_free_time)2"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,378 @@
+table 'Medidas FC'
+	lineageTag: 858db00b-c8b2-46ac-95de-57ee5a7c24d7
+
+	measure 'Forecast esp' = ```
+			
+			    CALCULATE(
+			        SUM(forecast_df[faturamento]),
+			        forecast_df[tipo] = "Forecast"
+			    )
+			
+			```
+		lineageTag: fe7db5ba-330e-44e3-b2f5-f8d0b1c4b207
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtd_os_fc = ```
+			
+			    CALCULATE(
+			        SUM(forecast_df[qtd_os]),
+			        forecast_df[tipo] = "Forecast"
+			    )
+			
+			```
+		formatString: #,0
+		lineageTag: dcec3e6d-086f-467c-a5ad-11ebb4ab7d23
+
+	measure brl/os_fc = [Forecast esp]/[qtd_os_fc]
+		lineageTag: 0408db32-fba5-4fcb-b9a7-95c04b6de8dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtd_cntr_projetado_a1 = ```
+			
+			var data_max = MAX(Calendario[Date])
+			
+			var result1 = 
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([cntr_real],
+			                DATEADD(Calendario2[Date],-1,YEAR)
+			                ),
+			                [cntr_real]
+			            )
+			
+			            
+			return result1
+			```
+		lineageTag: 93a2562e-43ae-4261-8ebc-220403b27d24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtd_cntr_projetado_a2 = ```
+			
+			var data_max = MAX(Calendario[Date])
+			
+			var result1 = 
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([qtd_cntr_projetado_a1],
+			                DATEADD(Calendario2[Date],-1,YEAR)
+			                ),
+			                [qtd_cntr_projetado_a1]
+			            )
+			
+			            
+			return result1
+			```
+		lineageTag: 22a98f7a-ab21-4d3b-8811-44e7497e1f59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtd_cntr_espelhado = ```
+			
+			var data_max = MAX(Calendario[Date])
+			
+			var result1 = 
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([qtd_cntr_projetado_a2],
+			                DATEADD(Calendario2[Date],-1,YEAR)
+			                ),
+			                [qtd_cntr_projetado_a2]
+			            )
+			
+			            
+			return result1
+			```
+		formatString: #,0
+		lineageTag: 75cbdae1-21ae-47c3-a27e-13b4492ea959
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure os/cntr_fc = [qtd_os_fc]/[qtd_cntr_espelhado_table]
+		lineageTag: 2aa6a6e3-312d-4e0f-9eb1-ad09dc14f3b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure forecast_cntr_fc = ```
+			
+			
+			    [os/cntr_fc]*[brl/os_fc]*[predict_cntr]
+			
+			```
+		lineageTag: 28bbe304-610b-4df8-9a6e-57c5ccfb02d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure qtd_cntr2 = SUM(mov_predict_cntr[yhat])
+		formatString: #,0
+		lineageTag: 0b35bedc-01d5-4b6c-bc45-e98cf298302d
+
+	measure 'Forecast IA' = ```
+			
+			VAR data_max = 
+			    CALCULATE(
+			        MAX(forecast_df[data]),
+			        forecast_df[tipo] = "Realizado"
+			    )
+			var result = 
+			
+			            IF(
+			                MIN(Calendario2[Date])>data_max,
+			                [forecast_cntr_fc], 
+			                [faturamento]
+			            )
+			
+			return result
+			```
+		lineageTag: 30d854ee-5b23-4311-9d33-555c30401f58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Espelhado' = ```
+			
+			VAR data_max = 
+			    CALCULATE(
+			        MAX(forecast_df[data]),
+			        forecast_df[tipo] = "Realizado"
+			    )
+			    
+			var result = 
+			
+			            IF(
+			                MIN(Calendario2[Date])>data_max,
+			                [Forecast esp], 
+			                [faturamento]
+			            )
+			
+			return result
+			```
+		lineageTag: e43247f9-a72c-44f7-b833-18bc61285d25
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure cntr_real = ```
+			
+			
+			VAR data_max = 
+			    CALCULATE(
+			        MAX(mov_predict_cntr[ds]),
+			        mov_predict_cntr[tipo] = BLANK()
+			    )
+			
+			
+			RETURN
+			
+			CALCULATE(
+			    SUM(mov_predict_cntr[yhat]),
+			    mov_predict_cntr[tipo] = BLANK(),
+			    mov_predict_cntr[ds] <= DATE(2025, 12, 31)
+			)
+			```
+		formatString: #,0
+		lineageTag: 9b4df1bc-796d-4a2b-8f71-9bede67c81e4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure predict_cntr_ia = ```
+			
+			VAR data_max = 
+			    CALCULATE(
+			        MAX(mov_predict_cntr[ds]),
+			        mov_predict_cntr[tipo] = BLANK()
+			    )
+			
+			var Vset = DATE(2025, 7, 30)
+			
+			var result = 
+			
+			            IF(
+			                MIn(Calendario2[Date])>Vset,
+			                [qtd_cntr2], 
+			                [cntr_real]
+			            )
+			
+			return result
+			```
+		lineageTag: 58058805-9d65-41d6-94be-f85527e912be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast IA2' = ```
+			
+			var data_max = CALCULATE(MAX(forecast_df[data]), forecast_df[tipo] = "Realizado")
+			var result = 
+			
+			            IF(
+			                MIN(Calendario2[Date])>data_max,
+			                [forecast_cntr_fc], 
+			                BLANK()
+			            )
+			
+			return result
+			```
+		lineageTag: 54b9413b-f510-4aaf-a846-947b8d3bf72c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure forecast_cntr_fc2 =
+			
+			CALCULATE(
+			    [os/cntr_fc]*[brl/os_fc]*[predict_cntr],
+			    forecast_df[tipo] = "Forecast",
+			    forecast_df[data] >= DATE(2025,6,31)
+			)
+		lineageTag: 4360a3d3-1b1b-441a-b8b2-a1516074d92e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure forecast_ia =
+			SUMX(
+			    VALUES(Calendario2[Mês/Ano]),
+			    [forecast_cntr_fc]
+			)
+		lineageTag: 5d8c007d-ae7a-4aef-b1d1-9f584084515b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Ticket = [forecast_ia]/[predict_cntr]
+		lineageTag: 7f929483-4675-48ce-82e0-6bace4e1464c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure forecast_un = SUM(forecast_un[faturamento])
+		lineageTag: a098b054-7004-46f7-bb26-fc9c11290092
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast UN' = ```
+			
+			var data_max = MAX(bc_pbi_2017_2024[competencia])
+			var result = 
+			
+			            IF(
+			                MIN(Calendario2[Date])>data_max,
+			                [forecast_un], 
+			                [faturamento]
+			            )
+			
+			return result
+			```
+		lineageTag: 6e01130d-fe39-433c-8c1b-2feece2c9417
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure fat_dateadd =
+			
+			CALCULATE(
+			    SUM(forecast_df[faturamento]),
+			    DATEADD(Calendario2[Date],-1,YEAR)
+			)
+		lineageTag: 15f1b68f-91c2-4818-afb4-221906550921
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ% Ano' = IFERROR((SUM(forecast_df[faturamento])-[fat_dateadd])/[fat_dateadd],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 59913ead-bf2c-4bde-8831-47b89c6a4fa0
+
+	measure qtd_cntr_espelhado_table =
+			SUMX(
+			    VALUES(Calendario2[Numero Mes]),
+			    [qtd_cntr_espelhado]
+			)
+		lineageTag: 1a7756c2-b27e-426b-9cee-b63ca4a93c84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd. Cntr' = ```
+			
+			var data_max = DATE(2028,1,1)
+			VAR data_min = DATE(2025,12,1)
+			var result = 
+			
+			            IF(
+			                MIN(Calendario2[Date])<data_max && MIN(Calendario2[Date])>data_min,
+			                [qtd_cntr_espelhado_table], 
+			                BLANK()
+			            )
+			
+			return result
+			```
+		formatString: #,0
+		lineageTag: 0c8c6a32-5643-4627-925b-5fca8f6a1f34
+
+	measure 'Forecast IA + Real' = [forecast_ia]+[faturamento]
+		lineageTag: f76571cc-c2bb-486f-8c1d-b777dc365437
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure teste_medida = ```
+			
+			
+			VAR data_max = 
+			    CALCULATE(
+			        MAX(forecast_df[data]),
+			        forecast_df[tipo] = "Realizado"
+			    )
+			
+			VAR d_max = DATE(YEAR(data_max), MONTH(data_max)-1, DAY(data_max))
+			
+			RETURN
+			
+			MONTH(data_max)
+			```
+		formatString: 0
+		lineageTag: 58678550-8859-40b2-bf71-7fea0b9de109
+
+	measure Flag_Vision = ```
+			SWITCH(SELECTEDVALUE(Flag_vision[Visão]),
+			"Preço",AVERAGE(forecast_df[preco_ajustado]),
+			"Faturamento",SUM(forecast_df[faturamento]),
+			"Volume",SUM(forecast_df[volume]),
+			 
+			SUM(forecast_df[faturamento]))
+			```
+		lineageTag: b294fee6-c8ff-4564-91f3-2dd9c70527ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Flag_Vision2 = ```
+			SWITCH(SELECTEDVALUE(Flag_vision[Visão]),
+			"Preço",[Ticket],
+			"Faturamento",[Fat_ia_full_year],
+			"Volume",[predict_cntr],
+			 
+			[Fat_ia_full_year])
+			```
+		lineageTag: 671f7dd0-ed48-45a3-b0b7-7b5a14c687f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Fat_ia_full_year = ```
+			[forecast_ia] + 
+			    CALCULATE(
+			        SUM(forecast_df[faturamento]),
+			        forecast_df[tipo] = "Realizado"
+			    )
+			```
+		lineageTag: ac4165b8-ec29-41e2-b873-4d7de17b1dde
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column teste
+		isHidden
+		lineageTag: 9321a567-f698-49a0-aa75-2844c1e8459f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [teste]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas FC' = calculated
+		mode: import
+		source = ROW("teste","teste")
+
+	annotation PBI_Id = edcd4307790f46179051b6d25fa55a6e
+

@@ -1,0 +1,306 @@
+table 'Medidas Painel do Painel'
+	lineageTag: 07325cbc-b451-452b-9766-995563e1fb79
+
+	measure 'Faturamento (vinculado ao Volume)' = ```
+			
+			VAR DatasSel =
+			    VALUES ( Calendario1[Date] )
+			VAR HSTs =
+			    CALCULATETABLE (
+			        VALUES ( 'bussola_comercial'[hstmv_id] ),
+			        'dim_servico'[pb_é Base Volume] = TRUE (),
+			        TREATAS ( DatasSel, 'bussola_comercial'[data_da_operacao_inicio] ),
+			        REMOVEFILTERS ( 'bussola_comercial'[competencia] )
+			    )
+			RETURN
+			CALCULATE (
+			    [Faturamento],
+			    TREATAS ( HSTs, 'bussola_comercial'[hstmv_id] )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 53e6a5e8-ed22-4713-bf06-c3545eba67a6
+
+	measure 'Clientes de Carga (Só total Armador)' = ```
+			
+			VAR NivelServico =
+			    ISINSCOPE ( 'dim_servico'[Serviço Descrição] )
+			VAR NivelCliente =
+			    ISINSCOPE ( 'bussola_comercial'[cobrar_de] )
+			        || ISINSCOPE ( 'bussola_comercial'[cobrar_de_sap] )
+			VAR DatasSel = VALUES ( Calendario1[Date] )
+			VAR HSTs =
+			    CALCULATETABLE (
+			        VALUES ( 'bussola_comercial'[hstmv_id] ),
+			        'dim_servico'[pb_é Base Volume] = TRUE (),
+			        TREATAS ( DatasSel, 'bussola_comercial'[data_da_operacao_inicio] ),
+			        REMOVEFILTERS ( 'bussola_comercial'[competencia] )
+			    )
+			VAR Qtde =
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'bussola_comercial'[cobrar_de_sap] ),
+			        TREATAS ( HSTs, 'bussola_comercial'[hstmv_id] ),
+			        'salesforce (2)'[pb_tipo de cliente] = "Cliente de Carga"
+			    )
+			RETURN
+			IF ( NivelServico || NivelCliente, BLANK(), Qtde )
+			
+			
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: 46ad0e25-dc12-4c02-ad64-5d34abc380b4
+
+	measure 'Clientes de Carga (Só total Armador) (sem slicer)' = ```
+			
+			VAR NivelServico = ISINSCOPE ( 'dim_servico'[Serviço Descrição] )
+			VAR NivelCliente = ISINSCOPE ( 'bussola_comercial'[cobrar_de] )
+			                    || ISINSCOPE ( 'bussola_comercial'[cobrar_de_sap] )
+			VAR DatasSel = VALUES ( Calendario1[Date] )
+			VAR HSTs =
+			    CALCULATETABLE (
+			        VALUES ( 'bussola_comercial'[hstmv_id] ),
+			        REMOVEFILTERS ( 'dim_servico' ),              -- < ADICIONE
+			        'dim_servico'[pb_é Base Volume] = TRUE (),
+			        TREATAS ( DatasSel, 'bussola_comercial'[data_da_operacao_inicio] ),
+			        REMOVEFILTERS ( 'bussola_comercial'[competencia] )
+			    )
+			VAR Qtde =
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'bussola_comercial'[cobrar_de_sap] ),
+			        TREATAS ( HSTs, 'bussola_comercial'[hstmv_id] ),
+			        'salesforce (2)'[pb_tipo de cliente] = "Cliente de Carga"
+			    )
+			RETURN IF ( NivelServico || NivelCliente, BLANK (), Qtde )
+			
+			
+			```
+		formatString: 0
+		lineageTag: 38780340-4fcf-495a-8366-7f7fa11d52c0
+
+	measure 'Faturamento (vinculado ao Volume) (sem slicer)' = ```
+			
+			VAR DatasSel = VALUES (Calendario1[Date] )
+			VAR HSTs =
+			    CALCULATETABLE (
+			        VALUES ( 'bussola_comercial'[hstmv_id] ),
+			        REMOVEFILTERS ( 'dim_servico' ),              -- < ADICIONE
+			        'dim_servico'[pb_é Base Volume] = TRUE (),
+			        TREATAS ( DatasSel, 'bussola_comercial'[data_da_operacao_inicio] ),
+			        REMOVEFILTERS ( 'bussola_comercial'[competencia] )
+			    )
+			RETURN
+			CALCULATE ( [Faturamento],
+			            TREATAS ( HSTs, 'bussola_comercial'[hstmv_id] ) )
+			
+			```
+		lineageTag: 99206a3e-0e84-4942-9b76-342e0dd5a22a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd CNTR (por serviço, total correto) 2' = ```
+			
+			VAR EhNivelServico = ISINSCOPE ( 'bussola_comercial'[servico] )
+			RETURN
+			IF (
+			    EhNivelServico,
+			    -- No nível de serviço, só conta se for E/D
+			    IF (
+			        SELECTEDVALUE ( 'bussola_comercial'[pb_É Serviço Principal] ) = TRUE(),
+			        CALCULATE (
+			            DISTINCTCOUNT ( 'bussola_comercial'[hstmv_id] ),
+			            USERELATIONSHIP ( 'calendario1'[Date], 'bussola_comercial'[data_da_operacao_inicio] ),
+			            'bussola_comercial'[pb_É Serviço Principal] = TRUE()
+			        ),
+			        BLANK()
+			    ),
+			    -- Nos níveis acima (Armador/Cliente), mostra o total de operações
+			    COALESCE (
+			        CALCULATE (
+			            DISTINCTCOUNT ( 'bussola_comercial'[hstmv_id] ),
+			            USERELATIONSHIP ( 'calendario1'[Date], 'bussola_comercial'[data_da_operacao_inicio] ),
+			            'bussola_comercial'[pb_É Serviço Principal] = TRUE(),
+			            REMOVEFILTERS ( 'bussola_comercial'[servico] )
+			        ),
+			        0
+			    )
+			)
+			
+			
+			
+			
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: 0b3e8f3a-85e2-4397-a746-12766ec067c2
+
+	measure 'Faturamento (ancorado em ED)' = ```
+			
+			VAR HSTs =
+			    CALCULATETABLE (
+			        DISTINCT ( 'bussola_comercial'[hstmv_id] ),
+			        'bussola_comercial'[pb_É Serviço Principal] = TRUE(),
+			        TREATAS ( VALUES('calendario1'[Date]), 'bussola_comercial'[data_da_operacao_inicio] )
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( 'bussola_comercial'[valor_faturado_brl] ),
+			    TREATAS ( HSTs, 'bussola_comercial'[hstmv_id] )
+			)
+			
+			```
+		lineageTag: cd00bd56-a1f0-4991-8d96-49111f2a1b4e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento (ancorado em E/D, dentro da competência)' = ```
+			
+			VAR HSTs_ED_no_PeriodoOperacao =
+			    CALCULATETABLE (
+			        DISTINCT ( 'bussola_comercial'[hstmv_id] ),
+			        'bussola_comercial'[pb_É Serviço Principal] = TRUE(),
+			        TREATAS ( VALUES ( 'calendario1'[Date] ), 'bussola_comercial'[data_da_operacao_inicio] )
+			    )
+			RETURN
+			CALCULATE (
+			    SUM ( 'bussola_comercial'[valor_faturado_brl] ),
+			    TREATAS ( HSTs_ED_no_PeriodoOperacao, 'bussola_comercial'[hstmv_id] )
+			    -- sem REMOVEFILTERS(competencia): respeita o mês de competência atual
+			)
+			
+			```
+		lineageTag: 99a70248-5286-43d0-97e9-5709ca30eecd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd CNTR (Atribuído)' = ```
+			
+			// Adicionado '+ 0' no final para garantir que clientes sem nenhum serviço principal mostrem 0 em vez de branco.
+			CALCULATE (
+			    DISTINCTCOUNT ( 'bussola_comercial'[hstmv_id] ),
+			    // O filtro KEEPFILTERS é a chave aqui. Ele garante que estamos olhando
+			    // apenas para os hstmv_ids do contexto atual (da célula da matriz).
+			    KEEPFILTERS (
+			        VALUES ( 'bussola_comercial'[hstmv_id] )
+			    ),
+			    'bussola_comercial'[pb_É Serviço Principal] = TRUE (),
+			    USERELATIONSHIP ( 'calendario1'[Date], 'bussola_comercial'[data_da_operacao_inicio] )
+			) + 0
+			
+			
+			```
+		formatString: 0
+		lineageTag: 7847b6cb-9eb7-48cd-ba39-40a42c7d6125
+
+	measure 'Tem Atividade no Período' = [Faturamento] + [Qtd CNTR (por serviço, total correto) 2]
+		lineageTag: fc21d78c-f47a-442e-9364-d412fffb94a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '__Qtd CNTR Base' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( 'bussola_comercial'[hstmv_id] ),
+			    'bussola_comercial'[pb_É Serviço Principal] = TRUE (),
+			    USERELATIONSHIP ( 'calendario1'[Date], 'bussola_comercial'[data_da_operacao_inicio] )
+			)
+		formatString: 0
+		lineageTag: 83bb0cb1-9658-44d1-a244-49d0201d30d0
+
+	measure 'Qtd CNTR (Final)' = ```
+			
+			SUMX (
+			    // 1. Para cada célula, crie uma tabela virtual com os hstmv_ids únicos daquela célula.
+			    VALUES ( 'bussola_comercial'[hstmv_id] ),
+			    
+			    // 2. Agora, para cada hstmv_id da tabela acima, execute o cálculo a seguir.
+			    // O SUMX vai somar os resultados (que serão 1 ou BLANK/0).
+			    VAR CurrentHstmv = 'bussola_comercial'[hstmv_id] // Armazena o hstmv_id da iteração atual
+			    
+			    RETURN
+			    CALCULATE (
+			        // Retorna 1 se encontrar um serviço principal, senão retorna BLANK.
+			        1, 
+			        
+			        // Filtra a tabela inteira para encontrar o hstmv_id em que estamos iterando
+			        'bussola_comercial'[hstmv_id] = CurrentHstmv,
+			        'bussola_comercial'[pb_É Serviço Principal] = TRUE(),
+			        
+			        // Remove todos os filtros da tabela para garantir que a busca
+			        // não seja bloqueada por filtros da matriz (como o 'servico').
+			        REMOVEFILTERS ( 'bussola_comercial' ),
+			
+			        // E então reaplica o filtro de data que vem de fora do visual.
+			        USERELATIONSHIP ( 'calendario1'[Date], 'bussola_comercial'[data_da_operacao_inicio] )
+			    )
+			) + 0 -- O +0 no final converte qualquer resultado BLANK (total) em 0.
+			
+			```
+		formatString: #,0
+		lineageTag: 635f388d-4037-4cf5-a49c-1de466bf6db7
+
+	measure 'Rank Armador Faturamento' = ```
+			
+			RANKX(
+			    // 1. A Tabela: Use ALL() para considerar TODOS os armadores,
+			    //    ignorando o filtro que vem do slicer de armador.
+			    ALL( 'bussola_comercial'[pb_Armador] ),
+			
+			    // 2. A Expressão: O que queremos rankear? A medida de Faturamento.
+			    //    Usamos CALCULATE() para garantir que outros filtros (como datas) sejam respeitados.
+			    CALCULATE( [Faturamento] ),
+			
+			    // 3. Parâmetros (Opcionais, mas importantes):
+			    , // O argumento 'Value' é opcional, deixamos em branco.
+			    DESC, // Ordem: DESC = Decrescente (o maior faturamento será o rank #1).
+			    DENSE // Empates: DENSE = Não pula números no ranking (ex: 1, 2, 2, 3).
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0411297d-0848-41df-b438-0aa43b7e9292
+
+	measure 'Rank Armador Cntr' =
+			
+			RANKX(
+			    // 1. A Tabela: Use ALL() para considerar TODOS os armadores,
+			    //    ignorando o filtro que vem do slicer de armador.
+			    ALL( 'bussola_comercial'[pb_Armador] ),
+			
+			    // 2. A Expressão: O que queremos rankear? A medida de Faturamento.
+			    //    Usamos CALCULATE() para garantir que outros filtros (como datas) sejam respeitados.
+			    CALCULATE( [Qtd CNTR (Final)] ),
+			
+			    // 3. Parâmetros (Opcionais, mas importantes):
+			    , // O argumento 'Value' é opcional, deixamos em branco.
+			    DESC, // Ordem: DESC = Decrescente (o maior faturamento será o rank #1).
+			    DENSE // Empates: DENSE = Não pula números no ranking (ex: 1, 2, 2, 3).
+			)
+		formatString: 0
+		lineageTag: 47472a7f-1910-45b2-97ec-26c116c1a465
+
+	measure Faturamento = SUM(bussola_comercial[valor_faturado_brl])
+		lineageTag: f2603d47-2cf6-4e24-88b4-d59a115ba9ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BC
+		isHidden
+		lineageTag: 25f84a0f-789b-4caf-808d-79385a640f94
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Painel do Painel' = calculated
+		mode: import
+		source = ROW("BC","TESTE")
+
+	annotation PBI_Id = 857332f9de3b4a69acd3a46cf4787fc9
+

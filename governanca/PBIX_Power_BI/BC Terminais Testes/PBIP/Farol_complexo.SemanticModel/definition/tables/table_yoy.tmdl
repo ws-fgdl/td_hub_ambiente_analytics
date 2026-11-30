@@ -1,0 +1,125 @@
+table table_yoy
+	lineageTag: 6050f5f6-15d7-4efc-b9ed-2de5e8267718
+
+	column id_price_yoy
+		lineageTag: d39695d2-b88e-41e6-87cf-ddfc380fecbd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: aws_bussola_comercial[id_price_yoy]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tabela_publica
+		lineageTag: 3edb87e8-5c0a-46ca-a988-9ac0b81a1635
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: aws_bussola_comercial[tabela_publica]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ano_fim_evento
+		formatString: 0
+		lineageTag: 76f7b27f-2905-465c-ac59-c483811c568b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ano_fim_evento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_total
+		lineageTag: 7b5ae06f-50ca-4c06-b83b-03d8a7d66d9f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [volume_total]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_group_eco
+		formatString: 0
+		lineageTag: 3eafdc14-c67e-484e-bf52-883fe2c6cb18
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [id_group_eco]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_servico
+		formatString: 0
+		lineageTag: c8b84993-a025-4c3f-bd8e-e8392372b95c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [cod_servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rank
+		formatString: 0
+		lineageTag: fe46a657-cc04-4d7a-972b-762fd8970c2e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Rank]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN = RIGHT(LEFT(table_yoy[id_price_yoy],LEN(table_yoy[id_price_yoy])-4),3)
+		lineageTag: ebcdf07a-e8dc-47ab-ab52-3380f5f92bd7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_price_yoy2 = table_yoy[id_group_eco]&table_yoy[cod_servico]&table_yoy[un]&table_yoy[ano_fim_evento]
+		lineageTag: 66b530f4-d84c-48c2-8acd-2c82771491f5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition table_yoy = calculated
+		mode: import
+		source = ```
+				
+				VAR AnoAtual = YEAR(MAXX(ALLSELECTED('aws_bussola_comercial'), 'aws_bussola_comercial'[inicio_vigencia contrato]))
+				
+				-- 2. Agrupar os dados por serviço, grupo econômico, unidade, valor negociado e ano, 
+				-- e calcular o volume total (quantidade) para cada combinação
+				VAR TabelaAgrupada = 
+				    SUMMARIZE(
+				        'aws_bussola_comercial',                    -- Tabela fonte
+				        'aws_bussola_comercial'[id_price_yoy],           -- Coluna de serviço
+				        'aws_bussola_comercial'[tabela_publica],
+				        "ano_fim_evento",YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])),-- Coluna de valor negociado
+				        
+				        "volume_total", SUM('aws_bussola_comercial'[qtd]),  -- Calcula o volume total (soma de qtd) e armazena como volume_total
+				        "id_group_eco", MAX(aws_bussola_comercial[id_group_eco]), -- Retorna o ID do grupo Econômico do cliente
+				        "cod_servico", max(aws_bussola_comercial[cod_servico])
+				    )
+				
+				-- 3. Adicionar uma coluna "Rank" para classificar o volume total dentro de cada grupo 
+				-- (serviço, grupo econômico, unidade e ano) em ordem decrescente
+				VAR TabelaComRank = 
+				    ADDCOLUMNS(
+				        FILTER(TabelaAgrupada,aws_bussola_comercial[tabela_publica]<>0),  -- Tabela agrupada criada anteriormente
+				        "Rank", 
+				        RANKX(
+				            FILTER(
+				                TabelaAgrupada,  -- Filtro para comparar registros no mesmo grupo
+				                [id_price_yoy] = EARLIER([id_price_yoy]) &&  
+				                [ano_fim_evento] = EARLIER([ano_fim_evento])   -- Comparação de ano
+				            ), 
+				            [volume_total],  -- Classifica baseado no volume total
+				            , DESC  -- Ordem decrescente (maior volume recebe Rank 1)
+				        )
+				    )
+				
+				-- 4. Retornar a tabela final, filtrando para manter apenas as linhas com Rank 1, 
+				-- ou seja, os maiores volumes para cada grupo de serviço, grupo econômico, unidade e ano
+				RETURN
+				    FILTER(TabelaComRank, 
+				    [Rank] = 1)
+				```
+
+	annotation PBI_Id = c803ef5e4eeb4396a123443e9c372b67
+

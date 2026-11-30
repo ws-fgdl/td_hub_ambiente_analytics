@@ -1,0 +1,17 @@
+table Flag_INDICE
+	lineageTag: 7cc6ff95-fd32-496f-9f94-9b2aeb4d09de
+
+	column Índice
+		lineageTag: d4174a4a-e70e-4c14-8dcc-0a1de872a573
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Índice]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_INDICE = calculated
+		mode: import
+		source = UNION(ROW("Índice", "IPCA"), ROW("Índice", "IGPM"), ROW("Índice", "INPC"))
+
+	annotation PBI_Id = 83aa65acffcd449a950c86626d396542
+

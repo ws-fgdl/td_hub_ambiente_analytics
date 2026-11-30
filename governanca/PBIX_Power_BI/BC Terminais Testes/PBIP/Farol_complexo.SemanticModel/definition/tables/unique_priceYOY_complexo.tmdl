@@ -1,0 +1,46 @@
+table unique_priceYOY_complexo
+	lineageTag: 4e5f9027-cb19-4653-919e-3e2b1b8ec181
+
+	column id_price_yoy2
+		lineageTag: 8f6ebf34-d1c5-4f78-abff-741e71133e98
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: table_price_yoy_complexo[id_price_yoy2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		lineageTag: be85fc76-4155-4de3-8b52-4c9284efdcc4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_price_yoy
+		lineageTag: 89aa9887-f39d-4e82-bf40-47c3d8250c74
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: table_price_yoy_complexo[id_price_yoy]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_priceYOY_complexo = calculated
+		mode: import
+		source = ```
+				
+				    SUMMARIZE(
+				        'table_price_yoy_complexo',                    
+				        'table_price_yoy_complexo'[id_price_yoy2],
+				         'table_price_yoy_complexo'[id_price_yoy],       
+				        "valor",CALCULATE(
+				            MAX(table_price_yoy_complexo[Preço Consolidado Médio Complexo]),
+				            table_price_yoy_complexo[volume_total] = MAX(table_price_yoy_complexo[volume_total]))
+				            
+				        )
+				```
+
+	annotation PBI_Id = 9381575c0d4b4da4b03120125bb5a289
+

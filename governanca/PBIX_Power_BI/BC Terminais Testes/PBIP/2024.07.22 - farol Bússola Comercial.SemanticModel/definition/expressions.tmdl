@@ -1,0 +1,71 @@
+expression 'Erros em mov_cntr' =
+		let
+		Fonte = mov_cntr,
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"COD_CLIENTE_SAP", "DT_OPERACAO", "DSC_DT_OPERACAO", "NAVIO_VIAGEM", "NOME_NAVIO", "CD_LINHA", "DSC_LINHA", "OPERACAO", "TIPO_OPE", "MODALIDADE", "CD_PORTO", "PORTO_ORIGEM_OPL", "PAIS_PORTO_ORIGEM", "PORTO_EMBARQUE_POL", "PAIS_PORTO_EMBARQUE", "PORTO_DESCARGA_POD", "PAIS_PORTO_DESCARGA", "PORTO_DESTINO_OPL", "PAIS_PORTO_DESITINO", "TAMANHO", "TIPO", "STATUS", "FLAG_PERIG", "FLAG_REFRIG", "FLAG_CARGA", "CD_ISO", "CD_IMO", "NCM", "MERCADORIA", "DSC_CLIENTE_TECON", "GRUPO", "RADICAL_CNPJ", "DSC_ARMADOR", "CNTR", "QTD_BOX", "QTD_TEUS", "OPERACAO_ID", "COD_MODALIDADE", "HSTMV", "HSTMV2", "DOCUMENTO", "EADI_ID", "RAZAO", "COD_CLIENTE_SAP2"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "COD_CLIENTE_SAP", "DT_OPERACAO", "DSC_DT_OPERACAO", "NAVIO_VIAGEM", "NOME_NAVIO", "CD_LINHA", "DSC_LINHA", "OPERACAO", "TIPO_OPE", "MODALIDADE", "CD_PORTO", "PORTO_ORIGEM_OPL", "PAIS_PORTO_ORIGEM", "PORTO_EMBARQUE_POL", "PAIS_PORTO_EMBARQUE", "PORTO_DESCARGA_POD", "PAIS_PORTO_DESCARGA", "PORTO_DESTINO_OPL", "PAIS_PORTO_DESITINO", "TAMANHO", "TIPO", "STATUS", "FLAG_PERIG", "FLAG_REFRIG", "FLAG_CARGA", "CD_ISO", "CD_IMO", "NCM", "MERCADORIA", "DSC_CLIENTE_TECON", "GRUPO", "RADICAL_CNPJ", "DSC_ARMADOR", "CNTR", "QTD_BOX", "QTD_TEUS", "OPERACAO_ID", "COD_MODALIDADE", "HSTMV", "HSTMV2", "DOCUMENTO", "EADI_ID", "RAZAO", "COD_CLIENTE_SAP2"}),
+		    #"Erros Removidos1" = Table.RemoveRowsWithErrors(#"Colunas Reordenadas", {"COD_CLIENTE_SAP"})
+		in
+		  #"Erros Removidos1"
+	lineageTag: 0e0675d0-1a8f-40d1-90e8-d940e1aa7260
+	queryGroup: 'Erros na Consulta - 17/05/2024 08:44:18'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Erros em mov_cntr (2)' =
+		let
+		Fonte = mov_cntr,
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"COD_CLIENTE_SAP", "DT_OPERACAO", "DSC_DT_OPERACAO", "NAVIO_VIAGEM", "NOME_NAVIO", "CD_LINHA", "DSC_LINHA", "OPERACAO", "TIPO_OPE", "MODALIDADE", "CD_PORTO", "PORTO_ORIGEM_OPL", "PAIS_PORTO_ORIGEM", "PORTO_EMBARQUE_POL", "PAIS_PORTO_EMBARQUE", "PORTO_DESCARGA_POD", "PAIS_PORTO_DESCARGA", "PORTO_DESTINO_OPL", "PAIS_PORTO_DESITINO", "TAMANHO", "TIPO", "STATUS", "FLAG_PERIG", "FLAG_REFRIG", "FLAG_CARGA", "CD_ISO", "CD_IMO", "NCM", "MERCADORIA", "DSC_CLIENTE_TECON", "GRUPO", "RADICAL_CNPJ", "DSC_ARMADOR", "CNTR", "QTD_BOX", "QTD_TEUS", "OPERACAO_ID", "COD_MODALIDADE", "HSTMV", "HSTMV2", "DOCUMENTO", "EADI_ID", "RAZAO", "COD_CLIENTE_SAP2", "COD_SAP_BYNAME"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "COD_CLIENTE_SAP", "DT_OPERACAO", "DSC_DT_OPERACAO", "NAVIO_VIAGEM", "NOME_NAVIO", "CD_LINHA", "DSC_LINHA", "OPERACAO", "TIPO_OPE", "MODALIDADE", "CD_PORTO", "PORTO_ORIGEM_OPL", "PAIS_PORTO_ORIGEM", "PORTO_EMBARQUE_POL", "PAIS_PORTO_EMBARQUE", "PORTO_DESCARGA_POD", "PAIS_PORTO_DESCARGA", "PORTO_DESTINO_OPL", "PAIS_PORTO_DESITINO", "TAMANHO", "TIPO", "STATUS", "FLAG_PERIG", "FLAG_REFRIG", "FLAG_CARGA", "CD_ISO", "CD_IMO", "NCM", "MERCADORIA", "DSC_CLIENTE_TECON", "GRUPO", "RADICAL_CNPJ", "DSC_ARMADOR", "CNTR", "QTD_BOX", "QTD_TEUS", "OPERACAO_ID", "COD_MODALIDADE", "HSTMV", "HSTMV2", "DOCUMENTO", "EADI_ID", "RAZAO", "COD_CLIENTE_SAP2", "COD_SAP_BYNAME"}),
+		    #"Erros Removidos" = Table.RemoveRowsWithErrors(#"Colunas Reordenadas", {"COD_CLIENTE_SAP"})
+		in
+		    #"Erros Removidos"
+	lineageTag: af28b2b9-8933-4a2d-b205-b5dc40912255
+	queryGroup: 'Erros na Consulta - 17/05/2024 10:35:56'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Erros em bussola_comercial' =
+		let
+		Fonte = bussola_comercial,
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"un", "valor_faturado_brl", "divisao", "os", "data_do_inicio_do_evento", "data_do_fim_do_evento", "duracao", "n_doc_nf", "valor_da_nf", "valor_provisionado", "volumetria", "tipo_de_volume", "competencia", "movimento", "tipo_de_movimento", "navio", "owner", "container", "servico", "cliente", "cliente_sap", "grupo_economico", "commodity", "cif", "descontos", "descontos_pos_execucao", "isencoes", "tamanho_container", "status_container", "caracteristica_do_container", "imo", "oog", "situacao_pf", "ncm", "cobrar_de", "cobrar_de_sap", "contrato_id", "qtd", "dias_permanecia_reais", "dias_servico"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "un", "valor_faturado_brl", "divisao", "os", "data_do_inicio_do_evento", "data_do_fim_do_evento", "duracao", "n_doc_nf", "valor_da_nf", "valor_provisionado", "volumetria", "tipo_de_volume", "competencia", "movimento", "tipo_de_movimento", "navio", "owner", "container", "servico", "cliente", "cliente_sap", "grupo_economico", "commodity", "cif", "descontos", "descontos_pos_execucao", "isencoes", "tamanho_container", "status_container", "caracteristica_do_container", "imo", "oog", "situacao_pf", "ncm", "cobrar_de", "cobrar_de_sap", "contrato_id", "qtd", "dias_permanecia_reais", "dias_servico"})
+		in
+		  #"Colunas Reordenadas"
+	lineageTag: b345b330-ea17-4cea-a681-8e6d89f70f4d
+	queryGroup: 'Erros na Consulta - 16/07/2024 12:17:25'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

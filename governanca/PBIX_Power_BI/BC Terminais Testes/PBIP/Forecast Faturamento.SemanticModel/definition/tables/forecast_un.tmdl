@@ -1,0 +1,75 @@
+table forecast_un
+	lineageTag: 6a46bb81-c558-438f-955f-0b230ef06315
+
+	column data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6d8e2ecf-7c32-49fa-84f8-c74f8e09c15e
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column modalidade
+		dataType: string
+		lineageTag: de996fa5-2790-40fe-a8a9-f0b1e2ad61ac
+		summarizeBy: none
+		sourceColumn: modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: 497fcad2-2f9b-4600-8e62-ab6c93c57048
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column faturamento
+		dataType: double
+		lineageTag: a765d17a-b219-42a6-b25c-a9437c9095c2
+		summarizeBy: sum
+		sourceColumn: faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume
+		dataType: double
+		lineageTag: bd905d6e-4762-451d-b4e3-36f9ce14673e
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ticket
+		dataType: double
+		lineageTag: ceef4ed2-1c97-4bb6-9ead-70951bfba42c
+		summarizeBy: sum
+		sourceColumn: ticket
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition forecast_un = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\BDPS\Desktop\Brian\Forecast\Output\forecast_un.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"data", type date}, {"modalidade", type text}, {"un", type text}, {"faturamento", type number}, {"volume", type number}, {"ticket", type number}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado","REMOÇÃO TERRA","REMOÇÃO POR TERRA",Replacer.ReplaceText,{"modalidade"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

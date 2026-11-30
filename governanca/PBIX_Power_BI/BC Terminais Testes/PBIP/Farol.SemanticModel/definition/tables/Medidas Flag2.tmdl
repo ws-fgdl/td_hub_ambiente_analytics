@@ -1,0 +1,384 @@
+table 'Medidas Flag2'
+	lineageTag: d74c8432-a337-4fb5-a05b-061078bfa413
+
+	measure 'TM CNTR LY' =
+			
+			CALCULATE(
+			    [Ticket Médio CNTR],
+			    SAMEPERIODLASTYEAR(Calendario1[Date])
+			    // DATEADD( dCalendario[Data]; -1; YEAR)
+			)
+		lineageTag: ef25f274-c5b3-40e9-af3d-6875395f0fa2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% praticado' = DIVIDE([Ticket Médio CNTR] - [TM CNTR LY], [TM CNTR LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 44db6f8c-510c-460e-9080-196634e4ec7b
+
+	measure IPCA_Dezembro = ```
+			
+			VAR ano = YEAR(MAX(Calendario1[Date]))
+			VAR MES = MONTH(MAXX(ALL(Calendario1),Calendario1[Date]))
+			VAR ano2 = YEAR(MAXX(ALL(Calendario1[Date]), Calendario1[Date]))
+			var ipca_dezembro = CALCULATE(
+			    MAX('Índices de Mercado'[Acum. 12 meses IPCA]), 
+			    MONTH(Calendario1[Date]) = 12 && YEAR(Calendario1[Date]) = ano
+			)
+			return if( ipca_dezembro = BLANK(), 
+			3.53/100, ipca_dezembro)
+			
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ab5dd77-53a9-439e-89e7-e49670d3b974
+
+	measure IPCA_Dezembro2 =
+			
+			CALCULATE(
+			[IPCA_Dezembro], DATEADD(Calendario1[Date], 1, YEAR)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2566ce08-b9d1-4bfc-9826-0b84984429af
+
+	measure 'valor corrigido IPCA' = (1+[IPCA_Dezembro2])*[TM CNTR LY]
+		lineageTag: e32703fc-8f06-4815-9513-5643ffe7a168
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Diferença = [Ticket Médio CNTR] - [valor corrigido IPCA]
+		lineageTag: 263713df-f714-4031-a521-3f559a6bc81e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ticket YOY' =
+			
+			CALCULATE(
+			    [Flag_T.M.],
+			    DATEADD( Calendario1[Date], 1, YEAR)
+			)
+		lineageTag: 79bab0ba-26e1-4408-89ba-713d0ba537d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fat projetado' = [Flag_Vol]*[ticket YOY]
+		lineageTag: 6e87620b-17f0-40fc-bf7f-25716ed9a980
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% praticado 2' = if( [Fat projetado]/[Faturamento] - 1 = -1, BLANK(), [Fat projetado]/[Faturamento] - 1)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 328de971-f850-4c22-855a-219a79ff39fc
+
+	measure 'valor corrigido IPCA2' = (1+[IPCA_Dezembro2])*[TM CNTR LY]
+		lineageTag: 5ca17838-1165-4800-993d-a72adb32fdd3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TCK_IPCA delta %' = [% ticket praticado] - [IPCA_Dezembro2]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: cf1cbd8a-3683-45dc-aceb-b263297abfb2
+
+	measure 'delta absoluto' = [Faturamento] * [Flag_indice]
+		lineageTag: 95cb9f4b-d5d2-4e85-8a1c-86fb4b761d63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'flag 1' = IF([delta absoluto] > 0, 1, 0)
+		formatString: 0
+		lineageTag: 53292c94-0297-4ce9-bd93-73255e3ac6ff
+
+	measure Servicos_Complexos = ```
+			
+			var a = CALCULATE(
+			    COUNTROWS('dim_servico'),
+			    'dim_servico'[Serviço Complexo/Simples] = "Complexo")
+			var b = COUNTROWS('dim_servico')
+			Return a/b 
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 21f2ce7d-9cb0-4508-aa66-4865de2b3361
+
+	measure Servicos_Simples = ```
+			
+			var a = CALCULATE(
+			    COUNTROWS('dim_servico'),
+			    'dim_servico'[Serviço Complexo/Simples] = "Simples")
+			var b = COUNTROWS('dim_servico')
+			Return a/b 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1bb757ed-53e0-426e-901b-65acf650b7ed
+
+	measure Servicos_Standard = ```
+			
+			var a = CALCULATE(
+			    COUNTROWS('dim_servico'),
+			    'dim_servico'[Serviço Complexo/Simples] = "Standard")
+			var b = COUNTROWS('dim_servico')
+			Return a/b 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 877f2825-cb32-48da-bc90-c73bb7e627f2
+
+	measure IGPM_Dezembro = ```
+			
+			VAR ano = YEAR(MAX(Calendario1[Date]))
+			RETURN
+			CALCULATE(
+			    MAX('Índices de Mercado (2)'[Acum. 12 meses IGPM]), 
+			    MONTH(Calendario1[Date]) = 12 && YEAR(Calendario1[Date]) = ano
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ee80cb75-eea3-4068-883a-f33163ed5a19
+
+	measure INPC_Dezembro = ```
+			
+			VAR ano = YEAR(MAX(Calendario1[Date]))
+			RETURN
+			CALCULATE(
+			    MAX('Índices de Mercado (2)'[Acum. 12 meses INPC]), 
+			    MONTH(Calendario1[Date]) = 12 && YEAR(Calendario1[Date]) = ano
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6439a62-09be-4ff1-a505-c6a9661b287f
+
+	measure 'INPC delta %' = [% praticado 2] - [INPC_Dezembro]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9e9cd5e0-57bc-4e20-9168-c7b8c4161c6f
+
+	measure 'IGPM delta %' = [% praticado 2] - [IGPM_Dezembro]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f2fd3b06-8406-4bb8-80d7-b6e8151daeda
+
+	measure Flag_indice = ```
+			SWITCH(SELECTEDVALUE(Flag_INDICE[Índice]),
+			"IPCA",[TCK_IPCA delta %],
+			"IGPM",[IGPM delta %],
+			"INPC",[INPC delta %],
+			 
+			[TCK_IPCA delta %])
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2b831259-055c-49ab-b4ec-0a99684c8906
+
+	measure teste3 =
+			
+			SUMX(
+			    VALUES(Calendario1[Ano Calendario]),
+			    [delta absoluto]
+			)
+		formatString: #,0.00
+		lineageTag: 6de43c25-feff-4905-9030-6f7c10f44306
+
+	measure 'Volume YOY' =
+			
+			CALCULATE(
+			    [Flag_Vol],
+			    DATEADD( Calendario1[Date], 1, YEAR)
+			)
+		lineageTag: 9897722e-31de-4030-a1ff-3236d7e3acbd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% vol praticado' = ```
+			
+			if( 
+			
+			DIVIDE([Volume YOY] - [Flag_Vol],
+			[Flag_Vol]) = -1, 
+			BLANK(), 
+			DIVIDE([Volume YOY] - [Flag_Vol], [Flag_Vol])
+			
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 48ac6618-cc51-4640-baf3-d7ba448e417c
+
+	measure 'Faturamento YOY' =
+			
+			CALCULATE(
+			    [Faturamento],
+			    DATEADD( Calendario1[Date], 1, YEAR)
+			)
+		lineageTag: 14d25c01-2c5d-4b86-a304-ee3a9d5cee63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% fat praticado' = ```
+			
+			if( 
+			
+			DIVIDE([Faturamento YOY] - [Faturamento],
+			[Faturamento]) = -1, 
+			BLANK(), 
+			DIVIDE([Faturamento YOY] - [Faturamento], [Faturamento])
+			
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 64b427f1-af03-4728-bdc8-e9260dad4e72
+
+	measure 'Farol fat praticado' = ```
+			
+			if( 
+			
+			DIVIDE([Faturamento YOY] - [Faturamento],
+			[Faturamento]) = -1, 
+			BLANK(), 
+			DIVIDE([Faturamento YOY] - [Faturamento], [Faturamento])
+			
+			)
+			```
+		formatString: 0
+		lineageTag: 3f2cf9ab-ff84-4773-be6d-7852a83abf57
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Farol praticado 2' = if( [Fat projetado]/[Faturamento] - 1 = -1, BLANK(), [Fat projetado]/[Faturamento] - 1)
+		formatString: 0
+		lineageTag: ceeef5b4-45d7-40ff-9ca3-bd977261f7b5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Farol vol praticado' = ```
+			
+			if( 
+			
+			DIVIDE([Volume YOY] - [Flag_Vol],
+			[Flag_Vol]) = -1, 
+			BLANK(), 
+			DIVIDE([Volume YOY] - [Flag_Vol], [Flag_Vol])
+			
+			)
+			```
+		formatString: 0
+		lineageTag: 9ebf5064-8307-47b0-b062-92d6b5410042
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Farol IPCA delta %' = [% praticado 2] - [IPCA_Dezembro2]
+		formatString: 0
+		lineageTag: 28279436-7ecb-4ff9-b749-a40a93513080
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'FAT_IPCA_delta %' = [% fat praticado] - [IPCA_Dezembro2]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 20bf82c8-6768-457d-9a32-4a85a514c179
+
+	measure volume2 = COUNT(aws_bussola_comercial[os])
+		formatString: 0
+		lineageTag: b9500193-3de8-459c-8785-409a88dd6e25
+
+	measure Flag_Vol2 = ```
+			SWITCH(SELECTEDVALUE(Flag_vol[Volume]),
+			"Volume de Serviço",[Volume de Serviços],
+			"Volume de Container", [Volume de Container],
+			 
+			[Volume de Serviços])
+			```
+		lineageTag: 11f499d0-0e3d-42c0-935b-13c58b6b4350
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% faturamento projetado' = ```
+			
+			if (
+			    ([Flag_Vol]*[ticket YOY] - [Faturamento]) / [Faturamento] = -1,
+			    BLANK(),
+			([Flag_Vol]*[ticket YOY] - [Faturamento]) / [Faturamento])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 201aca4f-600c-4492-a6b9-fd5d7d2a01bb
+
+	measure 'FAT_PROJ_IPCA_delta %' = [% faturamento projetado] - [IPCA_Dezembro2]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fbc82644-14ef-4c5f-b271-5762e6f9f943
+
+	measure 'Fat YOY' =
+			
+			CALCULATE(
+			    [Faturamento],
+			    DATEADD( Calendario1[Date], 1, YEAR)
+			)
+		lineageTag: 6a466b3d-2a35-46e1-9935-45412bf3920d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'correção fat ipca negociação' = [Faturamento]*[FAT_PROJ_IPCA_delta %]
+		lineageTag: c6959721-ec4b-49ba-bea5-bdaaf15b77e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'correção fat ipca real' = [Faturamento]*[FAT_IPCA_delta %]
+		lineageTag: e7ec682c-a035-4f08-aff3-baf5f85a98e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'correção big number real' =
+			
+			SUMX(
+			    VALUES(Calendario1[Temporada]),
+			    [correção fat ipca real])
+		lineageTag: ad13db9f-26d1-4fcb-b053-3c600ec9ec24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'correção big number negociacao' =
+			
+			SUMX(
+			    VALUES(Calendario1[Temporada]),
+			    [correção fat ipca negociação])
+		lineageTag: ed2b970d-aff7-469b-92b7-867608aea348
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% ticket praticado' = ```
+			if (
+			    ([ticket YOY] - [Flag_T.M.])/[Flag_T.M.] = -1, 
+			    BLANK(), 
+			([ticket YOY] - [Flag_T.M.])/[Flag_T.M.])
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 56933e0b-32b9-41b0-8c3a-ff92fb51076d
+
+	measure '% fat do total' =
+			
+			var num = [Faturamento]
+			var den = CALCULATE(
+			    [Faturamento],
+			    REMOVEFILTERS('salesforce (2)'[Grupo Economico]), REMOVEFILTERS('salesforce (2)'[Tipo de Cliente]),
+			    REMOVEFILTERS(dim_servico[Serviço Complexo/Simples]), REMOVEFILTERS(Modalidade[Modalidade]), 'Status Container'[Status Container], ALL(dim_servico), REMOVEFILTERS(aws_bussola_comercial[servico]), REMOVEFILTERS(UN[UN])
+			)
+			
+			    RETURN
+			    IF( den <> 0, num/den, blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 04a074b0-fff3-4e75-8b5a-41a37750359e
+
+	measure 'Δ% Fat vs Índice' = [Δ Receita] - [Flag_índice_Farol]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b42d4f6f-4df6-4775-a3ae-a47ffa9f1434
+
+	column BC
+		isHidden
+		lineageTag: fb020a26-6cfd-4198-af8a-efdd765b1c78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Flag2' = calculated
+		mode: import
+		source = ROW("BC","FLAG")
+
+	annotation PBI_Id = bc4bbe8010cd4a409fff472aaadc6a38
+

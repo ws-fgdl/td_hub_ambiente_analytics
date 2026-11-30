@@ -1,0 +1,1803 @@
+table 'Medidas PP'
+	lineageTag: 3a91aa36-363a-43ab-936a-b6e6ecb7f1cf
+
+	measure 'Projeção Simulada' = ```
+			
+			var data_max = MAX(bussola_comercial[competencia])
+			var result = 
+			
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([Projeção Faturamento Simulador table], DATEADD(Calendario2[Date],-'Meses contratuais'[Período contratual],MONTH)),
+			                [fat calculado table]
+			            )
+			
+			return result
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: b1f8fc63-cf51-4c72-9f20-44166df36184
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Projeção Faturamento Simulador' = ```
+			
+			
+			VAR projFS = ([Simulador SBP Volume]+[SIMULADOR PP volume 2]-[volume])*(([SIMULADOR_PP t.m.]+[Simulado SBP T.M.]-[Price3]))
+			+ ([Dias P1 Simulado]*[Preço P1 Simulado]) + ([Dias P2 Simulado]*[Preço P2 Simulado]) + ([Dias P3 Simulado]*[Preço P3 Simulado])
+			
+			RETURN
+			
+			IF(ISINSCOPE(bussola_comercial[servico]),
+			
+			IF(
+			    projFS<0,
+			    0,
+			    projFS
+			),
+			BLANK()
+			)
+			
+			```
+		formatString: #,0.00
+		lineageTag: 9f71a315-88bb-417d-a39a-a07d7ad3699d
+
+	measure 'SIMULADOR_PP t.m.' = ```
+			
+			        [Price3]*
+			        AVERAGEX(
+			        'bussola_comercial',
+			        1
+			        + ((SWITCH (
+			                TRUE (),
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Cabotagem", [Valor Básicos Cabotagem],
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Exportação", [Valor Básicos Exportação],
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Importação", [Valor Básicos Importação],
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Transbordo", [Valor Básicos Transbordo],
+			                'bussola_comercial'[Agrupamento Serviço] = "Operação Navio", [Valor Operação Navio],
+			                'bussola_comercial'[Agrupamento Serviço] = "Operação Navio OOG", [Valor Operação Navio OOG],
+			                'bussola_comercial'[Agrupamento Serviço] = "Outros Serviços", [Valor Outros Serviços],
+			                'bussola_comercial'[Agrupamento Serviço] = "Operação Navio Overtime", [Valor Operação Navio Overtime],
+			                'bussola_comercial'[Agrupamento Serviço] = "Reefer", [Valor Reefer],
+			                'bussola_comercial'[Agrupamento Serviço] = "Serviços de Armazém", [Valor Serviços de Armazém],
+			                'bussola_comercial'[Agrupamento Serviço] = BLANK(), 0,
+			                1
+			            )
+			        )
+			    )
+			        )
+			```
+		lineageTag: ab876fd2-22d0-4de9-957b-be6762551b95
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variação de Volume' =
+			
+			([SIMULADOR PP volume 2]/[Volume/Qtd.])-1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 05ac6a2b-c1ec-4034-a813-67445da6b349
+
+	measure 'Pocket Price' =
+			
+			VAR PP = [Projeção Faturamento Simulador table]/[fat calculado table]-1
+			
+			RETURN
+			IF(
+			    [fat calculado table]=BLANK(),
+			    BLANK(),
+			    PP
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a58dbfa3-96de-4b08-b0c8-a73431401728
+
+	measure 'Variação Volume' =
+			((
+			    (
+			    ([SIMULADOR PP volume 2]+[Simulador SBP Volume])-2*[volume]
+			    )
+			    +[volume])/[volume])-1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: df47c586-087b-459a-aca9-a7d5c6e79de0
+
+	measure 'Variação Faturamento' = ([Projeção Faturamento Simulador table]/[fat calculado table])-1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f67b36ef-bb82-4718-9d9c-78f9b823c9d7
+
+	measure 'Vol. Arm. Vazio' =
+			
+			
+			VAR pContrato = FIRSTNONBLANKVALUE(bussola_comercial[periodo1_contrato],SELECTEDVALUE(bussola_comercial[periodo1_contrato]))
+			
+			RETURN
+			ROUNDUP([volume]/pContrato,0)
+		formatString: 0
+		lineageTag: 0f1533c1-fe63-4954-a302-89d59a3f1ea8
+
+	measure teste222 = SUM(bussola_comercial[volume])*(1+[Valor #SBP Monitoramento Cntr Reefer 2])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 8290fbaf-2e3d-4811-b9ad-b645a5ffeaa6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Simulado SBP T.M.' = ```
+			
+			
+			VAR vDolar = AVERAGEX(
+			        bussola_comercial,
+			        SWITCH(TRUE(),
+			        //Básicos Transbordo
+			                
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                1
+			        )
+			    )
+			
+			RETURN
+			
+			    [Price3]*
+			    AVERAGEX(
+			        'bussola_comercial',
+			        1
+			        + (SWITCH (
+			                TRUE (),
+			                // Operação Navio
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Monitoramento Cntr Reefer",[Valor #SBP Monitoramento Cntr Reefer 2],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Vazios", [Valor #SBP Armazenagem Cntr Vazios],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Cargas Especiais", [Valor #SBP Cargas Especiais],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio CAB", [Valor #SBP Box Rate Cheio CAB],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Out of Gauge Cargo ON", [Valor #SBP Out of Gauge Cargo ON],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio LC", [Valor #SBP Box Rate Cheio LC],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio CAB", [Valor #SBP Box Rate Vazio CAB],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio LC", [Valor #SBP Box Rate Vazio LC],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Bundle", [Valor #SBP Bundle],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Hora Parada", [Valor #SBP Hora Parada],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Vistoria Não Invasiva Vazios", [Valor #SBP Vistoria Não Invasiva Vazios],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Ocupação Cais Acostagem", [Valor #SBP Ocupação Cais Acostagem],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Fornecimento de Água", [Valor #SBP Fornecimento de Água],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção a Bordo Cheio", [Valor #SBP Remoção a Bordo Cheio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção por Terra Cheio", [Valor #SBP Remoção por Terra Cheio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção por Terra Vazio", [Valor #SBP Remoção por Terra Vazio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção a Bordo Vazio", [Valor #SBP Remoção a Bordo Vazio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio TRA", [Valor #SBP Box Rate Cheio TRA],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio TRA", [Valor #SBP Box Rate Vazio TRA],
+			                bussola_comercial[Agrupamento Subgrupo Princing] = "Inciso XIV", [Valor #SBP Inciso XIV],
+			
+			                // Outros Serviços
+			                
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Carga Geral", [Valor #SBP Carga Geral],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Depot (PTI, Lavagem,Handling)", [Valor #SBP Depot (PTI, Lavagem,Handling)],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Despesa Administrativa", [Valor #SBP Despesa Administrativa],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Inciso XIV", [Valor #SBP Inciso XIV],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Manuseio Cntr (Vistoria, Expurgo, labels)", [Valor #SBP Manuseio Cntr (Vistoria, Expurgo, labels)],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Manuseio Extra/Realocações/Transferência Lote", [Valor #SBP Manuseio Extra/Realocações/Transferência Lote],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Outros", [Valor #SBP Outros OS],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Pesagem Cntr", [Valor #SBP Pesagem Cntr OS],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Transferência de Lote", [Valor #SBP Transferência de Lote],
+			
+			                //Serviços de Armazém
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Busca Cntr Vazio", [Valor #SBP Busca Cntr Vazio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Desova Mecanizada", [Valor #SBP Desova Mecanizada],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Desova Manual", [Valor Desova Manual],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Estufagem Manual", [Valor #SBP Estufagem Manual],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Estufagem Mecanizada", [Valor #SBP Estufagem Mecanizada],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Manuseio Cntr Vistoria", [Valor #SBP Manuseio Cntr Vistoria SA],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Outros", [Valor #SBP Outros SA],
+			
+			                //Básicos Cabotagem
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio BC", [Valor #SBP Armazenagem Cntr Cheio BC],
+			
+			                //Básicos Exportação
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Carga Exportação", [Valor #SBP Armazenagem Carga Exportação],
+			                // 'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio", [Valor #SBP Armazenagem Cntr Cheio] + [Valor Arm. Cheio Exp - Adicional Carga Especial] + [Valor Adicional OOG],
+			                
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Entrega Cntr Vazio", [Valor #SBP Entrega de Cntr Vazio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Inspeção Não Invasiva Cheio Exportação", [Valor #SBP Inspeção Não Invasiva Cheio Exportação],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "ISPS", [Valor #SBP ISPS BE],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Monitoramento Cntr Reefer", [Valor #SBP Monitoramento Cntr Reefer BE],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Pesagem Cntr", [Valor #SBP Pesagem Cntr BE],
+			                
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Vistoria Não Invasiva Cheio Exportação", [Valor #SBP Vistoria Não Invasiva Cheio Exportação],
+			
+			                //Básicos Transbordo
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio BT", [Valor #SBP Armazenagem Cntr Cheio BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Vazios BT", [Valor #SBP Armazenagem Cntr Vazios BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio TRA BT", [Valor #SBP Box Rate Cheio TRA BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio TRA BT", [Valor #SBP Box Rate Vazio TRA BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Bundle BT", [Valor #SBP Bundle BT],
+			                
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Out of Gauge Cargo BT", [Valor #SBP Out of Gauge Cargo BT],
+			
+			                //Reefer
+			                
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Fornecimento de Energia Cntr Reefer", [Valor #SBP Fornecimento de Energia Cntr Reefer],
+			                
+			
+			                
+			                0
+			            )
+			        )
+			    )
+			    *
+			    IF(vDolar=BLANK(),1,vDolar)
+			    
+			```
+		lineageTag: c8098e7a-d54c-4a67-9543-94035becac52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Simulador de preço' =
+			
+			IFERROR(IF(
+			    (1+[Pocket_price2])*[Price3]<-1,
+			    0,
+			    (1+[Pocket_price2])*[Price3]
+			),BLANK())
+		formatString: #,0.00
+		lineageTag: 9ec83143-ce69-421a-8a73-5965feaf55d0
+
+	measure 'Volume PP' = ```
+			
+			SUMX(
+			    FILTER(
+			        'bussola_comercial',
+			        'bussola_comercial'[Agrupamento Subgrupo Princing] IN {
+			            "Box Rate Cheio LC", "Box Rate Vazio LC", 
+			            "Box Rate Cheio CAB", "Box Rate Vazio CAB",
+			            "Remoção por terra Cheio", "Remoção por terra Vazio",
+			            "Remoção a Bordo Cheio", "Remoção a Bordo Vazio",
+			            "Box Rate Cheio TRA", "Box Rate Vazio TRA", "Box Rate Cheio TRA BT","Box Rate Vazio TRA BT"
+			        }
+			    ),
+			    'bussola_comercial'[volume]
+			)
+			
+			```
+		lineageTag: 33a41acf-98fe-47df-a5b0-01882afbad0e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tabela Pública' = ```
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('bussola_comercial'[servico]),
+			    CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[tabela_publica],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			),
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(bussola_comercial[tabela_publica])
+			
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 7b0cd2e6-c8ec-4f5b-be07-e35ab3e9e036
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Projeção Tabela Pública' = ```
+			
+			var data_max = MAX(bussola_comercial[competencia])
+			var result = 
+			
+			            IF(
+			                MAX(Calendario2[Date])>data_max,
+			                CALCULATE([Tabela Pública]*(1+[Pocket Price]), DATEADD(Calendario2[Date],-'Meses contratuais'[Período contratual],MONTH)),
+			                [Tabela Pública]
+			            )
+			
+			return result
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 4312091d-bf97-4fc4-a7a5-8d102e85da34
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Δ Tabela e Faturamento' = [Projeção Tabela Pública]-[Projeção Faturamento Simulador]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 79ef32e7-4bef-402c-abde-811781d28e88
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'SIMULADOR PP volume 2' = ```
+			
+			var vVolume = sumX (
+			        'bussola_comercial',
+			        'bussola_comercial'[volume]
+			        * (
+			            1
+			            + SWITCH (
+			                TRUE (),
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Cabotagem", [Valor Básicos Cabotagem vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Exportação", [Valor #SPP Básicos Exportação vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Importação", [Valor #SPP Básicos Importação vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Básicos Transbordo", [Valor #SPP Básicos Transbordo],
+			                'bussola_comercial'[Agrupamento Serviço] = "Operação Navio", [Valor #SPP Operação Navio vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Operação Navio OOG", [Valor #SPP Operação Navio OOG vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Outros Serviços", [Valor #SPP Outros Serviços vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Operação Navio Overtime", [Valor #SPP Operação Navio Overtime vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Reefer", [Valor #SPP Reefer vol],
+			                'bussola_comercial'[Agrupamento Serviço] = "Serviços de Armazém", [Valor #SPP Serviços de Armazém vol],
+			                'bussola_comercial'[Agrupamento Serviço] = BLANK(), 0,
+			                0
+			            )
+			            
+			
+			        )
+			        
+			        )
+			RETURN
+			IF(vVolume<0,0,vVolume)
+			    
+			
+			```
+		lineageTag: 1a789f2a-4c00-4a54-84a8-f91a9563f40e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Simulador SBP Volume' = ```
+			
+			var vVolume = SUMX(
+			        'bussola_comercial',
+			        'bussola_comercial'[volume]
+			        * (
+			            1
+			            + SWITCH (
+			                TRUE (),
+			                // Operação Navio
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Vazios", [Valor #Vol Armazenagem Cntr Vazios],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio", [Valor #Vol Armazenagem Cntr Cheio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Cargas Especiais", [Valor #Vol Cargas Especiais],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio CAB", [Valor #Vol Box Rate Cheio CAB],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Out of Gauge Cargo ON", [Valor #Vol Out od Gauge Cargo],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio LC", [Valor #Vol Box Rate Cheio LC],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio CAB", [Valor #Vol Box Rate Vazio CAB],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio LC", [Valor #Vol Box Rate Vazio LC],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Bundle", [Valor #Vol Bundle],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Hora Parada", [Valor #Vol Hora Parada],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Vistoria Não Invasiva Vazios", [Valor #Vol Vistoria Não Invasiva Vazios],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Ocupação Cais Acostagem", [Valor #Vol Ocupação Cais Acostagem],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Fornecimento de Água", [Valor #Vol Fornecimento de Água],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção a Bordo Cheio", [Valor #Vol Remoção a Bordo Cheio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção por Terra Cheio", [Valor #Vol Remoção por Terra Cheio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção por Terra Vazio", [Valor #Vol Remoção por Terra Vazio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Remoção a Bordo Vazio", [Valor #Vol Remoção a Bordo Vazio],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio TRA", [Valor #Vol Box Rate Cheio TRA],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio TRA", [Valor #Vol Box Rate Vazio TRA],
+			                bussola_comercial[Agrupamento Subgrupo Princing] = "Inciso XIV", [Valor #Vol Inciso XIV],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Outros ON", [Valor #Vol Outros],
+			                
+			                //Básicos Transbordo
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio BT", [Valor Armazenagem Cntr Cheio BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Vazios BT", [Valor #Vol Armazenagem Cntr Vazio BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Cheio TRA BT", [Valor #Vol Box Rate Cheio TRA BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Box Rate Vazio TRA BT", [Valor #Vol Box Rate Vazio TRA BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Bundle BT", [Valor #Vol Bundle BT],
+			                'bussola_comercial'[Agrupamento Subgrupo Princing] = "Out of Gauge Cargo BT", [Valor #Vol Out od Gauge Cargo BT]
+			                )
+			                
+			        )
+			
+			        - 
+			            SWITCH (TRUE (),
+			            'bussola_comercial'[Agrupamento Subgrupo Princing] = "Fornecimento de Energia Cntr Reefer", [Valor Fornec. Energia - Dias Isenção],
+			            'bussola_comercial'[Agrupamento Subgrupo Princing] = "Monitoramento Cntr Reefer", [Valor Monit. Energia - Dias Isenção],
+			            'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio", [Valor Arm. Cheio Exp - Isenção],
+			
+			        0
+			) 
+			)
+			
+			RETURN
+			IF(vVolume<0,0,vVolume)
+			    
+			```
+		lineageTag: 31608db3-cc85-4add-9ba3-bbcd90a00a14
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Simulador de volume' = (1+[Variação Volume])*[volume]
+		formatString: #,0
+		lineageTag: 35de4e8e-425a-4e06-93ba-e6753a05e58b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume/Qtd.' = SUM(bussola_comercial[volume])
+		formatString: #,0
+		lineageTag: 10a6acb3-f951-4156-8df0-1c19d2f5ff7a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Faturamento Calculado' =
+			
+			[Fat calculado 2] + [Fat calculado 3]
+		displayFolder: Faturamento
+		lineageTag: de17d961-b977-44c5-8723-b77bff4c9500
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fat calculado 2' = ```
+			
+			VAR vDolar = AVERAGEX(
+			        bussola_comercial,
+			        SWITCH(TRUE(),
+			        //Básicos Transbordo
+			                
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                
+			                'bussola_comercial'[Precficação USD] = "USD", [Valor Preço Dólar],
+			                1
+			        )
+			    )
+			
+			RETURN
+			
+			IF(
+			ISINSCOPE('bussola_comercial'[servico]),
+			[Price] * IF(vDolar=BLANK(),1,vDolar) *
+			[Volume/Qtd.] //Quantidade
+			,
+			BLANK() // Retorna em branco caso contrário
+			)
+			
+			```
+		displayFolder: Faturamento
+		lineageTag: ec81b766-b464-45af-9237-31efe75c73d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dias serviço' = SUM(bussola_comercial[dias_servico])
+		formatString: #,0
+		lineageTag: 63552a98-dd75-4434-9b6f-9fd0c369377b
+
+	measure dias_isencao = SUM(bussola_comercial[dias_isencao])
+		lineageTag: f5107a82-939d-4e9e-9f52-984ac9b6bb2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Price2 = [fat calculado table]/[volume]
+		displayFolder: Preço
+		lineageTag: 2cf9412b-f36a-430d-b048-72b7114c7db0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Price3 = ```
+			
+			IF(
+			    ISINSCOPE('bussola_comercial'[servico]), 
+			    IF(
+			        [Price]=BLANK(),
+			        [Tabela Pública],
+			        [Price]
+			    ),
+			    [Price2]
+			)
+			
+			
+			```
+		formatString: #,0.00
+		displayFolder: Preço
+		lineageTag: 79b338ca-9e94-4bbe-9c6b-0ac5ad5147fe
+
+	measure price4 =
+			CALCULATE(
+			        MAXX(
+			            TOPN(
+			                1,
+			                'bussola_comercial',
+			                'bussola_comercial'[data_do_fim_do_evento], DESC
+			            ),
+			            'bussola_comercial'[valor_negociado]
+			        )
+			    )
+		displayFolder: Preço
+		lineageTag: e86f5fd9-ff3e-41fc-a460-ac2c24281841
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'fat calculado table' =
+			
+			SUMX(VALUES(bussola_comercial[servico]),
+			[Fat calculado 2] + [Fat calculado 3]
+			)
+		formatString: #,0.00
+		displayFolder: Faturamento
+		lineageTag: 955a39d1-9b6f-4ce9-8218-08bdac9f536f
+
+	measure 'Simulador preço table' =
+			
+			AVERAGEX(
+			    VALUES(bussola_comercial[servico]),
+			    [Simulador de preço]
+			)
+		lineageTag: 141a65df-38b7-4dec-a49a-beea7403c054
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pocket_price2 = ```
+			
+			VAR projFS = ([volume])*(([SIMULADOR_PP t.m.]+[Simulado SBP T.M.]))-[fat calculado table]
+			
+			RETURN
+			projFS/[fat calculado table]-1
+			
+			
+			```
+		lineageTag: 3778ca68-5611-4e33-ab8f-066eb7f78fea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dias hr' = AVERAGE(bussola_comercial[dias_servico])-AVERAGE(bussola_comercial[dias_isencao])
+		lineageTag: fac27a55-edfd-4ad9-984a-f81eda96cbaf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Fat.' = [Projeção Faturamento Simulador table]-[fat calculado table]
+		lineageTag: cb6220d3-ef7a-4aa7-a1b7-d0e16d8786a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tipo Price' =
+			
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[valor_negociado],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[tabela_publica],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			
+			IF(
+			    ultPrice<>BLANK(),
+			    "Contrato",
+			    IF(
+			        ultTP<>BLANK(),
+			        "Tabela",
+			        BLANK())
+			)
+		lineageTag: 677be6c2-ad00-476a-9f03-2c2f4b818e40
+
+	measure Margem =
+			
+			VAR Margin = 1 - (AVERAGE(bussola_comercial[cost_serv])/[Price])
+			
+			RETURN
+			IF(
+			ISINSCOPE('bussola_comercial'[servico]),
+			IFERROR(IF(Margin=1,BLANK(),Margin),BLANK())
+			,
+			BLANK() // Retorna em branco caso contrário
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Margem
+		lineageTag: acda25b4-e6b2-41b2-a603-cd1d5add6006
+
+	measure price_p1 = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[price_p1],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[tabela_publica],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(bussola_comercial[price_p1])
+			
+			)
+			```
+		displayFolder: Preço
+		lineageTag: 2559b1fe-bab0-422f-b92a-01f1ed9620e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure price_p2 = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[price_p2],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[tabela_publica],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(bussola_comercial[price_p2])
+			
+			)
+			```
+		displayFolder: Preço
+		lineageTag: be5d536d-6f4a-412a-a319-d4c106753820
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure price_p3 = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[price_p3],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[tabela_publica],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(bussola_comercial[price_p3])
+			
+			)
+			```
+		displayFolder: Preço
+		lineageTag: 4bee6ff2-2dc3-4dee-a54e-ebd811245392
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fat calculado 3' = ```
+			
+			-- Cálculo específico para "Armazenamento de Cntr Cheio"
+			([price_p1] * SUM('bussola_comercial'[periodo1])) +
+			([price_p2] * SUM('bussola_comercial'[periodo2])) +
+			([price_p3] * SUM('bussola_comercial'[periodo3]))
+			
+			```
+		displayFolder: Faturamento
+		lineageTag: 2764b7ed-cc56-4735-8893-9960478524d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço P1 Simulado' = ```
+			
+			
+			VAR tam_container = FIRSTNONBLANKVALUE(bussola_comercial[tamanho_container],SELECTEDVALUE(bussola_comercial[tamanho_container]))
+			
+			RETURN
+			IF(
+			    tam_container="20",
+			    [price_p1]*(
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			        bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Arm. Vazios - Preço P1],
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. EXP 20 - Preço P1],
+			        0)))*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[imo]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. Cheio Exp - Adicional Carga Especial],
+			        0)),1
+			        )*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[oog]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Adicional OOG],
+			        0)),1
+			        ),
+			    
+			    IF(
+			        tam_container="40",
+			        [price_p1]*(AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			        bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Arm. Vazios - Preço P1],
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. EXP 40 - Preço P1],
+			        0)))*
+			        IF(
+			        SELECTEDVALUE(bussola_comercial[imo]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. Cheio Exp - Adicional Carga Especial],
+			        0)),1
+			        )*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[oog]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Adicional OOG],
+			        0)),1
+			        ),
+			        [price_p1])
+			)
+			```
+		displayFolder: Preço
+		lineageTag: 2ed9c93b-aa46-4214-adfc-8f35b8098b9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço P2 Simulado' = ```
+			
+			
+			VAR tam_container = FIRSTNONBLANKVALUE(bussola_comercial[tamanho_container],SELECTEDVALUE(bussola_comercial[tamanho_container]))
+			
+			RETURN
+			IF(
+			    tam_container="20",
+			    [price_p2]*(
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			        bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Arm. Vazios - Preço P2],
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. EXP 20 - Preço P2],
+			        0)))*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[imo]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. Cheio Exp - Adicional Carga Especial],
+			        0)),1
+			        )*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[oog]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Adicional OOG],
+			        0)),1
+			        ),
+			    
+			    IF(
+			        tam_container="40",
+			        [price_p2]*(AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			        bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Arm. Vazios - Preço P2],
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. EXP 40 - Preço P2],
+			        0)))*
+			        IF(
+			        SELECTEDVALUE(bussola_comercial[imo]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. Cheio Exp - Adicional Carga Especial],
+			        0)),1
+			        )*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[oog]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Adicional OOG],
+			        0)),1
+			        ),
+			        [price_p2])
+			)
+			```
+		displayFolder: Preço
+		lineageTag: 6bd10270-fee0-4712-bdc3-7a6cad9f471c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço P3 Simulado' = ```
+			
+			
+			VAR tam_container = FIRSTNONBLANKVALUE(bussola_comercial[tamanho_container],SELECTEDVALUE(bussola_comercial[tamanho_container]))
+			
+			RETURN
+			IF(
+			    tam_container="20",
+			    [price_p3]*(
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			        bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Arm. Vazios - Preço P3],
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. EXP 20 - Preço P3],
+			        0)))*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[imo]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. Cheio Exp - Adicional Carga Especial],
+			        0)),1
+			        )*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[oog]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Adicional OOG],
+			        0)),1
+			        ),
+			    
+			    IF(
+			        tam_container="40",
+			        [price_p3]*(AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			        bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Arm. Vazios - Preço P3],
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. EXP 40 - Preço P3],
+			        0)))*
+			        IF(
+			        SELECTEDVALUE(bussola_comercial[imo]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Arm. Cheio Exp - Adicional Carga Especial],
+			        0)),1
+			        )*
+			    IF(
+			        SELECTEDVALUE(bussola_comercial[oog]) = "SIM",
+			        AVERAGEX(bussola_comercial,1+
+			        SWITCH(TRUE(),
+			         bussola_comercial[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Cheio","Armazenagem Cntr Cheio BT"}, [Valor Adicional OOG],
+			        0)),1
+			        ),
+			        [price_p3])
+			)
+			```
+		displayFolder: Preço
+		lineageTag: 0b0bc1ab-f113-4e23-85ec-198be866b0f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P1 Simulado' =
+			
+			// Premissas consideradas para obter os valores dos parâmetros; o percentual retorna zero quando nada foi informado; os outros retornam BLANK().
+			VAR _freetime_param     = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume_cheio = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			VAR _perc_ajuste_volume_vazio = [#Param % ajuste volume Arm Cntr Vazio (selecionado)]
+			
+			RETURN
+			SUMX
+			( bussola_comercial
+			, VAR _periodo1_contrato = bussola_comercial[periodo1_contrato]
+			  RETURN
+			  IF ( ISBLANK(_periodo1_contrato)
+			     , BLANK()
+			     , // Verificar a quantidade de dias em freetime. Se o parâmetro estiver em branco, considerar o realizado.
+			       VAR _freetime = IF(ISBLANK(_freetime_param), bussola_comercial[dias_free_time], _freetime_param)
+			       VAR _dias_servico = bussola_comercial[dias_servico]
+			       VAR _sub_grupo_princing = bussola_comercial[Agrupamento Subgrupo Princing]
+			       VAR _perc_ajuste_volume =
+			         SWITCH
+			         ( TRUE()
+			         , (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _perc_ajuste_volume_vazio
+			         , (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _perc_ajuste_volume_cheio
+			         , 0
+			         )
+			       // Se dias de serviço for menor que freetime, retornar zero; caso contrário, calcular os dias de serviço considerando os de isenção.
+			       VAR _dias_servico_ajustado =
+			           IF ( _dias_servico <= _freetime
+			              , 0
+			              , VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao], _dias_isencao_param)
+			                RETURN
+			                IF ( _dias_isencao > _dias_servico
+			                   , 0
+			                   , _dias_servico - _dias_isencao
+			                   )
+			              )
+			       RETURN
+			       IF ( _dias_servico_ajustado = 0
+			          , 0
+			          , VAR _volume_simulado = ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			            RETURN
+			            IF ( bussola_comercial[un] = "TRG"
+			               , IF(_volume_simulado > _periodo1_contrato, _periodo1_contrato, _volume_simulado)
+			               , IF(_volume_simulado > 0, 1, 0)
+			               )
+			          )
+			     )
+			)
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: 344e3a57-6c1d-4795-8e6f-5cb695f70bcd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P2 Simulado' =
+			
+			// Premissas consideradas para obter os valores dos parâmetros; o percentual retorna zero quando nada foi informado; os outros retornam BLANK().
+			VAR _freetime_param     = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume_cheio = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			VAR _perc_ajuste_volume_vazio = [#Param % ajuste volume Arm Cntr Vazio (selecionado)]
+			
+			RETURN
+			SUMX
+			( bussola_comercial
+			, VAR _periodo2_contrato = bussola_comercial[periodo2_contrato]
+			  RETURN
+			  IF ( ISBLANK(_periodo2_contrato)
+			     , BLANK()
+			     , // Verificar a quantidade de dias em freetime. Se o parâmetro estiver em branco, considerar o realizado.
+			       VAR _freetime = IF(ISBLANK(_freetime_param), bussola_comercial[dias_free_time], _freetime_param)
+			       VAR _dias_servico = bussola_comercial[dias_servico]
+			       VAR _sub_grupo_princing = bussola_comercial[Agrupamento Subgrupo Princing]
+			       VAR _perc_ajuste_volume =
+			         SWITCH
+			         ( TRUE()
+			         , (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _perc_ajuste_volume_vazio
+			         , (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _perc_ajuste_volume_cheio
+			         , 0
+			         )
+			       // Se dias de serviço for menor que freetime, retornar zero; caso contrário, calcular os dias de serviço considerando os de isenção.
+			       VAR _dias_servico_ajustado =
+			           IF ( _dias_servico <= _freetime
+			              , 0
+			              , VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao], _dias_isencao_param)
+			                RETURN
+			                IF ( _dias_isencao > _dias_servico
+			                   , 0
+			                   , _dias_servico - _dias_isencao
+			                   )
+			              )
+			       RETURN
+			       IF ( _dias_servico_ajustado = 0
+			          , 0
+			          , VAR _volume_simulado = ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			            VAR _saldo_volume = _volume_simulado - bussola_comercial[periodo1_contrato]
+			            RETURN
+			            IF ( _saldo_volume > 0
+			               , IF ( bussola_comercial[un] = "TRG"
+			                    , _saldo_volume
+			                    , 1
+			                    )
+			               , 0
+			               )
+			          )
+			     )
+			)
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: a54d3b17-a8c6-4b64-a5fa-349c0cec3271
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P3 Simulado' =
+			
+			// Premissas consideradas para obter os valores dos parâmetros; o percentual retorna zero quando nada foi informado; os outros retornam BLANK().
+			VAR _freetime_param     = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume_cheio = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			VAR _perc_ajuste_volume_vazio = [#Param % ajuste volume Arm Cntr Vazio (selecionado)]
+			
+			RETURN
+			SUMX
+			( bussola_comercial
+			, IF ( bussola_comercial[un] = "TRG"
+			     , BLANK()
+			     , VAR _periodo3_contrato = bussola_comercial[periodo3_contrato]
+			       RETURN
+			       IF ( ISBLANK(_periodo3_contrato)
+			          , BLANK()
+			          , // Verificar a quantidade de dias em freetime. Se o parâmetro estiver em branco, considerar o realizado.
+			            VAR _freetime = IF(ISBLANK(_freetime_param), bussola_comercial[dias_free_time], _freetime_param)
+			            VAR _dias_servico = bussola_comercial[dias_servico]
+			            VAR _sub_grupo_princing = bussola_comercial[Agrupamento Subgrupo Princing]
+			            VAR _perc_ajuste_volume =
+			              SWITCH
+			              ( TRUE()
+			              , (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _perc_ajuste_volume_vazio
+			              , (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _perc_ajuste_volume_cheio
+			              , 0
+			              )
+			            // Se dias de serviço for menor que freetime, retornar zero; caso contrário, calcular os dias de serviço considerando os de isenção.
+			            VAR _dias_servico_ajustado =
+			                IF ( _dias_servico <= _freetime
+			                   , 0
+			                   , VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao], _dias_isencao_param)
+			                     RETURN
+			                     IF ( _dias_isencao > _dias_servico
+			                        , 0
+			                        , _dias_servico - _dias_isencao
+			                        )
+			                   )
+			            RETURN
+			            IF ( _dias_servico_ajustado = 0
+			               , 0
+			               , VAR _volume_simulado = ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			                 VAR _saldo_volume = _volume_simulado - bussola_comercial[periodo1_contrato] - bussola_comercial[periodo2_contrato]
+			                 RETURN
+			                 IF ( _saldo_volume > 0
+			                    , ROUNDUP(DIVIDE(_saldo_volume, _periodo3_contrato), 0)
+			                    , 0
+			                    )
+			               )
+			          )
+			     )
+			)
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: dadb178a-1adf-409e-8927-0ebd39cdb020
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Projeção Faturamento Simulador table' =
+			
+			SUMX(VALUES(bussola_comercial[servico]),
+			[Projeção Faturamento Simulador]
+			)
+		lineageTag: 1589f57d-2697-44ba-87ed-46b8578a75c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variação de Vol.' = ```
+			
+			[Simulador de Volume PP table]/[Volume PP] -1
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 482d6b11-17e6-4688-8ef0-85bbb11bdd8a
+
+	measure 'P1 Arm vazio' =
+			
+			IF(
+			    ISINSCOPE('bussola_comercial'[servico]),
+			    [Vol. Arm. Vazio]-([Vol. Arm. Vazio]-1),
+			    BLANK()
+			)
+		lineageTag: 2f6fac12-fddd-482a-b744-33ac8161aa3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P2 Arm Vazio' =
+			
+			
+			VAR cP3 = [Vol. Arm. Vazio]-[P1 Arm vazio]-([Vol. Arm. Vazio]-[P1 Arm vazio]-1)
+			VAR cP2 = [Vol. Arm. Vazio]-[P1 Arm vazio]
+			
+			RETURN
+			IF(
+			    [price_p3]=BLANK(),
+			    cP2,
+			    cP3
+			)
+		formatString: 0
+		lineageTag: 7d3f7335-9f2f-475d-a737-0292a16d59e9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'P3 Arm Vazio' = ```
+			
+			VAR cP3 = [Vol. Arm. Vazio]-[P2 Arm Vazio]-[P1 Arm vazio]
+			
+			RETURN 
+			IF(
+			    [price_p3]=BLANK(),
+			    BLANK(),
+			    cP3
+			)
+			```
+		lineageTag: ac92ecf8-8752-4e90-aa7d-9404ea8b2264
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P1 teste' =
+			
+			COUNTX(
+			    bussola_comercial,
+			    SELECTEDVALUE(bussola_comercial[volume])<MAX(bussola_comercial[periodo1_contrato])
+			)
+		formatString: 0
+		lineageTag: 903f483a-b07c-4333-b69b-297fb7f0ce59
+
+	measure 'Margem R$' =
+			
+			[Margem]*[fat calculado table]
+		displayFolder: Margem
+		lineageTag: 6441f175-d1fd-425a-a6d1-60fd772522bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento sem Margem' =
+			
+			[fat calculado table]-[Margin R$]
+		displayFolder: Faturamento
+		lineageTag: 4ced390e-8bd1-4fe4-8c38-1cf924b8b17a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin R$' =
+			
+			SUMX(
+			    VALUES(bussola_comercial[servico]),
+			    [Margem R$]
+			)
+		displayFolder: Margem
+		lineageTag: 8e4b3994-9cd6-45ae-9a92-a71aa2a4e11e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Margin2 = ([fat calculado table]-([fat calculado table]-[Margin R$]))/[fat calculado table]
+		displayFolder: Margem
+		lineageTag: 26b9e1fb-0e38-49e3-bbeb-0aa748997f63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Margin3 = ```
+			IF(
+			    ISINSCOPE('bussola_comercial'[servico]), 
+			    [Margem],
+			    [Margin2]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Margem
+		lineageTag: 599d3e9c-b9e0-4e5d-a1a5-57a55f82dc8a
+
+	measure 'Custo Calculado' = AVERAGE(bussola_comercial[cost_serv])*[Volume/Qtd.]
+		lineageTag: 926ae1ab-9220-4ec5-ae54-3b419e191fab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margem Projetada' =
+			
+			VAR Margin = 1 - (AVERAGE(bussola_comercial[cost_serv])/[Simulador de preço])
+			
+			RETURN
+			IF(
+			ISINSCOPE('bussola_comercial'[servico]),
+			IFERROR(IF(Margin=1,BLANK(),Margin),BLANK())
+			,
+			BLANK() // Retorna em branco caso contrário
+			)
+		displayFolder: Margem
+		lineageTag: d28e835d-3ac8-409b-a24f-507deedcf080
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margem R$ Projetada' =
+			
+			[Margem Projetada]*[Projeção Faturamento Simulador table]
+		displayFolder: Margem
+		lineageTag: bbaebf72-1b36-4f4f-bd72-6976fb130503
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin2 Proj' = ([Projeção Faturamento Simulador table]-([Projeção Faturamento Simulador table]-[Margin R$ Proj]))/[Projeção Faturamento Simulador table]
+		displayFolder: Margem
+		lineageTag: 3001fd80-77cd-4e2d-a992-eae159638d7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin3 Proj.' = ```
+			IF(
+			    ISINSCOPE('bussola_comercial'[servico]), 
+			    [Margem Projetada],
+			    [Margin2 Proj]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Margem
+		lineageTag: b92bb076-d1ce-4025-a193-3f6b12f8b2ee
+
+	measure 'Margin R$ Proj' =
+			
+			SUMX(
+			    VALUES(bussola_comercial[servico]),
+			    [Margem R$ Projetada]
+			)
+		displayFolder: Margem
+		lineageTag: ddb3b569-fd0c-4396-a686-a00484cf1ca6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Faturamento = SUM(bussola_comercial[valor_faturado_brl])
+		displayFolder: Faturamento
+		lineageTag: 080e8f81-3de7-470b-bbc6-a38e21bf304c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure volume = ```
+			[Volume/Qtd.]
+			
+			```
+		lineageTag: 886d74b4-a962-4318-9db7-6d5fb7a0c4dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Price = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[valor_negociado],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        bussola_comercial[tabela_publica],
+			        MAX(bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'bussola_comercial',
+			        bussola_comercial[data_do_inicio_do_evento] = MAX(bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(bussola_comercial[valor_negociado])
+			
+			)
+			```
+		displayFolder: Preço
+		lineageTag: 8c166252-fb94-476a-af0d-84306cdbe826
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pocket Price 2' =
+			
+			([Projeção Faturamento Simulador table]/[Simulador de Volume PP table])/([fat calculado table]/[Volume PP])-1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f00b238b-c1f0-4306-b1f2-7f55c9ae70ae
+
+	measure 'Simulador de Volume PP' =
+			
+			IF(
+			ISINSCOPE('bussola_comercial'[servico]),
+			(1+[Variação Volume])*[Volume PP],
+			BLANK()
+			)
+		lineageTag: 8102015f-742a-4ce8-aeb7-8093ee091ee9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Simulador de Volume PP table' =
+			
+			SUMX(VALUES(bussola_comercial[servico]),
+			[Simulador de Volume PP]
+			)
+		lineageTag: fa29d8b2-ef00-4730-8f16-4b61f04d5cb4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tipo Precif.' =
+			
+			
+			VAR tPrecif = FIRSTNONBLANKVALUE(bussola_comercial[Precficação USD],SELECTEDVALUE(bussola_comercial[Precficação USD]))
+			
+			RETURN
+			tPrecif
+		lineageTag: 09cc07ec-cbd7-4300-898f-e8b5b3b8a50a
+
+	measure 'Volume Simulado' =
+			
+			// Premissas consideradas para obter os valores dos parâmetros; o percentual retorna zero quando nada foi informado; os outros retornam BLANK().
+			VAR _freetime_param           = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param       = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume_cheio = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			VAR _perc_ajuste_volume_vazio = [#Param % ajuste volume Arm Cntr Vazio (selecionado)]
+			
+			RETURN
+			SUMX
+			( bussola_comercial
+			, VAR _freetime = IF(ISBLANK(_freetime_param), bussola_comercial[dias_free_time], _freetime_param)
+			  VAR _dias_servico = bussola_comercial[dias_servico]
+			  VAR _sub_grupo_princing = bussola_comercial[Agrupamento Subgrupo Princing]
+			  VAR _perc_ajuste_volume =
+			    SWITCH
+			    ( TRUE()
+			    , (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _perc_ajuste_volume_vazio
+			    , (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _perc_ajuste_volume_cheio
+			    , 0
+			    )
+			
+			  // Se dias de serviço for menor que freetime, retornar zero; caso contrário, calcular os dias de serviço considerando os de isenção.
+			  VAR _dias_servico_ajustado =
+			      IF ( _dias_servico <= _freetime
+			         , 0
+			         , VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao], _dias_isencao_param)
+			           RETURN
+			           IF ( _dias_isencao > _dias_servico
+			              , 0
+			              , _dias_servico - _dias_isencao
+			              )
+			         )
+			  RETURN
+			  ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			)
+		formatString: #,0
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: 51899cb0-6c3f-4965-aefb-40d3a2a03ed7
+
+	measure Debug = ```
+			
+			VAR _dias_isencao_param = [#Param Dias Isenção (selecionado)]
+			VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), "branco", "preenchido" & _dias_isencao_param)
+			
+			VAR _debug = _dias_isencao
+			
+			RETURN _debug
+			
+			```
+		lineageTag: 3c470e22-a30e-4597-90cb-40679bb44cb8
+
+	measure 'Dias P1 Simulado (backup)' = ```
+			
+			SUMX(bussola_comercial,
+			bussola_comercial[periodo1] + 
+			SWITCH (TRUE (),
+			'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio", [Valor Armaz. EXP Vol. P1],
+			'bussola_comercial'[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Armaz. Vazio Vol. P1],
+			0)
+			)
+			```
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: 61fb5ec2-c706-4d48-a332-458d8e898921
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P2 Simulado (backup)' = ```
+			
+			SUMX(bussola_comercial,
+			bussola_comercial[periodo2] + 
+			SWITCH (TRUE (),
+			'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio", [Valor Armaz. EXP Vol. P2],
+			'bussola_comercial'[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Armaz. Vazio Vol. P2],
+			0)
+			)
+			```
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: 27b722ad-e4ad-417b-af8e-2cdf4a16e886
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P1 Simulado (teste)' =
+			
+			// Premissas consideradas para obter os valores dos parâmetros; o percentual retorna zero quando nada foi informado; os outros retornam BLANK().
+			VAR _freetime_param     = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			
+			// Calcular o volume simulado
+			VAR _resultado =
+			SUMX
+			( bussola_comercial
+			, // Verificar a quantidade de dias em freetime. Se o parâmetro estiver em branco, considerar o realizado.
+			  VAR _freetime = IF(ISBLANK(_freetime_param), bussola_comercial[dias_free_time], _freetime_param)
+			
+			  // Guardar em variável os dias de serviço (será usado diversas vezes nesta fórmula)
+			  VAR _dias_servico = bussola_comercial[dias_servico]
+			
+			  // Se dias de serviço for menor que freetime, retornar zero; caso contrário, calcular os dias de serviço considerando os de isenção.
+			  VAR _dias_servico_ajustado =
+			      IF ( _dias_servico <= _freetime
+			         , 0
+			         , VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao], _dias_isencao_param)
+			           RETURN
+			           IF ( _dias_isencao > _dias_servico
+			              , 0
+			              , _dias_servico - _dias_isencao
+			              )
+			         )
+			  VAR _volume_simulado = ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			  VAR _periodo1_contrato = bussola_comercial[periodo1_contrato]
+			  VAR _dias_p1_simulado = IF(_volume_simulado > _periodo1_contrato, _periodo1_contrato, _volume_simulado)
+			  RETURN _dias_p1_simulado
+			)
+			
+			RETURN _resultado
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: d5b4d373-95e7-4010-ba0e-5a47d6adfc17
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P2 Simulado (teste)' =
+			
+			// Premissas consideradas para obter os valores dos parâmetros; o percentual retorna zero quando nada foi informado; os outros retornam BLANK().
+			VAR _freetime_param     = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			
+			// Calcular o volume simulado
+			VAR _resultado =
+			SUMX
+			( bussola_comercial
+			, // Verificar a quantidade de dias em freetime. Se o parâmetro estiver em branco, considerar o realizado.
+			  VAR _freetime = IF(ISBLANK(_freetime_param), bussola_comercial[dias_free_time], _freetime_param)
+			
+			  // Guardar em variável os dias de serviço (será usado diversas vezes nesta fórmula)
+			  VAR _dias_servico = bussola_comercial[dias_servico]
+			
+			  // Se dias de serviço for menor que freetime, retornar zero; caso contrário, calcular os dias de serviço considerando os de isenção.
+			  VAR _dias_servico_ajustado =
+			      IF ( _dias_servico <= _freetime
+			         , 0
+			         , VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao], _dias_isencao_param)
+			           RETURN
+			           IF ( _dias_isencao > _dias_servico
+			              , 0
+			              , _dias_servico - _dias_isencao
+			              )
+			         )
+			  VAR _volume_simulado = ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			  VAR _periodo1_contrato = bussola_comercial[periodo1_contrato]
+			  VAR _dias_p2_simulado = IF(_volume_simulado > _periodo1_contrato, _volume_simulado - _periodo1_contrato, 0)
+			  RETURN _dias_p2_simulado
+			)
+			
+			RETURN _resultado
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: 97a97b69-d59c-4d92-b4da-a13b50536330
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dias P3 Simulado (backup)' = ```
+			
+			SUMX(bussola_comercial,
+			bussola_comercial[periodo3] + 
+			SWITCH (TRUE (),
+			'bussola_comercial'[Agrupamento Subgrupo Princing] = "Armazenagem Cntr Cheio", [Valor Armaz. EXP Vol. P3],
+			'bussola_comercial'[Agrupamento Subgrupo Princing] IN {"Armazenagem Cntr Vazios","Armazenagem Cntr Vazios BT"}, [Valor Armaz. Vazio Vol. P3],
+			0)
+			)
+			```
+		displayFolder: Dias Simulado Armazenagem Cntr Cheio Armador
+		lineageTag: b8f412ff-0a04-4c25-a01f-d4efd3810a63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento Realizado Armazenagem Cheio e Vazio' =
+			
+			// Cálculo baseado na fórmula [fat calculado table]
+			VAR _preco_dolar = [Valor Preço Dólar]
+			VAR _media_dolar =
+			  AVERAGEX
+			  ( bussola_comercial
+			  , IF ('bussola_comercial'[Precficação USD] = "USD", _preco_dolar, 1)
+			  )
+			RETURN
+			SUMX
+			( bussola_comercial
+			, VAR _fat_calc2 = // "Price" * "Média Dólar" * "Volume/Qtd."
+			      [Price] *
+			      IF(ISBLANK(_media_dolar), 1, _media_dolar) *
+			      [Volume/Qtd.]
+			  VAR _fat_calc3 =
+			      ( ('bussola_comercial'[price_p1] * 'bussola_comercial'[periodo1])
+			       +('bussola_comercial'[price_p2] * 'bussola_comercial'[periodo2])
+			       +('bussola_comercial'[price_p3] * 'bussola_comercial'[periodo3])
+			      )
+			  RETURN
+			  _fat_calc2 + _fat_calc3
+			)
+		displayFolder: Faturamento
+		lineageTag: fd09d89b-91a3-47fa-aac8-234135a66817
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento Simulado Armazenagem Cheio e Vazio' =
+			
+			VAR _freetime_param           = [#Param Dias Freetime (selecionado)]
+			VAR _dias_isencao_param       = [#Param Dias Isenção (selecionado)]
+			VAR _perc_ajuste_volume_cheio = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+			VAR _perc_ajuste_volume_vazio = [#Param % ajuste volume Arm Cntr Vazio (selecionado)]
+			
+			VAR _param_valor_arm_vazio_p1 = [Valor Arm. Vazios - Preço P1]
+			VAR _param_valor_arm_exP30_p1 = [Valor Arm. EXP 20 - Preço P1]
+			VAR _param_valor_arm_exp40_p1 = [Valor Arm. EXP 40 - Preço P1]
+			
+			VAR _param_valor_arm_vazio_p2 = [Valor Arm. Vazios - Preço P2]
+			VAR _param_valor_arm_exP30_p2 = [Valor Arm. EXP 20 - Preço P2]
+			VAR _param_valor_arm_exp40_p2 = [Valor Arm. EXP 40 - Preço P2]
+			
+			VAR _param_valor_arm_vazio_p3 = [Valor Arm. Vazios - Preço P3]
+			VAR _param_valor_arm_exP30_p3 = [Valor Arm. EXP 20 - Preço P3]
+			VAR _param_valor_arm_exp40_p3 = [Valor Arm. EXP 40 - Preço P3]
+			
+			VAR _param_valor_ad_ogg    = [Valor Adicional OOG]
+			VAR _param_valor_arm_cheio_exp_ad_carg_especial = [Valor Arm. Cheio Exp - Adicional Carga Especial]
+			
+			RETURN
+			SUMX
+			( bussola_comercial
+			, // Valores dos campos
+			  VAR _un                 = bussola_comercial[un]
+			  VAR _tam_container      = bussola_comercial[tamanho_container]
+			  VAR _imo                = bussola_comercial[imo]
+			  VAR _oog                = bussola_comercial[oog]
+			  VAR _sub_grupo_princing = bussola_comercial[Agrupamento Subgrupo Princing]
+			  VAR _tabela_publica     = bussola_comercial[tabela_publica]
+			  VAR _periodo1_contrato  = bussola_comercial[periodo1_contrato]
+			  VAR _periodo2_contrato  = bussola_comercial[periodo2_contrato]
+			  VAR _periodo3_contrato  = bussola_comercial[periodo3_contrato]
+			  VAR _preco1             = COALESCE(bussola_comercial[price_p1], _tabela_publica, 0)
+			  VAR _preco2             = COALESCE(bussola_comercial[price_p2], _tabela_publica, 0)
+			  VAR _preco3             = COALESCE(bussola_comercial[price_p3], _tabela_publica, 0)
+			  VAR _dias_servico       = bussola_comercial[dias_servico]
+			  // Para freetime e isenção: se parâmetro estiver em branco, considerar o realizado.
+			  VAR _freetime     = IF(ISBLANK(_freetime_param)    , bussola_comercial[dias_free_time], _freetime_param)
+			  VAR _dias_isencao = IF(ISBLANK(_dias_isencao_param), bussola_comercial[dias_isencao]  , _dias_isencao_param)
+			  // Calcular dias de serviço considerando freetime e isenção
+			  VAR _dias_servico_ajustado =
+			    IF ( _dias_servico <= _freetime
+			        , 0
+			        , IF ( _dias_isencao > _dias_servico
+			            , 0
+			            , _dias_servico - _dias_isencao
+			            )
+			        )
+			  // Aplicar ajuste de volume
+			  VAR _perc_ajuste_volume =
+			    SWITCH
+			    ( TRUE()
+			    , (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _perc_ajuste_volume_vazio
+			    , (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _perc_ajuste_volume_cheio
+			    , 0
+			    )
+			  VAR _volume_simulado = ROUND(_dias_servico_ajustado * (1 + _perc_ajuste_volume), 0)
+			
+			  VAR _preco1_simulado =
+			    IF ( _preco1 = 0
+			       , BLANK()
+			       , VAR _percentual =
+			             // Parâmetro valor
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , (_tam_container IN {"20", "40"}) && (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _param_valor_arm_vazio_p1
+			               , (_tam_container = "20")          && (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _param_valor_arm_exP30_p1
+			               , (_tam_container = "40")          && (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _param_valor_arm_exp40_p1
+			               , 0
+			               )
+			             ) *
+			             // Parâmetro IMO
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , _imo = "SIM" && _sub_grupo_princing IN {"Armazenagem Cntr Cheio", "Armazenagem Cntr Cheio BT"}, _param_valor_arm_cheio_exp_ad_carg_especial
+			               , 0
+			               )
+			             ) *
+			             // Parâmetro OOG
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , _oog = "SIM" && _sub_grupo_princing IN {"Armazenagem Cntr Cheio", "Armazenagem Cntr Cheio BT"}, _param_valor_ad_ogg
+			               , 0
+			               )
+			             )
+			         RETURN _preco1 * _percentual
+			       )
+			
+			  VAR _preco2_simulado =
+			    IF ( _preco2 = 0
+			       , BLANK()
+			       , VAR _percentual =
+			             // Parâmetro valor
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , (_tam_container IN {"20", "40"}) && (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _param_valor_arm_vazio_p2
+			               , (_tam_container = "20")          && (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _param_valor_arm_exP30_p2
+			               , (_tam_container = "40")          && (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _param_valor_arm_exp40_p2
+			               , 0
+			               )
+			             ) *
+			             // Parâmetro IMO
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , _imo = "SIM" && _sub_grupo_princing IN {"Armazenagem Cntr Cheio", "Armazenagem Cntr Cheio BT"}, _param_valor_arm_cheio_exp_ad_carg_especial
+			               , 0
+			               )
+			             ) *
+			             // Parâmetro OOG
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , _oog = "SIM" && _sub_grupo_princing IN {"Armazenagem Cntr Cheio", "Armazenagem Cntr Cheio BT"}, _param_valor_ad_ogg
+			               , 0
+			               )
+			             )
+			         RETURN _preco2 * _percentual
+			       )
+			
+			  VAR _preco3_simulado =
+			    IF ( _preco3 = 0 || _un = "TRG"
+			       , BLANK()
+			       , VAR _percentual =
+			             // Parâmetro valor
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , (_tam_container IN {"20", "40"}) && (_sub_grupo_princing IN {"Armazenagem Cntr Vazios", "Armazenagem Cntr Vazios BT"}), _param_valor_arm_vazio_p3
+			               , (_tam_container = "20")          && (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _param_valor_arm_exP30_p3
+			               , (_tam_container = "40")          && (_sub_grupo_princing IN {"Armazenagem Cntr Cheio" , "Armazenagem Cntr Cheio BT" }), _param_valor_arm_exp40_p3
+			               , 0
+			               )
+			             ) *
+			             // Parâmetro IMO
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , _imo = "SIM" && _sub_grupo_princing IN {"Armazenagem Cntr Cheio", "Armazenagem Cntr Cheio BT"}, _param_valor_arm_cheio_exp_ad_carg_especial
+			               , 0
+			               )
+			             ) *
+			             // Parâmetro OOG
+			             ( 1 +
+			               SWITCH
+			               ( TRUE()
+			               , _oog = "SIM" && _sub_grupo_princing IN {"Armazenagem Cntr Cheio", "Armazenagem Cntr Cheio BT"}, _param_valor_ad_ogg
+			               , 0
+			               )
+			             )
+			         RETURN _preco3 * _percentual
+			       )
+			
+			  VAR _dias_p1_simulado =
+			    IF ( ISBLANK(_periodo1_contrato)
+			       , BLANK()
+			       , IF ( _dias_servico_ajustado = 0
+			            , 0
+			            , IF ( _un = "TRG"
+			                 , IF(_volume_simulado > _periodo1_contrato, _periodo1_contrato, _volume_simulado)
+			                 , IF(_volume_simulado > 0, 1, 0)
+			                 )
+			            )
+			       )
+			
+			  VAR _dias_p2_simulado =
+			    IF ( ISBLANK(_periodo2_contrato)
+			       , BLANK()
+			       , IF ( _dias_servico_ajustado = 0
+			            , 0
+			            , VAR _saldo_volume = _volume_simulado - _periodo1_contrato
+			              RETURN
+			              IF ( _saldo_volume > 0
+			                 , IF ( _un = "TRG"
+			                      , _saldo_volume
+			                      , 1
+			                      )
+			                 , 0
+			                 )
+			            )
+			       )
+			
+			  VAR _dias_p3_simulado =
+			    IF ( _un = "TRG"
+			      , BLANK()
+			      , IF ( ISBLANK(_periodo3_contrato)
+			           , BLANK()
+			           , IF ( _dias_servico_ajustado = 0
+			               , 0
+			               , VAR _saldo_volume = _volume_simulado - _periodo1_contrato - _periodo2_contrato
+			                 RETURN
+			                 IF ( _saldo_volume > 0
+			                     , ROUNDUP(DIVIDE(_saldo_volume, _periodo3_contrato), 0)
+			                     , 0
+			                     )
+			               )
+			           )
+			      )
+			  RETURN
+			  ( _dias_p1_simulado * _preco1_simulado +
+			    _dias_p2_simulado * _preco2_simulado +
+			    _dias_p3_simulado * _preco3_simulado
+			  )
+			)
+		displayFolder: Faturamento
+		lineageTag: 9c78f6ee-33b9-401e-ab7b-b095f44d6c6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Fat. Armazenagem Cheio e Vazio' = [Faturamento Simulado Armazenagem Cheio e Vazio] - [Faturamento Realizado Armazenagem Cheio e Vazio]
+		displayFolder: Faturamento
+		lineageTag: 73110cf3-c5ce-4a73-9b8c-0e0aa72c8863
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TESTE
+		isHidden
+		lineageTag: b45c232b-1a6e-47f3-9fc6-98fc0f70909f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TESTE]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas PP' = calculated
+		mode: import
+		source = ROW("TESTE","TESTE")
+
+	annotation PBI_Id = d44926c385b249c5a568d583a179d61f
+

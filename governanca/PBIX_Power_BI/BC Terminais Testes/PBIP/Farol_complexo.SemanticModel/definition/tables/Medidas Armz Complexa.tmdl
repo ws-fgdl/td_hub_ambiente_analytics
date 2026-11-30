@@ -1,0 +1,375 @@
+table 'Medidas Armz Complexa'
+	lineageTag: 143bf985-bb94-4b07-bef9-aa9ee2552aab
+
+	measure price_p1 = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[price_p1],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[tabela_publica],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('aws_bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(aws_bussola_comercial[price_p1])
+			
+			)
+			```
+		lineageTag: 28e5e45d-3ace-4ebc-8a68-1b7ffcd5e60d
+
+	measure price_p2 = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[price_p2],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[tabela_publica],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('aws_bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(aws_bussola_comercial[price_p2])
+			
+			)
+			```
+		lineageTag: ff732b68-ecf0-4c4e-ae8d-1f012b5f5cac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure price_p3 = ```
+			
+			var ultPrice = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[price_p3],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			var ultTP = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[tabela_publica],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('aws_bussola_comercial'[servico]),
+			    IF(ultPrice = BLANK(),
+			    ultTP,
+			    ultPrice)
+			    ,
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    AVERAGE(aws_bussola_comercial[price_p3])
+			
+			)
+			```
+		lineageTag: bc719003-9add-4b16-8517-13f618efa656
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'fat calculado table' =
+			
+			SUMX(VALUES(aws_bussola_comercial[servico]),
+			[Fat calculado 3]
+			)
+		lineageTag: 4b7c22ec-dfb8-4ed5-83fc-ce9a00f1c8d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume/Qtd.' = SUM(aws_bussola_comercial[volume])
+		lineageTag: 33d91a55-0fb0-46c8-b337-40e8a9072808
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure volume = [Volume/Qtd.]
+		formatString: 0
+		lineageTag: 8ed1b3e9-88dd-40bc-8c70-accda9a66f49
+
+	measure 'Fat calculado 3' =
+			
+			-- Cálculo específico para "Armazenamento de Cntr Cheio"
+			([price_p1] * Selectedvalue('aws_bussola_comercial'[periodo1])) +
+			([price_p2] * Selectedvalue('aws_bussola_comercial'[periodo2])) +
+			([price_p3] * Selectedvalue('aws_bussola_comercial'[periodo3]))
+		lineageTag: 2a41932a-7f23-434b-853e-e60d93a5d1be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço consolidado médio armazenamento' = ```
+			
+			
+			var a = [Fat calculado 3]/[Volume/Qtd.]
+			
+			return 
+			IF(MAX(aws_bussola_comercial[volume]) = 0, IF(AND([price_p2]=0,[price_p3]=0), [price_p1], IF([price_p2]=BLANK(), ([price_p3] + [price_p1])/2, IF([price_p3] = 0, ([price_p2]+[price_p1])/2, IF(AND([price_p2]<>0, [price_p3]<>0), ([price_p2]+[price_p1]+ [price_p3])/3,
+			a)))), a) 
+			```
+		lineageTag: 3d3c5021-c856-41b3-a8d0-2a7f55fceff6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Qntd Acumulado 12 Meses Complexo' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [Volume/Qtd.], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Calendario1[Date],
+			        IF(NOT(MesSelecionado), vDataInicioPadrao, vPrimeiraDataContexto), -- Se nenhum mês for selecionado, usa janeiro
+			        IF(NOT(MesSelecionado), vUltimaDataPadrao, vDataFim) -- Se nenhum mês for selecionado, usa dezembro; caso contrário, usa o intervalo ajustado
+			    )
+			)
+			```
+		lineageTag: bc9bda74-ccb6-4733-9427-11a8c82efbd1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Acumulada 12 Meses Complexo' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(aws_bussola_comercial[MesContrato]) -- Último mês no contexto
+			VAR vAnoContexto = YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])) -- Ano no contexto da linha
+			
+			-- Primeira data do mês no contexto da linha, garantindo unicidade
+			VAR vPrimeiraDataContexto = 
+			    CALCULATE(
+			        MIN(aws_bussola_comercial[inicio_vigencia contrato]),
+			        FILTER(
+			            ALL(aws_bussola_comercial),
+			            YEAR(aws_bussola_comercial[inicio_vigencia contrato]) = vAnoContexto 
+			            && aws_bussola_comercial[MesContrato] = vUltimoMesContexto
+			        )
+			    )
+			
+			-- Data de início padrão e data de fim do intervalo de 12 meses
+			VAR vDataInicio = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 1, 1), vPrimeiraDataContexto)
+			VAR vDataFim = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 12, 31), EOMONTH(vDataInicio, 11))
+			
+			-- Verificar se um único mês está selecionado
+			VAR MesSelecionado = HASONEVALUE(aws_bussola_comercial[MesContrato])
+			RETURN
+			CALCULATE(
+			    [receita calculada table complexo4], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Cal_aux[inicio_vigencia contrato].[Date],
+			        IF(NOT(MesSelecionado), DATE(vAnoContexto, 1, 1), vDataInicio), -- Início do intervalo
+			        IF(NOT(MesSelecionado), DATE(vAnoContexto, 12, 31), vDataFim) -- Fim do intervalo
+			    )
+			)
+			
+			```
+		lineageTag: 48f73337-11fe-4662-b134-5b8ab458f394
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço YOY Complexo' = ```
+			
+			
+			MAX(aws_bussola_comercial[price_table_yoy_complexa])
+			
+			```
+		lineageTag: c1a49621-494a-4257-89dd-e70b65352370
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Projetada Acumulada 12 Meses Complexa' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(aws_bussola_comercial[MesContrato]) -- Último mês no contexto
+			VAR vAnoContexto = YEAR(MAX(aws_bussola_comercial[inicio_vigencia contrato])) -- Ano no contexto da linha
+			
+			-- Primeira data do mês no contexto da linha, garantindo unicidade
+			VAR vPrimeiraDataContexto = 
+			    CALCULATE(
+			        MIN(aws_bussola_comercial[inicio_vigencia contrato]),
+			        FILTER(
+			            ALL(aws_bussola_comercial),
+			            YEAR(aws_bussola_comercial[inicio_vigencia contrato]) = vAnoContexto 
+			            && aws_bussola_comercial[MesContrato] = vUltimoMesContexto
+			        )
+			    )
+			
+			-- Data de início padrão e data de fim do intervalo de 12 meses
+			VAR vDataInicio = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 1, 1), vPrimeiraDataContexto)
+			VAR vDataFim = IF(ISBLANK(vPrimeiraDataContexto), DATE(vAnoContexto, 12, 31), EOMONTH(vDataInicio, 11))
+			
+			-- Verificar se um único mês está selecionado
+			VAR MesSelecionado = HASONEVALUE(aws_bussola_comercial[MesContrato])
+			
+			RETURN 
+			CALCULATE(
+			    [receita projetada table complexa], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Cal_aux[inicio_vigencia contrato].[Date],
+			        IF(NOT(MesSelecionado), DATE(vAnoContexto, 1, 1), vDataInicio), -- Início do intervalo
+			        IF(NOT(MesSelecionado), DATE(vAnoContexto, 12, 31), vDataFim) -- Fim do intervalo
+			    )
+			)
+			
+			```
+		lineageTag: 23a623b8-aded-482e-8b67-04191d6c8e4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita projetada Complexa' = SELECTEDVALUE(aws_bussola_comercial[price_table_yoy_complexa]) * SELECTEDVALUE(aws_bussola_comercial[volume])
+		lineageTag: dae6f0a8-5e82-4ef8-805a-08ccadbe23d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Receita Complexa' = ```
+			
+			IF(
+			    ([Receita Projetada Acumulada 12 Meses Complexa] - [Receita Acumulada 12 Meses Complexo]) / [Receita Acumulada 12 Meses Complexo] = -1, 
+			    BLANK(), 
+			    ([Receita Projetada Acumulada 12 Meses Complexa] - [Receita Acumulada 12 Meses Complexo]) / [Receita Acumulada 12 Meses Complexo]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6d191956-7c09-4405-9c68-ee5491f8803f
+
+	measure 'Δ Índice vs Receita Complexa' =
+			
+			[Δ Receita Complexa] - [Flag_índice_Farol]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c804b9c8-7e88-49f2-9fd6-5baae3877ee3
+
+	measure 'Fat calculado 4' =
+			
+			-- Cálculo específico para "Armazenamento de Cntr Cheio"
+			([price_p1] * SUM('aws_bussola_comercial'[periodo1])) +
+			([price_p2] * SUM('aws_bussola_comercial'[periodo2])) +
+			([price_p3] * SUM('aws_bussola_comercial'[periodo3]))
+		lineageTag: 160dfd5e-4cc2-4c99-82e4-f37029f2fa09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita calculada table complexo' =
+			
+			SUMX(
+			    VALUES(aws_bussola_comercial[servico]),
+			    [Fat calculado 3])
+		lineageTag: ebe540fe-828e-4206-ac79-22f5a6b08583
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita calculada table complexo4' =
+			
+			SUMX(
+			    VALUES(aws_bussola_comercial[servico]),
+			    [Fat calculado 4])
+		lineageTag: 611806ba-afff-47b0-90b0-d727876b354c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita projetada table complexa' =
+			
+			SUMX(
+			    VALUES(aws_bussola_comercial[servico]),
+			    [receita projetada 3])
+		lineageTag: 2eb2fdc4-3ca7-4e1f-b781-7748f0450f04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita projetada 3' = [Preço YOY Complexo] * (SUM(aws_bussola_comercial[periodo1]) + SUM(aws_bussola_comercial[periodo2]) + SUM(aws_bussola_comercial[periodo3]))
+		lineageTag: 3a1c0ae0-ef4c-4a1b-b0cb-906879ed5b2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BC
+		isHidden
+		lineageTag: 92231321-a95d-48b8-a8c8-fd95b509a498
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Armz Complexa' = calculated
+		mode: import
+		source = ROW("BC","Complexo")
+
+	annotation PBI_Id = ffc617e9ce0f41a6b71c1f528e488c77
+

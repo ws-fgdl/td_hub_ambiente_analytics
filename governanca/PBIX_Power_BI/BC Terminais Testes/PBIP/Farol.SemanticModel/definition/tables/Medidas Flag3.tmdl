@@ -1,0 +1,740 @@
+table 'Medidas Flag3'
+	lineageTag: 2f417005-a1cf-440c-8eac-d9c494b5384b
+
+	measure 'volume qnt' = SUM(aws_bussola_comercial[qtd])
+		lineageTag: b415d538-c082-44c7-b75b-ee349ceacad3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preço =
+			
+			
+			var precoCT = AVERAGE(aws_bussola_comercial[valor_negociado])
+			
+			VAR precoTG = AVERAGE(aws_bussola_comercial[tabela_publica])
+			
+			RETURN
+			
+			    IF(precoCT = BLANK(), precoTG, precoCT)
+		lineageTag: 73564294-2b87-4e4d-a115-44a6acd03a24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita calculada' = [Preço]*[volume qnt]
+		lineageTag: 3b34d511-7170-49c7-924a-48f946ff5111
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'volume qnt2' = SUM(aws_bussola_comercial[qtd])
+		lineageTag: 19ccc98e-5b36-45d5-85e2-22e03a917096
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure preco2 =
+			
+			CALCULATE(
+			    [Preço],
+			    DATEADD( Calendario1[Date], 1, YEAR)
+			)
+		lineageTag: 549e89a1-a6cc-47cb-89f9-827f304b5310
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '12 meses receita acumulada' = ```
+			
+			VAR vUltimoDiaContexto = MAXX(ALLSELECTED(Calendario1),Calendario1[Date])
+			VAR data12MesesAnterior = EDATE(vUltimoDiaContexto, -12)
+			//VAR DataInicio = data24MesesAnterior - 365
+			//VAR DataInicio = EDATE(data24MesesAnterior, -12)
+			VAR vAcumulado =
+			CALCULATE(
+			    [receita calculada],
+			    FILTER(
+			        ALL(Calendario1),
+			        Calendario1[Date] <= vUltimoDiaContexto &&
+			         Calendario1[Date] >= data12MesesAnterior
+			    )
+			)
+			RETURN vAcumulado
+			
+			
+			
+			```
+		lineageTag: 80e098a3-5769-4501-882b-10c554e9c1ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Acumulada 12M' = ```
+			
+			VAR vUltimaDataContexto = MAXX(ALLSELECTED(Calendario1), Calendario1[Date]) -- Última data no contexto
+			VAR vDataInicio = EDATE(vUltimaDataContexto, -12) -- Calcula a data de 12 meses antes
+			RETURN
+			    CALCULATE(
+			        [Receita Calculada], -- Sua medida de receita
+			        DATESBETWEEN(Calendario1[Date], vDataInicio, vUltimaDataContexto) -- Intervalo de 12 meses
+			    )
+			
+			```
+		lineageTag: c6b6618f-2218-4227-965c-bc1e6e22f8d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Acumulada 12M2' = ```
+			
+			VAR MesSelecionado = MAX(Calendario1[Numero Mes]) -- Mês selecionado
+			VAR AnoSelecionado = MAX(Calendario1[Ano Calendario]) -- Ano selecionado (último ano da base)
+			VAR DataFim = MAXX(FILTER(ALL(Calendario1), Calendario1[Numero Mes] = MesSelecionado && Calendario1[Ano Calendario] = AnoSelecionado), Calendario1[Date]) -- Última data com base no mês selecionado
+			VAR DataInicio = EDATE(DataFim, -11) -- Calcula 11 meses antes da data final
+			RETURN
+			    CALCULATE(
+			        [Receita Calculada],
+			        DATESBETWEEN(Calendario1[Date], DataInicio, DataFim)
+			    )
+			
+			```
+		lineageTag: cbebf42d-92b4-470a-b6f3-2925a0218654
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Acumulada 12M3' = ```
+			
+			VAR MesSelecionado = MAX(Calendario1[Numero Mes]) -- Mês selecionado
+			VAR DataFim = MAXX(FILTER(ALL(Calendario1), Calendario1[Numero Mes] = MesSelecionado), Calendario1[Date]) -- Última data no mês selecionado (independentemente do ano)
+			VAR DataInicio = EDATE(DataFim, -11) -- Calcula 11 meses antes da data final (12 meses acumulados)
+			RETURN
+			    CALCULATE(
+			        [Receita Calculada],
+			        DATESBETWEEN(Calendario1[Date], DataInicio, DataFim)
+			    )
+			
+			```
+		lineageTag: 7a53d1a0-073e-4ad9-85d7-d9cda565190e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Acumulado receita' =
+			
+			
+			VAR vUltimoDiaContexto = MAX(Calendario1[Date])
+			VAR vAcumulado =
+			CALCULATE(
+			    [receita calculada],
+			        ALL(Calendario1),
+			        Calendario1[Date] <= vUltimoDiaContexto
+			    )
+			
+			RETURN
+			vAcumulado
+		lineageTag: 20c3747e-a6bb-4023-aaf2-c946910065a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'VAR ano' = ```
+			MAX(Calendario1[Ano Calendario])
+			
+			```
+		formatString: 0
+		lineageTag: 0a5a0544-e5b7-4e54-bb45-36ba3cdb6af1
+
+	measure ano = ```
+			MAX(Calendario1[Ano Calendario])
+			
+			```
+		formatString: 0
+		lineageTag: 51598347-5943-4a51-a48e-48646815f5d1
+
+	measure 'Receita Acumulada 12 Meses' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [receita calculada table], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Calendario1[Date],
+			        IF(NOT(MesSelecionado), vDataInicioPadrao, vPrimeiraDataContexto), -- Se nenhum mês for selecionado, usa janeiro
+			        IF(NOT(MesSelecionado), vUltimaDataPadrao, vDataFim) -- Se nenhum mês for selecionado, usa dezembro; caso contrário, usa o intervalo ajustado
+			    )
+			)
+			
+			
+			
+			```
+		lineageTag: 9f9f1c58-26b4-43ef-b898-0453557f8a99
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Periodo2 = ```
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			RETURN 
+			IF(
+			    NOT(MesSelecionado), -- Se nenhum mês foi selecionado
+			    "Janeiro " & vAnoContexto & " - Dezembro " & vAnoContexto, -- Retorna "Janeiro - Dezembro"
+			    FORMAT(vPrimeiraDataContexto, "MMMM YYYY") & " - " & FORMAT(vDataFim, "MMMM YYYY") -- Caso contrário, retorna o período calculado
+			)
+			
+			```
+		lineageTag: b1e7cb78-2595-4693-8547-ff969403e135
+
+	measure 'Preço Acum 12 Meses' = ```
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [Preço], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Calendario1[Date],
+			        IF(NOT(MesSelecionado), vDataInicioPadrao, vPrimeiraDataContexto), -- Se nenhum mês for selecionado, usa janeiro
+			        IF(NOT(MesSelecionado), vUltimaDataPadrao, vDataFim) -- Se nenhum mês for selecionado, usa dezembro; caso contrário, usa o intervalo ajustado
+			    )
+			)
+			
+			```
+		lineageTag: 2ca70f62-cc09-4ad3-ac65-f0840dba1acc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Qntd Acumulado 12 Meses' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [volume qnt], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Calendario1[Date],
+			        IF(NOT(MesSelecionado), vDataInicioPadrao, vPrimeiraDataContexto), -- Se nenhum mês for selecionado, usa janeiro
+			        IF(NOT(MesSelecionado), vUltimaDataPadrao, vDataFim) -- Se nenhum mês for selecionado, usa dezembro; caso contrário, usa o intervalo ajustado
+			    )
+			)
+			
+			
+			```
+		lineageTag: 4a577d64-dfd9-4db9-b5bc-0f492abc0789
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Receita' = ```
+			
+			IF(
+			    ([Receita Projetada Acumulada 12 Meses] - [Receita Acumulada 12 Meses]) / [Receita Acumulada 12 Meses] = -1, 
+			    BLANK(), 
+			    ([Receita Projetada Acumulada 12 Meses] - [Receita Acumulada 12 Meses]) / [Receita Acumulada 12 Meses]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 98f8b445-29d6-4ae3-bddc-d0724d09ede4
+
+	measure 'Preço Acumulada 12 Meses TESTE' = ```
+			
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vUltimaDataContexto = MAXX(FILTER(ALL(Calendario1), Calendario1[Ano Calendario] = vAnoContexto && Calendario1[Numero Mes] = vUltimoMesContexto), Calendario1[Date]) -- Última data no contexto da linha
+			VAR vDataInicio = EDATE(vUltimaDataContexto, -11) -- Calcula a data de 11 meses antes para formar 12 meses
+			RETURN 
+			    CALCULATE(
+			        [Preço], -- Sua medida de receita
+			        DATESBETWEEN(Calendario1[Date], vDataInicio, vUltimaDataContexto) -- Intervalo de 12 meses
+			    )
+			```
+		lineageTag: 84ae6efd-93f6-454d-976b-d78383487137
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Projetada Acumulada 12 Meses' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [receita projetada table], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Calendario1[Date],
+			        IF(NOT(MesSelecionado), vDataInicioPadrao, vPrimeiraDataContexto), -- Se nenhum mês for selecionado, usa janeiro
+			        IF(NOT(MesSelecionado), vUltimaDataPadrao, vDataFim) -- Se nenhum mês for selecionado, usa dezembro; caso contrário, usa o intervalo ajustado
+			    )
+			)
+			
+			
+			```
+		lineageTag: 5f15222b-6f28-447a-a827-e4dabe9496aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'vol acum mensal' = ```
+			CALCULATE([volume qnt], FILTER(ALL(Calendario1), Calendario1[Date] <= MAX(Calendario1[Date])))
+			
+			
+			
+			
+			```
+		lineageTag: 6277fe29-f3dd-434d-9156-a3bc332b82e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'teste data' = ```
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vUltimaDataContexto = 
+			    MAXX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Última data no contexto da linha
+			
+			return vUltimaDataContexto    
+			
+			```
+		formatString: General Date
+		lineageTag: 71455c35-de11-41dd-9d33-89ea4703481e
+
+	measure 'teste data2' = ```
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vUltimaDataContexto = 
+			    MAXX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Última data no contexto da linha
+			
+			VAR vDataFim = EDATE(vUltimaDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			
+			return vDataFim
+			```
+		formatString: General Date
+		lineageTag: c7415658-9edd-40b0-9bb4-a12007575a66
+
+	measure 'TESTE Volume Acumulada 12 Meses' = ```
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vUltimaDataContexto = 
+			    MAXX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Última data no contexto da linha
+			
+			VAR vDataFim = EDATE(vUltimaDataContexto, 11) -- Calcula o início do período (+11 meses)
+			//VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			//VAR vDataInicioPadrao = DATE(vAnoContexto, 1, 1) -- Data de início padrão: janeiro do ano no contexto
+			//VAR vUltimaDataPadrao = DATE(vAnoContexto, 12, 31) -- Data de fim padrão: dezembro do ano no contexto
+			
+			RETURN 
+			CALCULATE(
+			    [volume qnt], -- Sua medida de receita
+			    DATESBETWEEN(
+			        Calendario1[Date],
+			        vUltimaDataContexto, vDataFim
+			    )
+			)
+			```
+		lineageTag: 60b35490-cfcc-405a-920b-c9b9160364e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Periodo4 = ```
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			VAR vDataFim = EOMONTH(vPrimeiraDataContexto, 11) -- Calcula o fim do período (+11 meses)
+			VAR vDataInicioAno = DATE(vAnoContexto, 1, 1) -- Primeira data do ano
+			VAR vDataFimAno = DATE(vAnoContexto, 12, 31) -- Última data do ano
+			VAR MesSelecionado = HASONEVALUE(Calendario1[Numero Mes]) -- Verifica se há um único mês selecionado
+			
+			RETURN 
+			IF(
+			    NOT(MesSelecionado), -- Se nenhum mês foi selecionado
+			    DATESBETWEEN(Calendario1[Date], vDataInicioAno, vDataFimAno), -- Retorna o período de 1º de janeiro até 31 de dezembro do ano
+			    DATESBETWEEN(Calendario1[Date], vPrimeiraDataContexto, vDataFim) -- Caso contrário, retorna o período calculado de 12 meses
+			)
+			
+			```
+		formatString: General Date
+		lineageTag: 4207d1d1-0bea-4a90-8a25-c73970d1dd2a
+
+	measure 'data teste2' = ```
+			
+			
+			VAR vUltimoMesContexto = MAX(Calendario1[Numero Mes]) -- Último mês no contexto
+			VAR vAnoContexto = MAX(Calendario1[Ano Calendario]) -- Ano no contexto da linha
+			VAR vPrimeiraDataContexto = 
+			    MINX(
+			        FILTER(
+			            ALL(Calendario1), 
+			            Calendario1[Ano Calendario] = vAnoContexto 
+			            && Calendario1[Numero Mes] = vUltimoMesContexto
+			        ), 
+			        Calendario1[Date]
+			    ) -- Primeira data do mês no contexto da linha
+			
+			return vPrimeiraDataContexto
+			```
+		formatString: General Date
+		lineageTag: bf0c4363-a8fe-4e28-921c-111c4f62e190
+
+	measure IPCA = ```
+			
+			VAR ano = YEAR(MAX(Calendario1[Date]))
+			var mes = MONTH(MAX(Calendario1[Date]))
+			VAR mesaseguir = EDATE(DATE(ano, mes, 1), 11)
+			VAR MesSelecionado = 
+			    IF(HASONEVALUE(Calendario1[Numero Mes]), 
+			        mesaseguir, 
+			        DATE(ano, 12, 31)) -- Se não houver mês selecionado, usa dezembro
+			
+			//VAR ipca_valor = CALCULATE(
+			//    MAX('Índices de Mercado'[Acum. 12 meses IPCA]), 
+			//    Calendario1[Numero Mes] = MesSelecionado && Calendario1[Ano Calendario] = ano
+			//)
+			
+			
+			VAR ipca_valor = CALCULATE(
+			    MAX('Índices de Mercado'[Acum. 12 meses IPCA]), 
+			    YEAR(Calendario1[Date]) = YEAR(MesSelecionado) && MONTH(Calendario1[Date]) = MONTH(MesSelecionado)
+			)
+			RETURN 
+			ipca_valor
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 98c478bd-7b20-4143-aebf-1e7bbb961720
+
+	measure IPCA2 = ```
+			
+			VAR vAnoSelecionado = YEAR(MAX(Calendario1[Date])) -- Ano baseado no contexto da data selecionada
+			VAR vMesSelecionado = MONTH(MAXX(ALLSELECTED(Calendario1), Calendario1[Date])) -- Mês baseado no contexto da data selecionada
+			VAR vMesDezembro = 12 -- Dezembro sempre será o mês final no cálculo
+			VAR vAnoDezembro = IF(ISBLANK(vMesSelecionado), vAnoSelecionado, vAnoSelecionado + IF(vMesSelecionado = 1, 1, 0)) -- Se não houver mês, é o mesmo ano, se houver, ajusta o ano conforme necessário
+			VAR vDataMesDezembro = 
+			    EDATE(DATE(vAnoDezembro, vMesDezembro, 1), 11) -- Adiciona 11 meses ao mês de dezembro (para 12 meses de IPCA)
+			
+			-- Calcula o IPCA para o mês de dezembro baseado no mês selecionado
+			VAR ipca_dezembro = 
+			    CALCULATE(
+			        MAX('Índices de Mercado'[Acum. 12 meses IPCA]), 
+			        MONTH(Calendario1[Date]) = MONTH(vDataMesDezembro) && 
+			        YEAR(Calendario1[Date]) = YEAR(vDataMesDezembro)
+			    )
+			
+			-- Se não encontrar um valor de IPCA, retorna 3.53% como valor padrão
+			RETURN 
+			ipca_dezembro
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e4d9a984-ec6b-45ff-8e48-927c3219cd2c
+
+	measure IGPM = ```
+			
+			VAR ano = YEAR(MAX(Calendario1[Date]))
+			var mes = MONTH(MAX(Calendario1[Date]))
+			VAR mesaseguir = EDATE(DATE(ano, mes, 1), 11)
+			VAR MesSelecionado = 
+			    IF(HASONEVALUE(Calendario1[Numero Mes]), 
+			        mesaseguir, 
+			        DATE(ano, 12, 31)) -- Se não houver mês selecionado, usa dezembro
+			
+			//VAR ipca_valor = CALCULATE(
+			//    MAX('Índices de Mercado'[Acum. 12 meses IPCA]), 
+			//    Calendario1[Numero Mes] = MesSelecionado && Calendario1[Ano Calendario] = ano
+			//)
+			
+			
+			VAR IGPM_valor = CALCULATE(
+			    MAX('Índices de Mercado'[Acum. 12 meses IGPM]), 
+			    YEAR(Calendario1[Date]) = YEAR(MesSelecionado) && MONTH(Calendario1[Date]) = MONTH(MesSelecionado)
+			)
+			RETURN 
+			IGPM_valor
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5767f0d1-2692-4730-b731-6c4e09c9720a
+
+	measure Flag_índice_Farol =
+			SWITCH(SELECTEDVALUE('Flag_índice_Farol'[Índice Farol]),
+			"IPCA",[IPCA],
+			"ITRG",[ITRG ACUM Partindo de Zero],
+			"IGPM",[IGPM],
+			"ITSV", [ITSV ACUM Partindo de Zero],
+			"IPCA/IGPM", [Média IGPM/IPCA],
+			[Média IGPM/IPCA])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 98e096f4-e91f-4900-ae7b-137ceb6a8525
+
+	measure 'Média IGPM/IPCA' =
+			
+			var ipca = [IPCA]
+			var igpm = [IGPM]
+			
+			return
+			(ipca + igpm)/2
+		lineageTag: 46fd5c75-8c5b-408d-8e97-ef77a6c54766
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Price3 YOY' =
+			
+			IF(
+			    ISINSCOPE('aws_bussola_comercial'[servico]), [Preço YOY],
+			    [receita projetada table]/[volume qnt])
+		lineageTag: 373e5dd1-4037-4769-bb2b-f0599f127530
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita projetada' = ```
+			[Preço YOY] * [volume qnt]
+			
+			
+			```
+		lineageTag: 17690ded-ee9f-4ae2-bf6f-ffb9e695eac8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita calculada table' =
+			
+			SUMX(
+			    VALUES(aws_bussola_comercial[servico]),
+			    [receita calculada])
+		lineageTag: 2950d7ec-3971-434b-922b-1e5185b09b23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Price3 =
+			
+			IF(
+			    ISINSCOPE('aws_bussola_comercial'[servico]), [Preço],
+			    [receita calculada table]/[volume qnt])
+		lineageTag: d5d28167-096a-4710-8c20-7b97aae80701
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'receita projetada table' =
+			
+			SUMX(
+			    VALUES(aws_bussola_comercial[servico]),
+			    [receita projetada])
+		lineageTag: 1241482f-e2b6-4ba8-87ad-5d51ee523444
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ Índice vs Receita' =
+			
+			[Δ Receita] - [Flag_índice_Farol]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ea63eec8-5286-4c0d-a1cd-c4f9bb7287d9
+
+	measure 'Preço2 YOY teste' =
+			
+			CALCULATE(
+			    [Price3],
+			    DATEADD( Calendario1[Date], 1, YEAR)
+			)
+		lineageTag: 6d19be5b-da13-403f-9985-0698a3a1ef70
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Preço YOY' = ```
+			IF(AVERAGE(aws_bussola_comercial[price_table_yoy]) = BLANK(), 
+			AVERAGE(aws_bussola_comercial[tabel_publica_table_yoy]),
+			 AVERAGE(aws_bussola_comercial[price_table_yoy]))
+			```
+		lineageTag: fecd5956-400b-47a7-b05a-ff264539c74b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FaturamentoPorServico = ```
+			
+			var a = CALCULATE(
+			    [receita calculada table], 
+			    ALLEXCEPT(dim_servico, dim_servico[Categoria], dim_servico[Sub Grupo Pricing])
+			)
+			RETURN DIVIDE([receita calculada table], a) * 100
+			```
+		lineageTag: f3e58d3a-414b-4cf4-b762-7080c40e5ebf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tipo Preço' = ```
+			
+			
+			var precoCT = CALCULATE(
+			    LASTNONBLANK(
+			        aws_bussola_comercial[valor_negociado],
+			        MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			VAR precoTG = CALCULATE(
+			    LASTNONBLANK(aws_bussola_comercial[tabela_publica],
+			    MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    ),
+			    FILTER(
+			        'aws_bussola_comercial',
+			        aws_bussola_comercial[data_do_inicio_do_evento] = MAX(aws_bussola_comercial[data_do_inicio_do_evento])
+			    )
+			)
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    
+			    -- Para o nível de serviço, retorna o último valor negociado com base na data mais recente
+			    ISINSCOPE('aws_bussola_comercial'[novo_servico]),
+			    IF(precoCT<> BLANK(), "Contrato", IF(precoTG<>BLANK(), "Tabela", BLANK())),
+			
+			
+			    -- Para os níveis de "Agrupamento Serviço" e "Agrupamento Subgrupo Princing", retorna a média do valor negociado
+			    BLANK()
+			
+			)
+			```
+		lineageTag: 3c774374-2d1c-4277-9f19-597babff8a04
+
+	measure 'Tipo Preço YOY' = ```
+			CALCULATE([Tipo Preço], 
+			DATEADD(Calendario1[Date], 1, YEAR))
+			```
+		lineageTag: 1c866f96-af4a-419d-8469-c596a7672daf
+
+	measure 'preço vf' = ```
+			IF(AVERAGE(aws_bussola_comercial[valor_negociado]) = BLANK(), 
+			AVERAGE(aws_bussola_comercial[tabela_publica]), 
+			AVERAGE(aws_bussola_comercial[valor_negociado]))
+			```
+		lineageTag: f35ce618-19f7-4e64-97dd-88154efbbb7c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BC
+		isHidden
+		lineageTag: c7b9129a-3d4a-4816-b007-fef88158007c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BC]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Flag3' = calculated
+		mode: import
+		source = ROW("BC","FLAG3")
+
+	annotation PBI_Id = ba6948d96c834061a282f5cf8fcdb67a
+

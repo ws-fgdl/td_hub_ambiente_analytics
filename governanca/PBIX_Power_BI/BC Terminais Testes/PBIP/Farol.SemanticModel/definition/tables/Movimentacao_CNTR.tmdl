@@ -1,0 +1,164 @@
+table Movimentacao_CNTR
+	lineageTag: eacc85bf-3cf0-449e-bde2-f1627f97e941
+
+	column COD_SAP
+		formatString: 0
+		lineageTag: 7ee73bf0-780a-4a03-8dc5-cc3fcd4a6d04
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [COD_SAP]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mov_CNTR
+		lineageTag: dd782a1e-fa59-4738-a5ea-f5b0895e9d4e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mov_CNTR]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Data
+		formatString: Short Date
+		lineageTag: 1b4fbe8b-af74-46bd-a186-eae6964a7744
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data]
+
+		variation Variation
+			isDefault
+			relationship: 9eb1d8a0-14de-4600-9a81-25e18618d070
+			defaultHierarchy: LocalDateTable_89b4252d-eeb7-48c7-9e5a-6436f59faf59.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODALIDADE
+		lineageTag: 215e8157-ac9e-4b53-99e9-efe0bc16f15e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MODALIDADE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		lineageTag: bb7a9b25-78f3-491c-8132-b11839bca4c2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [STATUS]
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_valor = Movimentacao_CNTR[Data]
+		dataType: int64
+		formatString: 0
+		lineageTag: 89dc2598-57ac-4fb2-9691-e30e48db1c2e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO
+		lineageTag: ba0a699f-df31-4523-ac42-6c299edb8b39
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [GRUPO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DSC GRUPO ARMADOR'
+		lineageTag: 54fdd464-c496-46bb-a0b6-946d9fbf71b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DSC GRUPO ARMADOR]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMP_SAP
+		lineageTag: 2830c3fb-f3a3-4dc1-9168-981f13b5e318
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EMP_SAP]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN = IF('Movimentacao_CNTR'[EMP_SAP] = "W018", "TSV", "TRG")
+		lineageTag: 1e956c41-e8e1-4a11-9863-05621177b3b6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'QNT TEU'
+		lineageTag: 088305d7-b6bd-4fa9-a031-95eaf5bc9614
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [QNT TEU]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MODALIDADE_PAINEL
+		lineageTag: 2ff2f67c-9ccb-41ef-a4aa-663b7033d5cf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MODALIDADE_PAINEL]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modalidade2 =
+			
+			IF(Movimentacao_CNTR[MODALIDADE] = "NAVEGAÇÃO INTERIOR", "CABOTAGEM NI", Movimentacao_CNTR[MODALIDADE])
+		lineageTag: 61eb7147-96de-40a4-8fec-8633ce52ebd8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano = YEAR(Movimentacao_CNTR[Data])
+		formatString: 0
+		lineageTag: 366a2b7f-206b-46ff-91e7-6409f837dfcc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'numero mes' = MONTH(Movimentacao_CNTR[Data])
+		formatString: 0
+		lineageTag: fd7f79b3-a00e-4c54-8104-3ee0701ed50c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Movimentacao_CNTR = calculated
+		mode: import
+		source =
+				UNION(
+				    SELECTCOLUMNS(aws_trg_movimento_container,
+				    "COD_SAP",aws_trg_movimento_container[COD_SAP_ID],
+				    "Mov_CNTR",aws_trg_movimento_container[qtd_cntrs],
+				    "Data",aws_trg_movimento_container[date].[Date],
+				    "MODALIDADE",aws_trg_movimento_container[MODALIDADE],
+				    "STATUS", aws_trg_movimento_container[STATUS],
+				    "GRUPO", aws_trg_movimento_container[GRUPO_ID2],
+				    "DSC GRUPO ARMADOR", aws_trg_movimento_container[pb_DSC_GRUPO_ARMADOR],
+				    "EMP_SAP", aws_trg_movimento_container[cod_empr_sap],
+				    "QNT TEU", aws_trg_movimento_container[qtd_teus],
+				    "MODALIDADE_PAINEL", aws_trg_movimento_container[pb_Painel_Modalidade]
+				    ),
+				
+				    SELECTCOLUMNS(tsv_movimentacao_cntr,
+				    "COD_SAP",tsv_movimentacao_cntr[COD_SAP],
+				    "Mov_CNTR",tsv_movimentacao_cntr[QTD_BOXES],
+				    "Data",tsv_movimentacao_cntr[DT_OPERACAO],
+				    "MODALIDADE",tsv_movimentacao_cntr[MODALIDADE_CNTR],
+				    "STATUS", tsv_movimentacao_cntr[STATUS],
+				    "GRUPO", tsv_movimentacao_cntr[pb_dsc_grupo_armador],
+				    "DSC GRUPO ARMADOR", tsv_movimentacao_cntr[pb_dsc_grupo_armador],
+				    "EMP_SAP", "W018",
+				    "QNT TEU", tsv_movimentacao_cntr[QTD_TEUS],
+				    "MODALIDADE_PAINEL", tsv_movimentacao_cntr[pb_Painel_Modalidade]
+				    )
+				
+				)
+
+	annotation PBI_Id = 8fc7bf25049a4a50adbfead6dd3bc206
+

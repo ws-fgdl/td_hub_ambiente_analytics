@@ -1,0 +1,31 @@
+table unique_hst_carga
+	lineageTag: d4c59e88-0318-4c01-9ce5-678fb3efb384
+
+	column hstmv_id
+		formatString: 0
+		lineageTag: 551befe8-a368-48af-aeeb-746717ac5d19
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: HST_ClienteCarga_ED[hstmv_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cliente Carga'
+		lineageTag: d697f0d4-9b50-4130-9507-bd944f9a9464
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cliente Carga]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_hst_carga = calculated
+		mode: import
+		source =
+				
+				SUMMARIZECOLUMNS(
+				    HST_ClienteCarga_ED[hstmv_id],
+				    "Cliente Carga", FIRSTNONBLANKVALUE(HST_ClienteCarga_ED[Contagem], MAX(HST_ClienteCarga_ED[pb_cliente_carga]))
+				)
+
+	annotation PBI_Id = 51ad7c34ae9b4d8ea24972dbd528c269
+

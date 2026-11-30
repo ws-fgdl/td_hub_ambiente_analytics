@@ -1,0 +1,217 @@
+table aging_detalhado
+	lineageTag: 4038ac8b-0c22-471b-8b0d-4edfd601f7eb
+
+	column cod_empresa_sap
+		dataType: string
+		lineageTag: e7ba31fd-115a-4939-9419-1ba6fdbd4b15
+		summarizeBy: none
+		sourceColumn: cod_empresa_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: 7afa978a-a8da-46d7-968b-186d816758d6
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social_empr_ws_completa
+		dataType: string
+		lineageTag: 23a9cc85-564b-43df-8df3-95ddc41ae4bc
+		summarizeBy: none
+		sourceColumn: razao_social_empr_ws_completa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_estab_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: dc5ee3a6-3235-47a9-881e-25e9a0d74c15
+		summarizeBy: sum
+		sourceColumn: cod_estab_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cliente_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d8f1626-6058-4101-8f6b-30726c157c47
+		summarizeBy: none
+		sourceColumn: cod_cliente_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social_emp_parc_comerc
+		dataType: string
+		lineageTag: 91676fc4-c1f4-4e49-9234-714cf7f3bf0f
+		summarizeBy: none
+		sourceColumn: razao_social_emp_parc_comerc
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_doc_contab_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 5981440a-2cf4-4276-8850-45b0d5e357a9
+		summarizeBy: sum
+		sourceColumn: num_doc_contab_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_ano_exerc
+		dataType: int64
+		formatString: 0
+		lineageTag: 83034b7f-f31b-4247-a63d-60284b409be8
+		summarizeBy: sum
+		sourceColumn: num_ano_exerc
+
+		annotation SummarizationSetBy = Automatic
+
+	column dsc_grupo_economico
+		dataType: string
+		lineageTag: de568478-035b-4eb6-a87e-c02fa17a83a4
+		summarizeBy: none
+		sourceColumn: dsc_grupo_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column dat_documento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5b9aac9f-adf7-4baa-8949-5f15d9f0e5a4
+		summarizeBy: none
+		sourceColumn: dat_documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dat_lancamento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 17b88ac9-e073-4494-bdcc-3aa0c0f6b0b0
+		summarizeBy: none
+		sourceColumn: dat_lancamento
+
+		variation Variation
+			isDefault
+			relationship: b64d0ca0-59a1-4ff5-b86b-7bf9050a06bf
+			defaultHierarchy: LocalDateTable_5350c9bf-fc47-42ce-bd3d-8835a5ce1f27.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tip_moeda
+		dataType: string
+		lineageTag: 6714be52-71b4-445f-a208-67ac51b14e9d
+		summarizeBy: none
+		sourceColumn: tip_moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column dat_vencimento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6c437551-d68f-4e10-8b89-08e6a8a6ab8c
+		summarizeBy: none
+		sourceColumn: dat_vencimento
+
+		variation Variation
+			isDefault
+			relationship: f9afe6fe-4549-423c-8216-d56557d590b5
+			defaultHierarchy: LocalDateTable_811a2d4b-0f96-4501-9f99-e24dabed0755.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dias_de_atraso
+		dataType: int64
+		formatString: 0
+		lineageTag: c94e11bf-93bf-40f0-be10-7d1413630919
+		summarizeBy: sum
+		sourceColumn: dias_de_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ate 5 dias'
+		dataType: string
+		lineageTag: 7b66b64a-4f35-468a-ac90-f670d47ebf46
+		summarizeBy: none
+		sourceColumn: ate 5 dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column '6-30 dias'
+		dataType: string
+		lineageTag: 09c7e0a0-3bdf-4d78-b5a1-be99c891b449
+		summarizeBy: none
+		sourceColumn: 6-30 dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column '31-90 dias'
+		dataType: string
+		lineageTag: 1b364203-50e8-4ddb-8c04-02440571f419
+		summarizeBy: none
+		sourceColumn: 31-90 dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column '91-180 dias'
+		dataType: string
+		lineageTag: 92a6c8d5-e946-40df-94fd-6ae31eb6eb75
+		summarizeBy: none
+		sourceColumn: 91-180 dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column '+180 dias'
+		dataType: double
+		lineageTag: db2946f2-5b54-445e-b938-4f7f7df65070
+		summarizeBy: sum
+		sourceColumn: +180 dias
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kpi_atraso
+		dataType: string
+		lineageTag: 7a12444a-e0c7-4c6a-82e6-90986cb18b46
+		summarizeBy: none
+		sourceColumn: kpi_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column val_montante_interno
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2ebae7d5-e83b-4732-b8f2-f8dbf0937d8d
+		summarizeBy: sum
+		sourceColumn: val_montante_interno
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition aging_detalhado = m
+		mode: import
+		source =
+				let
+				    Fonte = AmazonRedshift.Database("ws-bi-redshift-cluster-std-prod.cmtoqaehljjh.sa-east-1.redshift.amazonaws.com:5439","wsbi_database_prod"),
+				    wsbc = Fonte{[Name="wsbc"]}[Data],
+				    aging_detalhado1 = wsbc{[Name="aging_detalhado"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(aging_detalhado1,{{"dat_documento", type date}, {"dat_lancamento", type date}, {"dat_vencimento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+table Flag_vision
+	lineageTag: 7cefbef8-71ad-47e1-b27e-c42a73aa783f
+
+	column Visão
+		lineageTag: 8c4dd4c3-9148-4425-93b7-89ea57ebb740
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Visão]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_vision = calculated
+		mode: import
+		source = UNION(ROW("Visão", "Preço"), ROW("Visão", "Volume"), ROW("Visão", "Faturamento"))
+
+	annotation PBI_Id = 8fd8821d709946f5905db697f6fc410e
+

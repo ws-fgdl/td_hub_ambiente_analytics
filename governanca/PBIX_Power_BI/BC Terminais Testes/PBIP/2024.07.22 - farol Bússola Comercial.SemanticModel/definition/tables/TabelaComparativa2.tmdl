@@ -1,0 +1,29 @@
+table TabelaComparativa2
+	lineageTag: 2662b368-59bb-410f-bd0c-46ba01617b84
+
+	column grupo_economico
+		lineageTag: 334868fb-7b46-4ddb-914e-09cf1328f74c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Salesforce[grupo_economico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contrato_id
+		formatString: 0
+		lineageTag: d815903c-5c04-468e-be84-851cf9065db2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Contrato_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TabelaComparativa2 = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(ALL(Salesforce[grupo_economico]),
+				"Contrato_id",LASTNONBLANKVALUE(contratos[cod_contrato],SELECTEDVALUE(contratos[cod_contrato]))
+				)
+
+	annotation PBI_Id = 7560f718ce14420bace1a1a3e629d206
+

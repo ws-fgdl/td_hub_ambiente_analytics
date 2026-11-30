@@ -1,0 +1,243 @@
+table 'Medidas Contrato'
+	lineageTag: 7d25fc1b-96e1-4744-a442-5dd45f67c79a
+
+	measure 'dias finalizados' = DATEDIFF(SELECTEDVALUE(contratos[inicio_vigencia]),MAXX(ALLSELECTED(aws_bussola_comercial[competencia]),aws_bussola_comercial[competencia]),DAY)
+		formatString: 0
+		lineageTag: 82e61c6c-e772-49aa-9a88-df29207cffab
+
+	measure 'dias pendentes' = DATEDIFF(MAXX(ALLSELECTED(aws_bussola_comercial[competencia]),aws_bussola_comercial[competencia]),SELECTEDVALUE(contratos[fim_vigencia]),day)
+		formatString: 0
+		lineageTag: ffae6867-b029-4299-9b8f-e4c4d22af47e
+
+	measure 'Projeção fat. contrato' =
+			
+			SUMX(
+			    VALUES(contratos[cod_contrato]),
+			    (([Faturamento]/[dias finalizados])*[dias pendentes])
+			)
+		lineageTag: 70ce2024-aa44-490b-81f4-3f1824f93f42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'projeção teste' = ```
+			
+			SUMX(VALUES(Calendario2[Numero Mes]),
+			CALCULATE(
+			MAXX(
+			    ADDCOLUMNS(
+			        SUMMARIZE(
+			            Calendario2,
+			            Calendario2[Date].[Ano]
+			            
+			        ),
+			        "Projeção",
+			        [Projeção fat. contrato]
+			    )
+			    ,If([Projeção]>1, [Projeção], 0)
+			),
+			Calendario2[Numero Mes] = SELECTEDVALUE(Calendario2[Numero Mes]),
+			ALL(Calendario2)
+			)
+			)
+			```
+		lineageTag: 08d83b3d-8ea6-4a15-9c3b-3dca51af5578
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Projeção contrato/dia' = [Faturamento]/[dias finalizados]
+		lineageTag: 2cd8c8e8-b6d0-4493-b8c9-dd5d3c661ae7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure max_dias_pendentes = ```
+			
+			MAXX(
+			    ADDCOLUMNS(
+			        SUMMARIZE(
+			            contratos,
+			            contratos[cod_contrato]
+			            
+			        ),
+			        "Max dias",
+			        [dias pendentes]
+			    )
+			    ,[Max dias]
+			)
+			```
+		formatString: 0
+		lineageTag: 5550e4a4-894f-48bb-88ff-f540e75c198b
+
+	measure 'Variação Acum. Fat. Contrato' = ```
+			
+			VAR PrimeiroMes = 
+			CALCULATE(
+			        [Faturamento Contrato],
+			        ALL(Calendario1),
+			        MONTH(Calendario1[Date]) = MONTH(MINX(ALLSELECTED(Calendario1),Calendario1[Date])),
+			        YEAR(Calendario1[Date]) = YEAR(MINX(ALLSELECTED(Calendario1),Calendario1[Date]))
+			)
+			RETURN
+			IF( DIVIDE([Faturamento Contrato]-PrimeiroMes,PrimeiroMes) = -1, BLANK(),DIVIDE([Faturamento Contrato]-PrimeiroMes,PrimeiroMes))
+			```
+		lineageTag: 1e73bf6a-fd12-4028-85a5-81936e24bac3
+
+	measure 'Faturamento Contrato' =
+			
+			AVERAGE('cross_contracts_date'[faturamento]
+			)
+		lineageTag: 056c00cd-a145-4ef6-b6f2-3975c78be1d5
+
+	measure Flag_Delta_Faturamento = ```
+			SWITCH(SELECTEDVALUE(Flag_contrato[Contrato]),
+			
+			"Visão Mensal", [Variação Acum. Fat.],
+			"Visão por Contrato", [Variação Acum. Fat. Contrato],
+			 
+			[Variação Acum. Fat.])
+			```
+		lineageTag: e51dd9d9-cc3e-4210-8640-01f45caab324
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variação Acum. Tckt Méd Contrato' = ```
+			
+			VAR PrimeiroMes = 
+			CALCULATE(
+			        [Ticket Médio Contrato],
+			        ALL(Calendario1),
+			        MONTH(Calendario1[Date]) = MONTH(MINX(ALLSELECTED(Calendario1),Calendario1[Date])),
+			        YEAR(Calendario1[Date]) = YEAR(MINX(ALLSELECTED(Calendario1),Calendario1[Date]))
+			)
+			RETURN
+			IF( DIVIDE([Ticket Médio Contrato]-PrimeiroMes,PrimeiroMes) = -1, BLANK(),DIVIDE([Ticket Médio Contrato]-PrimeiroMes,PrimeiroMes))
+			```
+		lineageTag: d378d51f-af50-4e4f-996a-331b2f7d5ef1
+
+	measure 'Ticket Médio Contrato' =
+			
+			
+			CALCULATE(AVERAGE('cross_contracts_date'[valor medio]))
+		lineageTag: d8910e5b-7630-4f78-bb31-2b25f7c55828
+
+	measure 'Flag_Delta_T.M' = ```
+			SWITCH(SELECTEDVALUE(Flag_contrato[Contrato]),
+			
+			"Visão Mensal",[Variação Acum. Tckt Méd],
+			"Visão por Contrato",[Variação Acum. Tckt Méd Contrato],
+			 
+			[Variação Acum. Tckt Méd])
+			```
+		lineageTag: f50145c8-203d-47b5-806b-9d882fd2eccf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variação Acum. Vol. Contrato' = ```
+			
+			VAR PrimeiroMes = 
+			CALCULATE(
+			        [Volume de Serviço Contrato],
+			        ALL(Calendario1),
+			        MONTH(Calendario1[Date]) = MONTH(MINX(ALLSELECTED(Calendario1),Calendario1[Date])),
+			        YEAR(Calendario1[Date]) = YEAR(MINX(ALLSELECTED(Calendario1),Calendario1[Date]))
+			)
+			RETURN
+			IF( DIVIDE([Volume de Serviço Contrato]-PrimeiroMes,PrimeiroMes) = -1, BLANK(),DIVIDE([Volume de Serviço Contrato]-PrimeiroMes,PrimeiroMes))
+			```
+		lineageTag: 01ef3a6d-ea61-4089-b0df-d3a2f4cf9c5a
+
+	measure 'Volume de Serviço Contrato' =
+			AVERAGE('cross_contracts_date'[Volume de Serviço]
+			)
+		lineageTag: 89c3bdc5-1f17-4a71-8fe4-9dc96c5c53ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Flag_Delta_Volume = ```
+			SWITCH(SELECTEDVALUE(Flag_contrato[Contrato]),
+			
+			"Visão Mensal",[Variação Acum. Vol.],
+			"Visão por Contrato",[Variação Acum. Vol. Contrato],
+			 
+			[Variação Acum. Vol.])
+			```
+		lineageTag: c842a326-40b7-4f06-8efe-d1a0397f96c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Flag_Faturamento_Contrato =
+			SWITCH(SELECTEDVALUE(Flag_contrato[Contrato]),
+			
+			"Visão Mensal",[Faturamento],
+			"Visão por Contrato", [Faturamento Contrato],
+			
+			[Faturamento])
+		lineageTag: 7d24e4a2-3dc8-4d4f-a392-c2739525826b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Flag_T.M._Contrato' = ```
+			SWITCH(SELECTEDVALUE(Flag_contrato[Contrato]),
+			"Visão Mensal ", [Flag_T.M.],
+			"Visão por Contrato",[Flag_TicketMédio_Contrato],
+			 
+			[Ticket Médio])
+			```
+		lineageTag: 658b5cbb-806b-4114-9602-54c41cf262d9
+
+	measure Flag_TicketMédio_Contrato = ```
+			SWITCH(SELECTEDVALUE(Flag_vol[Volume]),
+			
+			"Volume de Serviço",[Ticket Médio Contrato],
+			"Volume de Container", [Ticket Médio Container],
+			 
+			[Ticket Médio Contrato])
+			```
+		lineageTag: e7a5e487-1a7d-4e95-8c0e-b95b6f39121d
+
+	measure 'Ticket Médio Container' =
+			
+			
+			CALCULATE(AVERAGE('cross_contracts_date'[valor medio cntr]))
+		lineageTag: ffc4954d-96a9-4a00-bde2-1582ff1d73ca
+
+	measure Flag_Vol_contrato = ```
+			SWITCH(SELECTEDVALUE(Flag_vol[Volume]),
+			"Volume de Serviço",[Volume de Serviço Contrato],
+			"Volume de Container", [Volume de Container Contrato],
+			 
+			[Volume de Serviço Contrato])
+			```
+		lineageTag: ea5d6bd4-319c-4ca0-974a-b1964cffebc3
+
+	measure 'Volume de Container Contrato' = AVERAGE('cross_contracts_date'[Volume de Container])
+		lineageTag: 00c38ab8-b374-4153-876f-06cc7a3b7322
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Flag_Volume_Contrato = ```
+			SWITCH(SELECTEDVALUE(Flag_contrato[Contrato]),
+			
+			"Visão Mensal",[Flag_Vol],
+			"Visão por Contrato",[Flag_Vol_contrato],
+			 
+			[Volume de Serviços])
+			```
+		lineageTag: e3089b05-89f8-47b8-80ef-da243900a241
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TESTE
+		isHidden
+		lineageTag: 402aff90-942c-40ca-a56f-61d7c9baf8d8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TESTE]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Contrato' = calculated
+		mode: import
+		source = ROW("TESTE","TESTE")
+
+	annotation PBI_Id = a4f752abb360435bb11d50e07ab74555
+

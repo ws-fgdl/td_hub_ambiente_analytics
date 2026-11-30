@@ -1,0 +1,30 @@
+table unique_owner
+	lineageTag: 7582d6bc-31a3-40b5-b22a-353eedfbd59f
+
+	column COD_ARMADOR
+		lineageTag: cf072e8d-46c4-49b7-a64e-9d70589aaa40
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: GRUPO_ARM[COD_ARMADOR]
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_economico
+		lineageTag: 36cc8dfd-d3c4-4307-beab-81bd6df4997c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [grupo_economico]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_owner = calculated
+		mode: import
+		source =
+				
+				SUMMARIZECOLUMNS(
+				    GRUPO_ARM[COD_ARMADOR],
+				    "grupo_economico", FIRSTNONBLANKVALUE(GRUPO_ARM[DSC_GRUPO_ARMADOR],MAX(GRUPO_ARM[DSC_GRUPO_ARMADOR]))
+				)
+
+	annotation PBI_Id = bb2965dc3e72459b8846b329414711ee
+

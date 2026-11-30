@@ -1,0 +1,35 @@
+table unique_servico
+	lineageTag: 80404003-c48e-4518-b08a-87516c9cb185
+
+	column servico
+		lineageTag: 7af7e3f8-68af-495b-b4b4-8f7baa83db32
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: bussola_comercial[servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_servico
+		formatString: 0
+		lineageTag: b2a185ea-0751-4203-924e-81bc3a7cf942
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [cod_servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_servico = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'bussola_comercial',
+				    'bussola_comercial'[servico],
+				    "cod_servico", 
+				    FIRSTNONBLANKVALUE(contratos[cod_servico],SELECTEDVALUE(contratos[cod_servico]))
+				    )
+				
+				```
+
+	annotation PBI_Id = c89d5a5f74254830bbf5b041aafbc43f
+

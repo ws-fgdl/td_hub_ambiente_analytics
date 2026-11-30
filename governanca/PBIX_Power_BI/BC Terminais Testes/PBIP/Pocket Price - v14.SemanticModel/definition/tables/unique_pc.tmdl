@@ -1,0 +1,55 @@
+table unique_pc
+	lineageTag: 5e3ab4a4-477e-47e1-b873-c9e73f4e1714
+
+	column valor_nao_numerico
+		lineageTag: 56f06c2b-cb30-4859-854f-cce2b73b9974
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: contratos[valor_nao_numerico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Servico
+		lineageTag: 08989251-85a8-4e15-8884-cce8f14db60d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: a83c8e88-028a-4528-bf0e-ece07e1955b5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd. Linhas'
+		formatString: 0
+		lineageTag: 2304e22f-ac4c-434f-9092-62746532a02c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Qtd. Linhas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_pc = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'contratos',
+				    'contratos'[valor_nao_numerico],
+				    "Servico", 
+				    FIRSTNONBLANKVALUE(contratos[servico],SELECTEDVALUE(contratos[servico])),
+				    "Ano", 
+				    FIRSTNONBLANKVALUE(contratos[servico],SELECTEDVALUE(contratos[inicio_vigencia].[Ano])),
+				    "Qtd. Linhas",
+				    COUNT(contratos[servico])
+				)
+				```
+
+	annotation PBI_Id = 940af8199a924096922a6f4a2e475917
+

@@ -1,0 +1,103 @@
+table a_vencer_car
+	lineageTag: 4970d770-13c1-4195-8960-bf1bd6627874
+
+	column cod_empresa_sap
+		dataType: string
+		lineageTag: a23bb97c-d466-4b49-a492-cd14166e1388
+		summarizeBy: none
+		sourceColumn: cod_empresa_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social_empr_ws_completa
+		dataType: string
+		lineageTag: 12d4814f-8ea4-4626-8283-71eaf51346b3
+		summarizeBy: none
+		sourceColumn: razao_social_empr_ws_completa
+
+		annotation SummarizationSetBy = Automatic
+
+	column dsc_grupo_economico
+		dataType: string
+		lineageTag: 66c3eecb-7782-480c-830c-8934060aef95
+		summarizeBy: none
+		sourceColumn: dsc_grupo_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_estab_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 21ddec3e-5e43-4f82-a163-f9ff53cb7683
+		summarizeBy: sum
+		sourceColumn: cod_estab_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cliente_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 575aee56-c9ad-4512-a327-515f647c8aba
+		summarizeBy: none
+		sourceColumn: cod_cliente_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social_emp_parc_comerc
+		dataType: string
+		lineageTag: 660c68b4-a32d-4d93-a3c4-e3e48d1fabfb
+		summarizeBy: none
+		sourceColumn: razao_social_emp_parc_comerc
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_ano_exerc
+		dataType: int64
+		formatString: 0
+		lineageTag: 08676ab9-6dd0-408e-a41b-ae277e84d5b7
+		summarizeBy: sum
+		sourceColumn: num_ano_exerc
+
+		annotation SummarizationSetBy = Automatic
+
+	column tip_moeda
+		dataType: string
+		lineageTag: a65746c3-ee55-489c-86e1-6c74e3bba5d0
+		summarizeBy: none
+		sourceColumn: tip_moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column val_montante_interno
+		dataType: double
+		lineageTag: b4f42bbc-2f2b-410f-901a-fedf0fe52407
+		summarizeBy: sum
+		sourceColumn: val_montante_interno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column un
+		dataType: string
+		lineageTag: 48c21a4e-b395-47b4-8cb6-ce58b76db1bb
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	partition a_vencer_car = m
+		mode: import
+		source =
+				let
+				    Fonte = AmazonRedshift.Database("ws-bi-redshift-cluster-std-prod.cmtoqaehljjh.sa-east-1.redshift.amazonaws.com:5439","wsbi_database_prod"),
+				    wsbc = Fonte{[Name="wsbc"]}[Data],
+				    a_vencer_car1 = wsbc{[Name="a_vencer_car"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(a_vencer_car1,{{"val_montante_interno", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

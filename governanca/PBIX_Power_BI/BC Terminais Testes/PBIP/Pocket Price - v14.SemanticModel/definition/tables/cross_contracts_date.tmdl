@@ -1,0 +1,92 @@
+table cross_contracts_date
+	lineageTag: 4a819760-890e-46c0-aed8-19a764b6f14c
+
+	column data
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: d35eab46-8a0d-4067-9aa9-0e335d9771cf
+		summarizeBy: none
+		sourceColumn: data
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column id_contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: 25f46dca-61f4-4ae6-956a-5528c4194057
+		summarizeBy: sum
+		sourceColumn: id_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: df573c36-9f9a-4bc3-9557-71f1b315ab9d
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente
+		dataType: string
+		lineageTag: 3d63b502-eb28-4eb7-a28c-be5c7b17fe1d
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column faturamento
+		dataType: double
+		lineageTag: 08f3fdaa-45e9-4a8b-841d-28357818482b
+		summarizeBy: sum
+		sourceColumn: faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Volume de Serviço'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4344048-ee43-45f5-8165-ed902aab7dff
+		summarizeBy: sum
+		sourceColumn: Volume de Serviço
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'total meses'
+		dataType: double
+		lineageTag: 8ca5c977-3119-46e5-919c-32a96250c0b4
+		summarizeBy: sum
+		sourceColumn: total meses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Percentual selecionado' = [#Param % ajuste volume Arm Cntr Cheio (selecionado)]
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 232f02ee-db93-4bf8-ba43-02288c89922a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cross_contracts_date = m
+		mode: import
+		source =
+				let
+				    Fonte = AmazonRedshift.Database("ws-bi-redshift-cluster-std-prod.cmtoqaehljjh.sa-east-1.redshift.amazonaws.com:5439/","wsbi_database_prod"),
+				    wsbc = Fonte{[Name="wsbc"]}[Data],
+				    cross_contracts_date1 = wsbc{[Name="cross_contracts_date"]}[Data],
+				    #"Colunas Renomeadas" = Table.RenameColumns(cross_contracts_date1,{{"volume de serviço", "Volume de Serviço"}, {"faturamento total", "faturamento"}, {"cod", "id_contrato"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

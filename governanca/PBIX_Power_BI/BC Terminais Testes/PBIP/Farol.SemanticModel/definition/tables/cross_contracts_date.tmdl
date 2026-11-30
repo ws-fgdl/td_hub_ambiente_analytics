@@ -1,0 +1,121 @@
+table cross_contracts_date
+	lineageTag: 378d436a-0663-458a-a5c4-6ab11ce9d853
+
+	column data
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 2ff2c3e3-ded7-4a8e-aec6-d3a55def6256
+		summarizeBy: none
+		sourceColumn: data
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column cod
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c23d2df-fca6-4a31-8e18-220522b9f917
+		summarizeBy: none
+		sourceColumn: cod
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: 2081bfc8-e237-4400-8133-692eb015a31f
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente
+		dataType: string
+		lineageTag: 7693b019-bb51-4e77-b340-9501a6b5c4f8
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column faturamento
+		dataType: double
+		lineageTag: ff2b5025-e45a-4103-9d18-00f05be5e34b
+		summarizeBy: sum
+		sourceColumn: faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'volume de serviço'
+		dataType: int64
+		formatString: 0
+		lineageTag: 536daf0c-040d-40b0-ab18-4eb35720d63d
+		summarizeBy: sum
+		sourceColumn: volume de serviço
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'total meses'
+		dataType: double
+		lineageTag: d61c5e72-74d8-4f49-a219-5a85fe61a44e
+		summarizeBy: sum
+		sourceColumn: total meses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'valor medio' =
+			
+			LOOKUPVALUE(
+			    'Tabela_Intermediaria (Contratos)'[Tickets],
+			    'Tabela_Intermediaria (Contratos)'[contrato_id], cross_contracts_date[cod]
+			)
+		lineageTag: 52c0af8a-3964-4056-a783-517674142a0a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Volume de Container' =
+			
+			LOOKUPVALUE(
+			    'Tabela_Intermediaria (Contratos)'[Volume CNTR],
+			    'Tabela_Intermediaria (Contratos)'[contrato_id], cross_contracts_date[cod]
+			)
+		lineageTag: dbda509e-028a-4382-aa31-620a6041ffd6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'valor medio cntr' = [Ticket Médio CNTR]
+		lineageTag: a7b82aef-9fd6-446f-93b9-b3e8972254ca
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition cross_contracts_date = m
+		mode: import
+		source =
+				let
+				    Fonte = AmazonRedshift.Database("ws-bi-redshift-cluster-std-prod.cmtoqaehljjh.sa-east-1.redshift.amazonaws.com:5439","wsbi_database_prod"),
+				    wsbc = Fonte{[Name="wsbc"]}[Data],
+				    cross_contracts_date1 = wsbc{[Name="cross_contracts_date"]}[Data],
+				    #"Colunas Renomeadas" = Table.RenameColumns(cross_contracts_date1,{{"faturamento total", "faturamento"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

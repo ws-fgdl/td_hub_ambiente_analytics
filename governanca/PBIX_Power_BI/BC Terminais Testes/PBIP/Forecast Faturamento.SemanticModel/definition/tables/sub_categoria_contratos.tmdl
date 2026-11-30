@@ -1,0 +1,53 @@
+table sub_categoria_contratos
+	lineageTag: 4b029589-0278-4cf7-9e9a-2a20370d675e
+
+	column id_serv_contrato
+		lineageTag: 75ea7cdd-570a-4808-9cdf-ec5b9f916f6c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: bc_pbi_2017_2024[id_serv_contrato]
+
+		annotation SummarizationSetBy = Automatic
+
+	column primeiro_sub_categoria
+		lineageTag: e9815496-ec0e-414d-8d78-77fd6367a03c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [primeiro_sub_categoria]
+
+		annotation SummarizationSetBy = Automatic
+
+	column primeiro_grupoeco
+		lineageTag: 3620efec-21d8-4bd9-88a6-7273d22f04e9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [primeiro_grupoeco]
+
+		annotation SummarizationSetBy = Automatic
+
+	column primeiro_modalidade
+		lineageTag: 47965e3e-33c0-4b29-90d1-df9c1a773802
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [primeiro_modalidade]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sub_categoria_contratos = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'bc_pbi_2017_2024',
+				    bc_pbi_2017_2024[id_serv_contrato],
+				    "primeiro_sub_categoria", 
+				    FIRSTNONBLANKVALUE(bc_pbi_2017_2024[sub_categoria],SELECTEDVALUE(bc_pbi_2017_2024[sub_categoria])),
+				    "primeiro_grupoeco", 
+				    FIRSTNONBLANKVALUE(bc_pbi_2017_2024[grupo_economico_ter],SELECTEDVALUE(bc_pbi_2017_2024[grupo_economico_ter])),
+				    "primeiro_modalidade", 
+				    FIRSTNONBLANKVALUE(bc_pbi_2017_2024[modalidade2],SELECTEDVALUE(bc_pbi_2017_2024[modalidade2]))
+				)
+				```
+
+	annotation PBI_Id = 41ee30c4fefb4e7cad928abc93a444c1
+

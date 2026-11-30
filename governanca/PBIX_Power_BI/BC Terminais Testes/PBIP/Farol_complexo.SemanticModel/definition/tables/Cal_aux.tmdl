@@ -1,0 +1,33 @@
+table Cal_aux
+	lineageTag: 4de63692-fd8c-409e-beb1-3613b4b27b25
+
+	column 'inicio_vigencia contrato'
+		formatString: General Date
+		lineageTag: 513c1fd0-d84f-4904-835a-6be33e91de5f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: aws_bussola_comercial[inicio_vigencia contrato]
+
+		variation Variation
+			isDefault
+			relationship: 74494aff-db20-45b2-8eca-f46ce226daa2
+			defaultHierarchy: LocalDateTable_fe0ae742-0bc2-4cff-8dfa-1bc3033f66b4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column iniciomes = MONTH(Cal_aux[inicio_vigencia contrato])
+		formatString: 0
+		lineageTag: 2be16adc-aab5-44f8-ba26-b2e42743dc50
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cal_aux = calculated
+		mode: import
+		source =
+				SUMMARIZE( aws_bussola_comercial,
+				                        aws_bussola_comercial[inicio_vigencia contrato]
+				)
+
+	annotation PBI_Id = 36df4294b167425fa94c441c604f1e8c
+

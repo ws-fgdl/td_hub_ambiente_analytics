@@ -1,0 +1,58 @@
+table Clientes
+	lineageTag: 533985d7-37ee-4504-9cf1-0292cba98018
+
+	column UN
+		dataType: string
+		lineageTag: 2d7efd0d-d18f-4b12-9b7b-6e45c933ca29
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: 0b42de40-780f-4d5b-8fba-a3bee550233e
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO CLI'
+		dataType: string
+		lineageTag: 6078a100-3cfa-49f7-bdf3-156a88f998ca
+		summarizeBy: none
+		sourceColumn: TIPO CLI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SEGMENTACÃO CLI'
+		dataType: string
+		lineageTag: c6c21278-2727-4f88-814d-578a80ffc126
+		summarizeBy: none
+		sourceColumn: SEGMENTACÃO CLI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO CLIENTE_V1'
+		dataType: string
+		lineageTag: dcba4228-fb60-4832-b22d-d7b4f3e6fdfe
+		summarizeBy: none
+		sourceColumn: TIPO CLIENTE_V1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1QlLQOVmieifZ5o4ripii7AGVayRiE60VmWcnJJDaNho/edit#gid=1284728876"),
+				    Clientes_Table = Fonte{[name="Clientes",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Clientes_Table, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"UN", type text}, {"CLIENTE", type text}, {"TIPO CLI", type text}, {"SEGMENTACÃO CLI", type text}, {"TIPO CLIENTE_V1", type any}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

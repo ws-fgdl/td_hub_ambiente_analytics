@@ -1,0 +1,20 @@
+table 'Tabela Comparatiava Arm1'
+	lineageTag: 0b01548f-8c06-4804-b35e-559e38f77e64
+
+	column 'DSC GRUPO ARMADOR'
+		lineageTag: 04593e82-371c-4ed7-a6ea-31abee1b7758
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Movimentacao_CNTR[DSC GRUPO ARMADOR]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela Comparatiava Arm1' = calculated
+		mode: import
+		source = ```
+				ALL(Movimentacao_CNTR[DSC GRUPO ARMADOR])
+				
+				```
+
+	annotation PBI_Id = bdd029c1c0b540a085bd0228fca71e8d
+

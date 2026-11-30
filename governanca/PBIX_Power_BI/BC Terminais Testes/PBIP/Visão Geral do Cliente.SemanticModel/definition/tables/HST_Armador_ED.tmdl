@@ -1,0 +1,57 @@
+table HST_Armador_ED
+	lineageTag: 292fc766-10cd-423a-a5cb-b367d896ac42
+
+	column Contagem =
+			
+			COUNTROWS(
+			    FILTER(
+			        'HST_Armador_ED',
+			        'HST_Armador_ED'[hstmv_id] = EARLIER('HST_Armador_ED'[hstmv_id])
+			    )
+			)
+		formatString: 0
+		lineageTag: 7868d694-53bc-4f7c-89a0-7da95fed5f25
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column hstmov_cli
+		lineageTag: 5e27c425-03c4-47a6-aa5c-e9b2a3f1c9f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: bussola_comercial[hstmov_cli]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'pb_grupo economico'
+		lineageTag: 58c50a12-ac1a-450d-8596-2c0504789417
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: bussola_comercial[pb_grupo economico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column hstmv_id
+		formatString: 0
+		lineageTag: 1333702b-35ab-41bd-abd5-2409a84de40f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: bussola_comercial[hstmv_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HST_Armador_ED = calculated
+		mode: import
+		source =
+				
+				SUMMARIZECOLUMNS(
+				    bussola_comercial[hstmov_cli],
+				    bussola_comercial[pb_grupo economico],
+				    bussola_comercial[hstmv_id],
+				    KEEPFILTERS( TREATAS( {"Armador"}, bussola_comercial[pb_tipo_cliente] )),
+				    KEEPFILTERS( FILTER( ALL( bussola_comercial[hstmv_id] ), bussola_comercial[hstmv_id] <> BLANK())),
+				    KEEPFILTERS( FILTER( ALL( bussola_comercial[sub_categoria] ), SEARCH( "Box Rate", bussola_comercial[sub_categoria], 1, 0 ) >= 1 ))
+				)
+
+	annotation PBI_Id = 2fc3a27acbac4517a6252fd707431fd8
+

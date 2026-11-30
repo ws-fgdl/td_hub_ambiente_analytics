@@ -1,0 +1,45 @@
+table unique_hst_arm
+	lineageTag: b14b0864-df48-4933-99f6-c19afa83c79b
+
+	column hstmv_id
+		formatString: 0
+		lineageTag: abc22152-b581-4872-a429-f629559dcf54
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: HST_Armador_ED[hstmv_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Armador
+		lineageTag: 28fdfa7d-46e9-4e70-8e6d-5ff354bd534d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Armador]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contagem =
+			
+			COUNTROWS(
+			    FILTER(
+			        'unique_hst_arm',
+			        'unique_hst_arm'[hstmv_id] = EARLIER('unique_hst_arm'[hstmv_id])
+			    )
+			)
+		formatString: 0
+		lineageTag: 64111f1c-ab29-4510-ac1f-ce10c79d5a17
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition unique_hst_arm = calculated
+		mode: import
+		source =
+				
+				SUMMARIZECOLUMNS(
+				    HST_Armador_ED[hstmv_id],
+				    "Armador", FIRSTNONBLANKVALUE(HST_Armador_ED[Contagem], MAX(HST_Armador_ED[pb_grupo economico]))
+				)
+
+	annotation PBI_Id = 6ef410ac90af407b861238f3d38b7b40
+

@@ -1,0 +1,35 @@
+table 'Valor contrato resumo'
+	lineageTag: 35db1609-2b4b-448a-9faa-7a3226531b03
+
+	column id_valor_negociado
+		lineageTag: 475b1f56-19c0-4433-b0fe-e4adb6d31004
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: contratos[id_valor_negociado]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soma valor'
+		lineageTag: ce1adf2d-5055-4210-b728-687fb0c533f3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Soma valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Valor contrato resumo' = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'contratos',
+				    'contratos'[id_valor_negociado],
+				    "Soma valor", 
+				    MAX('contratos'[valor])
+				)
+				```
+
+	annotation PBI_Id = d1490f0dc3f24fcf84d190278cca5bf0
+

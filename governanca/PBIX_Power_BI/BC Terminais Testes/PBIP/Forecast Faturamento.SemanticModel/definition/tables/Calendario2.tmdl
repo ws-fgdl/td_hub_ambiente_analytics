@@ -1,0 +1,99 @@
+table Calendario2
+	lineageTag: 7fe0838f-9b7b-4c45-acf4-576bb74d809d
+
+	column Date
+		formatString: General Date
+		lineageTag: 3fff115a-2cea-44c6-9b6b-c833d1f3d64e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 6def6169-5f2e-495f-aa22-a7093ca64a3f
+			defaultHierarchy: LocalDateTable_cbde8966-c01d-4ef6-9f53-37b49dc26d9b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		lineageTag: 66d6d7ea-354d-47bb-ac99-385bc9c1997d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês/Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Calendario'
+		formatString: 0
+		lineageTag: a502cec9-0079-4a48-8e13-244c4c36542d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano Calendario]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Mes'
+		lineageTag: b311e9c2-9040-44df-a335-377df4ca6a05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Mes'
+		formatString: 0
+		lineageTag: 182aeb08-6851-4e17-bb93-4d948434f126
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Numero Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		lineageTag: 2481bb08-3dda-4569-b7eb-2535e189db88
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero do Dia da Semana'
+		formatString: 0
+		lineageTag: 9301914e-16bc-4d5d-949e-e8c13d84886e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Numero do Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: f2d9fd35-dc34-41b4-af39-f7a89069e0ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario2 = calculated
+		mode: import
+		source = ```
+				
+				VAR fDate = DATE ( 2028, 12, 31 )
+				
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2024, 1, 1 ), fDate),
+				    "Mês/Ano", FORMAT ( [Date], "YYYY/MM" ), 
+				    "Ano Calendario", YEAR([Date]),
+				    "Nome Mes", FORMAT([Date],"mmmm"),
+				    "Numero Mes", MONTH([Date]),
+				    "Dia da Semana", FORMAT([Date], "dddd"),
+				    "Numero do Dia da Semana", WEEKDAY([Date]),
+				    "Trimestre", "T" & TRUNC((MONTH([Date])-1)/3)+1
+				   
+				    
+				)
+				```
+
+	annotation PBI_Id = 7cab8c770ae54ed1ab27b582433ce910
+

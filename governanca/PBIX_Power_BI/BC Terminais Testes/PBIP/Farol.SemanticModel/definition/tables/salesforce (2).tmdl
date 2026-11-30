@@ -1,0 +1,182 @@
+table 'salesforce (2)'
+	lineageTag: 1512ee00-21eb-436d-b70b-f41c7fa12cc7
+
+	column id
+		dataType: string
+		lineageTag: 660d337f-281d-46c6-b97c-2e3364ce34f9
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column parentid
+		dataType: string
+		lineageTag: 68e7d008-1630-409d-9f0d-79ae5c10197c
+		summarizeBy: none
+		sourceColumn: parentid
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_economico
+		dataType: string
+		lineageTag: b85692e0-d05e-4ff7-8446-b3b4580a9726
+		summarizeBy: none
+		sourceColumn: grupo_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_comercial
+		dataType: string
+		lineageTag: f1f5763b-36a0-4177-893f-fc3d51cd14d9
+		summarizeBy: none
+		sourceColumn: grupo_comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: aaef6737-995b-453a-9034-3dd4cab06bf5
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: 0dda39c7-05d6-41a7-b40d-49233916fa49
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_postal
+		dataType: string
+		lineageTag: 0aced144-3be3-4b89-a530-ceb3b4eb5866
+		summarizeBy: none
+		sourceColumn: codigo_postal
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 53747c50-5b99-4633-9c29-c8d9a4da0092
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column endereço
+		dataType: string
+		lineageTag: 17101d50-7df8-4670-80e2-d0d9cdc5e62d
+		summarizeBy: none
+		sourceColumn: endereço
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social
+		dataType: string
+		lineageTag: 2f6f9eb2-6a5f-4cff-aa0c-fdd70c821a00
+		summarizeBy: none
+		sourceColumn: razao_social
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: c4c0bd44-184d-449c-9951-e43aa94a5513
+		summarizeBy: none
+		sourceColumn: codigo_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj
+		dataType: string
+		lineageTag: 2c1ce423-44ce-46ac-b005-7a88181b0143
+		summarizeBy: none
+		sourceColumn: cnpj
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpf
+		dataType: string
+		lineageTag: 8faeea6b-fc30-4e3e-86e6-7048512954e8
+		summarizeBy: none
+		sourceColumn: cpf
+
+		annotation SummarizationSetBy = Automatic
+
+	column duns_number
+		dataType: string
+		lineageTag: fde81a13-e010-4a4c-8ee8-d30087c1c183
+		summarizeBy: none
+		sourceColumn: duns_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Economico' = ```
+			
+			IF(
+			    NOT(ISBLANK(LOOKUPVALUE('Salesforce'[grupo_economico], 'Salesforce'[codigo_sap], 'salesforce (2)'[codigo_sap]))),
+			    LOOKUPVALUE('Salesforce'[grupo_economico], 'Salesforce'[codigo_sap], 'salesforce (2)'[codigo_sap]), IF('salesforce (2)'[grupo_economico] = BLANK(), 'salesforce (2)'[razao_social], 
+			    'salesforce (2)'[grupo_economico]
+			))
+			```
+		lineageTag: bcfbed91-7208-456f-add3-8b072764cf86
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap = ```
+			IF(LEN('salesforce (2)'[codigo_sap]) = 4, BLANK(), 
+			VALUE(RIGHT('salesforce (2)'[codigo_sap], 8)))
+			```
+		lineageTag: ee136ced-412f-4136-8da0-22e0f0e4a638
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo de Cliente' =
+			
+			LOOKUPVALUE(Salesforce[Armador/Cliente Carga], Salesforce[codigo_sap], 'salesforce (2)'[codigo_sap])
+		lineageTag: 2207f8a7-a662-40a7-94ec-64e212bd0b70
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_group_eco =
+			
+			RANKX(
+			    ALL('salesforce (2)'[Grupo Economico]),
+			    'salesforce (2)'[Grupo Economico],
+			    ,
+			    ASC
+			)
+		formatString: 0
+		lineageTag: 11391c16-6b5f-4a3b-bb83-6d6b234feeaa
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'salesforce (2)' = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"bcd54b55-e85f-4c30-a169-bfbf18f90f30" = Workspaces{[workspaceId="bcd54b55-e85f-4c30-a169-bfbf18f90f30"]}[Data],
+				    #"e5f851f1-87f1-4400-ab7a-8f88dfc387f5" = #"bcd54b55-e85f-4c30-a169-bfbf18f90f30"{[dataflowId="e5f851f1-87f1-4400-ab7a-8f88dfc387f5"]}[Data],
+				    salesforce_ = #"e5f851f1-87f1-4400-ab7a-8f88dfc387f5"{[entity="salesforce",version=""]}[Data],
+				    #"Linhas Classificadas" = Table.Sort(salesforce_,{{"codigo_sap", Order.Descending}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"codigo_sap", Int64.Type}}),
+				    #"Erros Removidos" = Table.RemoveRowsWithErrors(#"Tipo Alterado", {"codigo_sap"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Erros Removidos", {"codigo_sap"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

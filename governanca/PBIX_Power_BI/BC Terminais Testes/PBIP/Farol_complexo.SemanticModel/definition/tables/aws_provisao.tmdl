@@ -1,0 +1,204 @@
+table aws_provisao
+	lineageTag: ae3d0ddc-4f99-415f-baef-caf649421240
+
+	column os_id
+		dataType: int64
+		lineageTag: 3bbe8efb-7781-42a3-ac87-7cc96b00ff83
+		summarizeBy: sum
+		sourceColumn: os_id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_unitario
+		dataType: double
+		lineageTag: 5996edfa-9c25-48d3-8416-b3bab6cb63a3
+		summarizeBy: sum
+		sourceColumn: valor_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qtd
+		dataType: double
+		lineageTag: 91425ae9-22f5-499a-871c-658401245371
+		summarizeBy: sum
+		sourceColumn: qtd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_total
+		dataType: double
+		lineageTag: d7559381-729c-49ba-ae39-fb65c2df117b
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_cli_sap
+		dataType: string
+		lineageTag: ab9a0c2d-e67c-4414-8c94-d6d44f03317b
+		summarizeBy: none
+		sourceColumn: cod_cli_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cob_sap
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c60576e-fd86-4b74-b9fb-fc4ffbbecd7a
+		summarizeBy: sum
+		sourceColumn: cod_cob_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column competencia
+		dataType: string
+		lineageTag: c351a788-f009-4a72-a1de-485f10566474
+		summarizeBy: none
+		sourceColumn: competencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: e0c4b87c-f2aa-4ecb-b699-af4b2ddad1fd
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column data = LEFT(aws_provisao[competencia],4) & "/" & RIGHT(aws_provisao[competencia],2)
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b4be0ea2-d0d0-4714-b8b1-535c73b3d592
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 89d3f743-3a39-475e-99f2-79029bed580f
+			defaultHierarchy: LocalDateTable_67f8cd52-30ef-4a05-b659-56ddad285369.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column dt_value = aws_provisao[data2]
+		dataType: int64
+		formatString: 0
+		lineageTag: 98c4cf80-52f0-47e5-9b47-e72f3878d5c3
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column dsc_tipo_servico
+		dataType: string
+		lineageTag: 511a7322-c396-4421-bff6-543ca2607fed
+		summarizeBy: none
+		sourceColumn: dsc_tipo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_ini_servico
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 99bb07f8-4ca3-4e11-ae2c-07353497d1ac
+		summarizeBy: none
+		sourceColumn: dt_ini_servico
+
+		variation Variation
+			isDefault
+			relationship: d588a79a-ce4d-4ae4-b796-9d20f8641122
+			defaultHierarchy: LocalDateTable_efec4818-3b9b-4f2b-ba2a-09323442abdd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_fim_servico
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4fd0f859-7d4b-40f4-84d7-73dc6a4e6bc7
+		summarizeBy: none
+		sourceColumn: dt_fim_servico
+
+		variation Variation
+			isDefault
+			relationship: b7114075-da23-4cf0-995b-1901352c00a4
+			defaultHierarchy: LocalDateTable_8ea6bf38-eab2-4083-91e6-04ee3a2974ab.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column data2 = IF(or(aws_provisao[dt_fim_servico] = BLANK(), aws_provisao[dt_fim_servico] > MAX(aws_provisao[pb_dt_competencia])), MAX(aws_provisao[pb_dt_competencia]), aws_provisao[dt_fim_servico])
+		formatString: yyyy-mm
+		lineageTag: 64b42c91-97ac-4917-ba2a-abf7ba734841
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: ea28ee14-d58a-4383-871b-767d79dd90ee
+			defaultHierarchy: LocalDateTable_fc02fc5e-891e-47af-886f-a1310f88b562.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column serviço_id = aws_provisao[dsc_tipo_servico] & aws_provisao[un]
+		lineageTag: 9b00bd9f-743f-4b5f-968e-5690931a4fc3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column pb_dt_competencia = LEFT(aws_provisao[competencia],4) & "/" & RIGHT(aws_provisao[competencia],2)
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: d838a789-416b-40e7-8bc8-b39a61584195
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 34879a76-80e9-43c2-bdc4-3ef37edfbfe5
+			defaultHierarchy: LocalDateTable_d347d9f0-f235-4b28-9a95-fddd6287efec.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition aws_provisao = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows([]),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"bcd54b55-e85f-4c30-a169-bfbf18f90f30" = Workspaces{[workspaceId="bcd54b55-e85f-4c30-a169-bfbf18f90f30"]}[Data],
+				    #"c99ca334-aead-472b-af74-d3133ec4fbde" = #"bcd54b55-e85f-4c30-a169-bfbf18f90f30"{[dataflowId="c99ca334-aead-472b-af74-d3133ec4fbde"]}[Data],
+				    provisao_ = #"c99ca334-aead-472b-af74-d3133ec4fbde"{[entity="provisao",version=""]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(provisao_,{{"cod_cob_sap", Int64.Type}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado",{{"os_id", Order.Ascending}})
+				in
+				    #"Linhas Classificadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

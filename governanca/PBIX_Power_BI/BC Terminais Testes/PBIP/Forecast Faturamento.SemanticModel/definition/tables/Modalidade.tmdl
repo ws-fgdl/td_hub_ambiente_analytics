@@ -1,0 +1,28 @@
+table Modalidade
+	lineageTag: 59ac8cb2-0f37-4b57-8367-9b05035d30fd
+
+	column Modalidade
+		lineageTag: cf03fdb5-6904-4da7-b918-89ddd8462276
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Modalidade]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Modalidade = calculated
+		mode: import
+		source = ```
+				UNION(
+				    ROW("Modalidade", "CABOTAGEM"), 
+				    ROW("Modalidade", "EXPORTAÇÃO"), 
+				    ROW("Modalidade", "IMPORTAÇÃO"),
+				    ROW("Modalidade", "REMOÇÃO POR TERRA"),
+				    ROW("Modalidade", "REMOÇÃO A BORDO"),
+				    ROW("Modalidade", "REMOÇÃO"),
+				    ROW("Modalidade", "NAVEGAÇÃO INTERIOR"),
+				    ROW("Modalidade", "TRANSBORDO")
+				    )
+				```
+
+	annotation PBI_Id = 146218c32f934fecae3e126ea07ea789
+

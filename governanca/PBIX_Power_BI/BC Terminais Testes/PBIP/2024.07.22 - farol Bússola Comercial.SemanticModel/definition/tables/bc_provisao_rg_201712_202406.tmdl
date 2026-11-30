@@ -1,0 +1,120 @@
+table bc_provisao_rg_201712_202406
+	lineageTag: 99771b3b-70e6-48ee-a5b6-b6e36efaef95
+
+	measure reversao2 =
+			CALCULATE(
+			    SUM(bc_provisao_rg_201712_202406[VALOR_TOTAL]),
+			    DATEADD(bc_provisao_rg_201712_202406[ano/mes], 1, MONTH))
+		lineageTag: df396b2e-c61e-4e27-adcb-dc668508d428
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OS_ID
+		dataType: double
+		lineageTag: b02f3b84-d286-4422-9f2a-5239fdd9f7f5
+		summarizeBy: count
+		sourceColumn: OS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_UNITARIO
+		dataType: double
+		lineageTag: 907e8792-a6f1-40c3-8b99-98b2a4747ae7
+		summarizeBy: sum
+		sourceColumn: VALOR_UNITARIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD
+		dataType: double
+		lineageTag: 3f4cfcc1-4f2c-43df-9599-e619c5cdec02
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_TOTAL
+		dataType: double
+		lineageTag: 4b245835-2a9d-4cdd-8cb5-c918defe605f
+		summarizeBy: sum
+		sourceColumn: VALOR_TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_CLI_SAP
+		dataType: string
+		lineageTag: bb14fe9a-34bb-4cef-b167-9be8e03c98ca
+		summarizeBy: none
+		sourceColumn: COD_CLI_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_COB_SAP
+		dataType: string
+		lineageTag: a670915e-7a3e-4634-be08-dd45546678cb
+		summarizeBy: none
+		sourceColumn: COD_COB_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: string
+		lineageTag: 3cf432b7-7a5a-4c46-a60f-056cfd3a8351
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN
+		dataType: string
+		lineageTag: c3047590-b1f9-4698-9f21-3122404628fb
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano = LEFT(bc_provisao_rg_201712_202406[COMPETENCIA], 4)
+		lineageTag: 87f20f08-5181-4313-9f0e-1ba8e7086749
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano/mes = bc_provisao_rg_201712_202406[ano] & "/" & RIGHT(bc_provisao_rg_201712_202406[COMPETENCIA],2)
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: dbeea8c4-ac0b-4580-946e-ecc8c1e299ce
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: c250b569-8121-4047-9da0-6a2b475eeabe
+			defaultHierarchy: LocalDateTable_8ebe6867-21a9-4133-a68c-2855c8e24b4a.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition bc_provisao_rg_201712_202406 = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents("C:\Users\E_SDSE\Downloads\bc_provisao_rg_201712_202406.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

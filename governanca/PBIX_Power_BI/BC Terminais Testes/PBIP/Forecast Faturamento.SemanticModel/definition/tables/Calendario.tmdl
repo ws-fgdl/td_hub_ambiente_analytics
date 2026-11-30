@@ -1,0 +1,106 @@
+table Calendario
+	lineageTag: 1e2e2a89-25d6-4fed-9f04-a30081bc8158
+
+	column Date
+		formatString: General Date
+		lineageTag: 09ff7da5-8179-4828-ad24-df4791f2fa66
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 81a84004-2fe0-4878-814f-3c788370f71d
+			defaultHierarchy: LocalDateTable_e37a1c2c-3e8d-450b-a7a1-51189b25adfe.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		lineageTag: b8feaf16-b1eb-480b-862b-ffcbfb2e85b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês/Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Calendario'
+		formatString: 0
+		lineageTag: 6632913f-c206-4db6-af07-84f2de38c897
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano Calendario]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Mes'
+		lineageTag: 6cb5b8a0-91b0-46cc-a338-c3977645dd28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Mes'
+		formatString: 0
+		lineageTag: 4170de89-0077-4bed-be02-e22c5300c348
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Numero Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		lineageTag: ca9a8a52-63c7-4536-ad14-557a96569492
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero do Dia da Semana'
+		formatString: 0
+		lineageTag: af4e2c2d-e391-4774-9f83-0eeb2ee9c018
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Numero do Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 5661f8d8-ec32-4dc7-b59e-e8008c27d798
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = ```
+				
+				
+				VAR data_max = 
+				    CALCULATE(
+				        MAX(forecast_df[data]),
+				        forecast_df[tipo] = "Realizado"
+				    )
+				
+				VAR fDate = DATE ( 2025, MONTH(data_max), 31 )
+				
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2024, 1, 1 ), fDate),
+				    "Mês/Ano", FORMAT ( [Date], "YYYY/MM" ), 
+				    "Ano Calendario", YEAR([Date]),
+				    "Nome Mes", FORMAT([Date],"mmmm"),
+				    "Numero Mes", MONTH([Date]),
+				    "Dia da Semana", FORMAT([Date], "dddd"),
+				    "Numero do Dia da Semana", WEEKDAY([Date]),
+				    "Trimestre", "T" & TRUNC((MONTH([Date])-1)/3)+1
+				   
+				    
+				)
+				```
+
+	annotation PBI_Id = 7d34ff3607e84ed7bbde344a398b84a3
+

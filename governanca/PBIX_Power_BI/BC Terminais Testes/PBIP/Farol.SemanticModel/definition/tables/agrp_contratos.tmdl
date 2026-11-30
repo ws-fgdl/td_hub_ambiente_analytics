@@ -1,0 +1,104 @@
+table agrp_contratos
+	lineageTag: 1eb15ce9-c8a7-4fcf-9c50-1647a4d8dd92
+
+	column cod_contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: 60a5a8d8-91b2-4ab3-8e54-a97428323eb2
+		summarizeBy: none
+		sourceColumn: cod_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio_vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 00b2e3bb-eacb-489a-98c0-aeafef03b704
+		summarizeBy: none
+		sourceColumn: inicio_vigencia
+
+		variation Variation
+			isDefault
+			relationship: 391310be-8377-4b24-a50a-9b7fd8665ee5
+			defaultHierarchy: LocalDateTable_672d0681-2dcf-47a1-abf2-2d72f1038c4a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fim_vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8ce10b75-bf23-46f7-881a-1f2931d8c720
+		summarizeBy: none
+		sourceColumn: fim_vigencia
+
+		variation Variation
+			isDefault
+			relationship: 1a328609-f0f6-43c0-a393-510eae6876fe
+			defaultHierarchy: LocalDateTable_7f44f48c-388e-4501-98b0-fc99aad5db3a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cliente
+		dataType: string
+		lineageTag: f3b61ff3-9493-4807-a6af-a0b590fc46b0
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column un
+		dataType: string
+		lineageTag: 5a8b2d3a-40cd-4354-b058-637badbc044b
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'faturamento total'
+		dataType: double
+		lineageTag: 937b945f-0076-4de2-bcff-bf6fbef7ba45
+		summarizeBy: sum
+		sourceColumn: faturamento total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'volume de serviço'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3841ab4d-c5cc-40b3-8785-45dff4af6c32
+		summarizeBy: sum
+		sourceColumn: volume de serviço
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'total meses'
+		dataType: double
+		lineageTag: 31b829de-b4a8-49af-91bb-52811abaab14
+		summarizeBy: sum
+		sourceColumn: total meses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition agrp_contratos = m
+		mode: import
+		source =
+				let
+				    Fonte = AmazonRedshift.Database("ws-bi-redshift-cluster-std-prod.cmtoqaehljjh.sa-east-1.redshift.amazonaws.com:5439","wsbi_database_prod"),
+				    wsbc = Fonte{[Name="wsbc"]}[Data],
+				    agrp_contratos1 = wsbc{[Name="agrp_contratos"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(agrp_contratos1,{{"inicio_vigencia", type date}, {"fim_vigencia", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

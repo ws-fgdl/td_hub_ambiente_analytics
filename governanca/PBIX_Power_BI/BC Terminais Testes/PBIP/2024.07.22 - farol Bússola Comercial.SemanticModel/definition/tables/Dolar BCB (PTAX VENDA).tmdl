@@ -1,0 +1,58 @@
+table 'Dolar BCB (PTAX VENDA)'
+	lineageTag: fb3ee676-acbc-4adc-8237-032b154dfd58
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 62fb127b-d0ca-42c9-9ef6-2da4ac953f50
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 699f640d-2dd4-438f-8018-18841ef6ca5f
+			defaultHierarchy: LocalDateTable_0600cc30-efc4-4dc4-a7c5-25574ca83e79.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		lineageTag: 16d18ad8-684f-4a86-8f25-8dd0c16bddc9
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dt_valor = 'Dolar BCB (PTAX VENDA)'[Data]
+		dataType: int64
+		formatString: 0
+		lineageTag: d7187a9e-b985-44df-8da1-33bd5a45c8ab
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dolar BCB (PTAX VENDA)' = m
+		mode: import
+		source =
+				let
+				    Fonte = Web.BrowserContents("https://docs.google.com/spreadsheets/d/e/2PACX-1vS3Iz_V3Q7O0G694xk0CuDuQKaXJkflOyAzU9mXx9PvwPUSOWum99KRbuKeh9ipHF11HBVrUsD2QyKI/pubhtml"),
+				    #"Tabela extraída de HTML" = Html.Table(Fonte, {{"Column1", "DIV:nth-child(4) > DIV.ritz.grid-container > TABLE.waffle > * > TR > :nth-child(1)"}, {"Column2", "DIV:nth-child(4) > DIV.ritz.grid-container > TABLE.waffle > * > TR > :nth-child(2)"}, {"Column3", "DIV:nth-child(4) > DIV.ritz.grid-container > TABLE.waffle > * > TR > :nth-child(3)"}}, [RowSelector="DIV:nth-child(4) > DIV.ritz.grid-container > TABLE.waffle > * > TR"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Tabela extraída de HTML",{{"Column1", Int64.Type}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Column1"}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Colunas Removidas",1),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", type date}, {"Valor do Dólar", type number}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"Valor do Dólar", "Valor"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

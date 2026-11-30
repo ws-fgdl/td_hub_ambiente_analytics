@@ -1,0 +1,104 @@
+table E-Cobrança
+	lineageTag: 179c2c13-590e-4ba1-97b7-3c8e68bf3267
+
+	column DSC_GRUPO_ECONOMICO
+		dataType: string
+		lineageTag: 6292a494-2f39-4502-a748-b898b65fc5b5
+		summarizeBy: none
+		sourceColumn: DSC_GRUPO_ECONOMICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tecsys =
+			
+			
+			VAR a = LOOKUPVALUE(
+			    Tecsys[grupo_economico],
+			    Tecsys[grupo_economico],
+			    'E-Cobrança'[DSC_GRUPO_ECONOMICO]
+			)
+			
+			RETURN
+			IF(a = BLANK(), "-", a)
+		lineageTag: 70c26225-899f-4f1a-9416-37662a1d4933
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tugsys =
+			
+			
+			VAR a = LOOKUPVALUE(
+			    Tugsys[grupo_economico],
+			    Tugsys[grupo_economico],
+			    'E-Cobrança'[DSC_GRUPO_ECONOMICO]
+			)
+			
+			RETURN
+			IF(a = BLANK(), "NA", a)
+		lineageTag: 41dd5495-5eeb-4dff-b45c-fd16bf7f2f29
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesforce =
+			
+			
+			VAR a = LOOKUPVALUE(
+			    Salesforce[Grupo Economico],
+			    Salesforce[Grupo Economico],
+			    'E-Cobrança'[DSC_GRUPO_ECONOMICO]
+			)
+			
+			RETURN
+			IF(a = BLANK(), "ND", a)
+		lineageTag: 89adc7e7-c0da-4752-b673-e269e4f53921
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Similaridade = ```
+			
+			VAR nge  = UPPER(TRIM('E-Cobrança'[DSC_GRUPO_ECONOMICO]))
+			VAR ntec = UPPER(TRIM('E-Cobrança'[Tecsys]))
+			VAR nsal = UPPER(TRIM('E-Cobrança'[Salesforce]))
+			VAR ntug = UPPER(TRIM('E-Cobrança'[Tugsys]))
+			
+			-- Se quiser considerar BLANK como igual, use COALESCE(...,"") nas comparações
+			VAR ge_tec = COALESCE(nge,"") = COALESCE(ntec,"")
+			VAR ge_sal = COALESCE(nge,"") = COALESCE(nsal,"")
+			VAR ge_tug = COALESCE(nge,"") = COALESCE(ntug,"")
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ge_tec && ge_sal && ge_tug, "Todos Similares",
+			    OR(ge_tec && ge_sal,ge_tug && ge_sal),           "Tripla Similaridade",
+			    ge_tec,                     "Similaridade Tecsys",
+			    ge_tug,                     "Similaridade Tugsys",
+			    ge_sal,                     "Similaridade Salesforce",
+			    "Nenhuma Similaridade"
+			)
+			
+			```
+		lineageTag: 41a7b56b-f1ef-40e1-9074-18801e7b210e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition E-Cobrança = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\BDPS\Downloads\eco_grupo_economico.csv.csv"),[Delimiter=",", Encoding=1252]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"GRUPO_ECONOMICO_ID", Int64.Type}, {"DSC_GRUPO_ECONOMICO", type text}, {"DSC_OBS", type text}, {"REGUA_COBRANCA_ID", type text}, {"DAT_INCL_REG", type text}, {"CH_USR_INCL_REG", type text}, {"DAT_ALT_REG", type text}, {"CH_USR_ALT_REG", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"GRUPO_ECONOMICO_ID", "DSC_OBS", "REGUA_COBRANCA_ID", "DAT_INCL_REG", "CH_USR_INCL_REG", "DAT_ALT_REG", "CH_USR_ALT_REG"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

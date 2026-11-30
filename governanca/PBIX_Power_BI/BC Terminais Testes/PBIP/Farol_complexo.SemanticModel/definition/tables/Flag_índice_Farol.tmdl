@@ -1,0 +1,16 @@
+table Flag_índice_Farol
+	lineageTag: 0940725d-cf73-4a69-9834-851c6afd7c59
+
+	column 'Índice Farol'
+		lineageTag: 241fbce7-53bd-46e9-9f95-3cc9a23786ae
+		summarizeBy: none
+		sourceColumn: [ÍNdice Farol]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_índice_Farol = calculated
+		mode: import
+		source = UNION(ROW("ÍNdice Farol", "IPCA"), ROW("índice Farol", "IGPM"), ROW("índice Farol", "IPCA/IGPM"), ROW("índice Farol", "ITRG"), ROW("índice Farol", "ITSV"))
+
+	annotation PBI_Id = 605618f9a9404318a3b06cab8fdb0b4b
+

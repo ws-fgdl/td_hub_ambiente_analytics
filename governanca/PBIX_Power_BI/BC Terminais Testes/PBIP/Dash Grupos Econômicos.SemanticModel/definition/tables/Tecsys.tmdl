@@ -1,0 +1,69 @@
+table Tecsys
+	lineageTag: d66d456f-b0ce-403c-83b3-42ee7537e154
+
+	column un
+		dataType: string
+		lineageTag: cee47a2c-7164-4bff-a783-cddcb51a5c0a
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente
+		dataType: string
+		lineageTag: 5d52feb7-e6c8-4158-8c7f-a78a7082e7ea
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_sap
+		dataType: string
+		lineageTag: 83ccc6fa-1ec7-4994-9953-e869d63eb50f
+		summarizeBy: none
+		sourceColumn: cliente_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_economico
+		dataType: string
+		lineageTag: c8c171e0-ed55-4b32-8535-3cc29cca15df
+		summarizeBy: none
+		sourceColumn: grupo_economico
+
+		annotation SummarizationSetBy = Automatic
+
+	column cobrar_de
+		dataType: string
+		lineageTag: 75bdbf53-3280-46ea-ab13-a9d698930aec
+		summarizeBy: none
+		sourceColumn: cobrar_de
+
+		annotation SummarizationSetBy = Automatic
+
+	column cobrar_de_sap
+		dataType: string
+		lineageTag: 5a0ec0f6-58e6-4294-a776-4d3687009f3e
+		summarizeBy: none
+		sourceColumn: cobrar_de_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tecsys = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"bcd54b55-e85f-4c30-a169-bfbf18f90f30" = Workspaces{[workspaceId="bcd54b55-e85f-4c30-a169-bfbf18f90f30"]}[Data],
+				    #"cadcce22-5655-467e-8a04-84dfc9125e00" = #"bcd54b55-e85f-4c30-a169-bfbf18f90f30"{[dataflowId="cadcce22-5655-467e-8a04-84dfc9125e00"]}[Data],
+				    bussola_comercial_ter_daily_ = #"cadcce22-5655-467e-8a04-84dfc9125e00"{[entity="bussola_comercial_ter_daily",version=""]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(bussola_comercial_ter_daily_,{"valor_faturado_brl", "divisao", "os", "data_do_inicio_do_evento", "data_do_fim_do_evento", "duracao", "n_doc_nf", "valor_da_nf", "valor_provisionado", "volumetria", "tipo_de_volume", "competencia", "movimento", "tipo_de_movimento", "navio", "owner", "container", "servico", "commodity", "cif", "descontos", "descontos_pos_execucao", "isencoes", "tamanho_container", "status_container", "caracteristica_do_container", "imo", "oog", "situacao_pf", "ncm", "contrato_id", "qtd", "dias_permanencia_reais", "dias_servico", "duracao_em_dias", "chave", "serviço_especial", "hstmv_id", "ticket"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"grupo_economico"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,40 @@
+table 'Tabela Pública resumo'
+	lineageTag: 6f4a48e7-badb-47a6-9e25-7837937f3436
+
+	measure delta_fat_tabela_publica = AVERAGE(bussola_comercial[tabela_publica])-AVERAGE(bussola_comercial[valor_faturado_brl])
+		lineageTag: fbdd32c8-f9b1-43d0-85df-1993661c1c00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_contrato_servico
+		lineageTag: aa354c09-f120-451d-906e-4d15052e7e14
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Tabela Pública[cod_contrato_servico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soma valor'
+		lineageTag: dd5d2f78-03e2-48f2-9169-8faa31f5fa3f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Soma valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Tabela Pública resumo' = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    'Tabela Pública',
+				    'Tabela Pública'[cod_contrato_servico],
+				    "Soma valor", 
+				    AVERAGE('Tabela Pública'[valor])
+				)
+				```
+
+	annotation PBI_Id = 8ac76fb386394877a11e9a84a10cf68b
+

@@ -1,0 +1,293 @@
+relationship 1773e46e-5023-4adf-94e9-12c1c41228e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_bussola_comercial.data_do_inicio_do_evento
+	toColumn: LocalDateTable_3c9c2ac0-6e8d-4eb9-8c88-0daf92a128b3.Date
+
+relationship 2b07e193-660d-4903-9352-fbd3497e3bb0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_bussola_comercial.data_do_fim_do_evento
+	toColumn: LocalDateTable_75c9107e-3e65-43f9-aed6-dd441c4c2b7b.Date
+
+relationship 462bb614-b82e-453b-b4f6-66f1f991efc6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario2.Date
+	toColumn: LocalDateTable_04c0a583-478a-434b-a855-f7d1471360d0.Date
+
+relationship b2fe4c55-a593-44a5-ab0a-61a44d24ec4f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_trg_movimento_container.date
+	toColumn: LocalDateTable_a49cf96c-cdff-4ab3-b03c-4b0c26cdea7a.Date
+
+relationship 0d3ecebd-0c9a-4654-a4cf-bf074ea35de1
+	fromColumn: Movimentacao_CNTR.dt_valor
+	toColumn: Calendario1.dt_valor
+
+relationship f5b2c872-c9cf-4803-9ae6-f69851702e51
+	fromColumn: Movimentacao_CNTR.dt_valor
+	toColumn: Calendario2.dt_valor
+
+relationship 71a64be4-f3d2-4b7a-91cf-466cf833fc79
+	fromColumn: aws_bussola_comercial.id_serviço
+	toColumn: dim_servico.id_servico
+
+relationship 729fccb5-6b5b-48ce-b8cc-0fe576d08993
+	fromColumn: 'Índices de Mercado'.dt_valor
+	toColumn: Calendario1.dt_valor
+
+relationship 699f640d-2dd4-438f-8018-18841ef6ca5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dolar BCB (PTAX VENDA)'.Data
+	toColumn: LocalDateTable_0600cc30-efc4-4dc4-a7c5-25574ca83e79.Date
+
+relationship d3ac3a9b-4e5e-4a8d-8186-89939c4b0f19
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Dolar BCB (PTAX VENDA)'.dt_valor
+	toColumn: Calendario1.dt_valor
+
+relationship 20551732-7c23-4617-bb22-758d4e358f31
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: aws_bussola_comercial.cliente
+	toColumn: Clientes.CLIENTE
+
+relationship 0723eb7f-3fe7-4426-9c07-48537c8c4a4f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: contratos.fim_vigencia
+	toColumn: LocalDateTable_dc02d228-9887-43a6-8878-671ff6905942.Date
+
+relationship 36c31e50-d3bf-4410-abf8-1c94f7725ef9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: contratos.data_criacao_tabela
+	toColumn: LocalDateTable_fb2498e6-b6c9-426d-8af7-8af04df853ca.Date
+
+relationship c075d80b-b2d0-43bd-8d6a-a2b5c9849d39
+	fromColumn: aws_bussola_comercial.dt_valor
+	toColumn: Calendario1.dt_valor
+
+relationship 5ca26515-ef52-449e-801a-e91eebf0ff8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_bussola_comercial.competencia
+	toColumn: LocalDateTable_11eb8060-7062-47ba-b2dd-c65aaf4033d2.Date
+
+relationship 79cf99d8-d1e1-4d77-a5cc-88d00ed389a6
+	fromColumn: aws_bussola_comercial.dt_valor
+	toColumn: Calendario2.dt_valor
+
+relationship d1e9ef26-a690-4475-a50f-4bf47bfa3c9a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario1.Date
+	toColumn: LocalDateTable_6d9ed7e7-31fb-4b26-a361-3a55c1c59a19.Date
+
+relationship 391310be-8377-4b24-a50a-9b7fd8665ee5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: agrp_contratos.inicio_vigencia
+	toColumn: LocalDateTable_672d0681-2dcf-47a1-abf2-2d72f1038c4a.Date
+
+relationship 1a328609-f0f6-43c0-a393-510eae6876fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: agrp_contratos.fim_vigencia
+	toColumn: LocalDateTable_7f44f48c-388e-4501-98b0-fc99aad5db3a.Date
+
+relationship b3568898-29de-6cae-fedf-b34324be3b46
+	fromColumn: aws_bussola_comercial.contrato_id
+	toColumn: agrp_contratos.cod_contrato
+
+relationship 86b081ed-1a80-0983-7ed9-da46da73dc18
+	fromColumn: cross_contracts_date.cod
+	toColumn: agrp_contratos.cod_contrato
+
+relationship 9ea1d3f5-dbbd-d8a3-e20b-2c2524d16b9b
+	fromColumn: cross_contracts_date.data
+	toColumn: Calendario1.Date
+
+relationship 73b4c396-f87b-5743-7a56-9c79ba743d1d
+	fromColumn: cross_contracts_date.data
+	toColumn: Calendario2.Date
+
+relationship AutoDetected_c28d086a-82e4-4dad-aab6-2a09458ce64b
+	fromColumn: aws_trg_movimento_container.grupo_id
+	toColumn: Grupo_ID.GRUPO_ID
+
+relationship c3954889-5ebb-4893-a905-03726f8c10c0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Índices de Mercado'.Data
+	toColumn: LocalDateTable_20fe3dbd-31ae-4b7d-af8a-807235e44200.Date
+
+relationship e5ed2d73-cab5-3398-fab8-496b10fb0465
+	fromColumn: contratos.cod_contrato
+	toColumn: agrp_contratos.cod_contrato
+
+relationship f635e2ef-0c92-777e-1711-1acb67b10590
+	fromColumn: aws_bussola_comercial.un
+	toColumn: UN.UN
+
+relationship 23cb3a10-8932-404e-87c3-5521093417e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Tabela Pública'.inicio_vigencia
+	toColumn: LocalDateTable_b09b1df3-95dc-40b4-bd5d-051a2ac46066.Date
+
+relationship 37b9b52a-acf5-4a58-8fcc-8069f0f79460
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Tabela Pública'.fim_vigencia
+	toColumn: LocalDateTable_5741f4b8-0e5e-4947-871d-b755d60e5abf.Date
+
+relationship 8badde85-4c06-4385-afb6-7e66d50944f2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Tabela Pública'.data_criacao_tabela
+	toColumn: LocalDateTable_ddff67e1-8c24-4965-9339-c8847fa26839.Date
+
+relationship 18d46817-c646-9616-b317-c745338d7dc7
+	fromColumn: Movimentacao_CNTR.UN
+	toColumn: UN.UN
+
+relationship 89d3f743-3a39-475e-99f2-79029bed580f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_provisao.data
+	toColumn: LocalDateTable_67f8cd52-30ef-4a05-b659-56ddad285369.Date
+
+relationship c7034c90-b7df-66e2-592a-3ada8ea215c0
+	fromColumn: aws_provisao.un
+	toColumn: UN.UN
+
+relationship 2caf3ab3-f592-4afa-8b2f-df49c25c8c76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tsv_movimentacao_cntr.DT_OPERACAO
+	toColumn: LocalDateTable_4c17e8c3-b6b9-46f4-aab1-798782b09b85.Date
+
+relationship 0cd4001b-8052-4e2f-b9e9-c84f99026c41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_aging.dat_lancamento
+	toColumn: LocalDateTable_29fc8c83-f3c4-4e76-b048-9ba0f7a27621.Date
+
+relationship a316b2f5-de1e-483b-9c6f-dad9131a2afc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_aging.dat_documento
+	toColumn: LocalDateTable_7c107c4a-9d39-4b59-ab36-c519487b7d83.Date
+
+relationship f4b6eb5a-b599-4277-87f4-17a5b501b9ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_aging.dat_compensacao
+	toColumn: LocalDateTable_233dd498-4540-4d3e-ad96-e13695dc45cb.Date
+
+relationship 11d406ce-7d68-4aa4-9f8a-e754e607134b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_aging.dat_incl_reg
+	toColumn: LocalDateTable_a94ff5aa-3dfb-46fd-af30-2a39745f1007.Date
+
+relationship e770f8bd-9eda-4128-8a7d-0a0340496357
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_aging.dat_alt_reg
+	toColumn: LocalDateTable_0b89cb60-1866-4c70-a859-dde4622a29d4.Date
+
+relationship 5c5851d0-a9bd-9bb1-c979-476e9d7459f9
+	fromColumn: aws_aging.UN
+	toColumn: UN.UN
+
+relationship 9af2f73b-e4aa-ce12-8dc1-a2550246bb70
+	fromColumn: aws_aging.dat_vencimento
+	toColumn: Calendario1.Date
+
+relationship 8d272e08-58b1-18ed-4a57-513d82c059ba
+	fromColumn: aws_bussola_comercial.modlidade
+	toColumn: Modalidade.Modalidade
+
+relationship d588a79a-ce4d-4ae4-b796-9d20f8641122
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_provisao.dt_ini_servico
+	toColumn: LocalDateTable_efec4818-3b9b-4f2b-ba2a-09323442abdd.Date
+
+relationship b7114075-da23-4cf0-995b-1901352c00a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_provisao.dt_fim_servico
+	toColumn: LocalDateTable_8ea6bf38-eab2-4083-91e6-04ee3a2974ab.Date
+
+relationship 0bdd0bd8-eb7c-4ca5-4722-0d2f3646488b
+	fromColumn: aws_provisao.serviço_id
+	toColumn: dim_servico.id_servico
+
+relationship cdb073fb-39ec-06f2-bed3-7ff53b58ec6a
+	fromColumn: aws_provisao.dt_value
+	toColumn: Calendario1.dt_valor
+
+relationship 9eb1d8a0-14de-4600-9a81-25e18618d070
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Movimentacao_CNTR.Data
+	toColumn: LocalDateTable_89b4252d-eeb7-48c7-9e5a-6436f59faf59.Date
+
+relationship 001b60f3-afe4-a168-14d8-dcab19920117
+	fromColumn: Movimentacao_CNTR.MODALIDADE
+	toColumn: Modalidade.Modalidade
+
+relationship 0628f32f-4e6e-fc52-c5e3-bdcec5b5ccc9
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Movimentacao_CNTR.'DSC GRUPO ARMADOR'
+	toColumn: GRUPO_ARM.DSC_GRUPO_ARMADOR
+
+relationship 34879a76-80e9-43c2-bdc4-3ef37edfbfe5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_provisao.pb_dt_competencia
+	toColumn: LocalDateTable_d347d9f0-f235-4b28-9a95-fddd6287efec.Date
+
+relationship ea28ee14-d58a-4383-871b-767d79dd90ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aws_provisao.data2
+	toColumn: LocalDateTable_fc02fc5e-891e-47af-886f-a1310f88b562.Date
+
+relationship d7ab9ed9-eb9f-2f60-d657-186d8c634352
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: aws_bussola_comercial.cobrar_de_sap
+	toColumn: 'salesforce (2)'.codigo_sap
+
+relationship 97eac0cb-b271-47c7-bc2b-b9d6660b70c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'tabela_publica (1)'.inicio_vigencia
+	toColumn: LocalDateTable_311de2d2-b26c-4e30-a918-dbb771bc74ed.Date
+
+relationship 63c6d3c1-89e4-4d96-96e7-82f7eb251044
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'tabela_publica (1)'.fim_vigencia
+	toColumn: LocalDateTable_b6a999d9-b2f9-479f-b893-dacc16b62b9f.Date
+
+relationship 82dbc7c7-3c93-4677-8e2b-a85acc02a77f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'tabela_publica (1)'.data_criacao_tabela
+	toColumn: LocalDateTable_18e1743b-75a6-44dd-872a-7829a11e50a1.Date
+
+relationship 645435c2-f3c4-4b88-9e5f-cb7cc5cd7ccd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Custos TCRG_06_2024'.VIG_DE
+	toColumn: LocalDateTable_cb4488ff-6684-4711-b27b-99d9f3d985b9.Date
+
+relationship e0c0f290-d5c7-44f2-9fd5-8c719ef872c6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Custos TCRG_06_2024'.VIG_ATE
+	toColumn: LocalDateTable_2f62c99e-c018-470d-8bcd-8728b51ef284.Date
+
+relationship b0860615-28d2-4c55-f05e-4854b879b3aa
+	fromColumn: contratos.inicio_vigencia
+	toColumn: Calendario1.Date
+
+relationship 74494aff-db20-45b2-8eca-f46ce226daa2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Cal_aux.'inicio_vigencia contrato'
+	toColumn: LocalDateTable_fe0ae742-0bc2-4cff-8dfa-1bc3033f66b4.Date
+
+relationship dc5f34bf-f30c-dcca-2b6c-d602396f9d42
+	fromColumn: aws_bussola_comercial.'inicio_vigencia contrato'
+	toColumn: Cal_aux.'inicio_vigencia contrato'
+
+relationship fed1cb74-4afb-46d9-b86d-e39cad0a4041
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Índices de Mercado (2)'.Data
+	toColumn: LocalDateTable_ec2bfee4-b45a-407c-961c-99ec30c7c68e.Date
+
+relationship 80e423a3-4f88-11e3-3a1e-50750dc33f1f
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Calendario1.dt_valor
+	toColumn: Cal_aux.'inicio_vigencia contrato'
+

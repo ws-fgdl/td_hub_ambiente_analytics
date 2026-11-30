@@ -1,0 +1,17 @@
+table Flag_delta
+	lineageTag: 987b290a-5fda-4362-9dfc-023e0e9fdf3e
+
+	column Delta
+		lineageTag: b5912069-b885-46d0-822d-1d010a4517d4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Delta]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flag_delta = calculated
+		mode: import
+		source = UNION(ROW("Delta", "Delta Volume"), ROW("Delta", "Delta Faturamento"), ROW("Delta", "Delta Ticket Médio"))
+
+	annotation PBI_Id = 0c100cd92e304a899ed1866013b90f65
+

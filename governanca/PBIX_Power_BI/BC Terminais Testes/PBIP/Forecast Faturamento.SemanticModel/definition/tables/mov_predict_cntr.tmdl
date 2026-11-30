@@ -1,0 +1,165 @@
+table mov_predict_cntr
+	lineageTag: aa2a28f5-8716-449b-8c62-35c14b5f8426
+
+	column modalidade
+		dataType: string
+		lineageTag: cd524957-629f-44e1-a3b8-ef855ad1bf5d
+		summarizeBy: none
+		sourceColumn: modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: b27e2a4d-fa2f-4a7f-a657-3ff7418bec67
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column operacao
+		dataType: string
+		lineageTag: 72bcfddc-7595-4749-a052-c8bd4eae2144
+		summarizeBy: none
+		sourceColumn: operacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: dbe6cc24-ea44-4c24-9d5e-7fc71217122e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ds
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f6d38ac6-3d00-4b4d-969c-defbdf4e80da
+		summarizeBy: none
+		sourceColumn: ds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column yhat_lower
+		dataType: int64
+		lineageTag: a73960ea-fca4-4a18-ac23-cebd021787a8
+		summarizeBy: sum
+		sourceColumn: yhat_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yhat_upper
+		dataType: int64
+		lineageTag: 0efb1c40-8940-4e8b-9523-680128d8f007
+		summarizeBy: sum
+		sourceColumn: yhat_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column un
+		dataType: string
+		lineageTag: fcceeba8-294e-404b-9f34-cc0edc6a7d0f
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/ano = FORMAT ( mov_predict_cntr[ds], "YYYY/MM" )
+		lineageTag: 996df9fb-3e9a-4460-9c3b-435d499ae625
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidade2 = ```
+			
+			SWITCH(
+			    TRUE(), 
+			    AND(mov_predict_cntr[modalidade] = "LONGO CURSO", mov_predict_cntr[operacao] = "DESCARGA"), "IMPORTAÇÃO",
+			    AND(mov_predict_cntr[modalidade] = "LONGO CURSO", mov_predict_cntr[operacao] = "EMBARQUE"), "EXPORTAÇÃO",
+			    // AND(mov_predict_cntr[modalidade] = "REMOÇÃO", mov_predict_cntr[un] = "TSV"), "REMOÇÃO",
+			    // AND(mov_predict_cntr[modalidade] = "REMOÇÃO POR TERRA", mov_predict_cntr[un] = "TSV"), "REMOÇÃO",
+			    mov_predict_cntr[modalidade]
+			)
+			```
+		lineageTag: 482260e1-089c-4b7c-9beb-1b6c2544678a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column yhat
+		dataType: double
+		lineageTag: bd3aee77-3c0f-47f6-9529-a270ee6583c7
+		summarizeBy: sum
+		sourceColumn: yhat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'UN 2'
+		dataType: string
+		lineageTag: d520d9d3-29de-469e-867c-fa33b34125cc
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mov_predict_cntr = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(
+				        File.Contents("C:\Users\BDPS\Desktop\Brian\WS TD\Forecast\Output\2. Fev2026\mov_predict_cntr.parquet"),
+				        [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]
+				    ),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(
+				        Fonte,
+				        {{"ds", type date}}
+				    ),
+				    Personalizar2 = Table.SelectRows(
+				        #"Tipo Alterado",
+				        each not ([ds] = #date(2025, 11, 30) and [tipo] = "TSV") // Eliminando cntr realizado no mês 11
+				    ),
+				    Personalizar1 = Table.SelectRows(
+				        Personalizar2,
+				        each [ds] > #date(2024, 1, 1)
+				    ),
+				    Personalizar3 = Table.SelectRows(
+				        #"Personalizar1",
+				        each not ([ds] = #date(2025, 8, 31) and [tipo] <> null)
+				    ),
+				    Personalizar4 = Table.SelectRows(
+				        #"Personalizar3",
+				        each not ([ds] = #date(2025, 9, 30) and [tipo] <> null)
+				    ),
+				    Personalizar5 = Table.SelectRows(
+				        #"Personalizar4",
+				        each not ([ds] = #date(2025, 10, 31) and [tipo] <> null)
+				    ),
+				    Personalizar6 = Table.SelectRows(
+				        #"Personalizar5",
+				        each not ([ds] = #date(2025, 11, 30) and [tipo] <> null)
+				    ),
+				    Personalizar7 = Table.SelectRows(
+				        #"Personalizar6",
+				        each not ([ds] = #date(2025, 12, 31) and [tipo] <> null)
+				    ),
+				    Personalizar8 = Table.SelectRows(
+				        #"Personalizar7",
+				        each not ([ds] = #date(2026, 1, 31) and [tipo] = null)
+				    )
+				in
+				    Personalizar8
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
