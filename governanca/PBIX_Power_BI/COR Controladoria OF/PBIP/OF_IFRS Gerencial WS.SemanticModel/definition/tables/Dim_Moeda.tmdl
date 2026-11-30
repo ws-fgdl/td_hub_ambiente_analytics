@@ -1,0 +1,48 @@
+table Dim_Moeda
+	lineageTag: 9285bf82-929f-478c-b697-4fc04a41ae5f
+
+	column MOEDA
+		lineageTag: dbdb1344-12eb-4e1a-9b0c-5bd53f03558c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Moeda]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Moeda
+		formatString: 0
+		lineageTag: 4d4ae7e6-0fe7-48ad-ad41-3d08e729dcbf
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ID_Moeda]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sinal
+		lineageTag: d7dbe030-da32-4021-86d4-462f1d18cd55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sinal]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Moeda = calculated
+		mode: import
+		source = ```
+				/* TABELA AUXILIAR PARA FILTRO DE MOEDAS - 
+				            SUBSTITUIDO NO FILTRO QUE ESTAVA UTILIZANDO 
+				            A TABELA FATO COMO FILTRO */
+				
+				DATATABLE (
+				    "MOEDA", STRING, 
+				    "ID_Moeda", INTEGER, 
+				    "Sinal", STRING,
+				    {
+				        {"BRL", 1, "R$"},
+				        {"USD", 2, "$"}
+				    }
+				)
+				```
+
+	annotation PBI_Id = d600ec60d81f4925abfcb60e14e0bfca
+

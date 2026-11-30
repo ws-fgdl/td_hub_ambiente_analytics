@@ -1,0 +1,37 @@
+relationship a21a4509-68cc-49a4-93f9-6f678e4bfcfb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.DataInicioMes
+	toColumn: LocalDateTable_89bafed4-245e-4ffe-8606-4109fc3f530d.Date
+
+relationship a7da8649-a135-f082-8077-3b78c1d31fcd
+	fromColumn: FIN.Data
+	toColumn: Calendario.DataInicioMes
+
+relationship 19ceee6a-3e5b-4f0f-1c48-0960fdeac2b0
+	fromColumn: 'Dados Operacionais'.Data
+	toColumn: Calendario.DataInicioMes
+
+relationship 1a215840-f6b5-9cad-40d2-f9e4a98331b3
+	toCardinality: many
+	fromColumn: FIN.CONTA
+	toColumn: Hierarquia.LeafAccount
+
+relationship AutoDetected_329db0f2-a9fb-4c74-aad4-1113443443e6
+	fromColumn: 'Dados Operacionais'.'UN ID'
+	toColumn: 'DIM UN'.'UN ID'
+
+relationship 8cc52eed-38bf-8224-876d-16a0c113e204
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Hierarquia.'Chave Indicador'
+	toColumn: 'Indicador Hierarquia'.'Chave Indicador'
+
+relationship e9b4ae7b-dd86-4284-94b7-a336bdd8b405
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Hierarquia.data_modificacao_s3
+	toColumn: LocalDateTable_6b220033-06c1-465e-86bd-987e1bbd69f3.Date
+
+relationship 66fc1b73-b3ad-5be0-8eaa-a7c68e03078b
+	fromColumn: FIN.'UN ID'
+	toColumn: 'DIM UN'.'UN ID'
+

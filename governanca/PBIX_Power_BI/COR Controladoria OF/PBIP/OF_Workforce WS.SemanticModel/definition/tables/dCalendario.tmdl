@@ -1,0 +1,91 @@
+table dCalendario
+	lineageTag: 44e67bbc-2b9c-4dff-922f-a5970871e880
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: b94c55cd-379d-46e8-9ff5-295b80cb1266
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 54dcf830-a1e2-4f2a-8f1b-6bd2ac21def4
+		summarizeBy: sum
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbreviacaoMes
+		dataType: string
+		lineageTag: b8881840-c316-453d-a251-8f778669e153
+		summarizeBy: none
+		sourceColumn: AbreviacaoMes
+		sortByColumn: NumeroMes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataInicioMes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 16927e79-6864-48bd-978e-c2aed3986c6a
+		summarizeBy: none
+		sourceColumn: DataInicioMes
+
+		variation Variation
+			isDefault
+			relationship: 7ca095d0-30df-42fb-8efa-f0d5c66ba29a
+			defaultHierarchy: LocalDateTable_9b3508bf-72f7-4a4a-b3a5-c9727cdd56a0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NomeMesCompleto
+		dataType: string
+		lineageTag: e9ccdd36-dd8d-466e-8efd-35851d207292
+		summarizeBy: none
+		sourceColumn: NomeMesCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 4fbfa9ee-894b-42df-8324-352f22f65b0e
+		summarizeBy: none
+		sourceColumn: AnoMes
+		sortByColumn: 'AnoMes Num'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AnoMes Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bbe3fff-7954-42ea-91ab-26888b795df3
+		summarizeBy: sum
+		sourceColumn: AnoMes Num
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"5e5208db-846f-4232-9009-1305252f42c2" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="5e5208db-846f-4232-9009-1305252f42c2"]}[Data],
+				    dCalendario1 = #"5e5208db-846f-4232-9009-1305252f42c2"{[entity="dCalendario"]}[Data]
+				in
+				    dCalendario1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

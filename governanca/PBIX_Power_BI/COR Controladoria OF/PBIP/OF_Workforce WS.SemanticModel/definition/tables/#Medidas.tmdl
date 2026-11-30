@@ -1,0 +1,82 @@
+table #Medidas
+	lineageTag: f15b4f25-f235-4fee-9f4e-98e8d9b17692
+
+	measure 'Valor Realizado' =
+			CALCULATE(
+			    SUM(Workforce[Valor]),
+			    Workforce[Cenario] = "Actual")
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 31e75d5a-551f-4ffb-b195-a6d6ea2080ff
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Valor Planejado' =
+			CALCULATE(
+			    SUM(Workforce[Valor]),
+			    Workforce[Cenario] = "Plan")
+		formatString: #,0.00
+		displayFolder: Base
+		lineageTag: 27a94d92-7b8d-45de-8473-eec68ad89db3
+
+	measure 'Valor FCST' =
+			CALCULATE(
+			    SUM(Workforce[Valor]),
+			    Workforce[Cenario] = "Forecast")
+		displayFolder: Base
+		lineageTag: 974609f0-8de2-4a8c-828f-704e44171270
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Real x Plan' = [Valor Realizado] - [Valor Planejado]
+		displayFolder: DRE
+		lineageTag: 35b7f73f-b6e5-4b35-8ad5-768326ed2749
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var %' =
+			
+			DIVIDE ( [Real x Plan],[Valor Planejado], 0 )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: DRE
+		lineageTag: 1803fc33-3fc5-41b6-bf37-c76e07534135
+
+	measure 'HC Realizado' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Workforce[Funcionario]),
+			    Workforce[Cenario] =  "Actual"
+			)
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 6a58c255-baba-4591-86a2-137629776ed2
+
+	measure 'Custo Médio por Grade' = DIVIDE([Valor Realizado], [HC Realizado])
+		formatString: #,0.00
+		displayFolder: Base
+		lineageTag: a03bf62a-5c5e-40f7-a70f-f0e0f94d612a
+
+	measure 'HC Planejado' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Workforce[Funcionario]),
+			    Workforce[Cenario] = "Plan"
+			)
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 4f3d5471-6b21-4715-abdd-c8747f9f0ae5
+
+	partition #Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

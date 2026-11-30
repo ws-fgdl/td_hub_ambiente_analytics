@@ -1,0 +1,28 @@
+table Nevegação
+	lineageTag: ec7145a8-61ac-489c-87e6-856e2d13aa1f
+
+	column ABAS
+		dataType: string
+		lineageTag: 3ff5a129-e01a-4158-a097-a20045299d4b
+		summarizeBy: none
+		sourceColumn: ABAS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Nevegação = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("VYyxDcMwDARXEVRnCZqmZSKyPiAFN4Lm8QSZyIvFiRqnvMP9txYZsBeMqu6I/dEiJSmstEmpQ4hXyqI2iC9v8JCR1Ksy/KexLL7CZFxkLc+x3SYypvM43+LhLzKZwDRfOB6qMEowRUhGZZabdMr7t4y9fwA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ABAS = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ABAS", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

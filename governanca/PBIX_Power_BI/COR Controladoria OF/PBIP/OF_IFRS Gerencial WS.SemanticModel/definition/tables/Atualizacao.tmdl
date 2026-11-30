@@ -1,0 +1,32 @@
+table Atualizacao
+	lineageTag: 4bd82b41-6879-472b-a48d-9266cd589d01
+
+	column 'Data Atualização'
+		dataType: string
+		lineageTag: fcad2c3d-88e1-450d-8ca3-68d115b9962d
+		summarizeBy: none
+		sourceColumn: Data Atualização
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Atualizacao = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source = ```
+				let
+				    // Captura a data e hora local do momento do refresh
+				    DataHoraAtualizacao = DateTime.LocalNow(),
+				    
+				    // Cria a tabela com uma coluna chamada "Data Atualização"
+				    TabelaAtualizacao = #table(
+				        {"Data Atualização"},
+				        {{DataHoraAtualizacao}}
+				    )
+				in
+				    TabelaAtualizacao
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

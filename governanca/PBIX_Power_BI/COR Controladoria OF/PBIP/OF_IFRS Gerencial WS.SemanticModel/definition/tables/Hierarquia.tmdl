@@ -1,0 +1,169 @@
+table Hierarquia
+	lineageTag: ab322c7c-df9d-42fc-95c4-e57ff69a1dd2
+
+	column DRE
+		dataType: string
+		lineageTag: 3d334151-e3ba-47a3-967d-ff20199d0d7c
+		summarizeBy: none
+		sourceColumn: DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeafAccount
+		dataType: string
+		lineageTag: 2c880531-eb56-4aa7-bc90-a2f13f371815
+		summarizeBy: none
+		sourceColumn: LeafAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN6
+		dataType: string
+		lineageTag: e4c75964-5f2b-475e-8bbf-da5491232ca9
+		summarizeBy: none
+		sourceColumn: HierarquiaN6
+		sortByColumn: Ordem
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN5
+		dataType: string
+		lineageTag: 48888c6f-481c-4f42-b10b-50a31eb7f763
+		summarizeBy: none
+		sourceColumn: HierarquiaN5
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN4
+		dataType: string
+		lineageTag: e8c82cea-4980-4906-9af4-fe083fcaa8d9
+		summarizeBy: none
+		sourceColumn: HierarquiaN4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN3
+		dataType: string
+		lineageTag: 8ca3e332-a1a2-4591-acb4-758eab751e87
+		summarizeBy: none
+		sourceColumn: HierarquiaN3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN2
+		dataType: string
+		lineageTag: 45b8a6bd-1286-4acc-8af6-7c1408439aa0
+		summarizeBy: none
+		sourceColumn: HierarquiaN2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN1
+		dataType: string
+		lineageTag: ca18dadd-3280-4eeb-9dc7-b23851be0ffb
+		summarizeBy: none
+		sourceColumn: HierarquiaN1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e6b371-2250-4f83-aff5-23b9e9a90dc8
+		summarizeBy: sum
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Indicador'
+		dataType: string
+		lineageTag: b078c3a9-8a77-4631-818e-504f7b5f1b07
+		summarizeBy: none
+		sourceColumn: Chave Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_modificacao_s3
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4386e5f9-aa9b-48b7-a1cf-44f1e9a3397e
+		summarizeBy: none
+		sourceColumn: data_modificacao_s3
+
+		variation Variation
+			isDefault
+			relationship: f95cc0a0-b67e-4bc0-994e-17871b1aaa1f
+			defaultHierarchy: LocalDateTable_6b0dd700-0ddd-450a-93a4-9fabca59f4c2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LeafAccount - Desc'
+		dataType: string
+		lineageTag: 61bb5229-5850-40b5-9a22-19cee206f943
+		summarizeBy: none
+		sourceColumn: LeafAccount - Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'DRE Hierarquia'
+		lineageTag: dbbddf81-b347-497e-91a6-189e999c0714
+
+		level HierarquiaN6
+			lineageTag: 416a8dfa-09ee-4d3b-86a5-618a4c51a324
+			column: HierarquiaN6
+
+		level HierarquiaN5
+			lineageTag: 36796e36-4de2-4cb1-a0d3-5ae435ecf27a
+			column: HierarquiaN5
+
+		level HierarquiaN4
+			lineageTag: bad11a7c-a546-4393-bb6b-c55fa5cf446b
+			column: HierarquiaN4
+
+		level HierarquiaN3
+			lineageTag: 8650f2e2-d8ff-4365-aa59-276147962850
+			column: HierarquiaN3
+
+		level HierarquiaN2
+			lineageTag: 8c951d7e-ae7e-4b5c-abe1-8330f2b9be5a
+			column: HierarquiaN2
+
+		level HierarquiaN1
+			lineageTag: 21fae694-c84e-4dba-9ac0-1813c0f2f99d
+			column: HierarquiaN1
+
+		level 'LeafAccount - Desc'
+			lineageTag: 1a5cc705-ceae-4158-9633-cb66e6737a0f
+			column: 'LeafAccount - Desc'
+
+	partition Hierarquia = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="9bfecd5f-7387-41c4-a7ec-45906b5b00e0"]}[Data],
+				    Hierarquia1 = #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0"{[entity="Hierarquia"]}[Data],
+				    #"Valor Substituído" = Table.ReplaceValue(Hierarquia1, "", null, Replacer.ReplaceValue, {"LeafAccount", "HierarquiaN6", "HierarquiaN5", "HierarquiaN4", "HierarquiaN3", "HierarquiaN2", "HierarquiaN1"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

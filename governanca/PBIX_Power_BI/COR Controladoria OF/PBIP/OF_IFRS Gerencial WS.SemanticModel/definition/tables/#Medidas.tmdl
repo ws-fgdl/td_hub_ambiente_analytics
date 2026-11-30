@@ -1,0 +1,927 @@
+table #Medidas
+	lineageTag: f15b4f25-f235-4fee-9f4e-98e8d9b17692
+
+	measure 'Valor Actual' = ```
+			
+			 CALCULATE(
+			    SUM(FIN[VALOR]),
+			    FIN[CENARIO] = "Actual"
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 1.Official
+		lineageTag: eb8bf78b-a290-4ec5-8a47-9acfa8bcb9cc
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor FCST' =
+			
+			CALCULATE(
+			    SUM(FIN[VALOR]),
+			    FIN[CENARIO] = "Forecast"
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 6.Forecast
+		lineageTag: 2c1a7a7e-bd8e-4ae0-b215-7cea550a53ef
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Planning' =
+			
+			CALCULATE(
+			    SUM(FIN[VALOR]),
+			   FIN[CENARIO] = "Plan"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1.Official
+		lineageTag: 0b75b16f-859c-4100-9352-8a4f337a5db2
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Realizado (offshore)' =
+			
+			[Realizado] * 2
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5.Offshore
+		lineageTag: 58a6ab1f-03f4-4618-a791-b6b381201553
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orçado (offshore)' =
+			
+			[Orçado] * 2
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5.Offshore
+		lineageTag: e55e62ee-0196-4bac-a527-1b883ac7e59e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Actual (V)' =
+			
+			CALCULATE(
+			    SUM('FIN VALIDAÇÃO'[VALOR]),
+			    'FIN VALIDAÇÃO'[CENARIO] = "Actual"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3.Validação
+		lineageTag: 5ad2d78a-ba77-423b-a564-4ab34db0fdfe
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Planning (V)' =
+			
+			CALCULATE(
+			    SUM('FIN VALIDAÇÃO'[VALOR]),
+			   'FIN VALIDAÇÃO'[CENARIO] = "Plan"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3.Validação
+		lineageTag: 759884d0-0071-40b7-b098-576b4943fdce
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Real x Orçado' = [Realizado] - [Orçado]
+		formatString: #,0.00
+		displayFolder: 1.Official
+		lineageTag: 7e0978ec-a7da-4957-868d-8e0af376f561
+
+	measure 'Var %' =
+			
+			VAR Divisao = DIVIDE ( [Realizado], [Orçado], 0 )
+			RETURN
+			IF (
+			    ISBLANK([Realizado]),
+			    BLANK(),
+			    IF (
+			        Divisao = 0,
+			        0,
+			        Divisao - 1
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1.Official
+		lineageTag: e297d1bf-6052-430c-87d6-b21756b259ea
+
+	measure 'Var  % (Offshore)' = [Var %] * 2
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5.Offshore
+		lineageTag: bb2cd78a-586e-4690-bf85-52a0e747c7c3
+
+	measure 'Real x Orçado ( Offshore)' = ([Real x Orçado]) * 2
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5.Offshore
+		lineageTag: c65fb2b2-a5b9-4e16-a3a5-d027330c7f1c
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Real x Orçado (V)' = [Realizado (V)] - [Orçado (V)]
+		formatString: #,0
+		displayFolder: 3.Validação
+		lineageTag: 31f16573-68a3-4131-b670-30cf8e6e7f15
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Var % (V)' =
+			
+			VAR Divisao = DIVIDE ( [Realizado (V)], [Orçado (V)], 0 )
+			RETURN
+			IF (
+			    ISBLANK([Realizado (V)]),
+			    BLANK(),
+			    IF (
+			        Divisao = 0,
+			        0,
+			        Divisao - 1
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3.Validação
+		lineageTag: 947b485b-bf13-4f77-ba01-12a1b443f652
+
+	measure 'Forecast x Real' = [Forecast] - [Realizado]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 6.Forecast
+		lineageTag: 576fed7b-cf3e-4c29-9645-24f06285c5a1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Var % (Real x Forecast)' =
+			
+			VAR Divisao = DIVIDE ( [Realizado], [Forecast], 0 )
+			RETURN
+			IF (
+			    ISBLANK([Realizado]),
+			    BLANK(),
+			    IF (
+			        Divisao = 0,
+			        0,
+			        Divisao - 1
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6.Forecast
+		lineageTag: 68bf9855-0e47-438b-8a45-666609866597
+
+	measure 'Forecast x Orçado' = [Forecast] - [Orçado]
+		formatString: #,0
+		displayFolder: 6.Forecast
+		lineageTag: bdffc14e-f0f7-4fd9-b393-7886a68d04cf
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Var % (Orçado x Forecast)' =
+			
+			VAR Divisao = DIVIDE ( [Orçado],[Forecast], 0 )
+			RETURN
+			IF (
+			    ISBLANK([Orçado]),
+			    BLANK(),
+			    IF (
+			        Divisao = 0,
+			        0,
+			        Divisao - 1
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6.Forecast
+		lineageTag: b8afe890-c6f3-430a-8ed1-8e71da0e8ebf
+
+	measure '#Ultima atualização' = SELECTEDVALUE(Atualizacao[Data Atualização])
+		displayFolder: #Medidas Auxiliares
+		lineageTag: 758112c0-47f1-480e-bb70-a0fca9e9359e
+
+	measure Realizado =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia'[HierarquiaN6] )
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			VAR Realizado = [Valor Actual]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR Real =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Realizado,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida Real] + [EBITDA REAL],
+			        IndicadorSel = "EBIT", [Receita Liquida Real] + [EBITDA REAL] + [EBIT REAL],
+			        IndicadorSel = "LAIR", [Receita Liquida Real] + [EBITDA REAL] + [EBIT REAL] + [LAIR REAL],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida Real] - ( [Receita Liquida Real] + [EBITDA REAL] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida Real] + [EBITDA REAL] + [EBIT REAL] + [LAIR REAL] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL REAL] + [IR e CSLL Real],
+			        Realizado
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia'[HierarquiaN6] )
+			)
+		formatString: #,0.00
+		displayFolder: 1.Official
+		lineageTag: 2fd013ac-8c40-4bf6-beb0-7856ea08a5b0
+
+	measure 'EBITDA REAL' = ```
+			
+			VAR EBITDA = 
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN { 
+			                "CUSTOS EBITDA"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			RETURN
+			EBITDA 
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 07bfac4c-4f5f-4285-824e-efd239b90766
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBIT REAL' =
+			
+			CALCULATE(
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 9cabdb04-8525-486e-84b2-c0e6775452de
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'LAIR REAL' =
+			
+			CALCULATE(
+			    [Valor Actual],
+			    FILTER(
+			        ALL(Hierarquia),
+			        Hierarquia[HierarquiaN6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			    )
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 4d4fc234-8fd2-4a9a-9361-0ab6099ba39c
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBIT PLAN' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 75ceabcf-c697-46df-bdeb-facd253ec0a7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBITDA PLAN' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN { 
+			                "CUSTOS EBITDA"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 0151593d-7017-4e31-b0f1-6f0e4a2ed2f5
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Orçado =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia'[HierarquiaN6] )
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			VAR Planning = [Valor Planning]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR Plan =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Planning,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida Orçada] + [EBITDA PLAN],
+			        IndicadorSel = "EBIT", [Receita Liquida Orçada] + [EBITDA PLAN] + [EBIT PLAN],
+			        IndicadorSel = "LAIR", [Receita Liquida Orçada] + [EBITDA PLAN] + [EBIT PLAN] + [LAIR PLAN],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida Orçada] - ( [Receita Liquida Orçada] + [EBITDA PLAN] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida Orçada] + [EBITDA PLAN] + [EBIT PLAN] + [LAIR PLAN] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL PLAN] + [IR e CSLL Plan],
+			        Planning
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia'[HierarquiaN6] )
+			)
+		formatString: #,0.00
+		displayFolder: 1.Official
+		lineageTag: b73322df-f8b1-4fd8-85c4-31d977de85f4
+
+	measure 'LAIR PLAN' =
+			
+			CALCULATE(
+			    [Valor Planning],
+			    FILTER(
+			        ALL(Hierarquia),
+			        Hierarquia[HierarquiaN6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			    )
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: bf92a9f4-8d51-49aa-9f49-2454c419f124
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Receita Liquida Real' =
+			CALCULATE(
+			    [Valor Actual],
+			    Hierarquia[HierarquiaN6] = "RECEITA LÍQUIDA",
+			    Hierarquia[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL(Hierarquia[Ordem])
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 6dd2f7ad-1931-4dc2-b8bb-32255334f2bf
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Receita Liquida Orçada' =
+			CALCULATE(
+			    [Valor Planning],
+			    Hierarquia[HierarquiaN6] = "RECEITA LÍQUIDA",
+			    Hierarquia[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL(Hierarquia[Ordem])
+			    )
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 5ef8a3c6-52e2-4436-87df-19944c103eaf
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Forecast =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia'[HierarquiaN6] )
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			VAR Forecast = [Valor FCST]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR FCST =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Forecast,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida FCST] + [EBITDA FCST],
+			        IndicadorSel = "EBIT", [Receita Liquida FCST] + [EBITDA FCST] + [EBIT FCST],
+			        IndicadorSel = "LAIR", [Receita Liquida FCST] + [EBITDA FCST] + [EBIT FCST] + [LAIR FCST],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida FCST] - ( [Receita Liquida FCST] + [EBITDA FCST] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida FCST] + [EBITDA FCST] + [EBIT FCST] + [LAIR FCST] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL FCST] + [IR e CSLL FCST],
+			        Forecast
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia'[HierarquiaN6] )
+			)
+		formatString: #,0.00
+		displayFolder: 6.Forecast
+		lineageTag: 925d5227-f4db-489f-b726-b78493ae16b8
+
+	measure 'Receita Liquida FCST' =
+			CALCULATE(
+			    [Valor FCST],
+			    Hierarquia[HierarquiaN6] = "RECEITA LÍQUIDA",
+			    Hierarquia[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL(Hierarquia[Ordem])
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 1bb08a4e-cebd-45ce-b0bb-cc66a0dc1a4e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBIT FCST' = ```
+			
+			    CALCULATE(
+			        [Valor FCST],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 7d4a69ff-d66e-4a50-9de6-9932e6311fcc
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBITDA FCST' = ```
+			
+			    CALCULATE(
+			        [Valor FCST],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN { 
+			                "CUSTOS EBITDA"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: a0f53fde-4c32-4287-afba-b8fd3b825244
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'LAIR FCST' =
+			
+			CALCULATE(
+			    [Valor FCST],
+			    FILTER(
+			        ALL(Hierarquia),
+			        Hierarquia[HierarquiaN6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			    )
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 39eaf609-f260-4961-947f-90b4e3f48481
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Receita Liquida Real (V)' =
+			
+			CALCULATE(
+			    [Valor Actual (V)],
+			    Hierarquia[HierarquiaN6] = "RECEITA LÍQUIDA",
+			    Hierarquia[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL(Hierarquia[Ordem])
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 532ba9d4-db9e-43c5-b155-4fcda56ae88b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Receita Liquida Orçada (V)' =
+			
+			CALCULATE(
+			    [Valor Planning (V)],
+			    Hierarquia[HierarquiaN6] = "RECEITA LÍQUIDA",
+			    Hierarquia[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL(Hierarquia[Ordem])
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: c00cdc76-9f35-4450-8ef6-c003ddc61690
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBIT PLAN (V)' = ```
+			
+			    CALCULATE(
+			        [Valor Planning (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 9f2d015e-5231-42fb-8ad7-196ad43addc8
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBIT REAL (V)' = ```
+			
+			    CALCULATE(
+			        [Valor Actual (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 63cbcfb2-cf92-4068-917e-28103f23368a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBITDA PLAN (V)' = ```
+			
+			    CALCULATE(
+			        [Valor Planning (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBITDA"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 4cd23f8d-85fb-4aa5-a3f6-e78b88436f56
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'EBITDA REAL (V)' = ```
+			
+			    CALCULATE(
+			        [Valor Actual (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "CUSTOS EBITDA"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 962bb118-0ae0-431b-bd7a-553319eed46f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'LAIR PLAN (V)' =
+			
+			CALCULATE(
+			    [Valor Planning (V)],
+			    FILTER(
+			        ALL(Hierarquia),
+			        Hierarquia[HierarquiaN6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			    )
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 75e6e9d6-70ae-447c-94ff-6c4bbac8325e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'LAIR REAL (V)' =
+			
+			CALCULATE(
+			    [Valor Actual (V)],
+			    FILTER(
+			        ALL(Hierarquia),
+			        Hierarquia[HierarquiaN6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			    )
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 118f08e2-b6d8-46fd-8899-741928153feb
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orçado (V)' =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia'[HierarquiaN6] )
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			VAR Planning = [Valor Planning (V)]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR Plan =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Planning,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida Orçada (V)] + [EBITDA PLAN (V)],
+			        IndicadorSel = "EBIT", [Receita Liquida Orçada (V)] + [EBITDA PLAN (V)] + [EBIT PLAN (V)],
+			        IndicadorSel = "LAIR", [Receita Liquida Orçada (V)] + [EBITDA PLAN (V)] + [EBIT PLAN (V)] + [LAIR PLAN (V)],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida Orçada (V)] - ( [Receita Liquida Orçada (V)] + [EBITDA PLAN (V)] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida Orçada (V)] + [EBITDA PLAN (V)] + [EBIT PLAN (V)] + [LAIR PLAN (V)] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL PLAN (v)] + [IR e CSLL Plan (v)],
+			        Planning
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia'[HierarquiaN6] )
+			)
+		formatString: #,0.00
+		displayFolder: 3.Validação
+		lineageTag: 39bbc810-66f5-47c4-b0bb-560995985cea
+
+	measure 'Realizado (V)' =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia'[HierarquiaN6] )
+			VAR Realizado = [Valor Actual (V)]
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR Real =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Realizado,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida Real (V)] + [EBITDA REAL (V)],
+			        IndicadorSel = "EBIT", [Receita Liquida Real (V)] + [EBITDA REAL (V)] + [EBIT REAL (V)],
+			        IndicadorSel = "LAIR", [Receita Liquida Real (V)] + [EBITDA REAL (V)] + [EBIT REAL (V)] + [LAIR REAL (V)],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida Real (V)] - ( [Receita Liquida Real (V)] + [EBITDA REAL (V)] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida Real (V)] + [EBITDA REAL (V)] + [EBIT REAL (V)] + [LAIR REAL (V)] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL REAL (v)] + [IR e CSLL Real (v)],
+			        Realizado
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia'[HierarquiaN6] )
+			)
+		formatString: #,0.00
+		displayFolder: 3.Validação
+		lineageTag: 523a7f42-9030-4bb7-8fe0-f4bcd8f97fec
+
+	measure 'Hierarquia Nivel' =
+			
+			ISFILTERED(Hierarquia[HierarquiaN6]) +
+			ISFILTERED(Hierarquia[HierarquiaN5]) +
+			ISFILTERED(Hierarquia[HierarquiaN4]) +
+			ISFILTERED(Hierarquia[HierarquiaN3]) +
+			ISFILTERED(Hierarquia[HierarquiaN2]) +
+			ISFILTERED(Hierarquia[HierarquiaN1]) +
+			ISFILTERED(Hierarquia[LeafAccount])
+		displayFolder: #Medidas Auxiliares
+		lineageTag: 2a768952-5782-4d32-b847-d9784649417d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hierarquia Atual' =
+			
+			SWITCH(
+			    [Hierarquia Nivel],
+			    7,VALUES(Hierarquia[LeafAccount]),
+			    6,VALUES(Hierarquia[HierarquiaN1]),
+			    5,VALUES(Hierarquia[HierarquiaN2]),
+			    4,VALUES(Hierarquia[HierarquiaN3]),
+			    3,VALUES(Hierarquia[HierarquiaN4]),
+			    2,VALUES(Hierarquia[HierarquiaN5]),
+			    1,VALUES(Hierarquia[HierarquiaN6])
+			)
+		displayFolder: #Medidas Auxiliares
+		lineageTag: 5859c63c-ca03-4e64-9e4f-274dbf396a7d
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL FCST' = ```
+			
+			    CALCULATE(
+			        [Valor FCST],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: c1ab65f8-bc27-4bda-bb25-8c6f1954a533
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL REAL' = ```
+			
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: c105e270-39fb-453e-bc04-0bf8cf6062ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL PLAN' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 6f46bcf1-1df2-4a9c-9475-0a8d21d8b863
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL FCST' = ```
+			
+			    CALCULATE(
+			        [Valor FCST],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "IR e CSLL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 133349f5-de07-4e0b-b815-69435c0b50fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL Plan' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "IR e CSLL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 4342f6ec-dd21-4920-88bf-bff7a9cd65e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL Real' = ```
+			
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "IR e CSLL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 2.Indicadores Oficial
+		lineageTag: 61bc691d-44e5-4b4b-9e45-a0a917f0f875
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL PLAN (v)' = ```
+			
+			    CALCULATE(
+			        [Valor Planning (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 10c903fe-be85-44e6-97d9-db8468e1aab3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL REAL (v)' = ```
+			
+			    CALCULATE(
+			        [Valor Actual (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 37206c0d-1346-4365-b50c-cd8a907cd2ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL Plan (v)' = ```
+			
+			    CALCULATE(
+			        [Valor Planning (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "IR e CSLL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 4.Indicadores Validação
+		lineageTag: f345340e-45d1-4dad-87de-3f39c91c03a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL Real (v)' = ```
+			
+			    CALCULATE(
+			        [Valor Actual (V)],
+			        FILTER(
+			            ALL(Hierarquia),
+			            Hierarquia[HierarquiaN6] IN {
+			                "IR e CSLL"
+			            }
+			            && Hierarquia[DRE] IN VALUES(Hierarquia[DRE])
+			        )
+			) 
+			```
+		displayFolder: 4.Indicadores Validação
+		lineageTag: 6b44c93a-4976-4a65-a6d7-80b5a0c2c339
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition #Medidas = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

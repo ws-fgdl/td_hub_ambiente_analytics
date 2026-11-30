@@ -1,0 +1,159 @@
+table Workforce
+	lineageTag: 2e295810-32f2-4aca-9d55-627a1cc2b2c1
+
+	column Conta
+		dataType: string
+		lineageTag: 9ca3db76-f8b7-423e-a020-aca95ff75b60
+		summarizeBy: none
+		sourceColumn: Conta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Funcionario
+		dataType: string
+		lineageTag: 1c6bd9c8-c106-4198-ae58-41d3c8e690c8
+		summarizeBy: none
+		sourceColumn: Funcionario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cargo
+		dataType: string
+		lineageTag: 514393da-decb-4355-a026-65e72761e89b
+		summarizeBy: none
+		sourceColumn: Cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: string
+		lineageTag: 10eaf8bf-1365-48eb-acf9-f64d15d998fc
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entidade
+		dataType: string
+		lineageTag: 3a1692ce-fc97-429a-a7af-cd27024ba9e2
+		summarizeBy: none
+		sourceColumn: Entidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Moeda
+		dataType: string
+		lineageTag: 34fac7f9-45e5-4509-a6bd-46b28bf40910
+		summarizeBy: none
+		sourceColumn: Moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanElement
+		dataType: string
+		lineageTag: 657fe3ad-7fc0-4d1b-bd96-ea0d43169297
+		summarizeBy: none
+		sourceColumn: PlanElement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cenario
+		dataType: string
+		lineageTag: bce287d7-8fac-4bca-9267-eec4f9967ac8
+		summarizeBy: none
+		sourceColumn: Cenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: ee77141f-c990-428f-99cc-b926aed7ed5b
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: string
+		lineageTag: 3d52a894-764e-4d13-9aed-aaab883e17b5
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		formatString: #,0
+		lineageTag: f8770765-57fb-4b7f-abd6-ed8cb8e3ed16
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 15b6f6fd-c3cb-4cf7-9091-eb9531a70690
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UN
+		dataType: int64
+		formatString: 0
+		lineageTag: 244ce363-6592-40ed-b36c-6f400440a57e
+		summarizeBy: sum
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_UN
+		dataType: string
+		lineageTag: 42fde392-55ca-409d-836c-d6c4b4367ef8
+		summarizeBy: none
+		sourceColumn: Nome_UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base
+		dataType: string
+		lineageTag: cc7c32ec-35c9-4ade-8891-3b8fca01cd25
+		summarizeBy: none
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: string
+		lineageTag: bc6636fa-e8f8-408d-9978-7d961db830dd
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column filename
+		dataType: string
+		lineageTag: f2755de8-bbad-4876-a00f-696ac708ccc7
+		summarizeBy: none
+		sourceColumn: filename
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Workforce = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"5e5208db-846f-4232-9009-1305252f42c2" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="5e5208db-846f-4232-9009-1305252f42c2"]}[Data],
+				    Workforce1 = #"5e5208db-846f-4232-9009-1305252f42c2"{[entity="Workforce"]}[Data]
+				in
+				    Workforce1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

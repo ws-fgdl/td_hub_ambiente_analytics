@@ -1,0 +1,204 @@
+table FIN
+	lineageTag: 9d520b9d-ba4d-4dde-abfb-d7723a1d9399
+
+	column CONTA
+		dataType: string
+		lineageTag: d573c21d-4931-4ac2-b404-343fc85214c7
+		summarizeBy: none
+		sourceColumn: CONTA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: 6204a979-de74-4fe5-8bf3-ed93ddcf1abb
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOEDA
+		dataType: string
+		lineageTag: b89fa1da-8c16-41bd-829d-e88fcf2c64e6
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CENARIO
+		dataType: string
+		lineageTag: 98ac45f5-28d8-4f3a-a6db-727a25d276d8
+		summarizeBy: none
+		sourceColumn: CENARIO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: c1ea906d-8df1-404c-8858-3d425b72037c
+		summarizeBy: none
+		sourceColumn: ANO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 83cf8a3c-f3b6-4279-b6ec-89b973a41f63
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: ab2776fc-6380-464f-bee7-c9879c4168d0
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column MesNum
+		dataType: string
+		lineageTag: ba3e273b-826f-4cfa-a4f3-e7fc31d82753
+		summarizeBy: none
+		sourceColumn: MesNum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bd13f690-127c-4b91-9f85-1e3856cfc700
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENTIDADE
+		dataType: string
+		lineageTag: 0e7cf025-b658-4efb-a33e-30582f3e605e
+		summarizeBy: none
+		sourceColumn: ENTIDADE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 6aab8e5c-f04f-4c14-9214-11089a702c76
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN
+		dataType: string
+		lineageTag: 2ab76b48-f9c9-40cf-a6ef-88bbaded45e9
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CONTA
+		dataType: string
+		lineageTag: fcdb3d17-b07c-4beb-91ba-c01ff0b9f0ad
+		summarizeBy: none
+		sourceColumn: DESC_CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERVICO
+		dataType: string
+		lineageTag: 36fc76c3-a31b-465a-bc11-0fceb749b025
+		summarizeBy: none
+		sourceColumn: SERVICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE
+		dataType: string
+		lineageTag: ed0e312c-7d0c-499b-bf5d-ab80dd1f9143
+		summarizeBy: none
+		sourceColumn: BASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: string
+		lineageTag: 67967e46-4bec-471b-87f5-6bc5f7fb2afc
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column filename
+		dataType: string
+		lineageTag: 3b090336-8654-48c7-8377-6d5f30192d1b
+		summarizeBy: none
+		sourceColumn: filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UN ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 703c8e07-7d34-4f78-a855-b8f06766dd02
+		summarizeBy: none
+		sourceColumn: UN ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTIDADE - Chave'
+		dataType: string
+		lineageTag: 076a12c1-e661-4c95-b8bc-cc0253e5ea40
+		summarizeBy: none
+		sourceColumn: ENTIDADE - Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FIN = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"b6d753a3-8a02-4795-a15f-3b969d5a1a8c" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="b6d753a3-8a02-4795-a15f-3b969d5a1a8c"]}[Data],
+				    FIN1 = #"b6d753a3-8a02-4795-a15f-3b969d5a1a8c"{[entity="FIN"]}[Data],
+				    #"Texto Inserido Antes do Delimitador" = Table.AddColumn(FIN1, "Texto Antes do Delimitador", each Text.BeforeDelimiter([UN], " -"), type text),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Texto Inserido Antes do Delimitador",{{"Texto Antes do Delimitador", "UN ID"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas",{"CONTA", "EMPRESA", "UN ID", "UN", "FILIAL", "ENTIDADE", "SERVICO", "MOEDA", "VALOR", "BASE", "CENARIO", "ANO", "PERIODO", "data_ref", "filename", "DESC_CONTA", "MesNum", "Data", "ENTIDADE - Chave"}),
+				    #"Texto Extraído Após o Delimitador" = Table.TransformColumns(#"Colunas Reordenadas", {{"UN", each Text.AfterDelimiter(_, "- "), type text}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Texto Extraído Após o Delimitador",{{"UN ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

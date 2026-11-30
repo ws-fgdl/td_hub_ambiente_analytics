@@ -1,0 +1,12 @@
+expression UN =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fY47DsIwEESvYrmmwDhADSiiQUICuijF4izBwvEi28qVqCg5QS5GHCNR8Cl39s3TFAWXko84y5sjOAXdrXugZxWyxZU0se3p5M/kkJejgmezSC7B4w9AZhHY4ZEUVH3oU20a0wMqsmwPpo2vhIv4WNRolYYGbaDET2K86m9Hnm2o7u4+aEUvW/a27foBawe2eu2bDz5jtL0MgRgPJnJXchB0m/xy8Oc+gEHtUibENzIT/5aIyUenfAI=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Cod_UN = _t, Nome_UN = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Cod_UN", Int64.Type}, {"Nome_UN", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 1daa0747-509b-4b0a-a0dd-57dbf97a1894
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

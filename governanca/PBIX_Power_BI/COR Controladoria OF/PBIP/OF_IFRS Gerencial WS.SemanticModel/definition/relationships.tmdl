@@ -1,0 +1,63 @@
+relationship c2cefc4f-db6d-44f2-a799-b6bacd5b95f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.DataInicioMes
+	toColumn: LocalDateTable_4ac70548-9433-4ee0-8938-471d57ede8fa.Date
+
+relationship c28c43b8-75a6-1915-e437-cadcf8c39984
+	fromColumn: FIN.Data
+	toColumn: Calendario.DataInicioMes
+
+relationship 4e524bf4-28f2-3ebe-0292-652cfe16e396
+	fromColumn: 'FIN VALIDAÇÃO'.Data
+	toColumn: Calendario.DataInicioMes
+
+relationship 73bc670c-3586-78cc-d64e-9cff96ed71a8
+	toCardinality: many
+	fromColumn: 'FIN VALIDAÇÃO'.CONTA
+	toColumn: Hierarquia.LeafAccount
+
+relationship dbae41ab-4006-c690-2443-5f6b2182915b
+	toCardinality: many
+	fromColumn: FIN.CONTA
+	toColumn: Hierarquia.LeafAccount
+
+relationship 1d44a967-45b1-6cd3-9b13-c184de43b888
+	toCardinality: many
+	fromColumn: Hierarquia.'Chave Indicador'
+	toColumn: 'Indicador Hierarquia'.'Chave Indicador'
+
+relationship f95cc0a0-b67e-4bc0-994e-17871b1aaa1f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Hierarquia.data_modificacao_s3
+	toColumn: LocalDateTable_6b0dd700-0ddd-450a-93a4-9fabca59f4c2.Date
+
+relationship fa3b406c-8961-be6d-e3bc-0c0d2ba7bd37
+	fromColumn: 'FIN VALIDAÇÃO'.UN_id
+	toColumn: Unidades.'UN ID'
+
+relationship 997ec716-7fed-e2ab-d7b8-608c6ce7d7bf
+	fromColumn: FIN.UN_id
+	toColumn: Unidades.'UN ID'
+
+relationship 46e02ac6-a792-50ad-ffc5-cccae4d54276
+	fromColumn: 'FIN VALIDAÇÃO'.MOEDA
+	toColumn: Dim_Moeda.MOEDA
+
+relationship 735dcbdb-e0a0-111a-6ae7-23379861a04a
+	fromColumn: FIN.MOEDA
+	toColumn: Dim_Moeda.MOEDA
+
+relationship 36937a41-cb11-46f8-bfbc-4785c9ad2341
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Hierarquia de Produtos'.data_modificacao_s3
+	toColumn: LocalDateTable_bcdff073-cb86-4ff6-b918-67f251b6eb48.Date
+
+relationship AutoDetected_ef7a4891-d5df-4cb9-b35d-cb1c04d7817a
+	crossFilteringBehavior: bothDirections
+	fromColumn: FIN.'ENTIDADE - Chave'
+	toColumn: 'Hierarquia de Produtos'.'ENTIDADE - Chave'
+
+relationship AutoDetected_7981e970-33b7-4cae-bbb8-95784c711650
+	fromColumn: 'FIN VALIDAÇÃO'.'ENTIDADE - Chave'
+	toColumn: 'Hierarquia de Produtos'.'ENTIDADE - Chave'
+

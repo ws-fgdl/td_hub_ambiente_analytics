@@ -1,0 +1,175 @@
+table 'FIN VALIDAÇÃO'
+	lineageTag: a2b7b6ff-d580-4962-9bfc-2dc66b926ed4
+
+	column CONTA
+		dataType: string
+		lineageTag: 8d7842d0-5a39-423a-98d2-aafbebf6511c
+		summarizeBy: none
+		sourceColumn: CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: ee7099b4-6d71-4e49-962f-557ed1235835
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN
+		dataType: string
+		lineageTag: ba2672ca-a5d9-46fa-84d4-99d2b0eaa5b3
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 587a4da7-aedb-467a-9150-db9b5b308426
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENTIDADE
+		dataType: string
+		lineageTag: b3d97428-9066-4504-b590-2679e8c28867
+		summarizeBy: none
+		sourceColumn: ENTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOEDA
+		dataType: string
+		lineageTag: 28e5b96b-400d-4553-a3ca-5042ae7a743e
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CENARIO
+		dataType: string
+		lineageTag: 5b333f6a-6702-4113-963c-a63948d762da
+		summarizeBy: none
+		sourceColumn: CENARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: 9a200a2c-660e-4c0e-85e3-8c38cc846076
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 040b7242-b9f0-49b7-b409-66b020b894ae
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 7bd29291-1aef-4659-a3a6-03d149401a6d
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column MesNum
+		dataType: string
+		lineageTag: 82954f5d-35f2-4985-ae75-4928c23f4df8
+		summarizeBy: none
+		sourceColumn: MesNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b473afa8-ce21-4843-a2ac-6fb16968ccd1
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DESC_CONTA
+		dataType: string
+		lineageTag: 37dccd22-55f7-49b4-9399-7e26d62ee737
+		summarizeBy: none
+		sourceColumn: DESC_CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERVICO
+		dataType: string
+		lineageTag: 17269cad-02fe-42a0-b99c-6902f18d85f6
+		summarizeBy: none
+		sourceColumn: SERVICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE
+		dataType: string
+		lineageTag: 5c82dfa3-9150-40e9-94dc-26ffdf2b285a
+		summarizeBy: none
+		sourceColumn: BASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: string
+		lineageTag: c9081696-d8d6-4fc0-859c-9aa2446244d7
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column filename
+		dataType: string
+		lineageTag: aada0cbf-37f5-4b4a-8345-cf22ed92188c
+		summarizeBy: none
+		sourceColumn: filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN_id = LEFT('FIN VALIDAÇÃO'[UN],2)
+		lineageTag: a5c77167-7446-4041-80e2-aaa51b890dfb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTIDADE - Chave'
+		dataType: string
+		lineageTag: 73aebdb9-2b80-43ce-af7b-ec1d7a1ecb40
+		summarizeBy: none
+		sourceColumn: ENTIDADE - Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'FIN VALIDAÇÃO' = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"cf3877d8-26ed-4f28-8a3e-5d03324c551a" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="cf3877d8-26ed-4f28-8a3e-5d03324c551a"]}[Data],
+				    #"FIN VALIDAÇÃO1" = #"cf3877d8-26ed-4f28-8a3e-5d03324c551a"{[entity="FIN VALIDAÇÃO"]}[Data]
+				in
+				    #"FIN VALIDAÇÃO1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

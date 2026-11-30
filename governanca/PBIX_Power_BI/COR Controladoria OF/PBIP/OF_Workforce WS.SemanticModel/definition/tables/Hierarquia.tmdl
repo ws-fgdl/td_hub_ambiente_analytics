@@ -1,0 +1,119 @@
+table Hierarquia
+	lineageTag: a4108a19-e806-4f90-a786-e5aa1ed5a519
+
+	column DRE
+		dataType: string
+		lineageTag: 0296f0d8-42fc-400f-8fd9-3567dfc9de57
+		summarizeBy: none
+		sourceColumn: DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeafAccount
+		dataType: string
+		lineageTag: eaacf3ae-5ddc-45c2-a9c7-8ee4898d3ea2
+		summarizeBy: none
+		sourceColumn: LeafAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN6
+		dataType: string
+		lineageTag: 36429369-e2ad-46e0-bf5e-142ce9211996
+		summarizeBy: none
+		sourceColumn: HierarquiaN6
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN5
+		dataType: string
+		lineageTag: 30411c97-80b4-49af-ae9d-9cf88e60c1b1
+		summarizeBy: none
+		sourceColumn: HierarquiaN5
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN4
+		dataType: string
+		lineageTag: 47179e19-408a-446b-85f2-8699d92255d3
+		summarizeBy: none
+		sourceColumn: HierarquiaN4
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN3
+		dataType: string
+		lineageTag: 15966bd9-6b3f-4aba-82e8-a1876ea0f7d0
+		summarizeBy: none
+		sourceColumn: HierarquiaN3
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN2
+		dataType: string
+		lineageTag: 4af09ee2-3dbc-4705-aa99-7180aa57e2f3
+		summarizeBy: none
+		sourceColumn: HierarquiaN2
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN1
+		dataType: string
+		lineageTag: 543fedc4-5dec-4af6-b28b-cac3f08f13aa
+		summarizeBy: none
+		sourceColumn: HierarquiaN1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subpacote
+		dataType: string
+		lineageTag: 4ae87a8e-93b7-43b0-8ae8-6fc6ce7fa95c
+		summarizeBy: none
+		sourceColumn: Subpacote
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_modificacao_s3
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6eb65f4d-64f8-4623-8455-325053d097a2
+		summarizeBy: none
+		sourceColumn: data_modificacao_s3
+
+		variation Variation
+			isDefault
+			relationship: 1c7fef67-6ca8-4990-a7f0-79871d554304
+			defaultHierarchy: LocalDateTable_cb90474c-9a4b-4312-85a6-c6bc4a5c68ea.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Hierarquia
+		lineageTag: c44ea7fa-edac-40f0-a49b-6b01aa22fa7a
+
+		level Subpacote
+			lineageTag: da748fa2-72f3-4ec5-a21c-8756e3484bcf
+			column: Subpacote
+
+		level HierarquiaN4
+			lineageTag: ec56e998-e13a-487d-a37c-54c114bea98b
+			column: HierarquiaN4
+
+		level HierarquiaN3
+			lineageTag: 228cfb28-60af-4f5e-ac9f-b669e3622d31
+			column: HierarquiaN3
+
+	partition Hierarquia = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"5e5208db-846f-4232-9009-1305252f42c2" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="5e5208db-846f-4232-9009-1305252f42c2"]}[Data],
+				    Hierarquia1 = #"5e5208db-846f-4232-9009-1305252f42c2"{[entity="Hierarquia"]}[Data]
+				in
+				    Hierarquia1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+table Unidades
+	lineageTag: 0fb09e3d-a1a8-4ff4-80c6-736f39058fa4
+
+	column 'UN ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1847de8f-a40e-42ae-bae9-8cf97013dbfc
+		summarizeBy: none
+		sourceColumn: UN ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN
+		dataType: string
+		lineageTag: e1d78b89-fb04-4a81-bbb2-746c70b8d55b
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade DRE'
+		dataType: string
+		lineageTag: aaf9b10d-cd90-4ff3-bc59-a33033b8e095
+		summarizeBy: none
+		sourceColumn: Unidade DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Unidades = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"b6d753a3-8a02-4795-a15f-3b969d5a1a8c" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="b6d753a3-8a02-4795-a15f-3b969d5a1a8c"]}[Data],
+				    Dim_UN = #"b6d753a3-8a02-4795-a15f-3b969d5a1a8c"{[entity="Dim_UN"]}[Data]
+				in
+				    Dim_UN
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

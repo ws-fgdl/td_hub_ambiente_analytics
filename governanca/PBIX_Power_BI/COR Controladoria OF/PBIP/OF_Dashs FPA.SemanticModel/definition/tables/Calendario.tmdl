@@ -1,0 +1,111 @@
+table Calendario
+	lineageTag: a042b4bf-71cc-4a95-abcd-0ea64c0caf50
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eea0fef-b054-4820-bab5-bd8bb65720e6
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		formatString: 0
+		lineageTag: ee33cc21-01f3-43d9-9d8d-ceffc7f9fc34
+		summarizeBy: sum
+		sourceColumn: NumeroMes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbreviacaoMes
+		dataType: string
+		lineageTag: 62b63276-becc-4686-8a6c-35ec7cd900c0
+		summarizeBy: none
+		sourceColumn: AbreviacaoMes
+		sortByColumn: NumeroMes
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataInicioMes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2e489a95-880f-4c8a-8765-636c530e3291
+		summarizeBy: none
+		sourceColumn: DataInicioMes
+
+		variation Variation
+			isDefault
+			relationship: a21a4509-68cc-49a4-93f9-6f678e4bfcfb
+			defaultHierarchy: LocalDateTable_89bafed4-245e-4ffe-8606-4109fc3f530d.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NomeMesCompleto
+		dataType: string
+		lineageTag: 8b90151b-6fc3-4371-9a88-c09adf7c0d66
+		summarizeBy: none
+		sourceColumn: NomeMesCompleto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 84a17df3-cf23-4bbf-ad00-f6c9cbee7db5
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DRE Mês'
+		dataType: string
+		lineageTag: e4b9680d-cf07-490f-93b8-0b8c990c27d7
+		summarizeBy: none
+		sourceColumn: DRE Mês
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DRE
+		dataType: string
+		lineageTag: 9cdb216c-c4e4-46de-a501-28baa3aede6b
+		summarizeBy: none
+		sourceColumn: DRE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="9bfecd5f-7387-41c4-a7ec-45906b5b00e0"]}[Data],
+				    Calendario1 = #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0"{[entity="Calendario"]}[Data]
+				in
+				    Calendario1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

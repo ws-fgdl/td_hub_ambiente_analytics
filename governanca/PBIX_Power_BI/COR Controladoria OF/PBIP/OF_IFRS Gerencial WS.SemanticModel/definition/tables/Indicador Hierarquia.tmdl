@@ -1,0 +1,75 @@
+table 'Indicador Hierarquia'
+	lineageTag: 31f91381-9c7c-4669-a065-89b67f788ae0
+
+	column 'Hierarquia DRE'
+		dataType: string
+		lineageTag: 835c57ab-2562-48af-a6fd-c583f7990784
+		summarizeBy: none
+		sourceColumn: Hierarquia DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DRE
+		dataType: string
+		lineageTag: 7739ca3d-d95e-4dbf-a8aa-fcf36545f4b9
+		summarizeBy: none
+		sourceColumn: DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl6
+		dataType: string
+		lineageTag: 9f9de131-0848-4b3e-a358-345a46907680
+		summarizeBy: none
+		sourceColumn: Lvl6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Indicador'
+		dataType: string
+		lineageTag: fedcc803-4025-4133-b56d-3e273f55d8bf
+		summarizeBy: none
+		sourceColumn: Chave Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl5
+		dataType: string
+		lineageTag: 0ae61362-3b7d-4ee8-84bf-f20ebb274e3a
+		summarizeBy: none
+		sourceColumn: Lvl5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl4
+		dataType: string
+		lineageTag: 9cf5212d-e9ed-410e-80e1-2f7dfebc63e0
+		summarizeBy: none
+		sourceColumn: Lvl4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl3
+		dataType: string
+		lineageTag: 4d6539d7-8483-454e-bb3f-2a21ed19455c
+		summarizeBy: none
+		sourceColumn: Lvl3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Indicador Hierarquia' = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="9bfecd5f-7387-41c4-a7ec-45906b5b00e0"]}[Data],
+				    #"Indicador Hierarquia1" = #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0"{[entity="Indicador Hierarquia"]}[Data]
+				in
+				    #"Indicador Hierarquia1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,190 @@
+table FIN
+	lineageTag: 9d520b9d-ba4d-4dde-abfb-d7723a1d9399
+
+	column CONTA
+		dataType: string
+		lineageTag: d573c21d-4931-4ac2-b404-343fc85214c7
+		summarizeBy: none
+		sourceColumn: CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: 6204a979-de74-4fe5-8bf3-ed93ddcf1abb
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN
+		dataType: string
+		lineageTag: 5ef4a03d-34d2-455f-aca8-b87f3912b0e8
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 7fd9708d-5702-4d5d-be32-8f4102d18043
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENTIDADE
+		dataType: string
+		lineageTag: b0c1a9dc-606e-48a0-8ea2-54d02fe5c9e6
+		summarizeBy: none
+		sourceColumn: ENTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOEDA
+		dataType: string
+		lineageTag: b89fa1da-8c16-41bd-829d-e88fcf2c64e6
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CENARIO
+		dataType: string
+		lineageTag: 98ac45f5-28d8-4f3a-a6db-727a25d276d8
+		summarizeBy: none
+		sourceColumn: CENARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: c1ea906d-8df1-404c-8858-3d425b72037c
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 83cf8a3c-f3b6-4279-b6ec-89b973a41f63
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: ab2776fc-6380-464f-bee7-c9879c4168d0
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column MesNum
+		dataType: string
+		lineageTag: 23aa623d-9cea-457a-94fd-6dad0d77813f
+		summarizeBy: none
+		sourceColumn: MesNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 37f2e12a-5a53-4bbe-8d22-bc8704cf7411
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DESC_CONTA
+		dataType: string
+		lineageTag: c3479621-6d41-463e-9575-fd9dcb817ce9
+		summarizeBy: none
+		sourceColumn: DESC_CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERVICO
+		dataType: string
+		lineageTag: 0470a233-c34d-4e39-b76f-74187cd02ce2
+		summarizeBy: none
+		sourceColumn: SERVICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE
+		dataType: string
+		lineageTag: c2142258-775c-448c-941b-04dddbe0c078
+		summarizeBy: none
+		sourceColumn: BASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ref
+		dataType: string
+		lineageTag: d703c42f-0368-4580-817e-aab2e077f1e6
+		summarizeBy: none
+		sourceColumn: data_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column filename
+		dataType: string
+		lineageTag: 3e3b76e4-0cb7-469b-906c-e287a2995d9b
+		summarizeBy: none
+		sourceColumn: filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN_id = LEFT(FIN[UN],2)
+		lineageTag: 92bf54fe-b46d-4728-ad44-3e16fc81f4f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTIDADE - Chave'
+		dataType: string
+		lineageTag: e257683c-10d8-4ac1-adca-83c30644637c
+		summarizeBy: none
+		sourceColumn: ENTIDADE - Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'UN Hierarquia'
+		lineageTag: 1cf9f7df-15b9-459c-917f-69bdf9846b70
+
+		level UN
+			lineageTag: c0da6779-b690-4524-9893-446a88c1283d
+			column: UN
+
+		level SERVICO
+			lineageTag: 8559d7e8-706b-4ee7-a86e-d57ccdfbab0a
+			column: SERVICO
+
+		level ENTIDADE
+			lineageTag: 7761fc8d-35e8-4f3b-99a1-4b17ef37da92
+			column: ENTIDADE
+
+	partition FIN = m
+		mode: import
+		queryGroup: 'Tabelas Ativas'
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"b6d753a3-8a02-4795-a15f-3b969d5a1a8c" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="b6d753a3-8a02-4795-a15f-3b969d5a1a8c"]}[Data],
+				    FIN1 = #"b6d753a3-8a02-4795-a15f-3b969d5a1a8c"{[entity="FIN"]}[Data]
+				in
+				    FIN1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

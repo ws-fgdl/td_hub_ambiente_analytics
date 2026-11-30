@@ -1,0 +1,363 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "3531ff165c15516dd410",
+  "displayName": "EMBARCAÇÕES OFFSHORE",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "43dd003d085c0b2d7847",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dados Operacionais"
+              }
+            },
+            "Property": "Business Unit"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dados Operacionais",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Business Unit"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Offshore Vessels'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "4ec9792710845fc85ada",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM UN"
+              }
+            },
+            "Property": "Unidade DRE"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DIM UN",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Unidade DRE"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Emb. Offshore'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "df3ff65f4c1090020ea2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dados Operacionais"
+              }
+            },
+            "Property": "Indicador"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dados Operacionais",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Indicador"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Receita Bruta (USD)'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "068822d06178906c1920",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dados Operacionais"
+              }
+            },
+            "Property": "Ordem Linhas"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dados Operacionais",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Ordem Linhas"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Total (Própria e Terceiros)'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "bbaa9ddb77e7213622d3",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "bec04cc6f66deef46016",
+        "boundFilter": "43dd003d085c0b2d7847",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dados Operacionais"
+              }
+            },
+            "Property": "Business Unit"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d93a4bd09931b4a0853c",
+      "target": "76afa791e706ab95b904",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d93a4bd09931b4a0853c",
+      "target": "3c6a2e685d04ce3e1662",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d93a4bd09931b4a0853c",
+      "target": "d62cda272b159c9bfedb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4b3ff1a3454e2d918fe",
+      "target": "76afa791e706ab95b904",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4b3ff1a3454e2d918fe",
+      "target": "3c6a2e685d04ce3e1662",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4b3ff1a3454e2d918fe",
+      "target": "d62cda272b159c9bfedb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "76afa791e706ab95b904",
+      "target": "d93a4bd09931b4a0853c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "76afa791e706ab95b904",
+      "target": "f4b3ff1a3454e2d918fe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "76afa791e706ab95b904",
+      "target": "aef2110fb6dfea37425c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3c6a2e685d04ce3e1662",
+      "target": "d93a4bd09931b4a0853c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3c6a2e685d04ce3e1662",
+      "target": "f4b3ff1a3454e2d918fe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3c6a2e685d04ce3e1662",
+      "target": "aef2110fb6dfea37425c",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+table 'DIM UN'
+	lineageTag: 5cf026b9-348a-4037-8fa3-5605f66b25fa
+
+	column 'UN ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a250422-7f01-4376-a574-6d229c72aea3
+		summarizeBy: none
+		sourceColumn: UN ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UN
+		dataType: string
+		lineageTag: 89f49be1-1512-4b72-ad38-6c79fb6fbeca
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade DRE'
+		dataType: string
+		lineageTag: 1f4bf1c8-6102-4215-a3f7-29a8ae2f6b6f
+		summarizeBy: none
+		sourceColumn: Unidade DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DIM UN' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="9bfecd5f-7387-41c4-a7ec-45906b5b00e0"]}[Data],
+				    #"DIM UN1" = #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0"{[entity="DIM UN"]}[Data]
+				in
+				    #"DIM UN1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

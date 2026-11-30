@@ -1,0 +1,74 @@
+table 'Indicador Hierarquia'
+	lineageTag: d784fef3-983e-4fa5-a520-e009991ae14e
+
+	column 'Hierarquia DRE'
+		dataType: string
+		lineageTag: c5096f87-2f3b-4e64-b9f7-5faaf8c59194
+		summarizeBy: none
+		sourceColumn: Hierarquia DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DRE
+		dataType: string
+		lineageTag: b1bf7ed1-f265-42c4-9c90-feee55bb7226
+		summarizeBy: none
+		sourceColumn: DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl6
+		dataType: string
+		lineageTag: e7354ac1-377d-44d0-a8d3-6b3acf3f3e16
+		summarizeBy: none
+		sourceColumn: Lvl6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Indicador'
+		dataType: string
+		lineageTag: aaa4ec30-39b3-4388-ba53-b518bcf1bc59
+		summarizeBy: none
+		sourceColumn: Chave Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl5
+		dataType: string
+		lineageTag: 81b14a9f-eeab-464a-9c8b-0998a3803aa6
+		summarizeBy: none
+		sourceColumn: Lvl5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl4
+		dataType: string
+		lineageTag: 82a36551-b687-439f-8588-bbee8c32ef67
+		summarizeBy: none
+		sourceColumn: Lvl4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lvl3
+		dataType: string
+		lineageTag: 2b2083bc-8572-49ee-bccf-48deb8435329
+		summarizeBy: none
+		sourceColumn: Lvl3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Indicador Hierarquia' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649" = Source{[workspaceId="a4bb3fd1-b2e5-4feb-9e8f-793c86026649"]}[Data],
+				    #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0" = #"a4bb3fd1-b2e5-4feb-9e8f-793c86026649"{[dataflowId="9bfecd5f-7387-41c4-a7ec-45906b5b00e0"]}[Data],
+				    #"Indicador Hierarquia1" = #"9bfecd5f-7387-41c4-a7ec-45906b5b00e0"{[entity="Indicador Hierarquia"]}[Data]
+				in
+				    #"Indicador Hierarquia1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

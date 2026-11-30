@@ -1,0 +1,343 @@
+table Medidas
+	lineageTag: 97538404-1e27-47c9-93a0-d94cb5f9b322
+
+	measure 'Receita Liquida Orçada' =
+			CALCULATE(
+			    [Valor Planning],
+			    'Hierarquia REB'[Lvl5] = "RECEITA LÍQUIDA",
+			    'Hierarquia REB'[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL('Hierarquia REB')
+			    )
+		lineageTag: f60b7f18-0110-48a6-b052-754c62efb02d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Planning' =
+			
+			CALCULATE(
+			    SUM(EPM_FIN[VALOR]),
+			   EPM_FIN[CENARIO] = "Plan"
+			)
+		lineageTag: 072b4a34-c2b5-4d6a-b545-8aa46bdf10d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'EBITDA PLAN' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN { 
+			                "CUSTOS EBITDA"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			    )
+			```
+		lineageTag: 01946344-40e8-4da1-a98a-55211b200e8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'EBIT PLAN' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			    )
+			```
+		lineageTag: e2d37333-c244-46b1-b781-a42c9dfe8f58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LAIR PLAN' =
+			
+			CALCULATE(
+			    [Valor Planning],
+			    FILTER(
+			        ALL('Hierarquia REB'),
+			        'Hierarquia REB'[Hierarquia N6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			    )
+			)
+		lineageTag: 0cf14986-5b76-482b-9dc9-dbc164babc19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL PLAN' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			) 
+			```
+		lineageTag: bfce13d4-955f-4484-9d7c-7286de28c11a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL Plan' = ```
+			
+			    CALCULATE(
+			        [Valor Planning],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN {
+			                "IR e CSLL"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			) 
+			```
+		lineageTag: c49e43c4-1691-4e30-8da8-7816e3950684
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Orçado =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia REB'[Hierarquia N6] )
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			VAR Planning = [Valor Planning]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR Plan =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Planning,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida Orçada] + [EBITDA PLAN],
+			        IndicadorSel = "EBIT", [Receita Liquida Orçada] + [EBITDA PLAN] + [EBIT PLAN],
+			        IndicadorSel = "LAIR", [Receita Liquida Orçada] + [EBITDA PLAN] + [EBIT PLAN] + [LAIR PLAN],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida Orçada] - ( [Receita Liquida Orçada] + [EBITDA PLAN] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida Orçada] + [EBITDA PLAN] + [EBIT PLAN] + [LAIR PLAN] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL PLAN] + [IR e CSLL Plan],
+			        Planning
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia REB'[Hierarquia N6] )
+			)
+		lineageTag: 9bad84c9-ae03-486c-8e54-3aab2cf5f5c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hierarquia Atual' =
+			
+			SWITCH(
+			    [Hierarquia Nivel],
+			    7,VALUES('Hierarquia REB'[LeafAccount]),
+			    6,VALUES('Hierarquia REB'[Lvl1]),
+			    5,VALUES('Hierarquia REB'[Lvl2]),
+			    4,VALUES('Hierarquia REB'[Lvl3]),
+			    3,VALUES('Hierarquia REB'[Lvl4]),
+			    2,VALUES('Hierarquia REB'[Lvl5]),
+			    1,VALUES('Hierarquia REB'[Hierarquia N6])
+			)
+		lineageTag: fe283055-0107-46e7-bcca-5bb4f9ac840e
+
+	measure 'Hierarquia Nivel' =
+			
+			ISFILTERED('Hierarquia REB'[Hierarquia N6]) +
+			ISFILTERED('Hierarquia REB'[Lvl5]) +
+			ISFILTERED('Hierarquia REB'[Lvl4]) +
+			ISFILTERED('Hierarquia REB'[Lvl3]) +
+			ISFILTERED('Hierarquia REB'[Lvl2]) +
+			ISFILTERED('Hierarquia REB'[Lvl1]) +
+			ISFILTERED('Hierarquia REB'[LeafAccount])
+		formatString: 0
+		lineageTag: 24999ca5-7873-4ff7-a71c-acbd2ebe51a6
+
+	measure 'Real x Orçado' = [Realizado] - [Orçado]
+		lineageTag: 3c5e3581-38c2-46be-ab8c-3e3e1a436803
+
+	measure Realizado =
+			
+			VAR IndicadorSel = SELECTEDVALUE ( 'Hierarquia REB'[Hierarquia N6] )
+			VAR HierarquiaAtual = [Hierarquia Atual]
+			VAR Realizado = [Valor Actual]
+			
+			-- Nó de repetição para retirar hierarquias em branco da tabela
+			VAR Real =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( HierarquiaAtual ), Realizado,
+			        BLANK ()
+			    )
+			
+			-- Nó de repetição para retorno dos valores
+			RETURN
+			CALCULATE (
+			    SWITCH (
+			        TRUE (),
+			        IndicadorSel = "EBITDA", [Receita Liquida Real] + [EBITDA REAL],
+			        IndicadorSel = "EBIT", [Receita Liquida Real] + [EBITDA REAL] + [EBIT REAL],
+			        IndicadorSel = "LAIR", [Receita Liquida Real] + [EBITDA REAL] + [EBIT REAL] + [LAIR REAL],
+			        IndicadorSel = "Margem EBITDA", [Receita Liquida Real] - ( [Receita Liquida Real] + [EBITDA REAL] ),
+			        IndicadorSel = "LUCRO LÍQUIDO", [Receita Liquida Real] + [EBITDA REAL] + [EBIT REAL] + [LAIR REAL] + [OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL REAL] + [IR e CSLL Real],
+			        Realizado
+			    ),
+			    TREATAS ( { HierarquiaAtual }, 'Hierarquia REB'[Hierarquia N6] )
+			)
+		lineageTag: f0b880ff-d978-4588-bc6f-88eab46e151f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Actual' = ```
+			
+			 CALCULATE(
+			    SUM(EPM_FIN[VALOR]),
+			    EPM_FIN[CENARIO] = "Actual"
+			)
+			```
+		lineageTag: d358dbc6-c7c6-4cf0-afec-dcbedb70a003
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Receita Liquida Real' =
+			CALCULATE(
+			    [Valor Actual],
+			    'Hierarquia REB'[Hierarquia N6] = "RECEITA LÍQUIDA",
+			    'Hierarquia REB'[DRE] = "Visão Gerencial Sem IFRS e Sem Rateio Indireto",
+			    ALL('Hierarquia REB')
+			)
+		lineageTag: 7fec09e9-2db7-44ad-bbc1-747f82b00736
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'EBITDA REAL' = ```
+			
+			VAR EBITDA = 
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN { 
+			                "CUSTOS EBITDA"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			    )
+			RETURN
+			EBITDA 
+			```
+		lineageTag: 7efc8827-db17-4a69-aacc-fae3ea6c835a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'EBIT REAL' =
+			
+			CALCULATE(
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN {
+			                "CUSTOS EBIT"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			    )
+			)
+		lineageTag: 5af9856c-5922-41cb-b847-ea33a89e1101
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LAIR REAL' =
+			
+			CALCULATE(
+			    [Valor Actual],
+			    FILTER(
+			        ALL('Hierarquia REB'),
+			        'Hierarquia REB'[Hierarquia N6] IN {
+			            "CUSTOS LAIR"
+			        }
+			        && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			    )
+			)
+		lineageTag: d0fb6415-f748-4ce2-b7d6-a41639f3375f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL REAL' = ```
+			
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN {
+			                "OUTROS RES FINANCEIROS e VARIAÇÃO CAMBIAL"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES('Hierarquia REB'[DRE])
+			        )
+			) 
+			```
+		lineageTag: f04d266d-0d00-4192-8050-96477157301c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IR e CSLL Real' = ```
+			
+			    CALCULATE(
+			        [Valor Actual],
+			        FILTER(
+			            ALL('Hierarquia REB'),
+			            'Hierarquia REB'[Hierarquia N6] IN {
+			                "IR e CSLL"
+			            }
+			            && 'Hierarquia REB'[DRE] IN VALUES(EPM_FIN_Hierarquia[DRE])
+			        )
+			) 
+			```
+		lineageTag: edc9f488-3172-4afc-8b86-5956ae668c70
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var %' =
+			
+			VAR Divisao = DIVIDE ( [Realizado], [Orçado], 0 )
+			RETURN
+			IF (
+			    ISBLANK([Realizado]),
+			    BLANK(),
+			    IF (
+			        Divisao = 0,
+			        0,
+			        Divisao - 1
+			    )
+			)
+		lineageTag: 7f3d8f34-d17c-45a6-a0be-a293f5d936c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '#Ultima atualização' = SELECTEDVALUE(Atualizacao[Data Atualização])
+		lineageTag: 508f131c-1ba0-4dcd-86ed-fffe8ccf2a26
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
