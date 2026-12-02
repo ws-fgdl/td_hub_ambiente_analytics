@@ -1,0 +1,188 @@
+expression P_CONEXAO_ORACLE = "PRDDW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d4163043-29aa-4769-bc1e-c15680a62421
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression 'Dimensão - Canal' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_CANAL", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+		in
+		    Fonte
+	lineageTag: 9f052bd4-15dd-4058-a319-900bf4927d04
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Filial' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_UNIDADE_NEGOCIO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Filial"}, {"ATR_LOCALIDADE", "Localidade da Filial"}, {"ATR_TIPO_UND", "Tipo de Filial"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 20fe0bea-47a5-4bb2-bf74-7b76ea26e3d1
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Modalidade' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_MODALIDADE", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Modalidade"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 32dac547-1377-4368-b636-9ca73d2cbd51
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Regime' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_REGIME", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Regime"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 7ab0fff7-0b2f-440f-885e-606289c54149
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Carga LCL' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_CARGA_LCL", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Carga LCL"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: fbaa623e-6006-4023-8311-8faaefe27710
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Tipo de Movimentação' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_TIPO_MOV", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Tipo de Movimentação"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: f7b5549d-e216-4680-8b47-417351154d0d
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Característica da Carga' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_CARACT_CARGA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Característica da Carga"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 2a024890-5a62-491c-bef4-6656ca736cc9
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Tipo de Container' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_TIPO_CONTAINER", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Tipo de Container"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 11056dbe-ae0a-4c2e-ac64-81eb1b46f9e4
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Clientes' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select LG_DIM_CLIENTES.*,substr(CNPJ ,1,10) ID_MATRIZ_CLIENTE from admbilog.LG_DIM_CLIENTES", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"CNPJ", "CNPJ do Cliente"}, {"NOME", "Nome do Cliente"}, {"ATR_GRUPO", "Grupo do Cliente (Planilha)"}, {"ATR_REGIME", "Segmento do Cliente (Planilha)"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: a0fd8d21-76a4-4dd5-beb6-358ba743379c
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Grupo de Clientes' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_GRUPO_CLIENTES", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Grupo do Cliente"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 16858bb6-bb01-4f4a-bf37-e50a30bbb997
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Despachante' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_DESPACHANTE", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"CNPJ", "CNPJ do Despachante"}, {"NOME", "Nome do Despachante"}, {"ATR_GRUPO", "Grupo Despachante (Planilha)"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 490d5205-5cee-4757-a972-6ee72738cae3
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Transportadora' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_TRANSPORTADORA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"CNPJ", "CNPJ da Transportadora"}, {"DESCRICAO", "Nome da Transportadora"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 7aa34376-0aeb-4d8b-9f59-eac5894a8a64
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Dimensão - Sistema' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_DIM_SISTEMA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DESCRICAO", "Sistema"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 21855ae4-2271-4d1c-8b45-cf7f0118aa3e
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Fato - Entradas Diárias - DTA' =
+		let
+		    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbilog.LG_FAT_ENTRADAS_DTA where NUM_DOCUMENTO is not null", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"NUM_DOCUMENTO", "Número da DTA"}, {"TEMPO_ID_SAIDA_EFET", "Data de Saída Efetiva"}, {"VALOR_CIF_DOC", "Valor CIF"}, {"PESO_BRUTO_DOC", "Peso Bruto (Documental)"}, {"PESO_BRUTO_BAIXA", "Peso Bruto (Baixa)"}, {"PESO_BRUTO_DESOV", "Peso Bruto (Desova)"}, {"PESO_BRUTO_CARGA", "Peso Bruto (Carga)"}, {"M3_BAIXA", "Metro Cúbico (Baixa)"}, {"M3_DESOV", "Metro Cúbico (Desova)"}, {"M3_CARGA", "Metro Cúbico (Carga)"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 175337d4-8784-4287-8177-9f86968277ca
+	queryGroup: Logistica
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
