@@ -1,0 +1,31 @@
+table 'Arqueação Bruta'
+	lineageTag: 47040335-c135-4266-b48e-9a46751965ee
+
+	measure 'Valor Arqueação Bruta' =
+			
+			SELECTEDVALUE (
+			    'Arqueação Bruta'[Arqueação Bruta],
+			    300
+			)
+		formatString: 0
+		lineageTag: 98a11e4a-a240-4216-922d-ae03dcdc8197
+
+	column 'Arqueação Bruta'
+		formatString: 0
+		lineageTag: 42c10208-ce16-464d-809e-ca235a6bf6e9
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Arqueação Bruta' = calculated
+		mode: import
+		source = GENERATESERIES(200, 700, 1)
+
+	annotation PBI_Id = 5c2b57d6769247b599c140d1816787ab
+

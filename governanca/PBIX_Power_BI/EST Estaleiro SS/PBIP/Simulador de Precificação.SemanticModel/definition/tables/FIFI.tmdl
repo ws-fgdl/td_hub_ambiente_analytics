@@ -1,0 +1,35 @@
+table FIFI
+	lineageTag: de425eeb-8a63-4fdc-a5bb-cd1f53309444
+
+	column FIFI_Status
+		lineageTag: 3c723e3f-4f51-48a5-877b-59d386ab9797
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FIFI_Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIFI_ID
+		formatString: 0
+		lineageTag: b24a993f-ab3d-4e73-a49d-ae727c826510
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [FIFI_ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FIFI = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "FIFI_Status", STRING,
+				    "FIFI_ID", INTEGER,
+				    {
+				        {"Sim", 1},
+				        {"Não", 0}
+				    }
+				)
+
+	annotation PBI_Id = fe72576c8802410889460d66399e3de9
+

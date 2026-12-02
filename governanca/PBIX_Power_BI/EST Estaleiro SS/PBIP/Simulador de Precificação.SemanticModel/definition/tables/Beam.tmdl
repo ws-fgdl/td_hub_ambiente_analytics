@@ -1,0 +1,31 @@
+table Beam
+	lineageTag: 687121f8-59f4-44ba-a7c7-2ac5258b09f3
+
+	measure 'Valor Beam' =
+			
+			SELECTEDVALUE (
+			    'Beam'[Beam],
+			    13
+			)
+		formatString: 0
+		lineageTag: d2c14eff-9b53-4742-abcd-aafb252f3a4e
+
+	column Beam
+		formatString: 0
+		lineageTag: 38ca3a7e-b4fc-4ab4-aed8-6511ba334059
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Beam = calculated
+		mode: import
+		source = GENERATESERIES(10, 20, 1)
+
+	annotation PBI_Id = 4703f67d24db4f9e86af82a209698082
+

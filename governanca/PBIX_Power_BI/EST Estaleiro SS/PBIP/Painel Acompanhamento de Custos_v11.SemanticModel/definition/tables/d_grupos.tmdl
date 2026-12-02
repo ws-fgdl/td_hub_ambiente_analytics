@@ -1,0 +1,37 @@
+table d_grupos
+	lineageTag: 2d5f0374-a065-4db5-abe8-3770f6776f7b
+
+	column Grupo
+		dataType: string
+		lineageTag: adbd96a0-5f58-4123-9e61-1e0a613810d2
+		summarizeBy: none
+		sourceColumn: Grupo
+		sortByColumn: 'Índice Grupo'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Índice Grupo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bf4d1e9-5d04-4bea-bc59-d6d172593809
+		summarizeBy: sum
+		sourceColumn: Índice Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_grupos = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8ktMzszPS8xR0lEyVIrViVbyzC3ILypJTMkHihiBRVxSiwtSixOLFVJSFTIhsoeXH14MUmAMVhCcWlSWeXg5SMAELOALlAWp9k8qSlRwySxKLUkEypmC5fzLUosyUhNTgAJmEN2uvgrOPo7BwZ5uns6Oh9sPN/sD5czhcv5Bh9sdfV39QkDCFkqxsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Grupo = _t, #"Índice Grupo" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Grupo", type text}, {"Índice Grupo", Int64.Type}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Tipo Alterado",{{"Grupo", Text.Clean, type text}})
+				in
+				    #"Texto Limpo"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

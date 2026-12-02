@@ -1,0 +1,212 @@
+table f_orçamento_R$
+	lineageTag: 99e7c7ad-ec79-46ea-9b7f-18a9b5fc72c6
+
+	measure 'Tarifa Orçada' =
+			
+			VAR CustoMO = [Orçamento Mão de Obra Projeto]
+			VAR HHOrcado = [HH Orçado Projeto] // Sua medida de HH para a Série/Projeto
+			
+			RETURN
+			    DIVIDE(CustoMO, HHOrcado, BLANK())
+		formatString: 0
+		lineageTag: 206031e4-4291-4a64-a7b1-792c522f5c03
+
+	measure 'Orçamento Mão de Obra Projeto' = ```
+			
+			VAR vExisteOrcamentoMO = 
+			    CALCULATE(
+			        SUM('f_orçamento_R$'[custo total]),
+			        'd_familia'[Família] = "MÃO DE OBRA",
+			        CROSSFILTER(d_equipamento_projeto[Série], d_serie[Série], Both)
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(vExisteOrcamentoMO) || vExisteOrcamentoMO = 0,
+			        BLANK(),
+			        vExisteOrcamentoMO
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 8c4c053f-5f3a-453a-a282-698205654d54
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Orçado Corrigido Série' = ```
+			
+			CALCULATE(
+			    SUM('f_orçamento_R$'[custo total]), 
+			    TREATAS(
+			        VALUES('d_equipamento_projeto'[Série]), 
+			        'd_serie'[Série]
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: ea971c47-16e9-4ff3-bbf2-28fd42f88602
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orçamento Projeto' = ```
+			
+			VAR vExisteOrcamento = 
+			    CALCULATE(
+			        SUM('f_orçamento_R$'[custo total]),
+			        CROSSFILTER(d_equipamento_projeto[Série], d_serie[Série], Both)
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(vExisteOrcamento) || vExisteOrcamento = 0,
+			        BLANK(),
+			        vExisteOrcamento
+			    )
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: cdfa96b0-4067-45be-91d2-295de45be4f9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column OS5_1
+		dataType: string
+		lineageTag: d37223ee-dba5-4de7-9bf0-f4db68a8edaa
+		summarizeBy: none
+		sourceColumn: OS5_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS5
+		dataType: string
+		lineageTag: a71615e4-241c-4629-8c64-36f6f9477061
+		summarizeBy: none
+		sourceColumn: OS5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição OS5'
+		dataType: string
+		lineageTag: c9b33cdb-e171-4f6b-af71-9f7dbd684f17
+		summarizeBy: none
+		sourceColumn: Descrição OS5
+
+		annotation SummarizationSetBy = Automatic
+
+	column SC
+		dataType: string
+		lineageTag: 257ac710-0553-4476-846b-02796f2cde5c
+		summarizeBy: none
+		sourceColumn: SC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SC + dígito'
+		dataType: string
+		lineageTag: 4c8ee71e-59a4-40ef-a928-a1a0cf4d8d57
+		summarizeBy: none
+		sourceColumn: SC + dígito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição SC'
+		dataType: string
+		lineageTag: a6ae54d3-d38d-4ecd-9a56-4ce07060a176
+		summarizeBy: none
+		sourceColumn: Descrição SC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Detalhe
+		dataType: string
+		lineageTag: 038204ab-ce1f-43c4-b964-e12bc3949aed
+		summarizeBy: none
+		sourceColumn: Detalhe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: a4c165f8-d584-4ae6-90c5-802b0d434453
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtde
+		dataType: double
+		lineageTag: ed48d15e-887b-4621-9aa1-df11c0e23047
+		summarizeBy: sum
+		sourceColumn: Qtde
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Un.'
+		dataType: string
+		lineageTag: 8b0ce3b5-95eb-4247-9d31-80b51706dab9
+		summarizeBy: none
+		sourceColumn: Un.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'custo unitário'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: fb8b8fc4-ba2c-48bd-9d11-2c46798300c1
+		summarizeBy: sum
+		sourceColumn: custo unitário
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'custo total'
+		dataType: decimal
+		lineageTag: 513cb5dc-0718-4a02-95a1-894095620b1a
+		summarizeBy: sum
+		sourceColumn: custo total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Família
+		dataType: string
+		lineageTag: ba8dd8f3-e228-4e23-b925-6e4d9e2daa14
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column Série
+		dataType: string
+		lineageTag: 8c3d5add-e7fc-4d59-80a2-377e3494b5b6
+		summarizeBy: none
+		sourceColumn: Série
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weight Group'
+		dataType: string
+		lineageTag: 0beb01f2-bacd-4c34-a6f1-0b6f471db114
+		summarizeBy: none
+		sourceColumn: Weight Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_orçamento_R$ = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/17G-kEsmNPTXDK9emCCSVbabdlaWPXAZ0BJRFVtUpEK4/edit?gid=2130461919#gid=2130461919"),
+				    Orçamento_Table = Fonte{[name="Orçamento",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Orçamento_Table, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"SC + dígito", type text}, {"custo total", Currency.Type}}),
+				    #"Erros Removidos" = Table.RemoveRowsWithErrors(#"Tipo Alterado", {"custo total"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Erros Removidos", each true),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"Qtde", type number}, {"custo total", Currency.Type}, {"Série", type text}, {"Família", type text}, {"Weight Group", type text}, {"custo unitário", Currency.Type}, {"Grupo", type text}, {"Descrição SC", type text}, {"SC + dígito", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

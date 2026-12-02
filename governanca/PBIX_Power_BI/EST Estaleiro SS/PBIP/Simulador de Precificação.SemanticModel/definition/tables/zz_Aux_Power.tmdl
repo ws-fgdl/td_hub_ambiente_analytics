@@ -1,0 +1,17 @@
+table zz_Aux_Power
+	lineageTag: 7cbb1eea-c5e9-443f-8c8a-4335608e34bf
+
+	column 'P [kW]'
+		formatString: #,0
+		lineageTag: 90f046ca-ca4a-41f0-93dc-0dffb16af41c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition zz_Aux_Power = calculated
+		mode: import
+		source = GENERATESERIES(2000, 7000, 1)
+
+	annotation PBI_Id = 59ee17192fee427b90b294b2a7157733
+

@@ -1,0 +1,31 @@
+table 'Total Power'
+	lineageTag: bd2c4ac5-6c7e-4955-8033-9f4c7094e52c
+
+	measure 'Valor Total Power' =
+			
+			SELECTEDVALUE (
+			    'Total Power'[Total Power],
+			    5050
+			)
+		formatString: 0
+		lineageTag: d852ecaa-4735-43df-8039-b8465f6485e0
+
+	column 'Total Power'
+		formatString: #,0
+		lineageTag: 46da46c9-9998-49bf-8649-93b3c7ce19c7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Total Power' = calculated
+		mode: import
+		source = GENERATESERIES(2000, 7000, 1)
+
+	annotation PBI_Id = dc79c148f4fd48bbb4e74af115b8b245
+

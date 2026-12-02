@@ -1,0 +1,25 @@
+table d_serie
+	lineageTag: e4155ab9-83d4-439a-b8a5-3e83304c569e
+
+	column Série
+		dataType: string
+		lineageTag: b4846cb6-55c8-46d6-a0e5-6ec1f22af96b
+		summarizeBy: none
+		sourceColumn: Série
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_serie = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcgx2MTI2NFLQVQgP1jMwNDdRqIOyzJRidSiXDwLKmxoaw+QtDGDyFoZkyRvB5Y2Jkge6z9gI4T4LC5i8pSHt5WMB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Série = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Série", type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

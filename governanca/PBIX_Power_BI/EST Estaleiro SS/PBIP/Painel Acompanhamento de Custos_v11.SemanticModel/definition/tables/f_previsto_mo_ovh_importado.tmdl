@@ -1,0 +1,118 @@
+table f_previsto_mo_ovh_importado
+	lineageTag: 6791521f-1e73-4d4f-b5f3-d061099f89f1
+
+	measure 'Valor Previsto MO' = ```
+			
+			-- 1. Descobre a data máxima selecionada no filtro da tela
+			VAR DataMax = MAX('Calendario'[Date])
+			
+			-- 2. Encontra a última data em que houve carga de dados de previsão até esse limite
+			VAR UltimaDataPrev = 
+			    CALCULATE(
+			        MAX('f_previsto_mo_ovh_importado'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] <= DataMax
+			    )
+			
+			-- 3. Calcula a soma isolando apenas essa última data (para não duplicar) e filtrando a família
+			VAR Resultado = 
+			    CALCULATE (
+			        SUM('f_previsto_mo_ovh_importado'[Valor Previsto]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] = UltimaDataPrev,
+			        'd_familia'[Família] = "MÃO DE OBRA"
+			    )
+			
+			RETURN
+			    Resultado
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: b011ca35-e3c4-40b6-88c9-2ab1bc01cfb9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Delta Planejado Total x SAP' = sum(f_hh_planejado[HH Planejado])-sum(f_previsto_mo_hh[HH Total Planejado])
+		lineageTag: a571a43c-edb1-4966-9aa1-9cc92caf8c35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Custo Planejado MO' = (sum('f_previsto_mo_hh'[HH Total Planejado])*[Tarifa Orçada])
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 2d6e720c-109b-4756-bb48-24c9b433e307
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Família
+		dataType: string
+		lineageTag: 16683474-3fa6-44cb-b2dd-7aa4df169a9c
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 87f2a33b-c932-4863-b732-b062a85001e4
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Previsto'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 45c18e7e-b28b-4a21-a134-1b9986c294ac
+		summarizeBy: sum
+		sourceColumn: Valor Previsto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Valor Total Previsto'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: d8d5eaf7-59af-4dae-b0ac-b6f685ee5f80
+		summarizeBy: sum
+		sourceColumn: Valor Total Previsto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Projeto
+		dataType: string
+		lineageTag: 071e25f0-c434-4ab7-bbe6-1184a91ba943
+		summarizeBy: none
+		sourceColumn: Projeto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fc0e06e3-63cc-4708-8832-f077c7583cc2
+		summarizeBy: none
+		sourceColumn: Data de lançamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition f_previsto_mo_ovh_importado = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1hxTSXaXN-WseJlxC5S4UgpZLNiPLU27SH7XILFvP8Rk/edit?gid=0#gid=0"),
+				    #"Previsto Importado | Itens Gerais | OVH | MO_Table" = Fonte{[name="Previsto Importado | Itens Gerais | OVH | MO",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Previsto Importado | Itens Gerais | OVH | MO_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Projeto", type text}, {"Família", type text}, {"Grupo", type text}, {"Valor Previsto", Currency.Type}, {"Valor Total Previsto", Currency.Type}, {"Data de lançamento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

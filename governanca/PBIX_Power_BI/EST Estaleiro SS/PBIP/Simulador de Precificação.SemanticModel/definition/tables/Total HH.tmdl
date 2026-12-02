@@ -1,0 +1,31 @@
+table 'Total HH'
+	lineageTag: 7de13259-c901-4ed4-a7ff-bd51daff31fa
+
+	measure 'Valor Total HH' =
+			
+			SELECTEDVALUE (
+			    'Total HH'[Total HH],
+			    80000
+			)
+		formatString: #,0
+		lineageTag: bb48395c-b9d2-4c0d-bea4-bc0efe735110
+
+	column 'Total HH'
+		formatString: #,0
+		lineageTag: 24d540e0-77ee-40ed-8199-b58bd1029145
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Total HH' = calculated
+		mode: import
+		source = GENERATESERIES(60000, 120000, 50)
+
+	annotation PBI_Id = 607cf4bb7b984f968e41cf6809d733be
+

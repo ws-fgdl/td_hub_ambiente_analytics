@@ -1,0 +1,31 @@
+table Overhead
+	lineageTag: 67cfa650-b3f5-4099-a3a2-a608b9ee43de
+
+	measure 'Valor Overhead' =
+			
+			SELECTEDVALUE (
+			    'Overhead'[Overhead],
+			    10
+			)
+		formatString: 0
+		lineageTag: 20441cef-377e-490f-ab4d-106054b01910
+
+	column Overhead
+		formatString: 0
+		lineageTag: 63b12063-775d-473c-8d0f-bd437c292b12
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Overhead = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.3, 0.01)
+
+	annotation PBI_Id = ff89ba94552a4d9ba85dbcbb45080c64
+

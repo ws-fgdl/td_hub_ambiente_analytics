@@ -1,0 +1,31 @@
+table 'Valor HH'
+	lineageTag: 83d60eb0-3620-4478-8bac-177f9aabf68f
+
+	measure 'Valor Valor HH' =
+			
+			SELECTEDVALUE (
+			    'Valor HH'[Valor HH],
+			    80
+			)
+		formatString: 0
+		lineageTag: 6ba02363-7b1d-4f0e-ac50-115a5df02114
+
+	column 'Valor HH'
+		formatString: 0
+		lineageTag: a7c55043-4b7e-4755-91a9-bf157a55ad09
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Valor HH' = calculated
+		mode: import
+		source = GENERATESERIES(30, 150, 1)
+
+	annotation PBI_Id = 7dde014bed6c466d8c03d4ea037276e8
+

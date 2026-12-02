@@ -1,0 +1,82 @@
+table '1 3 Status atividades 175'
+	lineageTag: cf5bfd1a-ec27-4110-80b1-1bfd75d5cf54
+
+	column RowNumber
+		dataType: string
+		lineageTag: 53a88040-c753-4da9-a619-0b8a455b07df
+		summarizeBy: none
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Em Atraso'
+		dataType: string
+		lineageTag: 40c487e0-7fd4-4f0d-9e5c-98aeb82020d7
+		summarizeBy: none
+		sourceColumn: Em Atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Prazo'
+		dataType: string
+		lineageTag: 98ae1a8f-ce35-49c3-bf42-9e2db847f2dd
+		summarizeBy: none
+		sourceColumn: No Prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finalizadas
+		dataType: string
+		lineageTag: 06516da1-cd6c-45ad-8118-dbdfaa0f0742
+		summarizeBy: none
+		sourceColumn: Finalizadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adiantadas
+		dataType: string
+		lineageTag: a74aed0e-2d0e-4679-87aa-1b1b8382a56f
+		summarizeBy: none
+		sourceColumn: Adiantadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Não iniciado'
+		dataType: string
+		lineageTag: 5728652a-6312-4f23-8065-c63cc883747a
+		summarizeBy: none
+		sourceColumn: Não iniciado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Em Andamento'
+		dataType: string
+		lineageTag: 99512394-43eb-4c93-a08b-c149ebf8c01d
+		summarizeBy: none
+		sourceColumn: Em Andamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finalizada
+		dataType: string
+		lineageTag: 51f834ab-ad64-49cb-b60d-12c257c27abd
+		summarizeBy: none
+		sourceColumn: Finalizada
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '1 3 Status atividades 175' = m
+		mode: import
+		source =
+				let
+				    Fonte = SmartsheetGlobal.Contents("US", []),
+				    #"5986392493844356" = Fonte{[Key="5986392493844356"]}[Data],
+				    #"3181749934024580" = #"5986392493844356"{[Key="3181749934024580"]}[Data],
+				    #"562730029240196" = #"3181749934024580"{[Key="562730029240196"]}[Data]
+				in
+				    #"562730029240196"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

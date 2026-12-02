@@ -1,0 +1,294 @@
+table f_hh_real
+	lineageTag: 2cdd76bb-8dd6-456f-8c51-1613bbcdfff5
+
+	measure 'HH Previsto (Plan - Real)' =
+			
+			SUM('f_hh_planejado'[HH Planejado]) - SUM('f_hh_real'[Trabalho real])
+		lineageTag: fdcd4961-f7b8-4a4e-bd47-43ed184de610
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta Orç - Planej' =
+			
+			SUM('f_hh_orcado'[HH proposto]) - SUM('f_hh_planejado'[HH Planejado])
+		lineageTag: 6562fa3c-34cd-46ee-8175-ee282cda39c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HH Total Previsto' = SUM(f_previsto_mo_hh[HH Previsto]) + SUM(f_hh_real[Trabalho real])
+		lineageTag: 29bbc1e9-0e1e-4788-b722-ea7d0e2994e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HH Total (Plan - Real)' = [HH Previsto (Plan - Real)] + sum(f_hh_real[Trabalho real])
+		lineageTag: 6199d123-f319-44bf-9542-a731a7b69659
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta HH (Avanço)' = ```
+			f_hh_real[HH Total Previsto] - sum(f_hh_orcado[HH proposto]) 
+			```
+		lineageTag: 0877d9e1-bb31-4d68-a13e-0910d501d11c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta HH (Plan - Real)' = f_hh_real[HH Total (Plan - Real)] - sum(f_hh_orcado[HH proposto])
+		lineageTag: b8f9ada0-f7fb-44f4-aff4-80058a0d1931
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice Real1' =
+			
+			IF(
+			    HASONEVALUE('d_chave_modelo_PCP'[Chave de modelo]),
+			
+			    VAR IndiceBase =
+			        DIVIDE(
+			            SUM('f_hh_real'[Trabalho real]),
+			            SUM('f_hh_planejado'[Recebedor])
+			        )
+			    VAR UnidadeAtual =
+			        SELECTEDVALUE('d_chave_modelo_PCP'[Unidade Chave Modelo])
+			    RETURN
+			        IF(
+			            UnidadeAtual = "TON",
+			            IndiceBase * 1000,
+			            IndiceBase
+			        ),
+			
+			    // SE NÃO for uma linha de detalhe (ou seja, é o TOTAL), retorne um valor em branco.
+			    BLANK()
+			)
+		lineageTag: fcf77e14-f463-417a-9c2a-451b4b2e7846
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Real x Plan' = DIVIDE(sum('f_hh_real'[Trabalho real]),sum('f_previsto_mo_hh'[HH Total Planejado]))
+		lineageTag: ac006807-9650-4946-86f4-dfd389a96146
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta HH (Orç x Prev)' = f_previsto_mo_hh[Total HH Planejado Data] -[HH Orçado Projeto]
+		lineageTag: 09c8c841-337f-4a73-ad6d-f00032f9bb0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Delta Orç x Prev' = DIVIDE([Delta HH (Orç x Prev)],[HH Orçado Projeto])
+		lineageTag: 9be58daf-f63c-47d9-b9ac-1524ff70784a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tp.ativ.(real)'
+		dataType: string
+		lineageTag: 86a02d13-873e-4351-8768-90a0961adc72
+		summarizeBy: none
+		sourceColumn: Tp.ativ.(real)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo ordem'
+		dataType: string
+		lineageTag: d9dc7108-160c-4eb5-a293-eb63564d5996
+		summarizeBy: none
+		sourceColumn: Tipo ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipamento
+		dataType: string
+		lineageTag: ddbac2d1-0078-4919-86ac-83d1501e7e86
+		summarizeBy: none
+		sourceColumn: Equipamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: string
+		lineageTag: 59da2891-843d-45bf-9de1-fd8e25b04889
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operação
+		dataType: string
+		lineageTag: ff5ebff9-2522-4f3d-9eea-16cd2e34d77b
+		summarizeBy: none
+		sourceColumn: Operação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trabalho real'
+		dataType: double
+		lineageTag: 08faf725-4857-4027-9937-b7fd9ff63c55
+		summarizeBy: sum
+		sourceColumn: Trabalho real
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Criado em'
+		dataType: string
+		lineageTag: df3ad3c2-86d7-4207-bfb4-6b45da505a6c
+		summarizeBy: none
+		sourceColumn: Criado em
+
+		annotation SummarizationSetBy = Automatic
+
+	column Confirmação
+		dataType: string
+		lineageTag: b6252002-52fb-403f-8112-2a0da2ad295c
+		summarizeBy: none
+		sourceColumn: Confirmação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº pessoal'
+		dataType: string
+		lineageTag: 733f9477-8746-46a7-8477-2c58de00b0a3
+		summarizeBy: none
+		sourceColumn: Nº pessoal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Empregado
+		dataType: string
+		lineageTag: c68b4127-0833-4686-bfa6-72f3e6450a1e
+		summarizeBy: none
+		sourceColumn: Empregado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loc.inst.(real)'
+		dataType: string
+		lineageTag: 68c0274d-c419-41d6-9d42-59f933dc9bd1
+		summarizeBy: none
+		sourceColumn: Loc.inst.(real)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave de modelo'
+		dataType: string
+		lineageTag: 2aad32ab-7297-49e0-9241-b6228ff9691e
+		summarizeBy: none
+		sourceColumn: Chave de modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Próprio x Terceiros'
+		dataType: string
+		lineageTag: 041935da-91ea-408e-8421-5f5af3546ea6
+		summarizeBy: none
+		sourceColumn: Próprio x Terceiros
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome da Operação'
+		dataType: string
+		lineageTag: e920b9ad-cae6-4f4f-9fa3-ac014822400f
+		summarizeBy: none
+		sourceColumn: Nome da Operação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recebedor*
+		dataType: double
+		lineageTag: 3aef7e29-6a8a-4655-b964-aa015e381b11
+		summarizeBy: sum
+		sourceColumn: Recebedor*
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status
+		dataType: string
+		lineageTag: 340a0e13-d089-43fa-8287-9538927619c2
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave de modelo -3 caracteres'
+		dataType: string
+		lineageTag: c33228e2-715a-4a7c-b1f4-89bcc416b696
+		summarizeBy: none
+		sourceColumn: Chave de modelo -3 caracteres
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave com Descritivo'
+		dataType: string
+		lineageTag: 82290ae3-aeae-4f56-827f-fd01f079830a
+		summarizeBy: none
+		sourceColumn: Chave com Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS5
+		dataType: string
+		lineageTag: 3481621a-9af4-46de-ae54-57e381f01e17
+		summarizeBy: none
+		sourceColumn: OS5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS5 Descritivo'
+		dataType: string
+		lineageTag: 25cd3366-b860-488b-9a84-eeb71f1e8777
+		summarizeBy: none
+		sourceColumn: OS5 Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área_2
+		dataType: string
+		lineageTag: 45f59e08-46a9-47cd-8137-00cdb4d8e223
+		summarizeBy: none
+		sourceColumn: Área_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemOperação
+		dataType: string
+		lineageTag: 15521553-2ab0-47c5-91b9-d9423b46cf9b
+		summarizeBy: none
+		sourceColumn: OrdemOperação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: faaba1bb-cac3-4fb5-914f-90ff63d67c6a
+		summarizeBy: none
+		sourceColumn: Data de lançamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Mês de Referência'
+		dataType: string
+		lineageTag: e58ae820-b4b1-4580-a08b-9beeb1b229df
+		summarizeBy: none
+		sourceColumn: Mês de Referência
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_hh_real = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1ATKtHWxw7p3riGgRvWSMA3CeDGG5dJf64wKPqEsfvVc/edit?gid=1332061329#gid=1332061329"),
+				    #"Base Compilada_Table" = Fonte{[name="Base Compilada",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Base Compilada_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Trabalho real", type number}, {"Recebedor*", type number}, {"Data de lançamento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

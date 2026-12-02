@@ -1,0 +1,177 @@
+table f_Custo_entrada
+	lineageTag: 22a4e11f-6cf7-4c72-9dd8-b2cbeacb44c3
+
+	column 'Texto breve material'
+		dataType: string
+		lineageTag: f3a750b3-e069-4090-9125-c2443ad7ae6b
+		summarizeBy: none
+		sourceColumn: Texto breve material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd.total entrada'
+		dataType: double
+		lineageTag: cb2e1115-89a9-4879-b9b7-da53392a228a
+		summarizeBy: sum
+		sourceColumn: Qtd.total entrada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unid.medida lançada'
+		dataType: string
+		lineageTag: 97dd5a0f-a368-4bee-a510-4fb6a2b8ec08
+		summarizeBy: none
+		sourceColumn: Unid.medida lançada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Documento de compras'
+		dataType: string
+		lineageTag: 2e9b333f-5f15-4c80-8963-023c39203c96
+		summarizeBy: none
+		sourceColumn: Documento de compras
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor/moeda objeto'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: ec8b5948-6fb9-4b8c-9876-2ed08510b9e1
+		summarizeBy: none
+		sourceColumn: Valor/moeda objeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Moeda do objeto'
+		dataType: string
+		lineageTag: fb733fc2-f83a-4e2c-babd-783231d78994
+		summarizeBy: none
+		sourceColumn: Moeda do objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Família
+		dataType: string
+		lineageTag: 8adfb378-1f23-4b35-bb37-d24363a81eda
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_ano
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8cf13cff-2828-4221-b287-065a77ead1c5
+		summarizeBy: none
+		sourceColumn: Mes_ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Project_Month_Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cb0d05b-339e-4ede-9017-abc067a42751
+		summarizeBy: sum
+		sourceColumn: Project_Month_Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descr.classe custo'
+		dataType: string
+		lineageTag: 0ac737b6-5c69-4be9-86c4-2b0d70c6a384
+		summarizeBy: none
+		sourceColumn: Descr.classe custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOS_REGRESSAO
+		dataType: string
+		lineageTag: 6e3562a5-ace4-4682-ab24-f4f6039da0ea
+		summarizeBy: none
+		sourceColumn: GRUPOS_REGRESSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOS1
+		dataType: string
+		lineageTag: e6e51f43-8b84-48cd-8b52-b009f33a1e18
+		summarizeBy: none
+		sourceColumn: GRUPOS1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GRUPOS REG'
+		dataType: string
+		lineageTag: 5829ed1d-0c07-4bac-a5a5-6a21ba4a4693
+		summarizeBy: none
+		sourceColumn: GRUPOS REG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto do pedido'
+		dataType: string
+		lineageTag: 40de139f-9df2-4609-86eb-6f4f45118254
+		summarizeBy: none
+		sourceColumn: Texto do pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Definição do projeto'
+		dataType: string
+		lineageTag: ed8dfef7-d3fa-41dd-9ec0-a51569ec514a
+		summarizeBy: none
+		sourceColumn: Definição do projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_Custo_entrada = m
+		mode: import
+		source = ```
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"461862d4-1684-4ad4-a81f-7e54d1fe6313" = Workspaces{[workspaceId="461862d4-1684-4ad4-a81f-7e54d1fe6313"]}[Data],
+				    #"43e266b2-3f82-4d79-af8c-812624b9fa66" = #"461862d4-1684-4ad4-a81f-7e54d1fe6313"{[dataflowId="43e266b2-3f82-4d79-af8c-812624b9fa66"]}[Data],
+				    f_Custo_entrada = #"43e266b2-3f82-4d79-af8c-812624b9fa66"{[entity="REALIZADO_CJI3",version=""]}[Data],
+				    #"Colunas Renomeadas2" = Table.RenameColumns(f_Custo_entrada,{{"projeto", "Definição do projeto"}, {"num_objeto", "Objeto"}, {"tipo_objeto", "Tipo de objeto"}, {"txt_br_obj", "Denominação de objeto"}, {"classe_custo", "Classe de custo"}, {"dsc_class_custo", "Descr.classe custo"}, {"cod_os5", "OS5"}, {"cod_comp_code", "Component Code"}, {"conta_lanc_contrp", "Conta lnçto.contrap."}, {"dsc_conta_contrp", "Denominação"}, {"material", "Material"}, {"dsc_material", "Texto breve material"}, {"qtd_tot_entrad", "Qtd.total entrada"}, {"unid_medid_lanc", "Unid.medida lançada"}, {"num_doc_compr", "Documento de compras"}, {"val_moeda_obj", "Valor/moeda objeto"}, {"grupo", "Grupo"}, {"familia", "Família"}, {"grupos", "GRUPOS1"}, {"grupos_regressao", "GRUPOS_REGRESSAO"}}),
+				    #"Prefixo Adicionado" = Table.TransformColumns(#"Colunas Renomeadas2", {{"mes_ref", each "0" & Text.From(_, "pt-BR"), type text}}),
+				    #"Últimos caracteres extraídos" = Table.TransformColumns(#"Prefixo Adicionado", {{"mes_ref", each Text.End(_, 2), type text}}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Últimos caracteres extraídos",{{"ano_ref", "Exercício"}, {"mes_ref", "Período"}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Colunas Renomeadas3", "Mes_ano", each Text.Combine({Text.From([Exercício], "pt-BR"), Text.From([Período], "pt-BR")}, "/"), type text),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Coluna Mesclada Inserida", "Moeda do objeto", each if [#"Valor/moeda objeto"] <> null then "R$" else null),
+				    #"Tipo da coluna" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Mes_ano", type date}, {"Qtd.total entrada", type number}, {"Valor/moeda objeto", Currency.Type}}),
+				
+				    #"Grouped Rows" = Table.Group(#"Tipo da coluna", {"Definição do projeto"}, {{"Mes_ano", each _, type table}}),
+				    #"Indice do Mes" = Table.TransformColumns(#"Grouped Rows", {
+				        "Mes_ano", (t) => 
+				        let 
+				            MinDate = List.Min(t[#"Mes_ano"]),
+				            AddIndex = Table.AddColumn(t, "Project_Month_Index", each 
+				                ((Date.Year([#"Mes_ano"]) - Date.Year(MinDate)) * 12) + 
+				                (Date.Month([#"Mes_ano"]) - Date.Month(MinDate)) + 1
+				            )
+				        in AddIndex
+				    }),
+				    #"Mes_ano Expandido" = Table.ExpandTableColumn(#"Indice do Mes", "Mes_ano", {"Exercício", "Período", "Definição do projeto", "Objeto", "Tipo de objeto", "Denominação de objeto", "Classe de custo", "Descr.classe custo", "OS5", "Component Code", "Conta lnçto.contrap.", "Denominação", "Material", "Texto breve material", "Qtd.total entrada", "Unid.medida lançada", "Documento de compras", "Texto do pedido", "Valor/moeda objeto", "Moeda do objeto", "Grupo ", "Unnamed: 21", "Família", "Unnamed: 23", "GRUPOS1", "GRUPOS_REGRESSAO", "Mes_ano", "Project_Month_Index"}, {"Mes_ano.Exercício", "Mes_ano.Período", "Mes_ano.Definição do projeto", "Mes_ano.Objeto", "Mes_ano.Tipo de objeto", "Mes_ano.Denominação de objeto", "Mes_ano.Classe de custo", "Mes_ano.Descr.classe custo", "Mes_ano.OS5", "Mes_ano.Component Code", "Mes_ano.Conta lnçto.contrap.", "Mes_ano.Denominação", "Mes_ano.Material", "Mes_ano.Texto breve material", "Mes_ano.Qtd.total entrada", "Mes_ano.Unid.medida lançada", "Mes_ano.Documento de compras", "Mes_ano.Texto do pedido", "Mes_ano.Valor/moeda objeto", "Mes_ano.Moeda do objeto", "Mes_ano.Grupo ", "Mes_ano.Unnamed: 21", "Mes_ano.Família", "Mes_ano.Unnamed: 23", "Mes_ano.GRUPOS1", "Mes_ano.GRUPOS_REGRESSAO", "Mes_ano.Mes_ano", "Mes_ano.Project_Month_Index"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Mes_ano Expandido",{"Mes_ano.Exercício", "Mes_ano.Período", "Mes_ano.Definição do projeto", "Mes_ano.Objeto", "Mes_ano.Tipo de objeto", "Mes_ano.Denominação de objeto", "Mes_ano.Classe de custo", "Mes_ano.Conta lnçto.contrap.", "Mes_ano.Denominação", "Mes_ano.Material",  "Mes_ano.Grupo ", "Mes_ano.Unnamed: 23", "Mes_ano.Unnamed: 21", "Mes_ano.Component Code", "Mes_ano.OS5"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Mes_ano.Qtd.total entrada", type number}, {"Mes_ano.Unid.medida lançada", type text}, {"Mes_ano.Valor/moeda objeto", Currency.Type}, {"Mes_ano.Família", type text}, {"Mes_ano.Mes_ano", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Mes_ano.Project_Month_Index", "Project_Month_Index"}, {"Mes_ano.Mes_ano", "Mes_ano"}, {"Mes_ano.Família", "Família"}, {"Mes_ano.Moeda do objeto", "Moeda do objeto"}, {"Mes_ano.Valor/moeda objeto", "Valor/moeda objeto"}, {"Mes_ano.Documento de compras", "Documento de compras"}, {"Mes_ano.Unid.medida lançada", "Unid.medida lançada"}, {"Mes_ano.Qtd.total entrada", "Qtd.total entrada"}, {"Mes_ano.Texto breve material", "Texto breve material"}, {"Mes_ano.Descr.classe custo", "Descr.classe custo"}, {"Mes_ano.GRUPOS_REGRESSAO", "GRUPOS_REGRESSAO"}, {"Mes_ano.GRUPOS1", "GRUPOS1"}, {"Mes_ano.Texto do pedido", "Texto do pedido"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Project_Month_Index", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado1", "Personalizar", each if [GRUPOS1] = "OVERHEAD" then [GRUPOS1]
+				else 
+				[GRUPOS_REGRESSAO]),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Personalização Adicionada",{{"Personalizar", "GRUPOS REG"}})
+				in
+				    #"Colunas Renomeadas1"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

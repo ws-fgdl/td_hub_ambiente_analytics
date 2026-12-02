@@ -1,0 +1,36 @@
+table d_familia
+	lineageTag: 632d7fbc-a347-4579-9044-c7a7b5c68141
+
+	column Família
+		dataType: string
+		lineageTag: 99ab7db4-bd7f-46f5-b650-340d5dc79895
+		summarizeBy: none
+		sourceColumn: Família
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: 786d805a-a728-4ee9-b171-0c1b70ec7aab
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_familia = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZZHPbsMgDIdfBeWcSUn/5+gSr2MKOMMQVYr6MNMOU8/TnogXGzjV1KpH8Pf7bPA8V13XqRdl7Eg+QE9c1VVbXeq5apqmFAI6Vif0YEppJaVWShpYU604juiRg48helCoQCNz+vFGZGtJrCTBhgNaUD2q0dMYB05flBMWHB09ZHoj9Pqe5swamz5vvq0Qm0cCh3QN3mghdkJshcCPaEaw6AJxaavJTelaqL1Qu0cPxLMZDOTnZOIgxF4I8B7cOxUFaLLUQ/pOv8hleDrmzP98naQOz90dxFAmrIvEwYSn4pD3Z2N0Ri/nsoBGJN2zBHlEbZZdtMuebHFk5e0H22VFNKF/Q+jLzbICRqv0AMzm9b5V/vHLHw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Família = _t, Índice = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Família", type text}, {"Índice", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

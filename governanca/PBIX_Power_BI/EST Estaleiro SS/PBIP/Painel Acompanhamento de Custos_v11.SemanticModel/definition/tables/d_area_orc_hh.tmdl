@@ -1,0 +1,26 @@
+table d_area_orc_hh
+	lineageTag: 8d425cbd-0ce4-4b32-bdd5-9ac8522472be
+
+	column Área_2
+		dataType: string
+		lineageTag: eec108ff-30fc-43ef-871e-b8025b94f2cf
+		summarizeBy: none
+		sourceColumn: Área_2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_area_orc_hh = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wci0uKSotKS1KVIrVoQ0vpDSpNCfx8PLDi/OpwndMTi0uPry5KDO/mCZ838TC0sy8RJhkYlJibmpeST7p3IDMPHggUMKGmF2Qn5mvkKoQUpSYV1yQX1SSOlDCQaklRUB/5mRAfBlYmpiTmZKYApEMdvVVcPZwDHNVcAwJcvVxdHFUio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Área_2 = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Área_2", type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado"),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Duplicatas Removidas", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Linhas em Branco Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,256 @@
+table f_hh_planejado
+	lineageTag: 6e5751ee-c025-4c59-8146-f23e93cf7401
+
+	measure 'Total HH Planejado' = SUM('f_hh_planejado'[HH Planejado])
+		lineageTag: 3b33dd24-43ba-4052-ab18-8e2cbc35f234
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice Planejado1' =
+			
+			IF(
+			    HASONEVALUE('d_chave_modelo_PCP'[Chave de modelo]),
+			
+			    // SE for uma linha de detalhe, EXECUTE O CÁLCULO ORIGINAL:
+			    VAR IndiceBase =
+			        DIVIDE(
+			            SUM('f_hh_planejado'[HH Planejado]),
+			            SUM('f_hh_planejado'[Recebedor])
+			        )
+			    VAR UnidadeAtual =
+			        SELECTEDVALUE('d_chave_modelo_PCP'[Unidade Chave Modelo])
+			    RETURN
+			        IF(
+			            UnidadeAtual = "TON",
+			            IndiceBase * 1000,
+			            IndiceBase
+			        ),
+			
+			    // SE NÃO for uma linha de detalhe (ou seja, é o TOTAL), retorne um valor em branco.
+			    BLANK()
+			)
+		lineageTag: 9c204cd7-002e-4c3e-ab61-54a858ad22ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Planejado SAP' = DIVIDE(sum('f_hh_planejado'[HH Planejado]),sum('f_previsto_mo_hh'[HH Total Planejado]))
+		lineageTag: 0385e996-2c7e-478c-8824-5b44a0903d6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recebedor Sem Total' = ```
+			
+			IF(
+			    HASONEVALUE('d_chave_modelo_PCP'[Chave de modelo]), 
+			    SUM(f_hh_planejado[Recebedor]), 
+			    BLANK()
+			)
+			```
+		lineageTag: 5ac09dec-a648-4f5d-a791-8cd377f751b7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Equipamento
+		dataType: string
+		lineageTag: a507d3a5-d540-4567-84c3-9cb41665fa6c
+		summarizeBy: none
+		sourceColumn: Equipamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: string
+		lineageTag: 4b4616fc-7f2e-472e-a68b-0d21e2300c0d
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operação
+		dataType: string
+		lineageTag: 823c61cd-50a4-471f-b53d-87c759e448d9
+		summarizeBy: none
+		sourceColumn: Operação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem + Operação'
+		dataType: string
+		lineageTag: b9ef4dd4-64a3-4ef9-af06-4aa9b40dd928
+		summarizeBy: none
+		sourceColumn: Ordem + Operação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto breve'
+		dataType: string
+		lineageTag: cee3ffab-3889-4700-bdeb-8bb49892b9e2
+		summarizeBy: none
+		sourceColumn: Texto breve
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo ativid.'
+		dataType: string
+		lineageTag: 34e53ee2-8af1-4c53-8927-204e5f540cee
+		summarizeBy: none
+		sourceColumn: Tipo ativid.
+
+		annotation SummarizationSetBy = Automatic
+
+	column CenTrabOperação
+		dataType: string
+		lineageTag: ffb0ff96-4743-4f9c-b683-1aa28a95ca9c
+		summarizeBy: none
+		sourceColumn: CenTrabOperação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Confirmação
+		dataType: string
+		lineageTag: 3dd6721d-5e02-4deb-986a-177ef2085e51
+		summarizeBy: none
+		sourceColumn: Confirmação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TxtDesc.Oper.'
+		dataType: string
+		lineageTag: 07852eed-f636-47c7-9da2-2f0b139b894d
+		summarizeBy: none
+		sourceColumn: TxtDesc.Oper.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Planejado'
+		dataType: double
+		lineageTag: df35a9ca-822b-4fd4-8dd5-ad6fad6d10c6
+		summarizeBy: sum
+		sourceColumn: HH Planejado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo de ordem'
+		dataType: string
+		lineageTag: 9928c4a7-1ddf-432a-ab28-f2880c131b6a
+		summarizeBy: none
+		sourceColumn: Tipo de ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data-base iníc.'
+		dataType: string
+		lineageTag: 61a6bb1b-5d73-4332-87a3-0bb7e7c7d797
+		summarizeBy: none
+		sourceColumn: Data-base iníc.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data iníc.real'
+		dataType: string
+		lineageTag: f521cbf9-297e-425c-ab20-d19dc754c4f2
+		summarizeBy: none
+		sourceColumn: Data iníc.real
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data fim real'
+		dataType: string
+		lineageTag: 26d3a812-64d8-48d4-bbc2-a0e6025587d5
+		summarizeBy: none
+		sourceColumn: Data fim real
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dt.real fim'
+		dataType: string
+		lineageTag: fffbb607-c733-4a15-888b-853d88fb1b2a
+		summarizeBy: none
+		sourceColumn: Dt.real fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Criado por'
+		dataType: string
+		lineageTag: 53bc11b6-3d92-4f29-9cae-4d99ff6d98fa
+		summarizeBy: none
+		sourceColumn: Criado por
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SistStatOper.'
+		dataType: string
+		lineageTag: 12539650-06b1-4257-be6a-c5dca08ee937
+		summarizeBy: none
+		sourceColumn: SistStatOper.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status sistema'
+		dataType: string
+		lineageTag: dbcbbc1d-1e8b-4962-a818-409d6700a2fd
+		summarizeBy: none
+		sourceColumn: Status sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave de modelo'
+		dataType: string
+		lineageTag: e67e9f2c-02ea-45c2-9ac9-f0348d65fcde
+		summarizeBy: none
+		sourceColumn: Chave de modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recebedor
+		dataType: double
+		lineageTag: 5547cd39-27d0-472e-9e8e-95245d83a8b5
+		summarizeBy: sum
+		sourceColumn: Recebedor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Chave de modelo -3 caracteres'
+		dataType: string
+		lineageTag: 7f0588ff-905e-4b9d-9a81-121f3b0fca66
+		summarizeBy: none
+		sourceColumn: Chave de modelo -3 caracteres
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave com Descritivo'
+		dataType: string
+		lineageTag: 306397f2-15fb-44e7-97d9-9ef1821f0a04
+		summarizeBy: none
+		sourceColumn: Chave com Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área_2
+		dataType: string
+		lineageTag: c82e2e49-01ea-4085-9efb-54a0ede003d1
+		summarizeBy: none
+		sourceColumn: Área_2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_hh_planejado = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1ATKtHWxw7p3riGgRvWSMA3CeDGG5dJf64wKPqEsfvVc/edit?gid=1790379567#gid=1790379567"),
+				    IW49N_Table = Fonte{[name="IW49N",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(IW49N_Table, [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos",{{"Trabalho", "HH Planejado"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Recebedor", type number}, {"HH Planejado", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

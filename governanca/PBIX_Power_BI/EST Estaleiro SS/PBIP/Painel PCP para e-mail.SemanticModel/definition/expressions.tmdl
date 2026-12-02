@@ -1,0 +1,64 @@
+expression 'Erros em MB25_BL - Rservas (2)' =
+		let
+		Fonte = #"MB25_BL - Rservas (2)",
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"CHAVE", "Centro", "Ordem", "Operação", "Nº reserva", "Nº item reserva transferência", "Data da necessidade", "Estoque especial", "Material", "Texto breve material", "Qtd.necessária", "Quantidade reduzida", "Quantidade diferença", "Qtd.p/verif.dispon.", "UM básica", "Critério ordenação", "Item foi eliminado", "Elemento PEP", "Recebedor mercadoria", "Ponto de descarga", "Nome do usuário", "Com registro final", "Txt. brve ordem", "Confirmação", "Txt.Operação", "Embarcação", "Situação do Material", "Classif. Material", "Elemento PEP.", "Status Sistema", "Ref. Tp Material", "Tipo Material", "Qtd. Estoque", "Calculo Dif", "Prazo da Necessidade", "Quantidade em RC", "Pedido", "Status Pedido", "Qtd. em Pedido", "Data Re. Pedido", "OBS Pedido", "Reserva", "Status Reserva", "Valor Planejado", "Valor Realizado", "Valor Provisionado", "Lista Técnica", "Quantidade Ordem", "Delineamento PLan", "Delineamento Real", "Status Ação", "Ação PCP", "Descrição da ordem", "Última modificação"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "CHAVE", "Centro", "Ordem", "Operação", "Nº reserva", "Nº item reserva transferência", "Data da necessidade", "Estoque especial", "Material", "Texto breve material", "Qtd.necessária", "Quantidade reduzida", "Quantidade diferença", "Qtd.p/verif.dispon.", "UM básica", "Critério ordenação", "Item foi eliminado", "Elemento PEP", "Recebedor mercadoria", "Ponto de descarga", "Nome do usuário", "Com registro final", "Txt. brve ordem", "Confirmação", "Txt.Operação", "Embarcação", "Situação do Material", "Classif. Material", "Elemento PEP.", "Status Sistema", "Ref. Tp Material", "Tipo Material", "Qtd. Estoque", "Calculo Dif", "Prazo da Necessidade", "Quantidade em RC", "Pedido", "Status Pedido", "Qtd. em Pedido", "Data Re. Pedido", "OBS Pedido", "Reserva", "Status Reserva", "Valor Planejado", "Valor Realizado", "Valor Provisionado", "Lista Técnica", "Quantidade Ordem", "Delineamento PLan", "Delineamento Real", "Status Ação", "Ação PCP", "Descrição da ordem", "Última modificação"})
+		in
+		  #"Colunas Reordenadas"
+	lineageTag: 0c58f56d-bbc7-4ee6-b113-55be5022e7bf
+	queryGroup: 'Erros na Consulta - 12/11/2025 10:58:16'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Erros em MB25_BL - Rservas (3)' =
+		let
+		Fonte = #"MB25_BL - Rservas (2)",
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"CHAVE", "Centro", "Ordem", "Operação", "Nº reserva", "Nº item reserva transferência", "Data da necessidade", "Estoque especial", "Material", "Texto breve material", "Qtd.necessária", "Quantidade reduzida", "Quantidade diferença", "Qtd.p/verif.dispon.", "UM básica", "Critério ordenação", "Item foi eliminado", "Elemento PEP", "Recebedor mercadoria", "Ponto de descarga", "Nome do usuário", "Com registro final", "Txt. brve ordem", "Confirmação", "Txt.Operação", "Embarcação", "Situação do Material", "Classif. Material", "Elemento PEP.", "Status Sistema", "Ref. Tp Material", "Tipo Material", "Qtd. Estoque", "Calculo Dif", "Prazo da Necessidade", "Quantidade em RC", "Pedido", "Status Pedido", "Qtd. em Pedido", "Data Re. Pedido", "OBS Pedido", "Reserva", "Status Reserva", "Valor Planejado", "Valor Realizado", "Valor Provisionado", "Lista Técnica", "Quantidade Ordem", "Delineamento PLan", "Delineamento Real", "Status Ação", "Ação PCP", "Descrição da ordem", "Última modificação"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "CHAVE", "Centro", "Ordem", "Operação", "Nº reserva", "Nº item reserva transferência", "Data da necessidade", "Estoque especial", "Material", "Texto breve material", "Qtd.necessária", "Quantidade reduzida", "Quantidade diferença", "Qtd.p/verif.dispon.", "UM básica", "Critério ordenação", "Item foi eliminado", "Elemento PEP", "Recebedor mercadoria", "Ponto de descarga", "Nome do usuário", "Com registro final", "Txt. brve ordem", "Confirmação", "Txt.Operação", "Embarcação", "Situação do Material", "Classif. Material", "Elemento PEP.", "Status Sistema", "Ref. Tp Material", "Tipo Material", "Qtd. Estoque", "Calculo Dif", "Prazo da Necessidade", "Quantidade em RC", "Pedido", "Status Pedido", "Qtd. em Pedido", "Data Re. Pedido", "OBS Pedido", "Reserva", "Status Reserva", "Valor Planejado", "Valor Realizado", "Valor Provisionado", "Lista Técnica", "Quantidade Ordem", "Delineamento PLan", "Delineamento Real", "Status Ação", "Ação PCP", "Descrição da ordem", "Última modificação"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"Confirmação", type text}}),
+		    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Tipo Alterado", {{"Confirmação", "Item Eliminado"}}),
+		    #"Erros Substituídos1" = Table.ReplaceErrorValues(#"Erros Substituídos", {{"Txt.Operação", "Item Eliminado"}})
+		in
+		    #"Erros Substituídos1"
+	lineageTag: 3f5f13b9-d656-4bdd-9d0b-250f8b091b39
+	queryGroup: 'Erros na Consulta - 12/11/2025 13:45:43'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'MB25_BL - Rservas (2)' =
+		let
+		    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1kHqOXM8u2uwk5M4HxTkUtyuiEOtYsYkcLoNSeiugD4k/edit?gid=869705372#gid=869705372"),
+		    #"MB25_BL - Rservas_Table" = Fonte{[name="MB25_BL - Rservas",ItemKind="Table"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"MB25_BL - Rservas_Table", [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CHAVE", type text}, {"Centro", type text}, {"Ordem", Int64.Type}, {"Operação", Int64.Type}, {"Nº reserva", Int64.Type}, {"Nº item reserva transferência", Int64.Type}, {"Data da necessidade", type date}, {"Estoque especial", type text}, {"Material", Int64.Type}, {"Texto breve material", type text}, {"Qtd.necessária", type number}, {"Quantidade reduzida", type number}, {"Quantidade diferença", type number}, {"Qtd.p/verif.dispon.", type number}, {"UM básica", type text}, {"Critério ordenação", Int64.Type}, {"Item foi eliminado", type text}, {"Elemento PEP", type text}, {"Recebedor mercadoria", type text}, {"Ponto de descarga", type text}, {"Nome do usuário", type text}, {"Com registro final", type text}, {"Txt. brve ordem", type text}, {"Confirmação", Int64.Type}, {"Txt.Operação", type text}, {"Embarcação", type text}, {"Situação do Material", type text}, {"Classif. Material", type text}, {"Elemento PEP.", type text}, {"Status Sistema", type text}, {"Ref. Tp Material", type text}, {"Tipo Material", type text}, {"Qtd. Estoque", type number}, {"Calculo Dif", type number}, {"Prazo da Necessidade", type text}, {"Quantidade em RC", type number}, {"Pedido", type any}, {"Status Pedido", type text}, {"Qtd. em Pedido", type number}, {"Data Re. Pedido", type any}, {"OBS Pedido", type text}, {"Reserva", type text}, {"Status Reserva", type text}, {"Valor Planejado", type number}, {"Valor Realizado", type number}, {"Valor Provisionado", type number}, {"Lista Técnica", type text}, {"Quantidade Ordem", type text}, {"Delineamento PLan", type number}, {"Delineamento Real", type number}, {"Status Ação", type text}, {"Ação PCP", type text}, {"Descrição da ordem", type text}, {"Última modificação", type text}}),
+		    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Linhas em Branco Removidas"
+	lineageTag: 53894110-656b-490f-b343-a686b8e6b2e0
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

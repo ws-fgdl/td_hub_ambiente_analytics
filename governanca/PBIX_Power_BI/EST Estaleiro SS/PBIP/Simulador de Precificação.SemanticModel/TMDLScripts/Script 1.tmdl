@@ -1,0 +1,20 @@
+createOrReplace
+
+	ref table Medidas
+
+		measure Geral = ```
+				(
+				            (Beam[Valor Beam]* 826.1083) +
+				            (Length[Valor Length]*  1559.8667) +
+				            ('Total Power'[Valor Total Power] * (-185.2335)) + 
+				            ('Arqueação Bruta'[Valor Arqueação Bruta]* 5859.8148) +
+				            (92.3499)
+				            ) * 
+				            (1 + SELECTEDVALUE(FIFI[FIFI_ID])*0.1)
+				```
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: Geral
+			lineageTag: fc133c7c-783f-4c64-a586-817195e684ec
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+

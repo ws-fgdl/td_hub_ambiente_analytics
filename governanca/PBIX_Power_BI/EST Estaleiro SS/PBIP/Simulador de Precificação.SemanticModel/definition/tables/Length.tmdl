@@ -1,0 +1,31 @@
+table Length
+	lineageTag: aed5cd66-dde0-40cf-a34e-1ce7eecb9347
+
+	measure 'Valor Length' =
+			
+			SELECTEDVALUE (
+			    'Length'[Length],
+			    25
+			)
+		formatString: 0
+		lineageTag: dc7be9b3-8fe8-4243-8023-5c7251af12f9
+
+	column Length
+		formatString: 0
+		lineageTag: e2d316cd-d155-46ab-947a-9bab3b8c8b79
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Length = calculated
+		mode: import
+		source = GENERATESERIES(15, 40, 1)
+
+	annotation PBI_Id = 3548cbccd414452892718094c9ada2d4
+

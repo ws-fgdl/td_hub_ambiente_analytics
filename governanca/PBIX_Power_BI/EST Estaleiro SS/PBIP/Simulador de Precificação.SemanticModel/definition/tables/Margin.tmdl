@@ -1,0 +1,34 @@
+table Margin
+	lineageTag: 1063b0ee-8c74-4c6d-840e-946348e7745e
+
+	measure 'Valor Margin' =
+			
+			SELECTEDVALUE (
+			    'Margin'[Margin],
+			    3
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 39549656-d42d-41da-aea0-391ccb795fb4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Margin
+		lineageTag: 015c3e16-b7fd-429a-a621-1a39555c78a4
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Margin = calculated
+		mode: import
+		source = GENERATESERIES( 0, 0.3, 0.01 )
+
+	annotation PBI_Id = bdad3fb368234f4bb9134f44a6eded4a
+

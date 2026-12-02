@@ -1,0 +1,695 @@
+table f_realizado_R$
+	lineageTag: cf1b0efa-e7cb-47d9-8396-03aac554b437
+
+	measure 'Real + Estoque + Compromisso' =
+			
+			[Soma Realizado] + [Soma Estoque] + f_compromisso[Compromisso_Data_Mais_Recente]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 1cc33d4c-d773-4d1b-8d9c-83b62fbd5eca
+
+	measure '% Realizado vs. Orçado' =
+			
+			VAR ValorRealizado =
+			    [Real + Estoque + Compromisso]
+			VAR ValorOrcado =
+			    [Orçamento Projeto] RETURN
+			    DIVIDE(ValorRealizado, ValorOrcado)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cf4b43e0-735b-47fa-8ada-1e83abdc924b
+
+	measure 'Previsto Base' = ```
+			
+			VAR Avanco = [Avanço Eng & Produção]
+			
+			// 1. Calcula o Orçamento aplicando o filtro cruzado entre Projeto/Série e Orçamento
+			VAR Orcado = 
+			    CALCULATE(
+			        SUM('f_orçamento_R$'[custo total]),
+			        CROSSFILTER(d_equipamento_projeto[Série], d_serie[Série], Both)
+			    )
+			
+			VAR Comprometido = [Real + Estoque + Compromisso]
+			
+			// 2. Se não existe orçamento para este projeto/série, o Previsto deve ser 0/BLANK
+			RETURN
+			IF(
+			    ISBLANK(Orcado) || Orcado = 0,
+			    0,
+			    IF(
+			        NOT ISBLANK(Avanco),
+			        // Se tem Avanço, calcula o saldo previsto baseado no orçamento do projeto atual
+			        Orcado * (1 - Avanco),
+			        // Se não tem Avanço, calcula a diferença entre Orçado e Comprometido
+			        MAX(0, Orcado - Comprometido)
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 5e32a2d5-e2d7-462e-b55d-13bc3c30fb23
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'TOTAL ESTIMADO' = [Real + Estoque + Compromisso]+[Previsto]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7c08a50b-e21a-412f-b6c2-1767fc9b1d74
+
+	measure 'Delta Previsto vs Orçado (R$)' =
+			
+			[TOTAL ESTIMADO] - [Orçamento Projeto]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 475257f2-e2af-4f2f-bfa5-25bba05f40d9
+
+	measure 'Delta Previsto vs Orçado (%)' = ```
+			
+			VAR CustoTotalOrcado = [Orçamento Projeto]
+			VAR DeltaEmValor = [Delta Previsto vs Orçado (R$)] 
+			
+			RETURN
+			DIVIDE(
+			    DeltaEmValor,
+			    CustoTotalOrcado
+			)
+			```
+		lineageTag: 8c107ddd-1775-4500-a515-d8c0cc9e29ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Previsto = ```
+			
+			-- 0. Descobre a última data de carga para evitar duplicação (Snapshot)
+			VAR DataMax = MAX('Calendario'[Date])
+			
+			VAR UltimaDataPrev = 
+			    CALCULATE(
+			        MAX('f_previsto_mo_ovh_importado'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] <= DataMax
+			    )
+			
+			-- 1. Calculamos o avanço da Mão de Obra ignorando a linha do visual (ALLSELECTED)
+			VAR AvancoMaoDeObraGlobal = 
+			    CALCULATE(
+			        [Avanço Eng & Produção], 
+			        ALLSELECTED(), -- Remove a restrição da linha da matriz, mas respeita os filtros da página
+			        'd_familia'[Família] = "MÃO DE OBRA"
+			    )
+			
+			-- 1.5. Proteção contra valores nulos/em branco que quebram o DAX
+			VAR AvancoSeguro = COALESCE(AvancoMaoDeObraGlobal, 0)
+			
+			RETURN
+			-- 2. Executa o cálculo original linha por linha avaliando as regras de cada família
+			SUMX(
+			    VALUES('d_familia'[Família]),
+			    VAR CurrentFamilia = TRIM('d_familia'[Família])
+			    VAR ValorImportado = [Previsto_Importado]
+			    
+			    -- 3. Calcula o Previsto de MO e OVH cravado na última data
+			    VAR SomaPrevistoIsolada = 
+			        CALCULATE(
+			            SUM('f_previsto_mo_ovh_importado'[Valor Previsto]),
+			            REMOVEFILTERS('Calendario'),
+			            'f_previsto_mo_ovh_importado'[Data de lançamento] = UltimaDataPrev
+			        )
+			    
+			    RETURN
+			    MAX(0,
+			        SWITCH(
+			            TRUE(),
+			            -- NOVA CORREÇÃO: Zera também a linha de Importados se a MO for >= 100%
+			            CurrentFamilia = "999 - IMPORTADOS", IF(AvancoSeguro >= 0.999, 0, ValorImportado),
+			            
+			            -- Mantém a regra de zerar para os Itens Gerais
+			            CurrentFamilia = "000 - ITENS GERAIS", IF(AvancoSeguro >= 0.999, 0, [Previsto_ItensGerais]),
+			            
+			            CurrentFamilia IN {"OVERHEAD", "MÃO DE OBRA"}, SomaPrevistoIsolada,
+			            
+			            [Previsto Base]
+			        )
+			    )
+			)
+			```
+		lineageTag: affd51f7-13dc-4562-ade0-881f12bcb198
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa Real' =
+			
+			VAR CustoMaoDeObra =
+			    CALCULATE(
+			        SUM('f_realizado_R$'[Valor/moeda objeto]),
+			        'f_realizado_R$'[Tipo] = "Mão de Obra Direta"
+			    )
+			VAR hhTotal =
+			    SUM('f_hh_real'[Trabalho real])
+			RETURN
+			    DIVIDE(CustoMaoDeObra, hhTotal)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 5caef0f8-c701-48e2-9cf9-e636e359b513
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Custo Mao Obra' =
+			
+			CALCULATE(
+			    SUM('f_realizado_R$'[Valor/moeda objeto]),
+			    'f_realizado_R$'[Tipo] = "Mão de Obra Direta"
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: a7f7e7d4-0dba-43d1-8f54-e1a898ac0a1b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Custo Previsto HH (Plan - Real)' = [Tarifa Real] * [HH Previsto (Plan - Real)]
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 1ef8cb0f-961e-4fbd-9014-811574c3169f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Linha Válida' =
+			
+			IF(
+			    [Real + Estoque + Compromisso] > 0,
+			    1,
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: a23966a1-9d6d-4adc-8cf9-45ccaf374d1b
+
+	measure Previsto_Importado = ```
+			
+			VAR DataMax = MAX('Calendario'[Date])
+			
+			-- 1. Identifica a última data de carga até o limite do filtro da tela
+			VAR UltimaDataPrev = 
+			    CALCULATE(
+			        MAX('f_previsto_mo_ovh_importado'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] <= DataMax
+			    )
+			
+			-- 2. Filtra o calendário para pegar o Orçamento APENAS dessa última data
+			VAR TotalPrevistoImportado =
+			    CALCULATE (
+			        SUM ( 'f_previsto_mo_ovh_importado'[Valor Total Previsto] ),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] = UltimaDataPrev,
+			        KEEPFILTERS ( 'd_grupos'[Grupo] = "Importado" )
+			    )
+			
+			VAR TotalRealEstCompImportado =
+			    CALCULATE (
+			        [Real + Estoque + Compromisso],
+			        KEEPFILTERS ( 'd_grupos'[Grupo] = "Importado" )
+			    )
+			
+			VAR PrevistoDoImportado =
+			    IF (
+			        NOT ISBLANK ( TotalPrevistoImportado ),
+			        TotalPrevistoImportado - TotalRealEstCompImportado,
+			        BLANK ()
+			    )
+			
+			RETURN
+			    PrevistoDoImportado
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: df2fdaae-d583-48ac-9362-6ff3d817ffe8
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Soma Realizado' = SUM('f_realizado_R$'[Valor/moeda objeto])
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: a252e353-7e6d-4f0e-b185-995462ede974
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Custo Total Estimado Mão de Obra' =
+			
+			CALCULATE (
+			    [Total Estimado],
+			    'd_familia'[Família] = "MÃO DE OBRA"
+			)
+		lineageTag: 3f9bad19-f491-46da-8a9d-a23f7277597b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta R$ (Orç x Prev)' = 'f_realizado_R$'[Custo Total Estimado Mão de Obra]-sum('f_orçamento_R$'[custo total])
+		lineageTag: f32f2314-cd4f-4197-a4ab-857f0517681d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta R$ (Orç x Prev) Mão de Obra' =
+			
+			CALCULATE (
+			    [Total Estimado]-[Orçamento Mão de Obra Projeto],
+			    'd_familia'[Família] = "MÃO DE OBRA"
+			)
+		lineageTag: bd0ec4d4-6b06-4aac-b234-e69167044a9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Delta Orç x Prev R$' = DIVIDE([Delta R$ (Orç x Prev) Mão de Obra],[Orçamento Mão de Obra Projeto])
+		lineageTag: 0dbf2f6c-bda5-434c-b8af-7c4f4d03dba4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa Final Prevista' =
+			
+			DIVIDE (
+			    [Custo Total Estimado Mão de Obra],
+			    [Total HH Planejado Data]
+			)
+		lineageTag: 1de94569-99bf-4c70-a649-d9ce19264987
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta % Orç x Previsto R$' =
+			
+			DIVIDE (
+			    [Delta R$ (Orç x Prev) Mão de Obra],
+			    [Orçamento Mão de Obra Projeto]
+			)
+		lineageTag: 7e15ee47-3fd7-45f1-bc1d-6e84d83dc26f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Previsto_ItensGerais = ```
+			
+			VAR DataMax = MAX('Calendario'[Date])
+			
+			-- 1. Identifica a última data de carga até o limite do filtro da tela
+			VAR UltimaDataPrev = 
+			    CALCULATE(
+			        MAX('f_previsto_mo_ovh_importado'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] <= DataMax
+			    )
+			
+			-- 2. Filtra o calendário para pegar o Orçamento APENAS dessa última data
+			VAR TotalPrevistoItensGerais =
+			    CALCULATE(
+			        SUM('f_previsto_mo_ovh_importado'[Valor Total Previsto]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] = UltimaDataPrev,
+			        'd_familia'[Família] = "000 - ITENS GERAIS"
+			    )
+			
+			VAR TotalRealEstCompItensGerais =
+			    CALCULATE(
+			        [Real + Estoque + Compromisso],
+			        'd_familia'[Família] = "000 - ITENS GERAIS"
+			    )
+			
+			VAR SaldoPrevisto =
+			    IF (
+			        NOT ISBLANK ( TotalPrevistoItensGerais ),
+			        TotalPrevistoItensGerais - TotalRealEstCompItensGerais,
+			        BLANK()
+			    )
+			
+			RETURN
+			    SaldoPrevisto
+			```
+		formatString: 0
+		lineageTag: 1492de05-2955-4291-91eb-f4317b906390
+
+	measure 'Cost Index (Weight) - Real' = ```
+			
+			IF(
+			    HASONEVALUE( d_familia[Família] ),
+			    
+			    DIVIDE(
+			        [Total Estimado],
+			        SUM('d_cost_index_weight'[cost Index]),
+			        BLANK() 
+			    ),
+			   
+			    BLANK()
+			)
+			```
+		lineageTag: e3158cf7-5bd2-43db-8379-f201a8f54b31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previsto Comparativo' = ```
+			
+			-- 0. Descobre a última data de carga para evitar duplicação (Snapshot)
+			VAR DataMax = MAX('Calendario'[Date])
+			
+			VAR UltimaDataPrev = 
+			    CALCULATE(
+			        MAX('f_previsto_mo_ovh_importado'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'),
+			        'f_previsto_mo_ovh_importado'[Data de lançamento] <= DataMax
+			    )
+			
+			-- 1. Calculamos o avanço da Mão de Obra ignorando APENAS a linha da família
+			VAR AvancoMaoDeObraGlobal = 
+			    CALCULATE(
+			        [Avanço Eng & Produção], 
+			        REMOVEFILTERS('d_familia'[Família]), -- CORREÇÃO AQUI: Respeita as colunas de Projeto na matriz
+			        'd_familia'[Família] = "MÃO DE OBRA"
+			    )
+			
+			-- 1.5. Proteção contra valores nulos/em branco que quebram o DAX
+			VAR AvancoSeguro = COALESCE(AvancoMaoDeObraGlobal, 0)
+			
+			RETURN
+			-- 2. Executa o cálculo original linha por linha avaliando as regras de cada família
+			SUMX(
+			    VALUES('d_familia'[Família]),
+			    VAR CurrentFamilia = TRIM('d_familia'[Família])
+			    VAR ValorImportado = [Previsto_Importado]
+			    
+			    -- 3. Calcula o Previsto de MO e OVH cravado na última data
+			    VAR SomaPrevistoIsolada = 
+			        CALCULATE(
+			            SUM('f_previsto_mo_ovh_importado'[Valor Previsto]),
+			            REMOVEFILTERS('Calendario'),
+			            'f_previsto_mo_ovh_importado'[Data de lançamento] = UltimaDataPrev
+			        )
+			    
+			    RETURN
+			    MAX(0,
+			        SWITCH(
+			            TRUE(),
+			            -- NOVA CORREÇÃO: Zera também a linha de Importados se a MO for >= 100%
+			            CurrentFamilia = "999 - IMPORTADOS", IF(AvancoSeguro >= 0.999, 0, ValorImportado),
+			            
+			            -- Mantém a regra de zerar para os Itens Gerais
+			            CurrentFamilia = "000 - ITENS GERAIS", IF(AvancoSeguro >= 0.999, 0, [Previsto_ItensGerais]),
+			            
+			            CurrentFamilia IN {"OVERHEAD", "MÃO DE OBRA"}, SomaPrevistoIsolada,
+			            
+			            [Previsto Base]
+			        )
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: cd6d8b8f-a3fb-4c96-81cf-557115a70a2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Estimado Comparativo' =
+			
+			[Real + Estoque + Compromisso] + [Previsto Comparativo]
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 2693d7ea-d150-4673-a3c6-472bd9426276
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Exercício
+		dataType: string
+		lineageTag: 7beb5357-ed81-45f1-83a1-bc2a28888c2e
+		summarizeBy: none
+		sourceColumn: Exercício
+
+		annotation SummarizationSetBy = Automatic
+
+	column Período
+		dataType: string
+		lineageTag: a3534d6c-468a-4b04-9d6f-4c823f8906e1
+		summarizeBy: none
+		sourceColumn: Período
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Definição do projeto'
+		dataType: string
+		lineageTag: 7363aae0-eba1-4738-ace5-60f569ae2b8e
+		summarizeBy: none
+		sourceColumn: Definição do projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objeto
+		dataType: string
+		lineageTag: 5afbce7f-49f2-4e41-afec-721ad6cff51d
+		summarizeBy: none
+		sourceColumn: Objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de objeto'
+		dataType: string
+		lineageTag: e9ee5039-4494-46b7-9a5d-5af457ea58cb
+		summarizeBy: none
+		sourceColumn: Tipo de objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Denominação de objeto'
+		dataType: string
+		lineageTag: 0cd08e06-a1e7-4647-a76f-26dd9156c6ca
+		summarizeBy: none
+		sourceColumn: Denominação de objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classe de custo'
+		dataType: string
+		lineageTag: 7f1eb73f-a57d-4611-9720-32e567555a2f
+		summarizeBy: none
+		sourceColumn: Classe de custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descr.classe custo'
+		dataType: string
+		lineageTag: f6dd8418-0799-4410-b9fc-92529c8024c5
+		summarizeBy: none
+		sourceColumn: Descr.classe custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS5
+		dataType: string
+		lineageTag: eb6f7c32-5997-4efd-850a-87273b613ff4
+		summarizeBy: none
+		sourceColumn: OS5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Component Code'
+		dataType: string
+		lineageTag: 54355ec8-34eb-45d3-8f03-a1a5427d8059
+		summarizeBy: none
+		sourceColumn: Component Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Conta lnçto.contrap.'
+		dataType: string
+		lineageTag: d57f411f-d103-417e-9ac5-f6ef9a615af4
+		summarizeBy: none
+		sourceColumn: Conta lnçto.contrap.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Denominação
+		dataType: string
+		lineageTag: cdf46c14-b76f-4cb0-bc24-49a0a9457447
+		summarizeBy: none
+		sourceColumn: Denominação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material
+		dataType: string
+		lineageTag: d369326d-514f-402d-92c0-2ad5b731f166
+		summarizeBy: none
+		sourceColumn: Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto breve material'
+		dataType: string
+		lineageTag: 146565a7-f717-4eff-adf6-08fd8096451b
+		summarizeBy: none
+		sourceColumn: Texto breve material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd.total entrada'
+		dataType: string
+		lineageTag: d51cf49c-09d4-427e-9098-d8779ed3d637
+		summarizeBy: none
+		sourceColumn: Qtd.total entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unid.medida lançada'
+		dataType: string
+		lineageTag: 38895c5f-35d3-4048-a3a0-e42c906c52fd
+		summarizeBy: none
+		sourceColumn: Unid.medida lançada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Documento de compras'
+		dataType: string
+		lineageTag: a147f150-700a-4591-ac9a-b1cb5caf2eac
+		summarizeBy: none
+		sourceColumn: Documento de compras
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto do pedido'
+		dataType: string
+		lineageTag: afede085-9392-402d-8d12-60fe2a5059bd
+		summarizeBy: none
+		sourceColumn: Texto do pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor/moeda objeto'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 8a94108c-0e3d-4b1d-b09a-79942a23f45d
+		summarizeBy: sum
+		sourceColumn: Valor/moeda objeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Moeda do objeto'
+		dataType: string
+		lineageTag: aa6c7101-6757-4f2e-aa7a-67c3ac75d1b6
+		summarizeBy: none
+		sourceColumn: Moeda do objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor/moeda ACC'
+		dataType: string
+		lineageTag: a7a6f42f-aa10-4ff5-88c6-f2e3de5f09c5
+		summarizeBy: none
+		sourceColumn: Valor/moeda ACC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Moeda da ACC'
+		dataType: string
+		lineageTag: 68c481d3-e314-4af8-8a92-6f7b7542f334
+		summarizeBy: none
+		sourceColumn: Moeda da ACC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor/moed.transação'
+		dataType: string
+		lineageTag: e3277b49-025d-42f0-bc36-be862a98b9c5
+		summarizeBy: none
+		sourceColumn: Valor/moed.transação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Moeda da transação'
+		dataType: string
+		lineageTag: dd8db64a-4da2-4eeb-ad26-b1673758d675
+		summarizeBy: none
+		sourceColumn: Moeda da transação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fórmula ESQUERDA (4 CARACTERES) >> NÚMERO'
+		dataType: string
+		lineageTag: 3e581b5b-c715-456e-b8ce-8b3058da7379
+		summarizeBy: none
+		sourceColumn: Fórmula ESQUERDA (4 CARACTERES) >> NÚMERO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SC + dígito'
+		dataType: string
+		lineageTag: 77140318-7588-4e09-bc5f-5c4990facadd
+		summarizeBy: none
+		sourceColumn: SC + dígito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição SC'
+		dataType: string
+		lineageTag: 54df498f-ff83-4453-abd3-326c32f7666b
+		summarizeBy: none
+		sourceColumn: Descrição SC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 67782124-f8c9-427a-8470-243893067c4d
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Família
+		dataType: string
+		lineageTag: 19d93b2c-2234-4514-965e-7d9a67f9c940
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAT+PO
+		dataType: string
+		lineageTag: c6d947bf-61bb-4d10-8642-655582ff2486
+		summarizeBy: none
+		sourceColumn: MAT+PO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 06ed6da9-410f-4c4d-bcf6-a24606ab42d5
+		summarizeBy: none
+		sourceColumn: Data de Lançamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Entrado em '
+		dataType: string
+		lineageTag: a75a217d-512f-4825-8d8d-8945b42b8dac
+		summarizeBy: none
+		sourceColumn: "Entrado em "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de lançamento - SAP'
+		dataType: string
+		lineageTag: cd8633ad-58be-42a8-821e-ac64468484c6
+		summarizeBy: none
+		sourceColumn: Data de lançamento - SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de documento'
+		dataType: string
+		lineageTag: 95727ce7-9de3-494d-8708-e90034664ad1
+		summarizeBy: none
+		sourceColumn: Data de documento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_realizado_R$ = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/18nCyvoj3Rx0l22aTF4egBMq3wZG8kKkF8INdJxz0SOE/edit?gid=716251432#gid=716251432"),
+				    Sheet1_Table = Fonte{[name="Sheet1",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Sheet1_Table, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Valor/moeda objeto", Currency.Type}, {"Data de Lançamento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

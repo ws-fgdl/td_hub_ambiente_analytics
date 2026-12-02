@@ -1,0 +1,195 @@
+table f_compromisso
+	lineageTag: b15a6ce8-5ad8-49ef-9d11-be4d1d9bcb63
+
+	measure 'Soma Compromisso' = SUM('f_compromisso'[Valor Compromisso])
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 2e0913c0-5e87-4580-a80a-c702fe192a5d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Compromisso_Data_Mais_Recente = ```
+			
+			// 1. Obtém o limite selecionado no filtro de calendário (ex: 30/09/2026)
+			VAR vDataLimite = MAX('Calendario'[Date])
+			
+			// 2. Busca a MAIOR data de lançamento EXISTENTE na base inteira (ignorando Projeto/Grupo),
+			// mas respeitando a data limite do filtro superior.
+			VAR vUltimaDataGeral = 
+			    CALCULATE(
+			        MAX(f_compromisso[Data de lançamento]),
+			        ALL(f_compromisso), // Limpa os filtros de projeto/grupo para achar a data global da base
+			        f_compromisso[Data de lançamento] <= vDataLimite
+			    )
+			
+			RETURN
+			// 3. Soma o valor do compromisso no contexto atual (Projeto/Grupo), 
+			// porém APLICANDO ESTRITAMENTE a data global encontrada.
+			// Se o projeto não tiver lançamento nessa data exata (ex: 08/09/2026), retornará BLANK().
+			CALCULATE(
+			    SUM(f_compromisso[Valor Compromisso]),
+			    f_compromisso[Data de lançamento] = vUltimaDataGeral
+			)
+			```
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: bc74810c-0876-4564-b475-43d2b0ad2f5b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Compromisso_saldo_Data_Mais_Recente = ```
+			
+			// 1. Obtém o limite selecionado no filtro de calendário
+			VAR vDataLimite = MAX('Calendario'[Date])
+			
+			// 2. Busca a MAIOR data de lançamento EXISTENTE na base inteira (ignorando Projeto/Grupo),
+			// mas respeitando a data limite do filtro superior.
+			VAR vUltimaDataGeral = 
+			    CALCULATE(
+			        MAX(f_compromisso[Data de lançamento]),
+			        ALL(f_compromisso), // Limpa os filtros contextuais para achar a data global
+			        f_compromisso[Data de lançamento] <= vDataLimite
+			    )
+			
+			RETURN
+			// 3. Soma a quantidade (saldo) no contexto atual (Projeto/Grupo),
+			// aplicando ESTRITAMENTE a data global encontrada.
+			// Se o projeto não tiver lançamento nessa data exata, retornará BLANK().
+			CALCULATE(
+			    SUM(f_compromisso[saldo]),
+			    f_compromisso[Data de lançamento] = vUltimaDataGeral
+			)
+			```
+		lineageTag: 5c6d2563-d1c4-4d65-9ed6-4c9ad9c4c5c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Def.proj'
+		dataType: string
+		lineageTag: d5c87186-2cf7-4cd7-ac34-d59e7f6fc55a
+		summarizeBy: none
+		sourceColumn: Def.proj
+
+		annotation SummarizationSetBy = Automatic
+
+	column material
+		dataType: string
+		lineageTag: 29718b07-ada2-4a98-9724-4669557b290e
+		summarizeBy: none
+		sourceColumn: material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'texto material'
+		dataType: string
+		lineageTag: f16eee6b-49ff-4e0f-a81e-b542803aa4ac
+		summarizeBy: none
+		sourceColumn: texto material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'componente Code'
+		dataType: string
+		lineageTag: da466829-442b-440d-93c5-569a8e3a46c8
+		summarizeBy: none
+		sourceColumn: componente Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column saldo
+		dataType: double
+		lineageTag: b2165512-02da-4103-ac5c-c6f2f0d69f66
+		summarizeBy: sum
+		sourceColumn: saldo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Compromisso'
+		dataType: decimal
+		lineageTag: 9f997f23-e7e0-4ea6-9ea0-c7df36ecb4e8
+		summarizeBy: sum
+		sourceColumn: Valor Compromisso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fórmula ESQUERDA (4 CARACTERES) >> NÚMERO'
+		dataType: string
+		lineageTag: 0a3e33ee-ac6b-4ed5-8845-6b318f0627b2
+		summarizeBy: none
+		sourceColumn: Fórmula ESQUERDA (4 CARACTERES) >> NÚMERO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SC + dígito'
+		dataType: string
+		lineageTag: 3b4d9c2f-e1cc-49fb-93bf-b67f3635b694
+		summarizeBy: none
+		sourceColumn: SC + dígito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição SC'
+		dataType: string
+		lineageTag: be8a288e-3733-4cc7-9ea1-efb245124aca
+		summarizeBy: none
+		sourceColumn: Descrição SC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 5d2d43a8-7df1-4a1f-932a-50e0e89d6639
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Família
+		dataType: string
+		lineageTag: ff857ef0-ae74-4d63-99a4-fa2b3061a0ae
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04b4ae03-ce99-4045-91de-47aa959536af
+		summarizeBy: none
+		sourceColumn: Data de lançamento
+
+		variation Variation
+			isDefault
+			relationship: b9d8690d-d59f-4d13-9334-b4b46c67b8c7
+			defaultHierarchy: LocalDateTable_3abb8f6a-bdc5-40ea-b092-f13328937d43.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Column1
+		dataType: string
+		lineageTag: db50d8dc-496b-48b7-a277-bcc6b7768e9c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_compromisso = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1-f8czNqc3SA09RZcjmoSOV1JVgG72O5nGpW8D4FCBmo/edit?gid=1277322239#gid=1277322239"),
+				    Compilado_Table = Fonte{[name="Compilado",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Compilado_Table, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data de lançamento", type date}, {"Valor Compromisso", Currency.Type}, {"saldo", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

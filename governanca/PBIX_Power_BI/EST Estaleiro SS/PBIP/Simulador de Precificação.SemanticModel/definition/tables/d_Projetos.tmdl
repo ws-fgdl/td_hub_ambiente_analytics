@@ -1,0 +1,165 @@
+table d_Projetos
+	lineageTag: e7a6b3b9-72d9-4d9a-b0ec-47c80a8b5eb8
+
+	column PROJETO
+		dataType: string
+		lineageTag: 9d18b6f4-16a1-4fd4-89ec-2d116f9c20f6
+		summarizeBy: none
+		sourceColumn: PROJETO
+		sortByColumn: 'Corte de chapa'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Comprimento (m)'
+		dataType: double
+		lineageTag: b363a68a-2011-4625-83eb-0e742c66db48
+		summarizeBy: sum
+		sourceColumn: Comprimento (m)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Boca (m)'
+		dataType: double
+		lineageTag: 3df95fc9-dd28-4267-82ed-d865e59e756d
+		summarizeBy: sum
+		sourceColumn: Boca (m)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AB
+		dataType: int64
+		formatString: 0
+		lineageTag: 53215720-194a-4b9f-8a61-8f18c887c168
+		summarizeBy: sum
+		sourceColumn: AB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Potência Instalada (kW)'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 404279e6-cd5f-48e2-9265-f31d4231b579
+		summarizeBy: sum
+		sourceColumn: Potência Instalada (kW)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Leve (kg)'
+		dataType: int64
+		formatString: #,0
+		lineageTag: e036f857-6f67-4480-962d-2bba70e4ebc7
+		summarizeBy: sum
+		sourceColumn: Peso Leve (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bollard Pull (t)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c5c22a1-7954-453b-b548-581138c86dc2
+		summarizeBy: sum
+		sourceColumn: Bollard Pull (t)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FI-FI (s ou n)'
+		dataType: string
+		lineageTag: 5cf0e263-0e10-4dd4-87d9-6977777f57bd
+		summarizeBy: none
+		sourceColumn: FI-FI (s ou n)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assinatura do contrato'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 553a7132-8246-461f-8693-1e8f34a675a4
+		summarizeBy: none
+		sourceColumn: Assinatura do contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Corte de chapa'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 137ade99-366e-459e-8b6e-a2990d4cfa36
+		summarizeBy: none
+		sourceColumn: Corte de chapa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Batimento de Quilha'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f570d472-74a9-4671-aafa-ac113f850b7a
+		summarizeBy: none
+		sourceColumn: Batimento de Quilha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Lançamento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6220323b-ba69-4042-87e8-cee72f433383
+		summarizeBy: none
+		sourceColumn: Lançamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Prova de Mar'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dbc38aab-0848-4c5e-8315-9774deb4de7b
+		summarizeBy: none
+		sourceColumn: Prova de Mar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Entrega
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1ba63e6c-aed2-47c0-999a-274f4bfd1268
+		summarizeBy: none
+		sourceColumn: Entrega
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition d_Projetos = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"461862d4-1684-4ad4-a81f-7e54d1fe6313" = Workspaces{[workspaceId="461862d4-1684-4ad4-a81f-7e54d1fe6313"]}[Data],
+				    #"b4d45ccb-c598-4dc3-b212-66030a0ba91e" = #"461862d4-1684-4ad4-a81f-7e54d1fe6313"{[dataflowId="b4d45ccb-c598-4dc3-b212-66030a0ba91e"]}[Data],
+				    d_Projetos_ = #"b4d45ccb-c598-4dc3-b212-66030a0ba91e"{[entity="d_Projetos",version=""]}[Data],
+				    #"Colunas Removidas1" = Table.RemoveColumns(d_Projetos_,{"_"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Removidas1",".",",",Replacer.ReplaceValue,{"Comprimento (m)", "Boca (m)"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído",{{"Comprimento (m)", type number}, {"AB", Int64.Type}, {"Potência Instalada (kW)", Int64.Type}, {"Peso Leve (kg)", Int64.Type}, {"Bollard Pull (t)", Int64.Type}, {"Assinatura do contrato", type date}, {"Corte de chapa", type date}, {"Batimento de Quilha", type date}, {"Lançamento", type date}, {"Prova de Mar", type date}, {"Entrega", type date}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"FI-FI (s ou n)", type text}, {"PROJETO", type text}, {"Boca (m)", type number}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado1",{{"Corte de chapa", Order.Ascending}})
+				in
+				    #"Linhas Classificadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

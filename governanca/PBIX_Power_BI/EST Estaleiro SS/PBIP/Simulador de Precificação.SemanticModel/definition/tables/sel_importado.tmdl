@@ -1,0 +1,48 @@
+table sel_importado
+	lineageTag: 870615fc-12d8-4ede-978b-2b78b283a88b
+
+	column sel_importado
+		lineageTag: 33d0705d-3a6f-41e7-93fa-5be2cf3d5461
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'sel_importado Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'sel_importado Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'sel_importado Campos'
+		isHidden
+		lineageTag: a1dc340a-c9f0-454c-8e2a-16473a268153
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'sel_importado Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'sel_importado Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: a3b69890-88db-4e5a-b0f1-f8c12faa5cf3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sel_importado = calculated
+		mode: import
+		source =
+				{
+				    ("Não", NAMEOF('00_Medidas'[Importado_sem_pot]), 0),
+				    ("Sim", NAMEOF('00_Medidas'[Importado_pot]), 1)
+				}
+
+	annotation PBI_Id = bc87b15dba5e4dd8b22a5d94635f4c00
+

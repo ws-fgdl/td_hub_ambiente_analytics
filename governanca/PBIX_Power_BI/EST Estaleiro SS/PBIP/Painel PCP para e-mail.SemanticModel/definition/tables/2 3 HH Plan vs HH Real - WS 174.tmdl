@@ -1,0 +1,74 @@
+table '2 3 HH Plan vs HH Real - WS 174'
+	lineageTag: 14ca670f-1620-47a0-86a8-2eebc1336ff0
+
+	column RowNumber
+		dataType: string
+		lineageTag: ac8d12df-5422-410f-bd9d-f5e082894e72
+		summarizeBy: none
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primário
+		dataType: string
+		lineageTag: 5bdb4ef3-ba45-416c-b781-5df8e2f98e1e
+		summarizeBy: none
+		sourceColumn: Primário
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETAPA
+		dataType: string
+		lineageTag: a15b4aa0-882b-45dd-81d3-dcce2412c26e
+		summarizeBy: none
+		sourceColumn: ETAPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Planejado Total'
+		dataType: int64
+		formatString: 0
+		lineageTag: fc1f8977-29d8-4609-a34d-ce25bdde47c6
+		summarizeBy: sum
+		sourceColumn: HH Planejado Total
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Apont. Acumulado'
+		dataType: int64
+		formatString: 0
+		lineageTag: 16de3f35-e01b-4802-9fc1-424c4ca391e9
+		summarizeBy: sum
+		sourceColumn: HH Apont. Acumulado
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Delta
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c511869-9c0a-4fba-b945-eec13acb7293
+		summarizeBy: sum
+		sourceColumn: Delta
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '2 3 HH Plan vs HH Real - WS 174' = m
+		mode: import
+		source =
+				let
+				    Fonte = SmartsheetGlobal.Contents("US", []),
+				    #"5986392493844356" = Fonte{[Key="5986392493844356"]}[Data],
+				    #"614005883594628" = #"5986392493844356"{[Key="614005883594628"]}[Data],
+				    #"5117605510965124" = #"614005883594628"{[Key="5117605510965124"]}[Data],
+				    #"4230535242010500" = #"5117605510965124"{[Key="4230535242010500"]}[Data]
+				in
+				    #"4230535242010500"
+

@@ -1,0 +1,182 @@
+table '1  Banco de dados 174 Plan micro'
+	lineageTag: 80e7f7b8-12e9-4553-8392-65d5662a741c
+
+	column ID_Line
+		dataType: string
+		lineageTag: 1823b683-59ba-4944-905e-c4e3efd9924b
+		summarizeBy: none
+		sourceColumn: ID_Line
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '1. Semana'
+		dataType: string
+		lineageTag: 9e6ddf5c-c668-4a7f-a6d7-f992c69c489c
+		summarizeBy: none
+		sourceColumn: 1. Semana
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAI
+		dataType: string
+		lineageTag: 29fadbbe-ecbe-4248-99a3-834f1260c056
+		summarizeBy: none
+		sourceColumn: PAI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coluna primária'
+		dataType: string
+		lineageTag: 474b4aa6-015e-483a-8342-bb20c3f5407d
+		summarizeBy: none
+		sourceColumn: Coluna primária
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EAP
+		dataType: string
+		lineageTag: fe0d1a3b-7bc5-4da3-8af2-b79a5fbd0713
+		summarizeBy: none
+		sourceColumn: EAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de início'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 727480c8-dc94-4fd8-bac9-4dde8061862a
+		summarizeBy: none
+		sourceColumn: Data de início
+
+		variation Variation
+			isDefault
+			relationship: 2dfd94cc-5c32-4243-9ed6-37c4548944bd
+			defaultHierarchy: LocalDateTable_bb403d7d-ace2-4bfb-955a-98c2cf10a439.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de fim'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49fc17a0-da7e-4dc3-a6c8-ccadcd693ad6
+		summarizeBy: none
+		sourceColumn: Data de fim
+
+		variation Variation
+			isDefault
+			relationship: 9af54b1b-4ebe-4ed8-89ca-0837e7c98508
+			defaultHierarchy: LocalDateTable_403c65b7-bdf6-4feb-a84b-6c17f686a3ce.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Avanço concluído'
+		dataType: double
+		lineageTag: 36de5a58-7cc1-4539-acce-6b8a712f29b3
+		summarizeBy: sum
+		sourceColumn: Avanço concluído
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Esperado
+		dataType: double
+		lineageTag: 6e5bc311-a169-456b-9805-c44cb8db6015
+		summarizeBy: sum
+		sourceColumn: Esperado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Alcançado
+		dataType: double
+		lineageTag: 35e38946-e092-46e3-84c3-2f46635510b2
+		summarizeBy: sum
+		sourceColumn: Alcançado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Aderência ao Cronograma'
+		dataType: string
+		lineageTag: 5e0e9c04-4af1-4bdb-bc9a-0392f27ecdf7
+		summarizeBy: none
+		sourceColumn: Aderência ao Cronograma
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Setor
+		dataType: string
+		lineageTag: ca4c8438-7b46-4538-a269-249a50235cde
+		summarizeBy: none
+		sourceColumn: Setor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: b6b01ccb-ffca-4d00-b666-0b9b99c69f9a
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rebocador
+		dataType: string
+		lineageTag: 857587b6-ed2a-424f-ac5d-42741f88563f
+		summarizeBy: none
+		sourceColumn: Rebocador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '1  Banco de dados 174 Plan micro' = m
+		mode: import
+		queryGroup: 'Bases Acomp. Const.'
+		source =
+				let
+				    Fonte = PowerBI.Dataflows(null),
+				    #"461862d4-1684-4ad4-a81f-7e54d1fe6313" = Fonte{[workspaceId="461862d4-1684-4ad4-a81f-7e54d1fe6313"]}[Data],
+				    #"c30952e0-913b-48d5-b9f3-fb2f33d6b288" = #"461862d4-1684-4ad4-a81f-7e54d1fe6313"{[dataflowId="c30952e0-913b-48d5-b9f3-fb2f33d6b288"]}[Data],
+				    #"1  Banco de dados 174 Plan micro1" = #"c30952e0-913b-48d5-b9f3-fb2f33d6b288"{[entity="1  Banco de dados 174 Plan micro"]}[Data],
+				    #"Literal inserido" = Table.AddColumn(#"1  Banco de dados 174 Plan micro1", "Rebocador", each "WS 174", type text)
+				in
+				    #"Literal inserido"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

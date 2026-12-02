@@ -1,0 +1,151 @@
+table f_previsto_mo_hh
+	lineageTag: eaa81b8d-a931-4fbb-b2cb-571341095064
+
+	measure 'Total HH Previsto Data' = ```
+			
+			-- 1. Descobre a última data de lançamento dentro do período filtrado
+			VAR UltimaData = MAX('f_previsto_mo_hh'[Data de Lançamento])
+			
+			-- 2. Soma o HH Previsto apenas dessa última data
+			VAR Resultado = 
+			    CALCULATE(
+			        SUM('f_previsto_mo_hh'[HH Previsto]),
+			        'f_previsto_mo_hh'[Data de Lançamento] = UltimaData
+			    )
+			
+			RETURN
+			    Resultado
+			```
+		lineageTag: 51a99516-ed95-4f5b-aabc-15ab59d83a47
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total HH Planejado Data' = ```
+			
+			-- 1. Descobre a última data de lançamento dentro do período filtrado
+			VAR UltimaData = MAX('f_previsto_mo_hh'[Data de Lançamento])
+			
+			-- 2. Soma o HH Total Planejado apenas dessa última data
+			VAR Resultado = 
+			    CALCULATE(
+			        SUM('f_previsto_mo_hh'[HH Total Planejado]),
+			        'f_previsto_mo_hh'[Data de Lançamento] = UltimaData
+			    )
+			
+			RETURN
+			    Resultado
+			```
+		lineageTag: c1f07a2f-672d-4a5b-9b2d-eb15ecf1b086
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tarifa Planejada Data' = ```
+			
+			-- 1. Descobre a última data de lançamento dentro do período filtrado
+			VAR UltimaData = MAX('f_previsto_mo_hh'[Data de Lançamento])
+			
+			-- 2. Calcula a Tarifa apenas dessa última data
+			VAR Resultado = 
+			    CALCULATE(
+			        -- Dica: Se a tarifa for igual para todas as linhas do projeto nessa data, MAX ou AVERAGE funcionam perfeitamente.
+			        AVERAGE('f_previsto_mo_hh'[Tarifa Planejada]), 
+			        'f_previsto_mo_hh'[Data de Lançamento] = UltimaData
+			    )
+			
+			RETURN
+			    Resultado
+			```
+		lineageTag: 7271b81a-8259-4230-80cd-53624a708bfa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Projeto
+		dataType: string
+		lineageTag: 826c32bc-22d4-439d-8ad5-798b9397439f
+		summarizeBy: none
+		sourceColumn: Projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Família
+		dataType: string
+		lineageTag: ac701f91-e92f-46ce-ab80-f4c0baf11eb0
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 1cf2aa11-59a2-44ab-a800-357f62fb170b
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Total Planejado'
+		dataType: double
+		lineageTag: 65eaadbc-5469-412c-af03-aa02c7394002
+		summarizeBy: sum
+		sourceColumn: HH Total Planejado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tarifa Planejada'
+		dataType: double
+		lineageTag: 3323fe9d-45cb-4f80-bd33-5cd189997cd8
+		summarizeBy: sum
+		sourceColumn: Tarifa Planejada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Previsto'
+		dataType: double
+		lineageTag: 748aa1cc-66cb-4564-bcce-505ec1b67c75
+		summarizeBy: sum
+		sourceColumn: Valor Previsto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'HH Previsto'
+		dataType: double
+		lineageTag: 2fc5580e-1286-4117-949e-5186752afe71
+		summarizeBy: sum
+		sourceColumn: HH Previsto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data de Lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8969eb6-96ae-48f6-8543-7302e8696795
+		summarizeBy: none
+		sourceColumn: Data de Lançamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition f_previsto_mo_hh = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1hxTSXaXN-WseJlxC5S4UgpZLNiPLU27SH7XILFvP8Rk/edit?gid=0#gid=0"),
+				    #"Previsto MOD_Table" = Fonte{[name="Previsto MOD",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Previsto MOD_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Projeto", type text}, {"Família", type text}, {"Grupo", type text}, {"Valor Previsto", type number}, {"HH Total Planejado", type number}, {"HH Previsto", type number}, {"Tarifa Planejada", type number}, {"Data de Lançamento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+table d_chave_area
+	lineageTag: 4c12632e-db92-4e74-8d59-eada6dccb68c
+
+	column 'Chave Mod.'
+		dataType: string
+		lineageTag: 5e21d8fa-2094-4f15-857c-2e5efcf2d46b
+		summarizeBy: none
+		sourceColumn: Chave Mod.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Modelo com Descritivo'
+		dataType: string
+		lineageTag: 04fe57fd-3534-4591-ba99-2d54464e9b95
+		summarizeBy: none
+		sourceColumn: Chave Modelo com Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área
+		dataType: string
+		lineageTag: 7a747f69-1996-4afa-a6e8-47808b645862
+		summarizeBy: none
+		sourceColumn: Área
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_chave_area = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hVVNb5wwEP0r1p7bJOqhd8c4zUqQIrCiSmkOXvBmLQEmNkRRb/0tPUQ99yfwxzoeWMJX1cskHt6zn2feeB8eduwkXxSJTH6x+/C+UIUhmSlJoFxmdaNfDHztflolyVfbvclc7h4/POziJIY8RPKRxFbV0srurftlSKwzmSttPY27xrZNawdKfOsp8S1STKack6WqGkNyRWJlj7pYcaL0GnIQgXNdmMy4FYQHqc8FKUB4ro9wPipZA4XwOSEAKJRrFHn/vsTeUAY5iIC9kQd73tRLpV5598dqFDNd9YopKqbAnHzr1W/geUBR/hK/uMqKJpAm6HiZ/8kSKAsv3x7aYrjPWdYkN8jCYgVL/ELWiiawGSIdZU0Razxl/hiIgE8UFPdGV3JTToRyIsDtK9c4/1FiOyL53ALJX3r811NSHkIKIlBSZa0sTspqibWRh955/d7M9xoiAENZdW+EyQN04Ht7dfXpM2GmUq9GuQ1iiDUKJ4Yqut8NmMWswSzyYIgAZqbUzmlTDf6/JBPwiilwBgTOgLCyGUjnzsW6Gm0rsJwCyzmBwnn1xaWQ1XOL95hS4v2dz+zv/FQO+SUiQUSCPWoMbPIvJE5NjFMz5NcDMyXwIMa2+lckMlUjn1T5PpUFyY1/Keq2cMYS+kOXbSPXjwQPsIEBm+4CVGbbTB+NLdXm3AVICmYk6eDhOyoHf0H4tQHbZCe5NU9omojNz1RgneIkoeCmUHYlFP0YEXZL7zmhIuEhxenfSOIjlPrqQNx4hNIajkBP1kb3Prnff4E1RP+S+Cy510+94UeMSPx5EEcM2KRytbGNmgHpnS8PxBFIq1zqco5i1FsD4ohi0tbQYGkXB/OQ46zwEXmelTku3PtzIfph1LmyfiCld0Hewo/RHJxwb3eIvTMtjE1xMvOq7Pk3WEPsX45a9SVUr42y1WS7x78=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t, #"Coluna 2" = _t, #"Coluna 4" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}, {"Coluna 2", type text}, {"Coluna 4", type text}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Chave Mod.", type text}, {"Chave Modelo com Descritivo", type text}, {"Área Orçada", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"Área Orçada", "Área"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

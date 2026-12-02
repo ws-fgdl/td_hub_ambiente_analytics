@@ -1,0 +1,78 @@
+table '2 3 HH Plan vs HH Real - WS 175'
+	lineageTag: efd8b054-0be7-480f-9ac4-0561f33bf683
+
+	column RowNumber
+		dataType: string
+		lineageTag: 59089400-c22d-4de6-821f-18ff66317a53
+		summarizeBy: none
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primário
+		dataType: string
+		lineageTag: 4b4c1ec9-e93e-4233-941f-69a1aa59b6fe
+		summarizeBy: none
+		sourceColumn: Primário
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETAPA
+		dataType: string
+		lineageTag: 57cc0457-9faf-4ded-8693-3b85468890e2
+		summarizeBy: none
+		sourceColumn: ETAPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Planejado Total'
+		dataType: string
+		lineageTag: f7a7cd2f-fcdf-45dd-a3b3-de2fe0a5dbcb
+		summarizeBy: none
+		sourceColumn: HH Planejado Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Apont. Acumulado'
+		dataType: string
+		lineageTag: 1664b0ab-b8a9-4251-b708-1723da61c568
+		summarizeBy: none
+		sourceColumn: HH Apont. Acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Delta
+		dataType: int64
+		formatString: 0
+		lineageTag: c1704898-36ce-4ceb-82b5-6c32364e0606
+		summarizeBy: sum
+		sourceColumn: Delta
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aderência HH'
+		dataType: string
+		lineageTag: 2f30dfbb-9202-4168-9395-ee6b5784e490
+		summarizeBy: none
+		sourceColumn: Aderência HH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '2 3 HH Plan vs HH Real - WS 175' = m
+		mode: import
+		source =
+				let
+				    Fonte = SmartsheetGlobal.Contents("US", []),
+				    #"5986392493844356" = Fonte{[Key="5986392493844356"]}[Data],
+				    #"3181749934024580" = #"5986392493844356"{[Key="3181749934024580"]}[Data],
+				    #"7685349561395076" = #"3181749934024580"{[Key="7685349561395076"]}[Data],
+				    #"5602701493620612" = #"7685349561395076"{[Key="5602701493620612"]}[Data]
+				in
+				    #"5602701493620612"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,660 @@
+table 'MB25_BL - Rservas'
+	lineageTag: 006bb8d0-72e7-4c0f-b337-880a72bf76ee
+
+	measure 'Total Geral DIF' = ```
+			
+			VAR TotalEstoque =
+			    MAX('MB25_BL - Rservas'[Qtd. Estoque])
+			VAR TotalNecessaria =
+			    SUM('MB25_BL - Rservas'[Quantidade Reduzida/Necessária])
+			VAR Resultado =
+			    TotalEstoque - TotalNecessaria
+			RETURN
+			IF(
+			    ISBLANK(Resultado),
+			    "N/A",
+			    Resultado
+			)
+			
+			```
+		lineageTag: 3f9ff97f-e28d-4296-83be-c02ad3c665c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd Estoque (Card)' = ```
+			
+			VAR Valor =
+			    SUMX(
+			        VALUES('MB25_BL - Rservas'[Material]),
+			        CALCULATE(
+			            MAX('MB25_BL - Rservas'[Qtd. Estoque])
+			        )
+			    )
+			RETURN
+			IF(
+			    ISBLANK(Valor),
+			    "N/A",
+			    Valor
+			)
+			
+			```
+		lineageTag: ce23fcc5-b454-4dfe-a2ea-0be9dfd571bc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% de Disponibilidade' = ```
+			
+			DIVIDE(
+			    SUM('MB25_BL - Rservas'[Qtd. Estoque]),
+			    SUM('MB25_BL - Rservas'[Qtd.necessária])
+			)
+			
+			```
+		lineageTag: a765053f-1172-47b7-8581-779915350fd3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Itens em Falta' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        'MB25_BL - Rservas',
+			        'MB25_BL - Rservas'[Qtd.necessária] > 'MB25_BL - Rservas'[Quantidade reduzida]
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5a52ae9c-0bb1-4106-ab9b-9a806d2b5fc2
+
+	measure 'Qtd Necessária Total' = SUM('MB25_BL - Rservas'[Qtd.necessária])
+		lineageTag: b60f298a-a6ea-49c3-8f0b-9c5d0e81b728
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd Disponível Total' = ```
+			SUM('MB25_BL - Rservas'[Qtd. Estoque])
+			
+			```
+		lineageTag: b9beb9bf-0974-4705-bf6b-0bf795a81511
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Mínimo' = 0
+		formatString: 0
+		lineageTag: 722cea19-81c1-4d04-b871-ebd15f8fcecd
+
+	measure 'Embarcacao Selecionada' = ```
+			
+			VAR SelTable =
+			    VALUES ( 'MB25_BL - Rservas'[Embarcação] )
+			VAR CountSel =
+			    COUNTROWS ( SelTable )
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    CountSel = 0, "Todos",
+			    CountSel = 1, SELECTEDVALUE ( 'MB25_BL - Rservas'[Embarcação] ), 
+			    CountSel = 2,
+			        CONCATENATEX (
+			            SelTable,
+			            'MB25_BL - Rservas'[Embarcação],
+			            " e ",
+			            'MB25_BL - Rservas'[Embarcação]
+			        ),
+			    CountSel >= 3, "Todos",
+			    "Todos"
+			)
+			
+			```
+		lineageTag: 36d6dc6a-fe06-4d07-b1a0-d0fe596d54af
+
+	measure 'Qtd Indisponível' = ```
+			
+			CALCULATE(
+			    COUNTROWS('MB25_BL - Rservas'),
+			    'MB25_BL - Rservas'[Situação do Material] = "Material Indisponível"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: e38065c2-ba5b-4307-9788-8764674f197d
+
+	measure 'Qtd Disponível' = ```
+			
+			CALCULATE(
+			    COUNTROWS('MB25_BL - Rservas'),
+			    'MB25_BL - Rservas'[Situação do Material] = "Material Disponível"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ae80081d-5878-4740-ae87-4c724b093e07
+
+	measure 'Disponivel + Indisponivel' = 'MB25_BL - Rservas'[Qtd Disponível] + 'MB25_BL - Rservas'[Qtd Indisponível]
+		formatString: 0
+		lineageTag: b94a1ae9-bbbb-4cae-8f4f-dcc5144e0390
+
+	column CHAVE
+		dataType: string
+		lineageTag: b9ccb826-49f0-4786-9362-37f96c7d7cbc
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Centro
+		dataType: string
+		lineageTag: 7786d158-2940-4ccf-b259-facb2e4d5462
+		summarizeBy: none
+		sourceColumn: Centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 50e4e826-4755-4c2c-8339-b3a899db0b0e
+		summarizeBy: sum
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operação
+		dataType: int64
+		formatString: 0
+		lineageTag: 08a76b54-2d6b-4694-8a73-7e61ad1df410
+		summarizeBy: sum
+		sourceColumn: Operação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº reserva'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3551b8c6-4da4-4069-a9fa-e7b3b4c72e97
+		summarizeBy: sum
+		sourceColumn: Nº reserva
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº item reserva transferência'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fb80913-3ff9-4d85-8bd4-2cccef255068
+		summarizeBy: sum
+		sourceColumn: Nº item reserva transferência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da necessidade'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cc89359c-f70f-43c3-a1d6-a7808a74db4b
+		summarizeBy: none
+		sourceColumn: Data da necessidade
+
+		variation Variation
+			isDefault
+			relationship: dc61755b-acf8-4724-b0e4-3eed49184ae0
+			defaultHierarchy: LocalDateTable_70e73166-bd37-49a3-9d89-1ddad34010f2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Estoque especial'
+		dataType: string
+		lineageTag: 1eda82b4-7ffc-41b9-9e2a-9eb2e63da4e5
+		summarizeBy: none
+		sourceColumn: Estoque especial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material
+		dataType: string
+		lineageTag: ba2c2078-445c-47bd-bb0d-f40ef76ed291
+		summarizeBy: none
+		sourceColumn: Material
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto breve material'
+		dataType: string
+		lineageTag: e94298f5-7836-438d-a3d9-680976544fbf
+		summarizeBy: none
+		sourceColumn: Texto breve material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd.necessária'
+		dataType: double
+		lineageTag: 0fcc688a-472c-4e95-8b41-d2a39a78c93e
+		summarizeBy: sum
+		sourceColumn: Qtd.necessária
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quantidade reduzida'
+		dataType: double
+		lineageTag: 4bb0482a-b174-4cda-8bdd-44eac6ad0e1d
+		summarizeBy: sum
+		sourceColumn: Quantidade reduzida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quantidade diferença'
+		dataType: double
+		lineageTag: 34327c18-2ab1-4708-a7b5-53155beb886c
+		summarizeBy: sum
+		sourceColumn: Quantidade diferença
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qtd.p/verif.dispon.'
+		dataType: double
+		lineageTag: 92cb958a-6ed6-4044-a5b3-f8a15ac5a3df
+		summarizeBy: sum
+		sourceColumn: Qtd.p/verif.dispon.
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'UM básica'
+		dataType: string
+		lineageTag: 10d1c05b-90b8-44bb-b518-2a8e1bf8c5e4
+		summarizeBy: none
+		sourceColumn: UM básica
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Critério ordenação'
+		dataType: int64
+		formatString: 0
+		lineageTag: 127b9bc7-2816-4cdb-bf49-5467b2fac6de
+		summarizeBy: sum
+		sourceColumn: Critério ordenação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item foi eliminado'
+		dataType: string
+		lineageTag: 800b0195-2867-4c53-ba17-de2691cef4e5
+		summarizeBy: none
+		sourceColumn: Item foi eliminado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Elemento PEP'
+		dataType: string
+		lineageTag: 672cdb52-b6d9-4152-b226-4b4491b4c5ab
+		summarizeBy: none
+		sourceColumn: Elemento PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recebedor mercadoria'
+		dataType: string
+		lineageTag: 7ba47b5c-940f-43e4-acb9-8c63a8821a23
+		summarizeBy: none
+		sourceColumn: Recebedor mercadoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ponto de descarga'
+		dataType: string
+		lineageTag: d967eee7-d9d3-43cc-b849-2718f3a9d134
+		summarizeBy: none
+		sourceColumn: Ponto de descarga
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do usuário'
+		dataType: string
+		lineageTag: 16ac06d0-a121-49d6-9ddc-51908b80061f
+		summarizeBy: none
+		sourceColumn: Nome do usuário
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Com registro final'
+		dataType: string
+		lineageTag: 9fe5ae8b-b543-4ce3-835c-43c5a697929c
+		summarizeBy: none
+		sourceColumn: Com registro final
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Txt. brve ordem'
+		dataType: string
+		lineageTag: efc6a674-0a13-484c-9c83-c5fa6c7610c0
+		summarizeBy: none
+		sourceColumn: Txt. brve ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Confirmação
+		dataType: string
+		lineageTag: a45ff030-908b-4197-afbf-5da488f95428
+		summarizeBy: none
+		sourceColumn: Confirmação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Txt.Operação'
+		dataType: string
+		lineageTag: 629502f3-4d63-4555-bfd2-d1b804ee000b
+		summarizeBy: none
+		sourceColumn: Txt.Operação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Embarcação
+		dataType: string
+		lineageTag: ea3fbb58-f9b9-4125-9db2-f99f3c19651a
+		summarizeBy: none
+		sourceColumn: Embarcação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação do Material'
+		dataType: string
+		lineageTag: 344d8f60-0121-4dd9-895d-a987258372fb
+		summarizeBy: none
+		sourceColumn: Situação do Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classif. Material'
+		dataType: string
+		lineageTag: 6f9707e1-82fb-4d52-8892-d0f709b5e1c5
+		summarizeBy: none
+		sourceColumn: Classif. Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Elemento PEP.'
+		dataType: string
+		lineageTag: 624b70a2-4785-4706-aaf5-61a70ceb4ea9
+		summarizeBy: none
+		sourceColumn: Elemento PEP.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Sistema'
+		dataType: string
+		lineageTag: 536ddb44-441b-4b15-be11-0e8a273f6f4c
+		summarizeBy: none
+		sourceColumn: Status Sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ref. Tp Material'
+		dataType: string
+		lineageTag: 36529346-a8fc-4231-9d11-26347d396fee
+		summarizeBy: none
+		sourceColumn: Ref. Tp Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Material'
+		dataType: string
+		lineageTag: 5e83942a-d6b1-40b4-9fbc-fe64401c77c4
+		summarizeBy: none
+		sourceColumn: Tipo Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd. Estoque'
+		dataType: double
+		lineageTag: ef1b1db5-106c-4468-bc05-76261cd14ad7
+		summarizeBy: sum
+		sourceColumn: Qtd. Estoque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Calculo Dif'
+		dataType: double
+		lineageTag: d0f283d6-305a-4165-a795-8bea0d9ba1d6
+		summarizeBy: sum
+		sourceColumn: Calculo Dif
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Prazo da Necessidade'
+		dataType: string
+		lineageTag: c5300e91-84ff-4322-a220-2114e151dafd
+		summarizeBy: none
+		sourceColumn: Prazo da Necessidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade em RC'
+		dataType: string
+		lineageTag: 30c718cf-c740-41b2-b394-76c57f361be1
+		summarizeBy: none
+		sourceColumn: Quantidade em RC
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pedido
+		dataType: string
+		lineageTag: 00dd4a31-f89a-4280-bce0-8d4a2a0fdbf9
+		summarizeBy: none
+		sourceColumn: Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Pedido'
+		dataType: string
+		lineageTag: 58cd76ae-ffc7-402a-bceb-6dbc06a738b9
+		summarizeBy: none
+		sourceColumn: Status Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd. em Pedido'
+		dataType: double
+		lineageTag: 86acaeda-f3f7-413a-a670-425235b095ea
+		summarizeBy: sum
+		sourceColumn: Qtd. em Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Re. Pedido'
+		dataType: string
+		lineageTag: 3a1a3467-337c-49b0-a621-d62f0bae5a26
+		summarizeBy: none
+		sourceColumn: Data Re. Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OBS Pedido'
+		dataType: string
+		lineageTag: ea5f0135-2e76-409c-a216-f7ca9c932657
+		summarizeBy: none
+		sourceColumn: OBS Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reserva
+		dataType: string
+		lineageTag: fcd27fa0-5ece-48e2-bf4d-294d9265f88a
+		summarizeBy: none
+		sourceColumn: Reserva
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reserva'
+		dataType: string
+		lineageTag: e5d4995d-746f-42ec-8628-1cdfbbabcd81
+		summarizeBy: none
+		sourceColumn: Status Reserva
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Planejado'
+		dataType: double
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 1dbabd33-de36-4ec3-a4ee-4efefbb4407c
+		summarizeBy: sum
+		sourceColumn: Valor Planejado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-BR"}
+
+	column 'Valor Realizado'
+		dataType: double
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 1f17ee84-db1d-4c7d-90fd-41eef9781e9a
+		summarizeBy: sum
+		sourceColumn: Valor Realizado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-BR"}
+
+	column 'Valor Provisionado'
+		dataType: double
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 6471b358-f5a8-4c73-9f33-88b8fe88a0ab
+		summarizeBy: sum
+		sourceColumn: Valor Provisionado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-BR"}
+
+	column 'Lista Técnica'
+		dataType: string
+		lineageTag: b6215b43-d5c2-42f1-92fb-bb11022fee17
+		summarizeBy: none
+		sourceColumn: Lista Técnica
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Ordem'
+		dataType: string
+		lineageTag: b55a56ae-ec9d-4b82-9ccb-23478875b0f5
+		summarizeBy: none
+		sourceColumn: Quantidade Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delineamento PLan'
+		dataType: double
+		lineageTag: a73fa360-c225-4484-ac52-be6be6745a5d
+		summarizeBy: sum
+		sourceColumn: Delineamento PLan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Delineamento Real'
+		dataType: double
+		lineageTag: ed45fd4b-fbe9-4623-abb6-03cc1bc58a7e
+		summarizeBy: sum
+		sourceColumn: Delineamento Real
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Status Ação'
+		dataType: string
+		lineageTag: 31f19bbd-fc84-4331-90bb-e5ca18dca6ef
+		summarizeBy: none
+		sourceColumn: Status Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ação PCP'
+		dataType: string
+		lineageTag: ef4519f2-4ba6-4ba9-a017-6698f3de7805
+		summarizeBy: none
+		sourceColumn: Ação PCP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição da ordem'
+		dataType: string
+		lineageTag: bbb34aa7-4444-487c-aae6-62f826e42253
+		summarizeBy: none
+		sourceColumn: Descrição da ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Última modificação'
+		dataType: string
+		lineageTag: fd063cfc-6d38-42f9-bec2-cabc16ff2852
+		summarizeBy: none
+		sourceColumn: Última modificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Reduzida/Necessária'
+		dataType: double
+		lineageTag: 9c5b99bf-6417-4de4-af50-262346961f95
+		summarizeBy: sum
+		sourceColumn: Quantidade Reduzida/Necessária
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Coluna Calculada DIF'
+		dataType: double
+		lineageTag: 18607487-b671-4556-9fe4-94d526118dec
+		summarizeBy: sum
+		sourceColumn: Coluna Calculada DIF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'MB25_BL - Rservas' = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1kHqOXM8u2uwk5M4HxTkUtyuiEOtYsYkcLoNSeiugD4k/export?format=csv&gid=869705372"),
+				    #"MB25_BL - Rservas_Table" = Fonte{[name="MB25_BL - Rservas",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"MB25_BL - Rservas_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CHAVE", type text}, {"Centro", type text}, {"Ordem", Int64.Type}, {"Operação", Int64.Type}, {"Nº reserva", Int64.Type}, {"Nº item reserva transferência", Int64.Type}, {"Data da necessidade", type date}, {"Estoque especial", type text}, {"Material", Int64.Type}, {"Texto breve material", type text}, {"Qtd.necessária", type number}, {"Quantidade reduzida", type number}, {"Quantidade diferença", type number}, {"Qtd.p/verif.dispon.", type number}, {"UM básica", type text}, {"Critério ordenação", Int64.Type}, {"Item foi eliminado", type text}, {"Elemento PEP", type text}, {"Recebedor mercadoria", type text}, {"Ponto de descarga", type text}, {"Nome do usuário", type text}, {"Com registro final", type text}, {"Txt. brve ordem", type text}, {"Confirmação", type text}, {"Txt.Operação", type text}, {"Embarcação", type text}, {"Situação do Material", type text}, {"Classif. Material", type text}, {"Elemento PEP.", type text}, {"Status Sistema", type text}, {"Ref. Tp Material", type text}, {"Tipo Material", type text}, {"Qtd. Estoque", type number}, {"Calculo Dif", type number}, {"Prazo da Necessidade", type text}, {"Quantidade em RC", Int64.Type}, {"Pedido", type any}, {"Status Pedido", type text}, {"Qtd. em Pedido", type number}, {"Data Re. Pedido", type any}, {"OBS Pedido", type text}, {"Reserva", type text}, {"Status Reserva", type text}, {"Valor Planejado", type number}, {"Valor Realizado", type number}, {"Valor Provisionado", type number}, {"Lista Técnica", type text}, {"Quantidade Ordem", type text}, {"Delineamento PLan", type number}, {"Delineamento Real", type number}, {"Status Ação", type text}, {"Ação PCP", type text}, {"Descrição da ordem", type text}, {"Última modificação", type text}}),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Tipo Alterado", {{"Confirmação", "Item Eliminado"}}),
+				    #"Erros Substituídos1" = Table.ReplaceErrorValues(#"Erros Substituídos", {{"Txt.Operação", "Item Eliminado"}}),
+				    #"Subtração Inserida" = Table.AddColumn(#"Erros Substituídos1", "Subtração", each [Quantidade reduzida] - [Qtd.necessária], type number),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Subtração Inserida",{{"Subtração", "Quantidade Reduzida/Necessária"}}),
+				    #"Subtração Inserida1" = Table.AddColumn(#"Colunas Renomeadas", "Subtração", each [Qtd.necessária] - [Quantidade reduzida], type number),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Subtração Inserida1",{"Quantidade Reduzida/Necessária"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas",{{"Subtração", "Quantidade Reduzida/Necessária"}}),
+				    #"Subtração Inserida2" = Table.AddColumn(#"Colunas Renomeadas1", "Subtração", each [Qtd. Estoque] - [#"Quantidade Reduzida/Necessária"], type number),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Subtração Inserida2",{{"Subtração", "Coluna Calculada DIF"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas2","WS176 - RSD2312","WS176",Replacer.ReplaceText,{"Embarcação"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","WS174 - RSD2312","WS174",Replacer.ReplaceText,{"Embarcação"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","WS175 - RSD2312","WS175",Replacer.ReplaceText,{"Embarcação"})
+				in
+				    #"Valor Substituído2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,123 @@
+table f_avanco_eng
+	lineageTag: c41dc15d-de31-479d-8200-9d16deecdeb6
+
+	measure 'Avanço Eng & Produção' = ```
+			
+			VAR FamiliaAtual = SELECTEDVALUE('d_familia'[Família])
+			
+			// 1. Descobre a data limite que o usuário selecionou lá no filtro do calendário
+			VAR vDataLimite = MAX('Calendario'[Date])
+			
+			----------------------------------------------------------
+			-- BLOCO 1: MÃO DE OBRA (Usa a Tabela HH)
+			----------------------------------------------------------
+			// Busca a maior data da tabela HH até a data limite selecionada
+			VAR vUltimaDataHH = 
+			    CALCULATE(
+			        MAX('f_avanco_fisico_hh'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'), -- CORREÇÃO: Respeita o projeto da matriz, ignora só o calendário
+			        'f_avanco_fisico_hh'[Data de lançamento] <= vDataLimite
+			    )
+			
+			VAR ResultadoHH = 
+			    IF(
+			        NOT ISBLANK(vUltimaDataHH),
+			        CALCULATE(
+			            [Total Avanço %],
+			            'f_avanco_fisico_hh'[Data de lançamento] = vUltimaDataHH -- Filtramos direto a FATO!
+			        )
+			    )
+			
+			----------------------------------------------------------
+			-- BLOCO 2: DEMAIS GRUPOS (Usa a Tabela Engenharia)
+			----------------------------------------------------------
+			// Busca a maior data da tabela de Engenharia até a data limite selecionada
+			VAR vUltimaDataEng = 
+			    CALCULATE(
+			        MAX('f_avanco_eng'[Data de lançamento]),
+			        REMOVEFILTERS('Calendario'), -- CORREÇÃO: Respeita o projeto da matriz, ignora só o calendário
+			        'f_avanco_eng'[Data de lançamento] <= vDataLimite
+			    )
+			
+			VAR ResultadoEng = 
+			    IF(
+			        NOT ISBLANK(vUltimaDataEng),
+			        CALCULATE(
+			            SUM('f_avanco_eng'[Evolução Engenharia / MO]),
+			            'f_avanco_eng'[Data de lançamento] = vUltimaDataEng -- Filtramos direto a FATO!
+			        )
+			    )
+			
+			----------------------------------------------------------
+			-- BLOCO 3: DIRECIONAMENTO LÓGICO E EXCLUSÕES
+			----------------------------------------------------------
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        FamiliaAtual IN {"OVERHEAD", "SEM CLASSIFICAÇÃO"}, BLANK(),
+			        FamiliaAtual = "MÃO DE OBRA", ResultadoHH,
+			        HASONEVALUE('d_familia'[Família]), ResultadoEng,
+			        BLANK()
+			    )
+			```
+		lineageTag: d02e6a00-be0b-485e-ae09-ac3232e829f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Família
+		dataType: string
+		lineageTag: 131f9d69-3779-49a1-b3c9-46811393ab90
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evolução Engenharia / MO'
+		dataType: double
+		lineageTag: e381ae84-a60f-4d35-8102-39da6871ca53
+		summarizeBy: sum
+		sourceColumn: Evolução Engenharia / MO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Projeto
+		dataType: string
+		lineageTag: 150444e9-bfb6-4129-8c95-65b5e94b3384
+		summarizeBy: none
+		sourceColumn: Projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bbff36d3-b435-4162-90b3-c288e0994032
+		summarizeBy: none
+		sourceColumn: Data de lançamento
+
+		variation Variation
+			isDefault
+			relationship: 0d2eafe1-8e6a-4b4d-9124-020e1b568c94
+			defaultHierarchy: LocalDateTable_c2ffc319-3356-4475-965a-e4f530dce983.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition f_avanco_eng = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1xZypRZu6xa8EjbtJxN_gICqJPpqeiNeqd454U5ynBck/edit?gid=0#gid=0"),
+				    Página1_Table = Fonte{[name="Página1",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Página1_Table, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Evolução Engenharia / MO", Percentage.Type}, {"Data de lançamento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

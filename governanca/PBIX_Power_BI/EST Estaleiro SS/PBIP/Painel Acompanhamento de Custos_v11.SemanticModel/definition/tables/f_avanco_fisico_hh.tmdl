@@ -1,0 +1,148 @@
+table f_avanco_fisico_hh
+	lineageTag: 58d18c90-2e65-441c-864d-739a96e25084
+
+	measure 'Total Avanço %' = ```
+			
+			-- 1. Descobre qual é a última data que possui dados dentro do período filtrado
+			VAR UltimaData = MAX('f_avanco_fisico_hh'[Data de lançamento])
+			
+			-- 2. Faz a soma, mas travando o cálculo exclusivamente nessa última data
+			VAR Resultado = 
+			    CALCULATE(
+			        SUM('f_avanco_fisico_hh'[Avanço Físico Projeto %]),
+			        'f_avanco_fisico_hh'[Data de lançamento] <= UltimaData
+			    )
+			
+			RETURN
+			    Resultado
+			```
+		lineageTag: ad5c683b-a47e-4fca-8d43-1653cf863fef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avanço Fisico Chaves' = ```
+			
+			VAR AvancoPorLinha = 
+			    SUMX(
+			        VALUES('d_chave_area'[Chave Modelo com Descritivo]),
+			        CALCULATE(
+			            MAX('f_avanco_fisico_hh'[Avanço da Chave %]) * SUM('f_hh_orcado'[HH proposto])
+			        )
+			    )
+			VAR TotalHH = SUM('f_hh_orcado'[HH proposto])
+			
+			RETURN
+			    DIVIDE(AvancoPorLinha, TotalHH, 0)
+			```
+		lineageTag: 128ab563-3d70-4cbc-92d3-b7f1435008d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avanço Fisico Real'
+		dataType: string
+		lineageTag: 2f58d30a-e5f9-4fb5-af5d-5659e9571689
+		summarizeBy: none
+		sourceColumn: Avanço Fisico Real
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Mod.'
+		dataType: string
+		lineageTag: 5eb13044-cd7f-4222-9df3-3ea6a0398193
+		summarizeBy: none
+		sourceColumn: Chave Mod.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avanço Físico %'
+		dataType: double
+		lineageTag: 773369c5-4b39-4879-b708-91e69c283d4e
+		summarizeBy: sum
+		sourceColumn: Avanço Físico %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avanço Físico Projeto %'
+		dataType: double
+		lineageTag: 8b9b04af-5364-4e1a-bfbe-6679e0152503
+		summarizeBy: sum
+		sourceColumn: Avanço Físico Projeto %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Projeto
+		dataType: string
+		lineageTag: 548822fd-3d98-44cb-8816-32e89e690557
+		summarizeBy: none
+		sourceColumn: Projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipamento
+		dataType: string
+		lineageTag: 88b53e54-64ee-4889-b4be-ed9aa7b40d2e
+		summarizeBy: none
+		sourceColumn: Equipamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e6148efd-ccca-4265-8f1d-34e13c187266
+		summarizeBy: none
+		sourceColumn: Data de lançamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Peso da Chave'
+		dataType: double
+		lineageTag: 42507f41-502f-46b6-a684-20e1e0c69184
+		summarizeBy: sum
+		sourceColumn: Peso da Chave
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avanço da Chave Acum'
+		dataType: double
+		lineageTag: d87e5489-32e1-4ed4-9acd-d95f2b0f1c86
+		summarizeBy: sum
+		sourceColumn: Avanço da Chave Acum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avanço da Chave %'
+		dataType: double
+		lineageTag: b2f63d50-021d-4465-9611-30e95d1bbcc1
+		summarizeBy: sum
+		sourceColumn: Avanço da Chave %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_avanco_fisico_hh = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/17MSVrxPIbfH7Uicvk2HSCKoKM_Yepq_sz1mLnZ5YIsI/edit?gid=1136916399#gid=1136916399"),
+				    #"Avanço Físico_Table" = Fonte{[name="Avanço Físico",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Avanço Físico_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Avanço Físico Projeto %", Percentage.Type}, {"Avanço Físico %", Percentage.Type}, {"Data de lançamento", type date}, {"Peso da Chave", Percentage.Type}, {"Avanço da Chave Acum", Percentage.Type}, {"Avanço da Chave %", Percentage.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table d_chave_modelo_PCP
+	lineageTag: bda4d3b1-d4db-47a5-9afc-d520cbe9d72a
+
+	column 'Chave de modelo'
+		dataType: string
+		lineageTag: 5bb01752-2e8c-4a02-a3c0-56fccdb5f4b6
+		summarizeBy: none
+		sourceColumn: Chave de modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave de modelo -3 caracteres'
+		dataType: string
+		lineageTag: c78c290f-9a43-42a2-8a7b-7606c51f2a77
+		summarizeBy: none
+		sourceColumn: Chave de modelo -3 caracteres
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave com Descritivo'
+		dataType: string
+		lineageTag: b8a86baa-096f-4e55-bd73-a7ea86559bd0
+		summarizeBy: none
+		sourceColumn: Chave com Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade Chave Modelo'
+		dataType: string
+		lineageTag: 3e017b89-f352-4c6f-8e17-d799f063439d
+		summarizeBy: none
+		sourceColumn: Unidade Chave Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave com Descritivo Detalhado'
+		dataType: string
+		lineageTag: 2259b3dd-cc20-480b-ac4f-645a024b8e9c
+		summarizeBy: none
+		sourceColumn: Chave com Descritivo Detalhado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_chave_modelo_PCP = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rVfNbuM2EH4VwqcskE22e+hdluTEqGWpIh0YSIMFYzMbAbbpleRi0WsP+xzFHoI9F30CvViHf2NZlhWl7mWikDMfh/PzcXx/P0iS28HlXpL3JMnlQhQFX4tNKclSkETkT9kK9lk8VVrt++Q2ITT0r8h8Pn8/nw8eLu8HER1+okkERvBlJBwwXMmFLBAvkpuSfxZrsuSEiuql+i5Bie4erxOebcQKUREy6IF4hVg3KQmyp2yR7ZHIxXAS+/G7PSLtRqRytXwbIk16QL7t2qNe167BgZ+j6q9ON0e9Lt4fE0ym154yDCPi33p3IfFYGk68QC22r2PI3u5KVP1YZvL09f5DxDohfd9A+r6RALkvX0F8vnrmxJdyJXJQ+OUGRH0NlRGNnoPmSkijhQHVvoW6lkECWrhUZcr13fDS9cVa5eHJF+rqcPN3CEvPgNU+HmEmGsvK+uFhUea7cpfzFVlKRUXb3aqQOfH+yNa7kisWmunTgvFo7HvVt+rPmCRpnMwmNE5DavF9rWLlQVgl8fPdInuS+Vq0gvnpzB+P4jQKsYom4+BUHWn7SbYUOd9UL3x/UCCckouiQemIYxPrIKKHeCPP//QTaMNfIwFtxB9zVIfy8RRLV3/nmXZUV0+XioP9eCYsODrabZb2v4sg+13khSxcT3q2Jz0j4YAaoLni8cugVYhXvXQUqoKmZ0K3F6unE2ZlA/X1VtDaUiur6KmDHKmHgakIKw/qlBcQySdRcG02lHnOF8+8tWKDcBROqWdrn2lHnQRMJoqymbbZkZtG60RNmNLtXxXNSm4WSPMMlTvXZN3Za+u3qwYkmUqrb/OHrdcrh6+14VGAqOIxlC3BKbbA11gd7bsWSXfHG7C8YVqrA0KTOJ6QKJ4y7yaMEJT+D6A0ngQImqQKDKWeGsWW5xYyAfClyHIM58GuGhlRQaGxVCUGpUrPVsIbzCAD4FpeIlMfrStzb6qyixLNPWChbN2wdYvK0PdS9aQ6iYY+z7cZNGKe8UPj+oaurUmoKspJBAhX1Y9SRRjNk3gcE1BhKrK25pmlQmakatXd425lo3SCr5ZQsFSlq+h6s5kdBZiRDege7/crJyjn6ZnOt5Mts9PG2Z63w5uwWAla401RFgqd67qM+JddtuHtFOk2a0M5Q9rqjkOTU7SX+Kbj1R1P9br8ScwDPd0gvoOGLyMBOhVw4RFcqAVrv+coxD4BPUjkNfKnyHdMT1Qo1XVzXtofli50kRpIvAV/tOs1ldrg7lLCcFx7BdZ4OQ7C1JtW3zySjKdsBtwDfKcHfvOawqqFgy8jFdcBB8CI2nJXu9OaBYZZYDoLTGeh5pov19ura8Y3X3ai7RWtgStVnpeZNixskn2dWiv1G4dBa2O09l0zQ+gCdBJnCBzOuycIewPMCRbd6dKrOaP2Cr25RwiZJgUn0aFad3S7RDP4WNcQ/Uh5gxIQIaRZUWRyY/24rsXPgTd1hDnBzvg69CgBcqLyBtF9BNr7bffhw8ef4ZSN+Cp1ejUJuYfC6F6Zn31KX5CFUq3+qQUSUB1F9D7laJrBp8k8YDrHTu4zbbVkS4L2PtcuT8PJ4HIvFf8KGFlXz6JWcrWlhh/YXS091iQA1wbY8q6b+vRUB5uYnnLKCJ+MU+2Ulbp6S6k0GjSQhiz+dRYqBrFkou3vxuonEkqwv8s+Z2asL/VRhzOG3tWWAAir43BupHmttpbwxNdS5Jv6gAEzXxROWUzALvWG3uQ2Hjw8/As=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Chave de modelo" = _t, #"Chave de modelo -3 caracteres" = _t, #"Chave com Descritivo" = _t, #"Unidade Chave Modelo" = _t, #"Chave com Descritivo Detalhado" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Chave de modelo", type text}, {"Chave de modelo -3 caracteres", type text}, {"Chave com Descritivo", type text}, {"Unidade Chave Modelo", type text}, {"Chave com Descritivo Detalhado", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,183 @@
+table '6  Banco 176 - Atividades atrasadas'
+	lineageTag: e5d28552-d1c6-4155-a316-021f511d8b37
+
+	column RowNumber
+		dataType: string
+		lineageTag: 8f79c07b-8704-4dd0-9c93-4394ae333cc5
+		summarizeBy: none
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS - CRONOGRAMA'
+		dataType: string
+		lineageTag: 3a8d0482-bf30-4793-b41c-c9f52003ef14
+		summarizeBy: none
+		sourceColumn: STATUS - CRONOGRAMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt. Atividades filhos'
+		dataType: string
+		lineageTag: 39e0fa63-275e-4194-8457-9a449883d098
+		summarizeBy: none
+		sourceColumn: Qt. Atividades filhos
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Status'
+		dataType: string
+		lineageTag: 7d9b901d-4504-4155-8215-45695bdbd77d
+		summarizeBy: none
+		sourceColumn: % Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt. Atividades pais'
+		dataType: string
+		lineageTag: 2f468d57-2ea2-4142-b5ca-511353947e66
+		summarizeBy: none
+		sourceColumn: Qt. Atividades pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column -
+		dataType: string
+		lineageTag: 6affd00c-8a5f-41a3-88b3-385364dc826b
+		summarizeBy: none
+		sourceColumn: -
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Filtro - Programado'
+		dataType: string
+		lineageTag: 842e7ff3-98df-4307-b84b-791f8cd32a05
+		summarizeBy: none
+		sourceColumn: Tipo Filtro - Programado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Programada'
+		dataType: string
+		lineageTag: fb8b774b-ea9a-40d8-b356-fee95f7a5021
+		summarizeBy: none
+		sourceColumn: Quantidade Programada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana anterior'
+		dataType: string
+		lineageTag: eb54901b-2354-4846-9a16-7a2bcd746835
+		summarizeBy: none
+		sourceColumn: Semana anterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column --
+		dataType: string
+		lineageTag: 0a2dcb55-66c9-44c9-b956-19c33ba71581
+		summarizeBy: none
+		sourceColumn: --
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Filtro1'
+		dataType: string
+		lineageTag: dc75bbc1-d487-4d55-8a22-86ca61783068
+		summarizeBy: none
+		sourceColumn: Tipo Filtro1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Pendente1'
+		dataType: string
+		lineageTag: 61f38b8a-4f43-47b9-bd75-48f5688a9fc9
+		summarizeBy: none
+		sourceColumn: Quantidade Pendente1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt. programada1'
+		dataType: string
+		lineageTag: 2e5795af-7d63-495c-a745-3120f8f4af13
+		summarizeBy: none
+		sourceColumn: Qt. programada1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Porcentagem %1'
+		dataType: string
+		lineageTag: c71f1025-f44f-44e6-b42d-8fba2a119e56
+		summarizeBy: none
+		sourceColumn: Porcentagem %1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Linha'
+		dataType: string
+		lineageTag: 8a37b3a2-853e-4f29-a209-54a6e1704617
+		summarizeBy: none
+		sourceColumn: Tipo Linha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt. Linhas Crono.'
+		dataType: string
+		lineageTag: 0a9841c2-a19e-49cf-8ab9-10dcabc7b186
+		summarizeBy: none
+		sourceColumn: Qt. Linhas Crono.
+
+		annotation SummarizationSetBy = Automatic
+
+	column ---
+		dataType: string
+		lineageTag: a6c2a4ff-399a-4c93-900b-a999bcc51137
+		summarizeBy: none
+		sourceColumn: ---
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Filtro'
+		dataType: string
+		lineageTag: a3ab10c9-a1ce-41bf-8498-3e4c09bb417c
+		summarizeBy: none
+		sourceColumn: Tipo Filtro
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Pendente'
+		dataType: string
+		lineageTag: 444378ed-3a70-4e3e-bf6c-d3b5141fb0ec
+		summarizeBy: none
+		sourceColumn: Quantidade Pendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt. programada'
+		dataType: string
+		lineageTag: a307b59d-ba51-47a2-acd7-503f5714a049
+		summarizeBy: none
+		sourceColumn: Qt. programada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Porcentagem %'
+		dataType: string
+		lineageTag: adec24a9-bfda-4f9d-a472-17d65b0b3311
+		summarizeBy: none
+		sourceColumn: Porcentagem %
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '6  Banco 176 - Atividades atrasadas' = m
+		mode: import
+		source =
+				let
+				    Fonte = SmartsheetGlobal.Contents("US", []),
+				    #"5986392493844356" = Fonte{[Key="5986392493844356"]}[Data],
+				    #"785546038536068" = #"5986392493844356"{[Key="785546038536068"]}[Data],
+				    #"3318820828931972" = #"785546038536068"{[Key="3318820828931972"]}[Data],
+				    #"3434732114104196" = #"3318820828931972"{[Key="3434732114104196"]}[Data]
+				in
+				    #"3434732114104196"
+

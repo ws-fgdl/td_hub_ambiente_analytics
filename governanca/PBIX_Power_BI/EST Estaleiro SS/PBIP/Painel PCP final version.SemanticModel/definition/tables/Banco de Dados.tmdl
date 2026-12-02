@@ -1,0 +1,257 @@
+table 'Banco de Dados'
+	lineageTag: cd875f62-315f-42f1-8734-c1ae607d23f2
+
+	measure 'Cont Ating' = CALCULATE(COUNTROWS('Banco de Dados'),'Banco de Dados'[Aderência ao Cronograma] = "ATINGIDA")
+		formatString: 0
+		lineageTag: 1343e1a0-7e7d-446c-938b-439f48e10890
+
+		changedProperty = IsHidden
+
+	measure 'Cont N Ating' = CALCULATE(COUNTROWS('Banco de Dados'),'Banco de Dados'[Aderência ao Cronograma] = "NÃO ATINGIDA")
+		formatString: 0
+		lineageTag: d5b2d6de-5ab9-4758-a683-3f2159fdbe10
+
+		changedProperty = IsHidden
+
+	column ID_Line
+		dataType: string
+		lineageTag: 5a97674f-117e-49dd-a385-0b7d9da35b04
+		summarizeBy: none
+		sourceColumn: ID_Line
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '1. Semana'
+		dataType: string
+		lineageTag: 5b97044d-d566-4ca7-94c6-de899eae4eb0
+		summarizeBy: none
+		sourceColumn: 1. Semana
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAI
+		dataType: string
+		lineageTag: 7738b694-9561-4135-a32a-65faf7be300b
+		summarizeBy: none
+		sourceColumn: PAI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coluna primária'
+		dataType: string
+		lineageTag: 18f2353f-e97a-4f00-87ff-0b15ecd5be23
+		summarizeBy: none
+		sourceColumn: Coluna primária
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EAP
+		dataType: string
+		lineageTag: 884f6983-0b67-4917-a80c-87d6d7276534
+		summarizeBy: none
+		sourceColumn: EAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de início'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c325c46-bdab-441a-9d10-ed0ea3ca94b0
+		summarizeBy: none
+		sourceColumn: Data de início
+
+		variation Variation
+			isDefault
+			relationship: 5c722143-c27c-4dbc-a8ef-eeaa26c35f76
+			defaultHierarchy: LocalDateTable_cb1b8ec9-2fdd-4625-a1c8-6a1d8f7af5fd.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de fim'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4948186f-f783-40d5-a087-5dec3e1a52a2
+		summarizeBy: none
+		sourceColumn: Data de fim
+
+		variation Variation
+			isDefault
+			relationship: af6775bb-a12b-4709-84f1-4ea203e4a1f5
+			defaultHierarchy: LocalDateTable_e3e14531-47b5-422c-93a3-aa8d82db9b7d.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Avanço concluído'
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: df3ddf68-3c41-4158-a176-1ac88e1edd73
+		summarizeBy: sum
+		sourceColumn: Avanço concluído
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Esperado
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 465396ad-94ea-4821-90bd-c1121684576a
+		summarizeBy: sum
+		sourceColumn: Esperado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alcançado
+		dataType: double
+		lineageTag: 94958d6d-6b07-413a-842e-54eafb17c91f
+		summarizeBy: sum
+		sourceColumn: Alcançado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Aderência ao Cronograma'
+		dataType: string
+		lineageTag: 0f57a954-2eba-44d0-8dcd-dd2989042419
+		summarizeBy: none
+		sourceColumn: Aderência ao Cronograma
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Setor
+		dataType: string
+		lineageTag: 9e7e7ec3-cb15-486b-a7a4-f77b4e9e877c
+		summarizeBy: none
+		sourceColumn: Setor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: c4a45624-3bbc-4b79-9091-c62b7274be51
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rebocador
+		dataType: string
+		lineageTag: 2c42a677-ec22-4516-8cb0-39d79f887316
+		summarizeBy: none
+		sourceColumn: Rebocador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f7abca6-ffcb-4cb8-89cc-d3e742475dc2
+		summarizeBy: sum
+		sourceColumn: Semana
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prioridade de Programação'
+		dataType: string
+		lineageTag: 413fdc32-9321-4505-80b7-1cce4ac84802
+		summarizeBy: none
+		sourceColumn: Prioridade de Programação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan. Próx. Semana'
+		dataType: string
+		lineageTag: fdaaf63b-3cce-41cc-be6f-238dad16db5a
+		summarizeBy: none
+		sourceColumn: Plan. Próx. Semana
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proposta
+		dataType: string
+		lineageTag: fe7f8c8c-0d57-4937-8344-19a38d9895ab
+		summarizeBy: none
+		sourceColumn: Proposta
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Justificativa Não programação'
+		dataType: string
+		lineageTag: c93cddbb-19d5-4b63-8e40-97d87ff92dcc
+		summarizeBy: none
+		sourceColumn: Justificativa Não programação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Justificativa Não Prog.'
+		dataType: string
+		lineageTag: 1c179338-4f61-487e-b274-21cc50909a53
+		summarizeBy: none
+		sourceColumn: Justificativa Não Prog.
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Banco de Dados' = m
+		mode: import
+		queryGroup: 'Acompanhamento Construção'
+		source =
+				let
+				    Fonte = Table.Combine({#"1  Banco de dados 174 Plan micro", #"1  Banco de dados 175 Plan micro", #"1  Banco de dados 176 Plan micro"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Avanço concluído", Percentage.Type}, {"Esperado", Percentage.Type}, {"Alcançado", Percentage.Type}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado",{{"1. Semana", Order.Descending}}),
+				    #"Últimos caracteres inseridos" = Table.AddColumn(#"Linhas Classificadas", "Últimos caracteres", each Text.End([1. Semana], 2), type text),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Últimos caracteres inseridos",{{"Últimos caracteres", "Semana"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Semana", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado1", each ([EAP] = "" or [EAP] = "Tarefa"))
+				in
+				    #"Linhas Filtradas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

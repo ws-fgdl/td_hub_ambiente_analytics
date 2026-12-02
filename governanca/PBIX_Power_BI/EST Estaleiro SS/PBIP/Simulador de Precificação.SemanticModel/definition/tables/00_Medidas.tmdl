@@ -1,0 +1,1142 @@
+table 00_Medidas
+	lineageTag: f413d36a-1912-49da-8009-e9ac565f5a14
+
+	measure Importado_sem_pot =
+			
+			( ( Beam[Valor Beam] * 9.34e5 ) + ( Length[Valor Length] * 1.7515e6 ) + ( 'Arqueação Bruta'[Valor Arqueação Bruta] * ( -1.254e5 ) ) + ( 1.174e5 ) )
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Importados
+		lineageTag: e7b7a00e-6f8a-4644-90a8-e9f6d3014a6b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Importado_Sup =
+			
+			[sel_importado] * 1.05
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Importados
+		lineageTag: 1d806507-b74e-4349-b7f5-94e47951a46d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Importado_Inf =
+			
+			[sel_importado] * 0.95
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Importados
+		lineageTag: 55e6714b-a494-4510-8e8f-637b38b0f154
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Casco =
+			
+			( ( Beam[Valor Beam] * 8.614e4 ) + ( Length[Valor Length] * 1.6152e5 ) + ( 'Arqueação Bruta'[Valor Arqueação Bruta] * ( -3939.9567 ) ) + ( 1.082e4 ) )
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Casco
+		lineageTag: fc133c7c-783f-4c64-a586-817195e684ec
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure MDO =
+			
+			(
+			    'Valor HH'[Valor Valor HH] * 'Total HH'[Valor Total HH]
+			        * (
+			            1
+			                + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			        )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Mão de Obra
+		lineageTag: 735e3556-d70c-443a-818e-a5bbdfeb787e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Casco_Sup =
+			
+			[Casco] * 1.05
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Casco
+		lineageTag: 5478f895-aa1d-4136-bbf6-232906a36339
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Casco_Inf =
+			
+			[Casco] * 0.95
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Casco
+		lineageTag: 33f98cdc-737e-4ce7-803d-a604ad8569cd
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure MDO_Sup =
+			
+			[MDO] * 1.05
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Mão de Obra
+		lineageTag: 659302b9-f26f-4909-8d06-2b5c80ab4017
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure MDO_Inf =
+			
+			[MDO] * 0.95
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Mão de Obra
+		lineageTag: d1c5329f-e97b-4406-a54e-fd3e0da530f9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Custo' =
+			
+			[sel_importado] + [Casco] + [MDO] + [Overhead] + [Custos não Categorizados] + [reg_Equipamentos]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Custos
+		lineageTag: 5fb52455-caca-44e7-94eb-bce7a3492f17
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Overhead =
+			
+			( [sel_importado] + [Casco] + [MDO] + [Custos não Categorizados] ) * Overhead[Valor Overhead]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Overhead
+		lineageTag: 296825b5-589a-4055-b411-fe86d8106ea9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Margem =
+			
+			[Total Custo] * Margin[Valor Margin]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Margem
+		lineageTag: f6cf681d-4992-4d9d-9816-20303ba4098e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Final' =
+			
+			[Total Custo] + [Margem]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Valor Final
+		lineageTag: 37fa1639-60b3-4b98-b2eb-988407ab4f2e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Overhead_Sup =
+			
+			Overhead[Valor Overhead] * ( [Importado_Sup] + [Casco_Sup] + [MDO_Sup] + [Não_Cat_Sup] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Overhead
+		lineageTag: 49c082e8-6515-4497-9feb-9f5ab9fdf8ff
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Overhead_Inf =
+			
+			Overhead[Valor Overhead] * ( [Importado_Inf] + [Casco_Inf] + [MDO_Inf] + [Não_Cat_Inf] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Overhead
+		lineageTag: 834d6d24-404f-41d9-a0d2-422a4a0412c1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Custos não Categorizados' =
+			
+			( [Importado_sem_pot] + [Casco] + [MDO] ) * 0.25
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Sem Categoria
+		lineageTag: 14418323-9eff-48b6-bade-9a986b198c9d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Não_Cat_Inf =
+			
+			[Custos não Categorizados] * 0.95
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Sem Categoria
+		lineageTag: 55a0df38-481f-4781-bda7-1421d59b29f5
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Não_Cat_Sup =
+			
+			[Custos não Categorizados] * 1.05
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Sem Categoria
+		lineageTag: 0b0ce23d-85b9-4f75-bedf-427d6236bffd
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Custo Inf' =
+			
+			[Total Custo] * 0.95
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Custos
+		lineageTag: 6926b4bd-2316-48c6-a063-52ecbb872702
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Custo Sup' =
+			
+			[Total Custo] * 1.05
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Custos
+		lineageTag: 3feacac9-ef3d-4568-99ac-6fd9cd3c550e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Margem_Inf =
+			
+			[Total Custo Inf] * Margin[Valor Margin]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Margem
+		lineageTag: a7f6a5c1-eccf-416a-be0e-b7167570d955
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Margem_Sup =
+			
+			[Total Custo Sup] * Margin[Valor Margin]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Margem
+		lineageTag: 88749a04-c579-463d-a5ed-984d5b982e40
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Final Inf' =
+			
+			[Total Custo Inf] + [Margem_Inf]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Valor Final
+		lineageTag: 191d2412-c57d-44ea-97cc-5eac9bfd0ebd
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor Final Sup' =
+			
+			[Total Custo Sup] + [Margem_Sup]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Valor Final
+		lineageTag: 0a7e1040-d8fc-4b34-8ea2-db2daa01e668
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Preco_h =
+			
+			CALCULATE (
+			    DIVIDE (
+			        SUM ( f_Custo_entrada[Valor/moeda objeto] ),
+			        SUM ( f_Custo_entrada[Qtd.total entrada] ),
+			        0
+			    ),
+			    f_Custo_entrada[Unid.medida lançada] = "H"
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Valor HH
+		lineageTag: 9c531e1a-9101-4c64-b1f5-1bcd948b95c9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Preco_pl_media =
+			
+			AVERAGEX (
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            d_Projetos,
+			            d_Projetos[PROJETO]
+			        ),
+			        "Preco_PL", [preco_PL]
+			    ),
+			    [preco_PL]
+			)
+		displayFolder: Valor KG
+		lineageTag: 1d0af48d-7543-4a76-bb85-0865ec60507c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_h_media =
+			
+			AVERAGEX (
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            f_Custo_entrada,
+			            f_Custo_entrada[Definição do projeto]
+			        ),
+			        "Preco_h", [Preco_h]
+			    ),
+			    [Preco_h]
+			)
+		displayFolder: Valor HH
+		lineageTag: 50562252-c504-4a2e-bacd-fdd8e6a97928
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_pl_diff =
+			
+			[preco_PL] - [Preco_pl_media_all]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Valor KG
+		lineageTag: 9c84e071-be43-4310-b728-a58ad3a5490b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Preco_h_media_all =
+			
+			CALCULATE (
+			    [Preco_h_media],
+			    ALL ( f_Custo_entrada )
+			)
+		displayFolder: Valor HH
+		lineageTag: 145e7df9-4a74-429d-8ff0-13518b461157
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_pl_media_all =
+			
+			CALCULATE (
+			    [Preco_pl_media],
+			    ALL ( f_Custo_entrada )
+			)
+		displayFolder: Valor KG
+		lineageTag: 32860a77-cfb2-4d82-bb2c-34fc45ae6e6d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure preco_pl_ajuste =
+			
+			[Preco_pl_media_all] - [Preco_pl_diff]
+		displayFolder: Valor KG
+		lineageTag: 04c43bd3-1e70-43e2-9c30-601b91864a51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_pl_chart =
+			
+			SWITCH (
+			    TRUE (),
+			    [Preco_pl_diff] < 0,
+			        [Preco_pl_media_all] + [Preco_pl_diff],
+			    [Preco_pl_media_all]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Valor KG
+		lineageTag: 207f11ba-5cda-4dc2-a82c-9a2a2738e2fa
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Preco_pl_diff_abs =
+			
+			ABS ( [Preco_pl_diff] )
+		displayFolder: Valor KG
+		lineageTag: d26f02fc-f2c6-437e-8cb0-9800da9c3f81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_pl_chart_label_min =
+			
+			MINX (
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            d_Projetos,
+			            d_Projetos[PROJETO]
+			        ),
+			        "valor", [Preco_pl_chart]
+			    ),
+			    [valor]
+			) * 0.8
+		displayFolder: Valor KG
+		lineageTag: 1073f4a1-e8d5-4d5b-beca-658e0754f77d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure preco_h_ajuste =
+			
+			[Preco_h_media_all] - [Preco_h_diff]
+		displayFolder: Valor HH
+		lineageTag: bb0eee52-81c6-431d-b5eb-8894330e342f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_h_chart =
+			
+			SWITCH (
+			    TRUE (),
+			    [Preco_h_diff] < 0,
+			        [Preco_h_media_all] + [Preco_h_diff],
+			    [Preco_h_media_all]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Valor HH
+		lineageTag: ed05d755-7cbe-4758-b436-d3d29a194e71
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Preco_h_diff_abs =
+			
+			ABS ( [Preco_h_diff] )
+		displayFolder: Valor HH
+		lineageTag: d3a0ae3f-14f9-4bc5-a015-c795f81b5209
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_h_chart_label_min =
+			
+			MINX (
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            f_Custo_entrada,
+			            f_Custo_entrada[Definição do projeto]
+			        ),
+			        "valor", [Preco_h_chart]
+			    ),
+			    [valor]
+			) * 0.93
+		displayFolder: Valor HH
+		lineageTag: ccaf5304-4813-4aa7-a0b7-20590fe27a3c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preco_h_diff =
+			
+			[Preco_h] - [Preco_h_media_all]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Valor HH
+		lineageTag: 1985ea02-cbbd-4579-99c0-17542d1c6822
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Curva S %' = ```
+			
+			/*
+			Medida visual final para a linha de progresso real.
+			Aplica um corte (BLANK) após o projeto atingir 100% para limpar o visual.
+			*/
+			VAR CurrentMonthIndex = MAX ( 'f_Custo_entrada'[Project_Month_Index] )
+			VAR MesConclusao = [Curva S Mês Conclusão Projeto]
+			
+			RETURN
+			IF ( 
+			    CurrentMonthIndex > MesConclusao || ISBLANK(MesConclusao), 
+			    BLANK(), 
+			    [Curva S Suporte Base %] 
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d01251df-85a2-44b6-9ea0-239375c32c60
+
+	measure Total_Entrada_h =
+			
+			CALCULATE (
+			    IF (
+			        SUM ( 'f_Custo_entrada'[Qtd.total entrada] ) = 0,
+			        BLANK(),
+			        SUM ( 'f_Custo_entrada'[Qtd.total entrada] )
+			    ),
+			    'f_Custo_entrada'[Unid.medida lançada] = "H"
+			)
+		formatString: #,0
+		lineageTag: ea9ea684-7ef6-4fcc-8495-3c430f181233
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Total_Entrada_Valor =
+			
+			SUM ( f_Custo_entrada[Valor/moeda objeto] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: d047b7f4-2c7d-488d-aff0-575fff46f9f3
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Total_Entrada_kg =
+			
+			CALCULATE (
+			    IF (
+			        SUM ( 'f_Custo_entrada'[Qtd.total entrada] ) = 0,
+			        0,
+			        SUM ( 'f_Custo_entrada'[Qtd.total entrada] )
+			    ),
+			    'f_Custo_entrada'[Unid.medida lançada] = "KG"
+			)
+		lineageTag: a51879e1-c445-4fcd-8f87-9d59bebe6ade
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Data_Inicio =
+			
+			MIN ( f_Custo_entrada[Mes_ano] )
+		formatString: yyyy-mm
+		lineageTag: 2cf38c29-43e6-4380-a0d9-46b3686caace
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure reg_Equipamentos =
+			
+			3000 * 'Total Power'[Valor Total Power]
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Equipamentos
+		lineageTag: 91778184-ac64-4171-9efa-41caba2a67b1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure reg_Equipamentos_inf =
+			
+			[reg_Equipamentos] * 0.95
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Equipamentos
+		lineageTag: db791dc5-878f-407a-be3a-19e592991385
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure reg_Equipamentos_sup =
+			
+			[reg_Equipamentos] * 1.05
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: reg_Equipamentos
+		lineageTag: 5d412c52-e6b4-4a57-bd70-b219f57dabf1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure zz_compar_max_axis =
+			
+			1.05
+			    * MAX (
+			        [Total Custo],
+			        MAXX (
+			            ADDCOLUMNS (
+			                SUMMARIZE (
+			                    f_Custo_entrada,
+			                    f_Custo_entrada[Definição do projeto]
+			                ),
+			                "total_custo", [Total_Entrada_Valor]
+			            ),
+			            [total_custo],
+			            TRUE
+			        )
+			    )
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: dadada84-e162-4c10-80dd-dbdb132be56a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure R$/kW = ```
+			
+			VAR projeto =
+			    
+			        SELECTEDVALUE ( d_Projetos[Potência Instalada (kW)] )
+			RETURN
+			    DIVIDE (
+			        [Total_Entrada_Valor],
+			        projeto,
+			        0
+			    )
+			```
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 1b74fdf6-159b-4dfe-9ae3-859c6a82a38a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure zz_Tooltip_n_cate =
+			
+			"25% dos custos cálculados"
+		lineageTag: 56973a60-d0c1-4f08-b9fd-cd5e2bfcb0b7
+
+	measure zz_Tooltip_equip =
+			
+			"R$3.000 * Potência"
+		lineageTag: 9ca17e37-4a4c-4258-8b90-2da842779d9e
+
+	measure zz_Tooltip_MDO =
+			
+			"Valor HH * Total HH"
+		lineageTag: 8bb5aa9c-4090-47f5-bdb0-3e675ffd1ff5
+
+	measure zz_dummy =
+			
+			100
+		formatString: 0
+		lineageTag: c4327cdc-f11a-4f38-af1b-bc3a50af3412
+
+	measure zz_HH_max_axis =
+			
+			CALCULATE (
+			    ROUNDUP (
+			        1.02
+			            * MAXX (
+			                ADDCOLUMNS (
+			                    SUMMARIZE (
+			                        f_Custo_entrada,
+			                        f_Custo_entrada[Mes_ano],
+			                        f_Custo_entrada[Definição do projeto]
+			                    ),
+			                    "total_hh", [Total_Entrada_h]
+			                ),
+			                [total_hh]
+			            ) / 1000,
+			        0
+			    ) * 1000,
+			    ALL ( f_Custo_entrada[Definição do projeto] )
+			)
+		lineageTag: 5bca70e6-b162-4a00-9d48-8eaaf8c5d2d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure preco_PL =
+			
+			DIVIDE (
+			    [Total_Entrada_Valor],
+			    SELECTEDVALUE ( d_Projetos[Peso Leve (kg)] ),
+			    0
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: Valor KG
+		lineageTag: 206ce657-5362-4f47-88f0-a671969cf9bb
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Importado_pot =
+			(
+			( Length[Valor Length] * 103500 ) + ( Beam[Valor Beam] * 54790 ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 'Arqueação Bruta'[Valor Arqueação Bruta] * 388200 ) + ( 6125.767 )
+			)* (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Importados
+		lineageTag: 99ada2a3-387e-47f6-a36b-adb59c34bf9b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure zz_Transparent =
+			
+			"#00000000"
+		lineageTag: f3b8afc1-04ff-4499-abeb-42783336957a
+
+	measure 'AB=400' =
+			
+			(
+			    ( Length[Valor Length] * 103500 ) + ( Beam[Valor Beam] * 54790 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Power[P [kW]]] ) * ( -22610 )
+			        ) + ( 400 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0.00
+		displayFolder: zz_aux_explicativo
+		lineageTag: 248a97a7-acea-423e-822c-1617f3df1fd7
+
+	measure 'AB=350' =
+			
+			(
+			    ( Length[Valor Length] * 103500 ) + ( Beam[Valor Beam] * 54790 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Power[P [kW]]] ) * ( -22610 )
+			        ) + ( 350 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: 829d9640-94e5-442d-84f8-a4a748402f1d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=300' =
+			
+			(
+			    ( Length[Valor Length] * 103500 ) + ( Beam[Valor Beam] * 54790 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Power[P [kW]]] ) * ( -22610 )
+			        ) + ( 300 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: 70078208-972f-4296-9d2e-87c75c297982
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=250' =
+			
+			(
+			    ( Length[Valor Length] * 103500 ) + ( Beam[Valor Beam] * 54790 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Power[P [kW]]] ) * ( -22610 )
+			        ) + ( 250 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: 0e0655e9-d390-4b68-9be0-063c75ae5b94
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=400 Copy' =
+			
+			( ( Beam[Valor Beam] * 9.34e5 ) + ( Length[Valor Length] * 1.7515e6 ) + ( 400 * ( -1.254e5 ) ) + ( 1.174e5 ) )
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0.00
+		displayFolder: zz_aux_explicativo
+		lineageTag: 547944fb-6f5b-4c64-b631-89f4b9f54f69
+
+	measure 'AB=350 Copy' =
+			
+			( ( Beam[Valor Beam] * 9.34e5 ) + ( Length[Valor Length] * 1.7515e6 ) + ( 350 * ( -1.254e5 ) ) + ( 1.174e5 ) )
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: 528737ef-c8c8-40a0-8a9a-6d6affdb5c35
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=300 Copy' =
+			
+			( ( Beam[Valor Beam] * 9.34e5 ) + ( Length[Valor Length] * 1.7515e6 ) + ( 300 * ( -1.254e5 ) ) + ( 1.174e5 ) )
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: d26d3fca-58c8-4cad-b511-a312d1d925d0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=250 Copy' =
+			
+			( ( Beam[Valor Beam] * 9.34e5 ) + ( Length[Valor Length] * 1.7515e6 ) + ( 250 * ( -1.254e5 ) ) + ( 1.174e5 ) )
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: 615dc724-87ba-4f4a-924a-80ff05ddfe40
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure HH_Marco2 = ```
+			CALCULATE( [Total_Entrada_h],
+			                        DATESBETWEEN( 'Date'[Date], 
+			                                    SELECTEDVALUE( d_Projetos[Corte de chapa])+1, // +1 para não duplicar com marco anterior
+			                                    SELECTEDVALUE( d_Projetos[Batimento de Quilha] ) 
+			                                    )
+			                    )
+			```
+		formatString: #,0
+		lineageTag: 6e13ecb8-0ebc-40f0-b0d0-294d35e89aff
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=300 (L)' =
+			
+			(
+			    (
+			        SELECTEDVALUE ( zz_Aux_Length[Length] ) * 103500
+			    ) + ( Beam[Valor Beam] * 54790 ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 300 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		displayFolder: zz_aux_explicativo
+		lineageTag: ad4ba07e-9643-415e-99f7-7a761759a88e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AB=250 (L)' =
+			
+			(
+			    (
+			        SELECTEDVALUE ( zz_Aux_Length[Length] ) * 103500
+			    ) + ( Beam[Valor Beam] * 54790 ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 250 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: badbd6e1-5fc5-42d7-8eb5-06cb4c1e412b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure HH_Marco_valida = [HH_Marco1] + [HH_Marco2] + [HH_Marco3] + [HH_Marco4] + [HH_Marco5]
+		formatString: #,0
+		lineageTag: 05c97719-f564-4ebd-a985-3e5c2d92249d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=350 (L)' =
+			
+			(
+			    (
+			        SELECTEDVALUE ( zz_Aux_Length[Length] ) * 103500
+			    ) + ( Beam[Valor Beam] * 54790 ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 350 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0
+		displayFolder: zz_aux_explicativo
+		lineageTag: ecdfa60f-bb27-4437-b4b9-396f881a7041
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'AB=400 (L)' =
+			
+			(
+			    (
+			        SELECTEDVALUE ( zz_Aux_Length[Length] ) * 103500
+			    ) + ( Beam[Valor Beam] * 54790 ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 400 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		formatString: #,0.00
+		displayFolder: zz_aux_explicativo
+		lineageTag: 75865d22-37a9-4e3f-b9ff-02d9e6fc32ce
+
+	measure 'AB=250 (B)' =
+			
+			(
+			    ( Length[Valor Length] * 103500 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Beam[Beam] ) * 54790
+			        ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 250 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		displayFolder: zz_aux_explicativo
+		lineageTag: 07c4490a-1983-4420-b798-086fe4d9002a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AB=300 (B)' =
+			
+			(
+			    ( Length[Valor Length] * 103500 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Beam[Beam] ) * 54790
+			        ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 300 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		displayFolder: zz_aux_explicativo
+		lineageTag: 07e9fa60-8346-4386-9fcd-eee860248f0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AB=350 (B)' =
+			
+			(
+			    ( Length[Valor Length] * 103500 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Beam[Beam] ) * 54790
+			        ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 350 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		displayFolder: zz_aux_explicativo
+		lineageTag: e0cacd45-ecaf-4a06-9e5f-d15310be6e1f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AB=400 (B)' =
+			
+			(
+			    ( Length[Valor Length] * 103500 )
+			        + (
+			            SELECTEDVALUE ( zz_Aux_Beam[Beam] ) * 54790
+			        ) + ( 'Total Power'[Valor Total Power] ) * ( -22610 ) + ( 400 * 388200 ) + ( 6125.767 )
+			)
+			    * (
+			        1
+			            + SELECTEDVALUE ( FIFI[FIFI_ID] ) * 0.1
+			    )
+		displayFolder: zz_aux_explicativo
+		lineageTag: 82b0dee1-8da6-4869-96e0-8e61be21887c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure sel_importado =
+			
+			VAR selected =
+			    SELECTEDVALUE ( sel_importado[sel_importado Pedido] )
+			RETURN
+			    SWITCH (
+			        selected,
+			        0, [Importado_sem_pot],
+			        1, [Importado_pot],
+			        0
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: reg_Importados
+		lineageTag: f35daaa5-7357-431a-9849-bfa890b331d7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Tempo até corte de chapa' = ```
+			DATEDIFF( 
+			                                SELECTEDVALUE( d_Projetos[Assinatura do contrato]) , 
+			                                SELECTEDVALUE( d_Projetos[Corte de chapa]) ,
+			                                MONTH 
+			                                )
+			```
+		formatString: 0
+		lineageTag: 3138ff07-7fe8-4fb9-b426-51c9a2461c00
+
+	measure HH_Marco3 = ```
+			CALCULATE( [Total_Entrada_h],
+			                    DATESBETWEEN( 'Date'[Date],
+			                                SELECTEDVALUE( d_Projetos[Batimento de Quilha] ) +1, // +1 para não duplicar com marco anterior
+			                                SELECTEDVALUE( d_Projetos[Lançamento] ) 
+			                                )
+			                    )
+			```
+		formatString: #,0
+		lineageTag: 96a4434d-e888-4fc8-88c8-5dd3e221843e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure HH_Marco4 = ```
+			CALCULATE( [Total_Entrada_h],
+			                    DATESBETWEEN( 'Date'[Date],
+			                                SELECTEDVALUE( d_Projetos[Lançamento] ) +1, // +1 para não duplicar com marco anterior
+			                                SELECTEDVALUE( d_Projetos[Prova de Mar] ) 
+			                                )
+			                    )
+			```
+		formatString: #,0
+		lineageTag: 1d76ccde-3a80-46cf-9a02-8bbb0659c382
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure HH_Marco5 = ```
+			CALCULATE( [Total_Entrada_h],
+			                    DATESBETWEEN( 'Date'[Date],
+			                                SELECTEDVALUE( d_Projetos[Prova de Mar] ) +1, // +1 para não duplicar com marco anterior
+			                                SELECTEDVALUE( d_Projetos[Entrega] ) 
+			                                )
+			                    )
+			```
+		formatString: #,0
+		lineageTag: 937d705d-b5a1-41cd-9c1b-c9494d819071
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure HH_Marco1 = ```
+			CALCULATE( [Total_Entrada_h],
+			                        DATESBETWEEN( 'Date'[Date], 
+			                                    SELECTEDVALUE( d_Projetos[Assinatura do contrato] ), 
+			                                    SELECTEDVALUE( d_Projetos[Corte de chapa] ) 
+			                                    )
+			                    )
+			```
+		formatString: #,0
+		lineageTag: ed5e2fb1-ff5f-4b68-9966-c2a8dfd740c8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure HH_Marco_pos = ```
+			CALCULATE( [Total_Entrada_h],
+			                    'Date'[Date] >
+			                                SELECTEDVALUE( d_Projetos[Entrega] ) 
+			                        )
+			                    
+			```
+		formatString: #,0
+		lineageTag: 4749a3a1-3d32-419b-8053-e10130f889d3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'HH Teórico Mensal' = ```
+			
+			-- Captura o índice do mês diretamente do eixo X para garantir continuidade
+			VAR MesAtual = MAX('f_Custo_entrada'[Project_Month_Index])
+			VAR MesFinal = [Curva S Mês Conclusão Projeto]
+			VAR MesInicial = 1
+			
+			-- Valor máximo de HH real do projeto para dar escala à curva de Gauss
+			VAR MaxHHReal = 
+			    CALCULATE(
+			        MAXX(
+			            ALLSELECTED('f_Custo_entrada'[Project_Month_Index]),
+			            [Total_Entrada_h]
+			        ),
+			        REMOVEFILTERS('f_Custo_entrada'[Project_Month_Index]),
+			        KEEPFILTERS('d_Projetos')
+			    )
+			
+			-- Cálculos estatísticos da curva de Gauss
+			VAR Media = (MesInicial + MesFinal) / 2
+			VAR DesvioPadrao = (MesFinal - MesInicial) / 6
+			
+			-- Cálculo das densidades de probabilidade
+			VAR DensidadeNormal = NORM.DIST(MesAtual, Media, DesvioPadrao, FALSE)
+			VAR DensidadeMax = NORM.DIST(Media, Media, DesvioPadrao, FALSE)
+			
+			RETURN
+			IF ( 
+			    ISBLANK(MesFinal) || MesAtual > MesFinal || MesAtual < MesInicial, 
+			    BLANK(),
+			    -- Escalonamento: O topo da Gaussiana atingirá o pico real do histograma
+			    DIVIDE(DensidadeNormal, DensidadeMax) * MaxHHReal
+			)
+			
+			```
+		lineageTag: ba5865f3-17d1-4708-a179-51a82e498bb0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Curva S Teórica %' = ```
+			
+			-- Usamos SELECTEDVALUE no índice do mês para capturar a posição no eixo X 
+			-- mesmo que não haja HH real naquele ponto
+			VAR MesAtual = SELECTEDVALUE('f_Custo_entrada'[Project_Month_Index])
+			VAR MesFinal = [Curva S Mês Conclusão Projeto]
+			VAR MesInicial = 1
+			
+			RETURN
+			IF ( ISBLANK(MesFinal) || MesAtual > MesFinal || MesAtual < MesInicial, 
+			    -- Mantém 100% após a conclusão para a linha não "cair"
+			    IF(MesAtual > MesFinal && NOT ISBLANK(MesFinal), BLANK(), BLANK()),
+			    
+			    VAR Media = (MesInicial + MesFinal) / 2
+			    VAR DesvioPadrao = (MesFinal - MesInicial) / 6 
+			
+			    -- Cálculo da Probabilidade Acumulada Teórica
+			    VAR ProbAcumulada = NORM.DIST(MesAtual, Media, DesvioPadrao, TRUE)
+			    
+			    -- Normalização (Min-Max Scaling) para garantir precisão de 0% a 100%
+			    VAR ProbMin = NORM.DIST(MesInicial, Media, DesvioPadrao, TRUE)
+			    VAR ProbMax = NORM.DIST(MesFinal, Media, DesvioPadrao, TRUE)
+			
+			    RETURN
+			
+			    
+			    DIVIDE(ProbAcumulada - ProbMin, ProbMax - ProbMin)
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a0ec0e59-cbb3-40db-b9f3-818e2a415816
+
+	measure 'Curva S Mês Conclusão Projeto' = ```
+			
+			/*
+			Identifica o primeiro mês (Project_Month_Index) onde o acumulado de HH atinge 100%.
+			Respeita os filtros de d_Projetos[PROJETO] e ignora meses globais do estaleiro.
+			*/
+			VAR TabelaMesesProjeto = 
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            DISTINCT('f_Custo_entrada'[Project_Month_Index]),
+			            "@Perc", [Curva S Suporte Base %]
+			        ),
+			        ALLSELECTED('f_Custo_entrada'[Project_Month_Index])
+			    )
+			
+			-- Retorna o menor índice onde o percentual acumulado é >= 1 (100%)
+			VAR MesFinal = 
+			    MINX(
+			        FILTER(TabelaMesesProjeto, [@Perc] >= 0.999999),
+			        'f_Custo_entrada'[Project_Month_Index]
+			    )
+			
+			RETURN MesFinal
+			```
+		formatString: 0
+		lineageTag: f140a95b-10a4-4e87-8132-411f634685ee
+
+	measure 'Curva S Suporte Base %' =
+			
+			/* Calcula o progresso acumulado de HH sem interrupções.
+			Utilizado como base para identificar o mês de conclusão e evitar dependência circular.
+			*/
+			VAR CurrentMonthIndex = MAX ( 'f_Custo_entrada'[Project_Month_Index] )
+			
+			-- Calcula o HH acumulado até o mês atual do eixo
+			VAR CumulativeHH =
+			    CALCULATE (
+			        [Total_Entrada_h],
+			        'f_Custo_entrada'[Project_Month_Index] <= CurrentMonthIndex,
+			        REMOVEFILTERS ( 'f_Custo_entrada'[Project_Month_Index] ),
+			        REMOVEFILTERS ( 'f_Custo_entrada'[Mes_ano] )
+			    )
+			
+			-- Calcula o HH total absoluto do projeto para servir de denominador
+			VAR TotalProjectHH =
+			    CALCULATE (
+			        [Total_Entrada_h],
+			        REMOVEFILTERS ( 'f_Custo_entrada'[Project_Month_Index] ),
+			        REMOVEFILTERS ( 'f_Custo_entrada'[Mes_ano] )
+			    )
+			
+			RETURN
+			    DIVIDE ( CumulativeHH, TotalProjectHH )
+		lineageTag: 5305bb99-2d1a-4629-a744-e8a0560b2545
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 00_Medidas
+		dataType: string
+		lineageTag: 684dbac3-ee5f-4a84-929c-6863e6248d4f
+		summarizeBy: none
+		sourceColumn: 00_Medidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 00_Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = ""
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

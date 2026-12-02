@@ -1,0 +1,131 @@
+table f_hh_orcado
+	lineageTag: f7211d21-e41c-45c8-8f99-70bec62a6b4f
+
+	measure 'HH Orçado Projeto' =
+			
+			CALCULATE(
+			    SUM(f_hh_orcado[HH proposto]),
+			    CROSSFILTER(d_equipamento_projeto[Série], d_serie[Série], Both)
+			)
+		lineageTag: dc065ad3-6df8-4671-ac23-8f85a0e38166
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area
+		dataType: string
+		lineageTag: d60a242d-01e5-4c41-b7b8-0dcc7021fc5d
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área_2
+		dataType: string
+		lineageTag: 77af8b59-ac10-4122-977d-9b1ac38dd8df
+		summarizeBy: none
+		sourceColumn: Área_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave de modelo -3 caracteres'
+		dataType: string
+		lineageTag: cb8a23ff-9788-4215-9bc8-6cf9930e4e4a
+		summarizeBy: none
+		sourceColumn: Chave de modelo -3 caracteres
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS5
+		dataType: string
+		lineageTag: 9f10a358-b1db-4576-a112-d458cf339d04
+		summarizeBy: none
+		sourceColumn: OS5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: 786e649f-dbae-49f9-917e-d268c1fd7a1c
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave com Descritivo'
+		dataType: string
+		lineageTag: fe82fa53-59b0-4105-8a05-e6287fb50e55
+		summarizeBy: none
+		sourceColumn: Chave com Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: int64
+		formatString: 0
+		lineageTag: fb67e146-92cc-49ba-86ea-8ad74abe6108
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Un.'
+		dataType: string
+		lineageTag: 6ba7accb-a106-4808-afca-4513c6645abc
+		summarizeBy: none
+		sourceColumn: Un.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indice
+		dataType: double
+		lineageTag: 01467244-b7bc-4e81-b4db-17a5e2182daa
+		summarizeBy: sum
+		sourceColumn: Indice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'HH Indice'
+		dataType: double
+		lineageTag: f20dbb61-9c05-4a5d-8153-dd8606feedba
+		summarizeBy: sum
+		sourceColumn: HH Indice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'HH proposto'
+		dataType: double
+		lineageTag: b57bbf3d-4ceb-4c6a-915f-8a210c1a536d
+		summarizeBy: sum
+		sourceColumn: HH proposto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Série
+		dataType: string
+		lineageTag: 3b753dde-0c39-4df6-be69-c5bb6eeb6661
+		summarizeBy: none
+		sourceColumn: Série
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_hh_orcado = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1tz4artaZ7-ipr-cSBrx2aGFrBQCTSrBPrhqRTrNPe-A/edit?gid=1803074622#gid=1803074622"),
+				    #"Orçamento hh_Table" = Fonte{[name="Orçamento hh",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Orçamento hh_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Area", type text}, {"Área_2", type text}, {"Chave de modelo -3 caracteres", type text}, {"OS5", type text}, {"Descrição", type text}, {"Chave com Descritivo", type text}, {"Peso", Int64.Type}, {"Un.", type text}, {"Indice", type number}, {"HH Indice", type number}, {"HH proposto", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,75 @@
+table '2 3 HH Plan vs HH Real - WS 176'
+	lineageTag: 7c966cd3-ad70-4173-be78-9da07fe35927
+
+	column RowNumber
+		dataType: string
+		lineageTag: 69eaea03-f7a3-4349-9649-1125f374e9ac
+		summarizeBy: none
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primário
+		dataType: string
+		lineageTag: 5ddee29f-2184-4fdd-ae70-a1541f61720c
+		summarizeBy: none
+		sourceColumn: Primário
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETAPA
+		dataType: string
+		lineageTag: a45c7bdd-fc34-4de1-9ddb-dd25c27e57d2
+		summarizeBy: none
+		sourceColumn: ETAPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Planejado Total'
+		dataType: string
+		lineageTag: 457bda09-32ec-4698-a1f0-db174bb08094
+		summarizeBy: none
+		sourceColumn: HH Planejado Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH Apont. Acumulado'
+		dataType: string
+		lineageTag: bf05c6b7-324d-4d71-b427-7423da5916a7
+		summarizeBy: none
+		sourceColumn: HH Apont. Acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Delta
+		dataType: string
+		lineageTag: 2d8804bc-1739-4278-856f-ea258836cc67
+		summarizeBy: none
+		sourceColumn: Delta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aderência HH'
+		dataType: string
+		lineageTag: 14859745-3003-4fa5-9542-d72fb36fdd12
+		summarizeBy: none
+		sourceColumn: Aderência HH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '2 3 HH Plan vs HH Real - WS 176' = m
+		mode: import
+		source =
+				let
+				    Fonte = SmartsheetGlobal.Contents("US", []),
+				    #"5986392493844356" = Fonte{[Key="5986392493844356"]}[Data],
+				    #"785546038536068" = #"5986392493844356"{[Key="785546038536068"]}[Data],
+				    #"3318820828931972" = #"785546038536068"{[Key="3318820828931972"]}[Data],
+				    #"8241287388942212" = #"3318820828931972"{[Key="8241287388942212"]}[Data]
+				in
+				    #"8241287388942212"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

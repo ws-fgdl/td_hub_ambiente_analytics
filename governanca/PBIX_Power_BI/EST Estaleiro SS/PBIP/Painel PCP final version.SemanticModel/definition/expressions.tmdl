@@ -1,0 +1,48 @@
+expression 'Erros em WS174  ASD 2312-Cronograma Médio Prazo - REV 04 (2)' =
+		let
+		Fonte = #"WS174  ASD 2312-Cronograma Médio Prazo - REV 04 (2)",
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"RowNumber", "Prefix", "Suffix", "Parent ID", "UniqueID", "AutoNum", "Level", "isParent", "WBS", "Formula PAI micro", "ID_Line", "Caldeiraria ", "Solda", "Tubulação", "Pintura", "Carpintaria", "Elétrica", "Andaime", "Transporte", "EAP", "DashBoard", "Desenho", "LT", "Nome da tarefa", "Duração", "Antecessores", "Data de início", "Data de fim", "% Avanço Planejado", "% Avanço concluído", "Prioridade de Programação", "Plan. Próxima Semana", "Proposta", "Justificativa não Programado", "Status", "Status do Material", "Motivo Inicial do Atraso", "Observação", "1. Semana", "2. HH Caldeiraria", "3. HH Solda", "4. HH Tubulação", "5. HH Pintura", "6. HH Elétrica", "7. HH Liderança", "8. HH Apoio", "9. HH Estimado", "10. % Esperado", "11. Planejado", "Chave Modelo", "Setor", "HH Consumido  %", "Atribuído a", "Compartimento", "Sistema", "Observaçoes", "Pai", "Mês - Ano inicio", "Mês - Ano Fin"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "RowNumber", "Prefix", "Suffix", "Parent ID", "UniqueID", "AutoNum", "Level", "isParent", "WBS", "Formula PAI micro", "ID_Line", "Caldeiraria ", "Solda", "Tubulação", "Pintura", "Carpintaria", "Elétrica", "Andaime", "Transporte", "EAP", "DashBoard", "Desenho", "LT", "Nome da tarefa", "Duração", "Antecessores", "Data de início", "Data de fim", "% Avanço Planejado", "% Avanço concluído", "Prioridade de Programação", "Plan. Próxima Semana", "Proposta", "Justificativa não Programado", "Status", "Status do Material", "Motivo Inicial do Atraso", "Observação", "1. Semana", "2. HH Caldeiraria", "3. HH Solda", "4. HH Tubulação", "5. HH Pintura", "6. HH Elétrica", "7. HH Liderança", "8. HH Apoio", "9. HH Estimado", "10. % Esperado", "11. Planejado", "Chave Modelo", "Setor", "HH Consumido  %", "Atribuído a", "Compartimento", "Sistema", "Observaçoes", "Pai", "Mês - Ano inicio", "Mês - Ano Fin"}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"Plan. Próxima Semana"})
+		in
+		  #"Colunas Removidas"
+	lineageTag: deade191-cfea-42e3-ba19-e2b3dbd0fc02
+	queryGroup: 'Erros na Consulta - 31/10/2025 10:38:12'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Erros em WS174  ASD 2312-Cronograma Médio Prazo - REV 04 (3)' =
+		let
+		Fonte = #"WS174  ASD 2312-Cronograma Médio Prazo - REV 04 (2)",
+		  #"Incompatibilidades de Tipo Detectadas" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Fonte, Table.ColumnsOfType(Fonte, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "O tipo do valor não corresponde ao tipo da coluna.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Fonte, pairs),
+		  #"Índice Adicionado" = Table.AddIndexColumn(#"Incompatibilidades de Tipo Detectadas", "Número da Linha" ,1),
+		  #"Erros Mantidos" = Table.SelectRowsWithErrors(#"Índice Adicionado", {"RowNumber", "Prefix", "Suffix", "Parent ID", "UniqueID", "AutoNum", "Level", "isParent", "WBS", "Formula PAI micro", "ID_Line", "Caldeiraria ", "Solda", "Tubulação", "Pintura", "Carpintaria", "Elétrica", "Andaime", "Transporte", "EAP", "DashBoard", "Desenho", "LT", "Nome da tarefa", "Duração", "Antecessores", "Data de início", "Data de fim", "% Avanço Planejado", "% Avanço concluído", "Prioridade de Programação", "Plan. Próxima Semana", "Proposta", "Justificativa não Programado", "Status", "Status do Material", "Motivo Inicial do Atraso", "Observação", "1. Semana", "2. HH Caldeiraria", "3. HH Solda", "4. HH Tubulação", "5. HH Pintura", "6. HH Elétrica", "7. HH Liderança", "8. HH Apoio", "9. HH Estimado", "10. % Esperado", "11. Planejado", "Chave Modelo", "Setor", "HH Consumido  %", "Atribuído a", "Compartimento", "Sistema", "Observaçoes", "Pai", "Mês - Ano inicio", "Mês - Ano Fin"}),
+		  #"Colunas Reordenadas" = Table.ReorderColumns(#"Erros Mantidos", {"Número da Linha", "RowNumber", "Prefix", "Suffix", "Parent ID", "UniqueID", "AutoNum", "Level", "isParent", "WBS", "Formula PAI micro", "ID_Line", "Caldeiraria ", "Solda", "Tubulação", "Pintura", "Carpintaria", "Elétrica", "Andaime", "Transporte", "EAP", "DashBoard", "Desenho", "LT", "Nome da tarefa", "Duração", "Antecessores", "Data de início", "Data de fim", "% Avanço Planejado", "% Avanço concluído", "Prioridade de Programação", "Plan. Próxima Semana", "Proposta", "Justificativa não Programado", "Status", "Status do Material", "Motivo Inicial do Atraso", "Observação", "1. Semana", "2. HH Caldeiraria", "3. HH Solda", "4. HH Tubulação", "5. HH Pintura", "6. HH Elétrica", "7. HH Liderança", "8. HH Apoio", "9. HH Estimado", "10. % Esperado", "11. Planejado", "Chave Modelo", "Setor", "HH Consumido  %", "Atribuído a", "Compartimento", "Sistema", "Observaçoes", "Pai", "Mês - Ano inicio", "Mês - Ano Fin"}),
+		    #"Erros Removidos" = Table.RemoveRowsWithErrors(#"Colunas Reordenadas", {"Plan. Próxima Semana"})
+		in
+		  #"Erros Removidos"
+	lineageTag: ef1a6c35-d3f1-4074-939e-819692cb9ed7
+	queryGroup: 'Erros na Consulta - 31/10/2025 11:29:09'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

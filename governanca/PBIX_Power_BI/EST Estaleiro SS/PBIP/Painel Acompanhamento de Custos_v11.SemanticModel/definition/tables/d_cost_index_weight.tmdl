@@ -1,0 +1,73 @@
+table d_cost_index_weight
+	lineageTag: 96af450b-be57-4ab8-9d7c-8105620ec939
+
+	column Família
+		dataType: string
+		lineageTag: 6b520d5c-df69-44e7-b043-30e40c6b5aca
+		summarizeBy: none
+		sourceColumn: Família
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOTAL Weight (excl. margin)'
+		dataType: double
+		lineageTag: 6207ba6b-89a5-491c-ac68-cbbaaeae478a
+		summarizeBy: sum
+		sourceColumn: TOTAL Weight (excl. margin)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unidade
+		dataType: string
+		lineageTag: 36c014e7-120a-4948-84f4-b2c62859201a
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cost Index'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: cb9ada0f-3f83-4c3c-a8b0-f9c462f53521
+		summarizeBy: sum
+		sourceColumn: cost Index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Valor Total'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 658701df-1e4e-45ae-b607-ef54504e8e49
+		summarizeBy: sum
+		sourceColumn: Valor Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Série
+		dataType: string
+		lineageTag: bab5d91d-d81b-4eaf-9ee7-57260d75e5a6
+		summarizeBy: none
+		sourceColumn: Série
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_cost_index_weight = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nZTNitswEMdfRYQeWlCFPixbOmoddesSW65kZwthD2YT0tBsAmkOeyqUHsqeSx+ihz6FX6yyvfnc0piCDxoJ5jfzn79nMhm8qe7r38tFNYCDwhRqBG5mi/nHLXg5e7hbInBfbeaL1Sv/Wq4W02o686e79ectSFbT2YMPxtVyvQHFelstfeTqX5vFbHALJwOMMXgNkkJnDlxrqxLn3wEIAolEFAAffJo3N/YFACEMBdgFDGHMEccM8qi5tG5IOWE+2Y3DRGDwpTuQFkNaTKxcbCBwZa6tdoUti9IqoIGKtXP1D5uYjk5piDjjp3RKoKR7fIBkyJFPC33mi3ja4l3iCp0qMNQgtyYvR67+Zjw+VZm5sqpFS4Yox6dkAkOyBxOOfef9sOwY6zw0Seuv+y65QIKeoSiD0UFjgpiUvWnBKU2P6sfCJvETjRBEZHjWGJcQH+MiQXrjeIvT78skV6nOCuMaYWOTjevHpzESP0V21mBwLCZn/cUMT9tT5YdklCjvo86wSDJ51h2FhO9RYX9S1JKUtSp7Z5qmVGxSM1T19/qndo1hzJVnH42SMUSEOMNLyA/ahv6HinryxXNlM1UWzShhU06mxvq6qaZ1r6+tzJK4izstCD0rJeAwCP9HCvm8FO1yHSfdothRuu9CKimbTZPmxhZqaJ7tmV11UQjlwSEsQH7wCAsJaY9600YTL9H+f/7rImtGc1glwtseI8IZDPllghlr+1ar4T+yUxgEB4sjLgXC3Ps+uJD99g8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"000 - ITENS GERAIS" = _t, #"  449.874 " = _t, kg = _t, #" R$  6,68 " = _t, #"Coluna 1" = _t, #"Coluna 2" = _t]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"TOTAL Weight (excl. margin)", type number}, {"cost Index", Currency.Type}, {"Valor Total", Currency.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,159 @@
+table '3 1  Gráfico de CNC - ws 175 - rev2'
+	lineageTag: 9b2be355-eee2-4f1b-b270-411395afed43
+
+	column RowNumber
+		dataType: string
+		lineageTag: 90484c49-41fd-4673-9f7d-1f4ae08a0552
+		summarizeBy: none
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código CNC'
+		dataType: string
+		lineageTag: 571f22c0-eb10-4ede-96cb-0ca0b607f8f6
+		summarizeBy: none
+		sourceColumn: Código CNC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNC
+		dataType: string
+		lineageTag: 8251f868-2404-4392-9b22-eb60a5b53396
+		summarizeBy: none
+		sourceColumn: CNC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: 12027afd-b677-4cfe-8ae4-e88f4bc4bb5d
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: string
+		lineageTag: 0f1edae9-0100-4d0e-aac7-0da779ec4afd
+		summarizeBy: none
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: string
+		lineageTag: 7347cf13-d589-4265-90fb-3dd0394e2249
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SUM HH gasto'
+		dataType: string
+		lineageTag: 929b462d-e15f-48e9-8b58-5ab93f002c5b
+		summarizeBy: none
+		sourceColumn: SUM HH gasto
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% por código'
+		dataType: string
+		lineageTag: 0485a6e3-c857-4758-816c-db8d8148a085
+		summarizeBy: none
+		sourceColumn: % por código
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOTAL DESVIADO'
+		dataType: string
+		lineageTag: 4f9530b0-7441-482e-b803-a631b204e3c6
+		summarizeBy: none
+		sourceColumn: TOTAL DESVIADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Positivo acumulado'
+		dataType: string
+		lineageTag: 50627d88-a331-4531-bab1-62d196b1a4b0
+		summarizeBy: none
+		sourceColumn: Positivo acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Negativo Acumulado'
+		dataType: string
+		lineageTag: 4da85b45-9594-4bf5-b63f-1e2b03df3150
+		summarizeBy: none
+		sourceColumn: Negativo Acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº Semana'
+		dataType: string
+		lineageTag: 583a21ac-b81c-401a-b64b-3689e5e42925
+		summarizeBy: none
+		sourceColumn: Nº Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOTAL DE HORAS DESVIADAS'
+		dataType: string
+		lineageTag: 4d0c4799-fa4a-414a-b10e-80fc3635116b
+		summarizeBy: none
+		sourceColumn: TOTAL DE HORAS DESVIADAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH POSITIVO DA SEMANA'
+		dataType: string
+		lineageTag: cb35ae06-ef24-4811-8357-6e06b59a42e8
+		summarizeBy: none
+		sourceColumn: HH POSITIVO DA SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HH NETAGITVO DE SEMANA'
+		dataType: string
+		lineageTag: b1931b92-7c70-478c-9bfa-30ad055b08c6
+		summarizeBy: none
+		sourceColumn: HH NETAGITVO DE SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column div1
+		dataType: string
+		lineageTag: 73a07328-24c0-4fd6-afe7-a26d0a24b081
+		summarizeBy: none
+		sourceColumn: div1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atividades Antecipadas'
+		dataType: string
+		lineageTag: df4f33dc-ffa0-4245-9c6e-5ac50ef497cc
+		summarizeBy: none
+		sourceColumn: Atividades Antecipadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atividades não cumpridas'
+		dataType: string
+		lineageTag: eadd2796-783c-4b08-91b7-7fb1998f885f
+		summarizeBy: none
+		sourceColumn: Atividades não cumpridas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '3 1  Gráfico de CNC - ws 175 - rev2' = m
+		mode: import
+		source =
+				let
+				    Fonte = SmartsheetGlobal.Contents("US", []),
+				    #"5986392493844356" = Fonte{[Key="5986392493844356"]}[Data],
+				    #"3181749934024580" = #"5986392493844356"{[Key="3181749934024580"]}[Data],
+				    #"7685349561395076" = #"3181749934024580"{[Key="7685349561395076"]}[Data],
+				    #"1084792121544580" = #"7685349561395076"{[Key="1084792121544580"]}[Data]
+				in
+				    #"1084792121544580"
+
