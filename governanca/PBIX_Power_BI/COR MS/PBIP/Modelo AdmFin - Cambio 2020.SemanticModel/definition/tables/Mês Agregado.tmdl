@@ -1,0 +1,38 @@
+table 'Mês Agregado'
+	lineageTag: 04eaf61b-b63e-4525-9b4d-191a45b81ab2
+
+	column 'Código Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 79b328cb-2e46-4e9c-a388-89c50c4ccb42
+		summarizeBy: none
+		sourceColumn: Código Mês
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês Agregado'
+		dataType: string
+		lineageTag: 16cf789c-adae-465b-bd2f-e220609d4a77
+		summarizeBy: none
+		sourceColumn: Mês Agregado
+		sortByColumn: 'Código Mês'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Mês Agregado' = m
+		mode: import
+		queryGroup: 'Cambio 2020'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   distinct COD_MES, MES_BR from  ADMBSIN2.DW_TEMPO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_MES", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"MES_BR", "Mês Agregado"}, {"COD_MES", "Código Mês"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

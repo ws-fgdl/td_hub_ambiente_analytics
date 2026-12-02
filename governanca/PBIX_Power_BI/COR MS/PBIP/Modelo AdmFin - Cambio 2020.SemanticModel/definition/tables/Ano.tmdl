@@ -1,0 +1,25 @@
+table Ano
+	lineageTag: 7d12b8b2-b7e4-4efd-b458-3f6b24ba521f
+
+	column Ano
+		dataType: string
+		lineageTag: f4499bf7-9acc-40ad-927e-39c5f1b9c299
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ano = m
+		mode: import
+		queryGroup: 'Cambio 2020'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   DISTINCT ANO  from  ADMBSIN2.DW_TEMPO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"ANO", "Ano"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

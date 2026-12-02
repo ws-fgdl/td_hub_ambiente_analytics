@@ -1,0 +1,58 @@
+table 'KPI Câmbio'
+	lineageTag: 4b181dbf-ffe4-4ae0-9bac-8d4fec64cf28
+
+	column INDICADOR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a74458b-b5d4-40c3-ac3f-b62b831eefcb
+		summarizeBy: none
+		sourceColumn: INDICADOR_ID
+
+		annotation SummarizationSetBy = User
+
+	column NOM_SETOR_RESP
+		dataType: string
+		lineageTag: 49b8c6d2-5e57-44a3-bd56-4a371df12e99
+		summarizeBy: none
+		sourceColumn: NOM_SETOR_RESP
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_AREA
+		dataType: string
+		lineageTag: ecb74336-0dac-4802-8385-c9f0bdf694e2
+		summarizeBy: none
+		sourceColumn: NOM_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_INDICADOR
+		dataType: string
+		lineageTag: 8b8822ae-47c6-47a0-95f1-93319a0b5a0a
+		summarizeBy: none
+		sourceColumn: NOM_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_INDICADOR
+		dataType: string
+		lineageTag: 78175444-13d8-4296-bfc6-34ca5154023d
+		summarizeBy: none
+		sourceColumn: DSC_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Câmbio' = m
+		mode: import
+		queryGroup: 'Cambio 2020'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   INDICADOR_ID , NOM_SETOR_RESP , NOM_AREA , NOM_INDICADOR , DSC_INDICADOR #(lf)from ADMBSIN2.BI_KPI_INDICADOR #(lf)where NOM_SETOR_RESP ='BI CAMBIO'", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"INDICADOR_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

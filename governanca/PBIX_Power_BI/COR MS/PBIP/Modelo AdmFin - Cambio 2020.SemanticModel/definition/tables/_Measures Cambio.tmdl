@@ -1,0 +1,93 @@
+table '_Measures Cambio'
+	lineageTag: dcbc4f18-d44b-4f04-82e8-d5e28df3978f
+
+	measure 'Valor Indicador MM' = sum('_Measures Cambio'[Valor Indicador])
+		formatString: #,0
+		lineageTag: 4957ea14-720e-4952-b41c-3da72454dc0c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Valor Indicador MM Inv' = [Valor Indicador MM] * -1
+		formatString: #,0
+		lineageTag: bdd4349b-94d1-4544-9dad-a874b32a21df
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column IND_CAMBIO_G01_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 63debba4-0be6-4b13-a458-e9c52bb01b36
+		summarizeBy: none
+		sourceColumn: IND_CAMBIO_G01_ID
+
+		annotation SummarizationSetBy = User
+
+	column INDICADOR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 41408b84-cf80-4a9e-825c-efdbb28e66ea
+		summarizeBy: none
+		sourceColumn: INDICADOR_ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_EMPRESA_SAP
+		dataType: string
+		lineageTag: d9c635aa-e548-42c2-96db-79e74a1ae9c4
+		summarizeBy: none
+		sourceColumn: COD_EMPRESA_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MOEDA
+		dataType: string
+		lineageTag: c01a1dd1-8f12-4173-8ad2-9772d33803a1
+		summarizeBy: none
+		sourceColumn: COD_MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: fe769767-8d8b-4ece-917d-1dbed9444c34
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: c124590f-ccd3-430e-b304-f98430acf699
+		summarizeBy: none
+		sourceColumn: COD_MES
+
+		annotation SummarizationSetBy = User
+
+	column 'Valor Indicador'
+		dataType: double
+		lineageTag: 1e8b5993-8cf1-47df-9eb9-c97032f77616
+		summarizeBy: sum
+		sourceColumn: Valor Indicador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '_Measures Cambio' = m
+		mode: import
+		queryGroup: 'Cambio 2020'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   F.IND_CAMBIO_G01_ID , F.INDICADOR_ID , F.COD_EMPRESA_SAP , F.COD_MOEDA #(lf), T.ANO, T.COD_MES, SUM(F.VAL_INDICADOR) VAL_INDICADOR #(lf) from  ADMBSIN2.BI_KPI_FAT_IND_CAMBIO_G01 F, ADMBSIN2.DW_TEMPO T#(lf) where F.TEMPO_ID = T.TEMPO_ID#(lf)group by F.IND_CAMBIO_G01_ID , F.INDICADOR_ID , F.COD_EMPRESA_SAP , F.COD_MOEDA #(lf), T.ANO, T.COD_MES", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"IND_CAMBIO_G01_ID", Int64.Type}, {"INDICADOR_ID", Int64.Type}, {"COD_MES", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"VAL_INDICADOR", "Valor Indicador"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
