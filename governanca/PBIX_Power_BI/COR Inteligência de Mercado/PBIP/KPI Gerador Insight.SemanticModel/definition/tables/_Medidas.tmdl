@@ -1,0 +1,82 @@
+table _Medidas
+	lineageTag: 3d0a2fd3-bdce-4adc-b2c2-6889e951d2db
+
+	measure 'Qtde Clientes' = DISTINCTCOUNT(segmentacao[un_grupo])
+		formatString: 0
+		lineageTag: 98fa0529-85fc-4503-9974-57aaedfa761b
+
+	measure 'Faturamento Total' =
+			
+			var periodo = max(f_KPI_2018[periodo])
+			return calculate(sum(f_KPI_2018[faturado_all]), f_KPI_2018[periodo] = periodo)
+		displayFolder: 2018
+		lineageTag: 18448887-60dd-4b76-b338-d47fd61cfbfc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delta Faturamento Total' =
+			
+			var periodo = max(f_KPI_2018[periodo])
+			return calculate(sum(f_KPI_2018[delta_false]), f_KPI_2018[periodo] = periodo)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: 2018
+		lineageTag: 7101e9e7-fe23-4382-8b86-f823310d750a
+
+	measure 'Delta / Faturamento' = abs('_Medidas'[Delta Faturamento Total] / '_Medidas'[Faturamento Total])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2018
+		lineageTag: 521ddfbb-1fac-4ae4-b7bd-c8fc3ebbb69b
+
+	measure '2023Faturamento Total' =
+			
+			var periodo = max(f_KPI_2023[periodo])
+			return calculate(sum(f_KPI_2023[faturado_all]), f_KPI_2023[periodo] = periodo)
+		formatString: #,0.00
+		displayFolder: 2023
+		lineageTag: 84456051-7b3b-4d1a-a436-fdda7e465928
+
+	measure '2023Delta Faturamento Total' =
+			
+			var periodo = max(f_KPI_2023[periodo])
+			return calculate(sum(f_KPI_2023[delta_false]), f_KPI_2023[periodo] = periodo)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: 2023
+		lineageTag: 4bf020e5-bc0b-4951-98d1-5251bac8fbb2
+
+	measure '2023Delta / Faturamento' = abs('_Medidas'[2023Delta Faturamento Total] / '_Medidas'[2023Faturamento Total])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2023
+		lineageTag: b91408a0-a154-4f3f-8f2a-1931fa8c5a7d
+
+	measure indicador_2023 = sum(f_KPI_2023[faturado_true]) / sum(f_KPI_2023[faturado_all])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2023
+		lineageTag: 7effc15c-8fb5-4a97-9c03-2061357d45ce
+
+	measure delta2023 = sum(f_KPI_2023[delta_false]) / 1000000
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: 2023
+		lineageTag: cc0f65b9-b30e-4de4-b00b-208dfc647ad1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure indicador_2018 = sum(f_KPI_2018[faturado_true]) / sum(f_KPI_2018[faturado_all])
+		displayFolder: 2018
+		lineageTag: e507ebbb-e669-401f-a9ca-45a628fe98f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

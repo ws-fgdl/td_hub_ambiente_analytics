@@ -1,0 +1,32 @@
+table _Atualizacao
+	lineageTag: 9fc6086a-48ff-4dd0-8483-9322dbe5069e
+
+	column Data_hora_Atualizacao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c93db5f3-e558-498a-bfc1-0c025a311f9c
+		summarizeBy: none
+		sourceColumn: Data_hora_Atualizacao
+
+		variation Variation
+			isDefault
+			relationship: b5247b01-be71-49b4-9bfd-c5c01406223a
+			defaultHierarchy: LocalDateTable_9a9af76c-340f-422e-8c37-67be932d0206.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Atualizacao = m
+		mode: import
+		source =
+				let
+				    Fonte = DateTime.LocalNow(),
+				    #"Convertido para Tabela" = #table(1, {{Fonte}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "Data_hora_Atualizacao"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data_hora_Atualizacao", type datetime}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,24 @@
+table dim_segmentacao
+	lineageTag: 94e5e0f8-5eff-417f-87d6-768d596241bf
+
+	column segmentacao_cliente
+		dataType: string
+		lineageTag: b41e4617-5770-4b79-860f-d0dd011ffefb
+		summarizeBy: none
+		sourceColumn: segmentacao_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_segmentacao = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WclSK1YlWcgKTzmAy2NU33tnHMTjY083T2dHZ0V8pNhYA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [segmentacao_cliente = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"segmentacao_cliente", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+table segmentacao
+	lineageTag: 55412d33-5d85-48d9-9f56-541bd53563f2
+
+	column index
+		dataType: int64
+		formatString: 0
+		lineageTag: 48385fef-d944-40f5-9d83-73c9ec0a9a58
+		summarizeBy: sum
+		sourceColumn: index
+
+		annotation SummarizationSetBy = Automatic
+
+	column un_grupo
+		dataType: string
+		lineageTag: db4340b4-66d2-4b2f-b042-eaf329dde1e0
+		summarizeBy: none
+		sourceColumn: un_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao
+		dataType: string
+		lineageTag: 6b2b8e44-3fa1-46b3-8ea5-b97fe49327a5
+		summarizeBy: none
+		sourceColumn: classificacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition segmentacao = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"a9a46fb4-27b6-40d4-9665-3fd20dfb649b" = Workspaces{[workspaceId="a9a46fb4-27b6-40d4-9665-3fd20dfb649b"]}[Data],
+				    #"00892373-6033-4988-9762-0b77300998bb" = #"a9a46fb4-27b6-40d4-9665-3fd20dfb649b"{[dataflowId="00892373-6033-4988-9762-0b77300998bb"]}[Data],
+				    segmentacao_ = #"00892373-6033-4988-9762-0b77300998bb"{[entity="segmentacao",version=""]}[Data]
+				in
+				    segmentacao_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

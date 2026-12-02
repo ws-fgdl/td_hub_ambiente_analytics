@@ -1,0 +1,129 @@
+table f_KPI_2018
+	lineageTag: 00ebd3eb-63be-4e56-aeda-7d4afdd04c8b
+
+	column periodo
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02a2341b-99e0-4b84-a963-bd011d6c939d
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column un
+		dataType: string
+		lineageTag: 890413ad-ed17-4aea-95a1-951fcfd4e629
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmentacao_cliente
+		dataType: string
+		lineageTag: 9108cba1-0be4-4c41-9bca-e3bc81292fb0
+		summarizeBy: none
+		sourceColumn: segmentacao_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column faturado_false
+		dataType: double
+		lineageTag: 513bc8bb-5049-4d99-8403-e3dae9a937bd
+		summarizeBy: sum
+		sourceColumn: faturado_false
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column faturado_true
+		dataType: double
+		lineageTag: dfeac717-63b1-4bd3-a039-1ff2e02bbbc6
+		summarizeBy: sum
+		sourceColumn: faturado_true
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column faturado_all
+		dataType: double
+		lineageTag: 5a8b1088-029f-4736-9c2f-b208ba27719c
+		summarizeBy: sum
+		sourceColumn: faturado_all
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta_false
+		dataType: double
+		lineageTag: 396c54ff-06b3-4464-bf79-c4f2268b1404
+		summarizeBy: sum
+		sourceColumn: delta_false
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta_true
+		dataType: double
+		lineageTag: b1a616d5-d3d5-43b6-958a-12fcb692578e
+		summarizeBy: sum
+		sourceColumn: delta_true
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta_all
+		dataType: double
+		lineageTag: 89c1258c-1279-4e61-9be2-4daf0bcc8712
+		summarizeBy: sum
+		sourceColumn: delta_all
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_inicial_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e035ea0-6335-428e-a9cd-4bd0fe56aebc
+		summarizeBy: sum
+		sourceColumn: data_inicial_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column etl_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 747a5468-f687-4fb8-bda4-2805af436646
+		summarizeBy: none
+		sourceColumn: etl_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 39c1490a-c6ab-491b-96bb-65b9e1efb7a8
+			defaultHierarchy: LocalDateTable_8c39f9d3-8c8b-48da-bcc9-dbb8db109c9b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_KPI_2018 = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"a9a46fb4-27b6-40d4-9665-3fd20dfb649b" = Workspaces{[workspaceId="a9a46fb4-27b6-40d4-9665-3fd20dfb649b"]}[Data],
+				    #"4e8a0764-e8c5-4a03-85e0-2222db9a1841" = #"a9a46fb4-27b6-40d4-9665-3fd20dfb649b"{[dataflowId="4e8a0764-e8c5-4a03-85e0-2222db9a1841"]}[Data],
+				    kpi_2018_ = #"4e8a0764-e8c5-4a03-85e0-2222db9a1841"{[entity="kpi_2018",version=""]}[Data]
+				in
+				    kpi_2018_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
