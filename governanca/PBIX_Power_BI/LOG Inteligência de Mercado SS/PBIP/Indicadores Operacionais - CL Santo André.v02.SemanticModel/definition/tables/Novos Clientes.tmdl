@@ -1,0 +1,130 @@
+table 'Novos Clientes'
+	lineageTag: 59f73f2c-6642-4cb1-9288-3068bb49d3c4
+
+	column Cliente
+		dataType: string
+		lineageTag: 38793091-23de-4bf9-bbf9-d4f6f4f7f6a4
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: ef956e60-f937-4942-914d-7f70a940c1dd
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Documento'
+		dataType: string
+		lineageTag: 272ab448-1ad8-4f7a-873d-7d07ec7a8d14
+		summarizeBy: none
+		sourceColumn: Tipo Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Documento
+		dataType: string
+		lineageTag: 9b61d21c-d99c-432a-aa39-83d13c6c3ad5
+		summarizeBy: none
+		sourceColumn: Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Moeda
+		dataType: string
+		lineageTag: e8880acc-9fd7-4a61-b981-0a8fb1cb9096
+		summarizeBy: none
+		sourceColumn: Moeda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Documento'
+		dataType: double
+		lineageTag: 2c5f9d10-5a35-4ffb-b45f-5cc880f7bf95
+		summarizeBy: sum
+		sourceColumn: Valor Documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Entrada'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 608ce16e-00c4-4723-b7fa-219fb521427d
+		summarizeBy: none
+		sourceColumn: Data Entrada
+
+		variation Variation
+			isDefault
+			relationship: ad37c93b-143a-4023-b163-8f99c8eeac6f
+			defaultHierarchy: LocalDateTable_4115b8f3-200c-4a67-a148-9246c0d9ac5d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Modal = ```
+			
+			VAR Result =
+			    LOOKUPVALUE(
+			        'Gerencial - Performance - Entra'[Modal_Unificado],
+			        'Gerencial - Performance - Entra'[DTA],
+			        'Novos Clientes'[Documento]
+			    )
+			RETURN
+			IF(
+			    Result = BLANK(),
+			    "Exportação",
+			    Result
+			)
+			
+			```
+		lineageTag: 470b7559-2e2a-414c-9437-549df03ce7f5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Ajustado =
+			
+			VAR Dolar = 5.27
+			RETURN
+			IF('Novos Clientes'[Moeda] = "BRL",
+			DIVIDE('Novos Clientes'[Valor Documento],Dolar),
+			'Novos Clientes'[Valor Documento])
+		formatString: #,0.00
+		lineageTag: 6230df0e-85f2-434f-8a8f-32d5734b3e2a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Novos Clientes' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\Gerencial - RelaÃ§Ã£o de Novos Clientes com Documentos.xlsx"), null, true),
+				    #"Gerencial - Relação de Novos Cl_Sheet" = Fonte{[Item="Gerencial - Relação de Novos Cl",Kind="Sheet"]}[Data],
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Gerencial - Relação de Novos Cl_Sheet",2),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Cliente", type text}, {"CNPJ", type text}, {"Tipo Documento", type text}, {"Documento", type text}, {"Moeda", type text}, {"Valor Documento", type number}, {"Data Entrada", type date}}),
+				    #"Filtrar Mês Atual" =
+				    Table.SelectRows(
+				        #"Tipo Alterado",
+				        each Date.Month([Data Entrada]) = Date.Month(Date.From(DateTime.LocalNow()))
+				         and Date.Year([Data Entrada]) = Date.Year(Date.From(DateTime.LocalNow()))
+				    ),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Filtrar Mês Atual", each ([Cliente] <> "(NÃO INFORMADO)"))
+				
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,426 @@
+table d_controle_pedidos
+	lineageTag: be8ec74b-8b1a-4a23-ace5-dcd6bc464768
+
+	measure 'Tituto Tabela' =
+			
+			VAR Texto = "Lista de Pedidos - "
+			VAR Texto2 = "Lista de Pedidos"
+			VAR Filtro = SELECTEDVALUE(d_controle_pedidos[Filtro Status])
+			RETURN IF(Filtro IN {"Pendentes","Separados"},Texto&Filtro,Texto2)
+		lineageTag: 6870cd18-d8c9-47a2-9060-6d794abf10c9
+
+	measure 'Tituto Tabela_V2' =
+			
+			VAR Texto = "Consolidado de Pedidos - "
+			VAR Texto2 = "Quantidade de Pedidos"
+			VAR Filtro = SELECTEDVALUE(d_controle_pedidos[Filtro Status])
+			RETURN IF(Filtro IN {"Pendentes","Separados"},Texto&Filtro,Texto2)
+		lineageTag: 2468f84e-72c2-4518-86ab-ece78f9fff26
+
+	column dt_consulta
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 95b5b38f-c837-420f-ad01-4ba85002efdb
+		summarizeBy: none
+		sourceColumn: dt_consulta
+
+		variation Variation
+			isDefault
+			relationship: d71d23a7-edda-4494-be9a-ff553a302203
+			defaultHierarchy: LocalDateTable_20e45a12-57d1-4bef-9580-f28b025c921c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agora
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6acab57e-082b-42fd-8ca0-11c3edefd51d
+		summarizeBy: none
+		sourceColumn: Agora
+
+		variation Variation
+			isDefault
+			relationship: 7083c578-9f06-49f1-8da1-9201e58a4be8
+			defaultHierarchy: LocalDateTable_55220633-1261-414c-98a8-f20a7d0c40e0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Ent.'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2da8fd92-6854-4c7c-b45e-2e9533cca48b
+		summarizeBy: none
+		sourceColumn: Data Ent.
+
+		variation Variation
+			isDefault
+			relationship: e58faaa0-5082-40ad-a83b-869c0b7637a0
+			defaultHierarchy: LocalDateTable_7cf4c309-0c07-419d-a3b8-64fa5f0cbb29.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Data Desp.'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7cbb184b-c5e5-4d47-a0b7-5ae9ee090841
+		summarizeBy: none
+		sourceColumn: Data Desp.
+
+		variation Variation
+			isDefault
+			relationship: 8980adcb-b0c5-4bb1-a3c7-4afbe80c3847
+			defaultHierarchy: LocalDateTable_c3ee0a82-85ce-45bc-8c20-87c4aafa1f13.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Urg.'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e69bcaff-bac6-47c6-96be-23c3d3c84d8e
+		summarizeBy: none
+		sourceColumn: Data Urg.
+
+		variation Variation
+			isDefault
+			relationship: 3baa5fde-0e2c-43d8-893b-bb0c21257d42
+			defaultHierarchy: LocalDateTable_21734fa7-b691-4ff4-b9ac-46113b4e6818.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Agora'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f0807baa-ef80-415d-908a-2250dfc9f182
+		summarizeBy: none
+		sourceColumn: Data Agora
+
+		variation Variation
+			isDefault
+			relationship: d47998d2-6ee5-450d-b428-0dace5c232fd
+			defaultHierarchy: LocalDateTable_f31ae39b-eae7-4676-9bf1-7d55235ae8fd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 09dcb7c8-7e61-4cde-9523-d75354a04a13
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pedidos
+		dataType: string
+		lineageTag: 29e9cddc-4d40-4399-b37c-1a2c9fc7d33d
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Normal' = IF(d_controle_pedidos[Status]="Despachado",d_controle_pedidos[Data de Despacho]-d_controle_pedidos[Data de entrada],d_controle_pedidos[Agora]-d_controle_pedidos[Data de entrada])
+		dataType: double
+		lineageTag: 812b8fea-2711-462a-a6a7-23f4a84850fb
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Lead Time Critico' = IF(d_controle_pedidos[Status]="Despachado",d_controle_pedidos[Data de Despacho]-d_controle_pedidos[Data da Urgência],d_controle_pedidos[Agora]-d_controle_pedidos[Data da Urgência])
+		dataType: double
+		lineageTag: 5ca25493-d727-4bb9-a7cb-d52c2b1ddae1
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dias Corridos normal' = IF(d_controle_pedidos[Status]="Despachado",d_controle_pedidos[Data Desp.]-d_controle_pedidos[Data Ent.]+1,d_controle_pedidos[Data Agora]-d_controle_pedidos[Data Ent.]+1)
+		dataType: double
+		lineageTag: e6b8fa0b-59c5-4124-85ac-4854635b9278
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dias Corridos Critico' = IF(d_controle_pedidos[Status]="Despachado",d_controle_pedidos[Data Desp.]-d_controle_pedidos[Data Urg.]+1,d_controle_pedidos[Data Agora]-d_controle_pedidos[Data Urg.]+1)
+		dataType: double
+		lineageTag: 98932bb1-7c80-4d22-9390-b853dc6b0b47
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dias Uteis Normal' = ```
+			IF('d_controle_pedidos'[Data de Despacho] = BLANK(), 
+			NETWORKDAYS('d_controle_pedidos'[Data de entrada],d_controle_pedidos[Agora],1,VALUES(dFeriados[Data])),
+			NETWORKDAYS('d_controle_pedidos'[Data de entrada],'d_controle_pedidos'[Data de Despacho],1,VALUES(dFeriados[Data])))
+			
+			```
+		formatString: 0
+		lineageTag: c389943b-6870-4458-83a7-6d7c4489d6cd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias Uteis Critico' =
+			IF(d_controle_pedidos[Status]="Despachado",
+			NETWORKDAYS(d_controle_pedidos[Data Urg.],d_controle_pedidos[Data Desp.],1,VALUES(dFeriados[Data])),
+			NETWORKDAYS(d_controle_pedidos[Data Urg.],'d_controle_pedidos'[Agora],1,VALUES(dFeriados[Data])))
+		formatString: 0
+		lineageTag: 4108e02e-03ec-4f70-9e2a-63fbfee34091
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diferença Normal' = d_controle_pedidos[Dias Corridos normal]-d_controle_pedidos[Dias Uteis Normal]
+		lineageTag: 4b2f6453-aebf-4404-a902-8b76beaad8f3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Diferença Critico' = d_controle_pedidos[Dias Corridos Critico]-d_controle_pedidos[Dias Uteis Critico]
+		lineageTag: 301ce851-d533-41c4-8b21-995fbb8d24dd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Lead Time Normal Despachado' = d_controle_pedidos[Lead Time Normal]-d_controle_pedidos[Diferença Normal]
+		lineageTag: c834d085-7b8a-454b-b0a8-9fbc6eed5667
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Lead Time Critico Despachado' = d_controle_pedidos[Lead Time Critico]-d_controle_pedidos[Diferença Critico]
+		lineageTag: 4ca7c7aa-f77e-457e-a096-4dc70c6b3baf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Status Despachado Normal' = IF(d_controle_pedidos[Lead Time Normal Despachado]<=0.75,"- 18 hrs",IF(AND(d_controle_pedidos[Lead Time Normal Despachado]>0.75,d_controle_pedidos[Lead Time Normal Despachado]<1),"- 24 hrs","+ 24 hrs"))
+		lineageTag: dac1eea3-027c-4600-b35e-80307d87ff80
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Despachado Critico' = IF(d_controle_pedidos[Lead Time Critico Despachado]<=0.17,"- 04 hrs","+ 04 hrs")
+		lineageTag: a7dc5ac4-09a5-4bba-ab77-737f531df9c5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Despachado Clientes' = IF(d_controle_pedidos[Lead Time Normal Despachado]<=1,"- 24 hrs",IF(AND(d_controle_pedidos[Lead Time Normal Despachado]>1,d_controle_pedidos[Lead Time Normal Despachado]<=2),"+ 24 hrs",IF(AND(d_controle_pedidos[Lead Time Normal Despachado]>2,d_controle_pedidos[Lead Time Normal Despachado]<=3),"+ 48 hrs","+ 72 hrs")))
+		lineageTag: da541e94-e3a7-415b-ba49-7d44dcf22e6b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Separação' = ```
+			
+			VAR Lead_Time_Sep = IF(d_controle_pedidos[Data de Estágio] = BLANK(),
+			d_controle_pedidos[Agora] - d_controle_pedidos[Data de entrada],
+			d_controle_pedidos[Data de Estágio] - d_controle_pedidos[Data de entrada])
+			
+			VAR Dias_Corridos_Sep = IF(d_controle_pedidos[Data de Estágio] = BLANK(),
+			INT(d_controle_pedidos[Agora])-INT(d_controle_pedidos[Data Ent.]),
+			INT(d_controle_pedidos[Data de Estágio])-INT(d_controle_pedidos[Data Ent.]))
+			
+			VAR Dias_uteis_Sep = IF('d_controle_pedidos'[Data de Estágio] = BLANK(), 
+			NETWORKDAYS('d_controle_pedidos'[Data de entrada],d_controle_pedidos[Agora],1,VALUES(dFeriados[Data]))-1,
+			NETWORKDAYS('d_controle_pedidos'[Data de entrada],'d_controle_pedidos'[Data de Estágio],1,VALUES(dFeriados[Data]))-1)
+			
+			VAR Lead_Time_Atualizado = (Lead_Time_Sep - (Dias_Corridos_Sep - Dias_uteis_Sep))
+			
+			VAR Lead_Time_Corrido = IF(Lead_Time_Atualizado < 0, 
+			Lead_Time_Sep, 
+			Lead_Time_Atualizado)
+			
+			VAR TotalSegundos = Lead_Time_Corrido * 86400
+			
+			VAR Horas = INT(TotalSegundos / 3600)
+			
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60)
+			
+			VAR Segundos = INT(MOD(TotalSegundos, 60))
+			
+			RETURN
+			
+			    FORMAT(Horas, "00") & ":" &
+			    FORMAT(Minutos, "00") & ":" &
+			    FORMAT(Segundos, "00")
+			
+			
+			```
+		lineageTag: ff1fbe8d-5d47-4da1-878e-75d0758eb371
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro Status' = IF(TRIM(d_controle_pedidos[Status]) IN {"Despachado","Separado"},"Separados","Pendentes")
+		lineageTag: 7734bab6-b398-44e1-afea-6702ba4fd0e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Núm. Pedido Saída'
+		dataType: string
+		lineageTag: 57163a3d-d085-4710-893d-0cf1bb4703b5
+		summarizeBy: none
+		sourceColumn: Núm. Pedido Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Cliente'
+		dataType: string
+		lineageTag: f954c613-59c2-47d4-9912-1e2e75008e9a
+		summarizeBy: none
+		sourceColumn: ID do Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 41ecdb0d-5917-4110-89f4-24780600b039
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de entrada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4fbf67e0-7156-4fa9-90be-de7da562d9cc
+		summarizeBy: none
+		sourceColumn: Data de entrada
+
+		variation Variation
+			isDefault
+			relationship: c7018036-e083-432a-84a7-6ada228294c7
+			defaultHierarchy: LocalDateTable_b5bb9004-92e2-4db9-a40b-2d3c1a9b7134.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Estágio'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c31f0759-75d9-4b65-ad43-945b901d2444
+		summarizeBy: none
+		sourceColumn: Data de Estágio
+
+		variation Variation
+			isDefault
+			relationship: 68d7ba0e-e951-41dd-987f-c2e11532e054
+			defaultHierarchy: LocalDateTable_789697c3-2de0-49d4-adf1-2cc199791f6a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Despacho'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a14998d6-aa15-47ab-afcc-ae45664bba0c
+		summarizeBy: none
+		sourceColumn: Data de Despacho
+
+		variation Variation
+			isDefault
+			relationship: bc51900e-1bd3-49e6-927c-ae088343bf86
+			defaultHierarchy: LocalDateTable_d2345c5c-29ea-45bd-a64b-5edc0c6cd203.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flag de Urgência'
+		dataType: string
+		lineageTag: 2708fba7-a075-44e7-828e-119b0e521618
+		summarizeBy: none
+		sourceColumn: Flag de Urgência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Urgência'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8df900ee-1634-4cc8-94b9-02c263c8d71d
+		summarizeBy: none
+		sourceColumn: Data da Urgência
+
+		variation Variation
+			isDefault
+			relationship: d0b2d2da-f58e-47e1-ad84-a7f095a1719f
+			defaultHierarchy: LocalDateTable_dcda78b7-9f7c-41f6-ba3e-c92dd267d840.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_controle_pedidos = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Saídas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"dt_consulta", "Núm. Pedido Saída", "ID do Cliente", "Status", "Data de entrada", "Data de Estágio", "Data de Despacho", "Flag de Urgência", "Data da Urgência"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Outras Colunas Removidas","Separado"," Separado",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","Importado","    Sem Saldo",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","Alocado","   Sob Análise (Alocado)",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído2","Conferido"," Separado",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído4","Romaneado"," Separado",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído3","Em Separacao","  Em Separação",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Valor Substituído5","Cancelado","    Sem Saldo",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Valor Substituído6","Bloqueado","    Sem Saldo",Replacer.ReplaceText,{"Status"}),
+				    #"Valor Substituído8" = Table.ReplaceValue(#"Valor Substituído7","Carregado"," Separado",Replacer.ReplaceText,{"Status"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Valor Substituído8", each true),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas1", "Agora", each DateTime.LocalNow()),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Duração", each [Agora]-[Data de entrada]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Agora", type datetime}, {"Data da Urgência", type datetime}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Tipo Alterado2",{{"Duração", type number}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Tipo Alterado", "Duração Critico", each [Agora]-[Data da Urgência]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Duração Critico", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado1", each true),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas",{{"Duração", "Duração"}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas",{"Duração"}),
+				    #"Data Inserida" = Table.AddColumn(#"Colunas Removidas", "Data", each DateTime.Date([Data de entrada]), type date),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Data Inserida",{{"Data", "Data Ent."}}),
+				    #"Data Inserida1" = Table.AddColumn(#"Colunas Renomeadas1", "Data", each DateTime.Date([Data de Despacho]), type date),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Data Inserida1",{{"Data", "Data Desp."}}),
+				    #"Data Inserida2" = Table.AddColumn(#"Colunas Renomeadas2", "Data", each DateTime.Date([Data da Urgência]), type date),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Data Inserida2",{{"Data", "Data Urg."}}),
+				    #"Data Inserida3" = Table.AddColumn(#"Colunas Renomeadas3", "Data", each DateTime.Date([Agora]), type date),
+				    #"Colunas Renomeadas4" = Table.RenameColumns(#"Data Inserida3",{{"Data", "Data Agora"}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Renomeadas4",{"Duração Critico"}),
+				    #"Nome do Mês Inserido" = Table.AddColumn(#"Colunas Removidas1", "Nome do Mês", each Date.MonthName([Data de entrada]), type text),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Nome do Mês Inserido", "Pedidos", each Text.Combine({[Núm. Pedido Saída], [ID do Cliente]}, " "), type text),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Coluna Mesclada Inserida", {"Pedidos"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Duplicatas Removidas", each true)
+				in
+				    #"Linhas Filtradas2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

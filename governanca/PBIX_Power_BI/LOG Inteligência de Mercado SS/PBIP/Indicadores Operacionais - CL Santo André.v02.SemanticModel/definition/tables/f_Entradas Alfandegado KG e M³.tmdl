@@ -1,0 +1,96 @@
+table 'f_Entradas Alfandegado KG e M³'
+	lineageTag: 55b8d80f-e198-4cd3-8319-0332b4682c78
+
+	column Entrada
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fc3ce83-82ea-46ae-85b9-b5480293828a
+		summarizeBy: sum
+		sourceColumn: Entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTA
+		dataType: string
+		lineageTag: 50a55aa3-2f22-418d-b91a-3990d17cc06f
+		summarizeBy: none
+		sourceColumn: DTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: 1b806126-ee35-4e91-8652-ef2aeb5b444c
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: bf98d3e0-3e64-45a4-b1ee-49f6610d4710
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column M3
+		dataType: double
+		lineageTag: eb93a3f1-67c3-4916-8b34-4b3e95c974cf
+		summarizeBy: sum
+		sourceColumn: M3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Peso (kg)'
+		dataType: double
+		lineageTag: c0027c23-284f-4fc0-afaa-fececa6943f4
+		summarizeBy: sum
+		sourceColumn: Peso (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nome_Padrão
+		dataType: string
+		lineageTag: 2887ad22-37b7-4f23-b79d-558c45472ac5
+		summarizeBy: none
+		sourceColumn: Nome_Padrão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave
+		dataType: string
+		lineageTag: 994204c4-00f9-4d70-8a9f-3447f1d843a4
+		summarizeBy: none
+		sourceColumn: Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave2
+		dataType: string
+		lineageTag: ae64afd3-d109-47ee-99d0-69027f4e4714
+		summarizeBy: none
+		sourceColumn: Chave2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'f_Entradas Alfandegado KG e M³' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = #"f_Entradas Alfandegado",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Entrada", "DTA", "Lote", "Origem", "M3", "Peso (kg)", "Nome_Padrão", "Chave"}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Outras Colunas Removidas", "Chave2", each Text.Combine({Text.From([Entrada], "pt-BR"), [Lote]}, " "), type text),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Coluna Mesclada Inserida", {"Chave2"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,114 @@
+table d_Entradas
+	lineageTag: ecdbc8a9-5595-4e35-9057-d86b849cf727
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aef0fc9c-091b-4c37-b915-b4df89bf7534
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: eda7aa4b-a1f4-4636-ad02-2133a65dd500
+			defaultHierarchy: LocalDateTable_9a13f3b0-60f4-4d26-9eca-361cf01a2212.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Pedidos
+		dataType: string
+		lineageTag: e0b14a38-ef10-4cfa-a3a3-cf76fde288c8
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Núm. Pedido Saída'
+		dataType: string
+		lineageTag: 4bccfd1e-a6c4-4800-af8a-680c077689a4
+		summarizeBy: none
+		sourceColumn: Núm. Pedido Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Cliente'
+		dataType: string
+		lineageTag: 781df5a8-49ba-444c-87af-fa5355a86000
+		summarizeBy: none
+		sourceColumn: ID do Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f843178f-0339-43ce-b953-f58a66a8a790
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de entrada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6e564c27-1acb-40b6-8320-cbdab4e23235
+		summarizeBy: none
+		sourceColumn: Data de entrada
+
+		variation Variation
+			isDefault
+			relationship: da55dc69-7cec-4b07-93cb-ff59aaa0a249
+			defaultHierarchy: LocalDateTable_f240d217-9430-4174-8094-553874e0af46.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Família do item'
+		dataType: string
+		lineageTag: 67c9649f-99b0-44b6-a196-d868e8f839d8
+		summarizeBy: none
+		sourceColumn: Família do item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data do Pick'
+		dataType: string
+		lineageTag: b9396150-3bf7-4a64-8d2e-0ae409d59ae4
+		summarizeBy: none
+		sourceColumn: Data do Pick
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Estágio'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3f07e140-7030-403c-82ed-289f3d3e3e0c
+		summarizeBy: none
+		sourceColumn: Data de Estágio
+
+		variation Variation
+			isDefault
+			relationship: 755addc1-ebdb-40db-9036-9f9c040aed7e
+			defaultHierarchy: LocalDateTable_4ae8128a-5447-4c99-b0fd-89fcec481dd7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_Entradas = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Saídas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Núm. Pedido Saída", "ID do Cliente", "Status", "Data de entrada", "Família do item", "Data do Pick", "Data de Estágio"}),
+				    #"Data Inserida" = Table.AddColumn(#"Outras Colunas Removidas", "Data", each DateTime.Date([Data de entrada]), type date),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Data Inserida",{{"Data do Pick", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Linhas Filtradas", "Pedidos", each Text.Combine({[Núm. Pedido Saída], [ID do Cliente]}, " "), type text),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Coluna Mesclada Inserida", {"Pedidos"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,145 @@
+table 'DIs Desembaraçadas e Não Carregadas - Semanal'
+	lineageTag: c81f82ba-3c90-4de3-bec4-73365e3db0b4
+
+	column Desembaraço
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c925d884-cc3e-4158-8ff5-65500a48abd2
+		summarizeBy: none
+		sourceColumn: Desembaraço
+
+		variation Variation
+			isDefault
+			relationship: 867ae55e-7281-47d2-aa71-ca72df8c7031
+			defaultHierarchy: LocalDateTable_abc0a5d9-b11b-4c1a-ad20-e88aba62323b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Comissária
+		dataType: string
+		lineageTag: d9b62bf6-6119-4549-9d55-eff4aac23e3e
+		summarizeBy: none
+		sourceColumn: Comissária
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CNPJ Despachante'
+		dataType: string
+		lineageTag: 5d0787e0-43b6-491b-9ef7-2f963ee7b483
+		summarizeBy: none
+		sourceColumn: CNPJ Despachante
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 0d1306b9-0b56-4f7f-a67f-c980518664ba
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CNPJ Clientes'
+		dataType: string
+		lineageTag: d30bf2e6-bb07-4ef7-afd8-0307246e794d
+		summarizeBy: none
+		sourceColumn: CNPJ Clientes
+
+		annotation SummarizationSetBy = Automatic
+
+	column DI
+		dataType: string
+		lineageTag: 91aee2e8-b654-49a8-9ed5-50449c153de6
+		summarizeBy: none
+		sourceColumn: DI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: be9c9ff5-a3b1-46d3-b135-7c111c1b28b2
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Item (Saldo)'
+		dataType: string
+		lineageTag: fc50fe9e-7559-46f1-b1ac-dcd43f1e504c
+		summarizeBy: none
+		sourceColumn: Peso Item (Saldo)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CIF Item (Saldo)'
+		dataType: string
+		lineageTag: a629d8c3-5ec9-4527-9ff4-0a24de7983e8
+		summarizeBy: none
+		sourceColumn: CIF Item (Saldo)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Relatorio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5fc2fb0-0e38-446c-a7b9-276c56fd9f98
+		summarizeBy: none
+		sourceColumn: Data_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Status Ano'
+		dataType: string
+		lineageTag: 65584cd1-89e6-40a8-bf97-76a1ee384a33
+		summarizeBy: none
+		sourceColumn: Status Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave
+		dataType: string
+		lineageTag: 5ce8dfa1-f49f-450e-aae3-25abfd6af833
+		summarizeBy: none
+		sourceColumn: Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DIs Desembaraçadas e Não Carregadas - Semanal' = m
+		mode: import
+		source = ```
+				let
+				    Fonte = Folder.Files("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\DIs Desembaraçadas e Não Carregadas"),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(Fonte, each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo (2)", each #"Transformar Arquivo (2)"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (2)"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (2)", Table.ColumnNames(#"Transformar Arquivo (2)"(#"Arquivo de Amostra (2)"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",3),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Primeiros Caracteres Inseridos" = Table.AddColumn(#"Cabeçalhos Promovidos", "Primeiros caracteres", each Text.Start([#"24-04-2026.xlsx"], 10), type text),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Primeiros Caracteres Inseridos",{{"Primeiros caracteres", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"Primeiros caracteres", "Data_Relatorio"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([Desembaraço] <> null and [Desembaraço] <> "" and [Desembaraço] <> "Desembaraço" and [Desembaraço] <> "Expedição - DIs Desembaraçadas e não Carregadas#(lf)")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"24-04-2026.xlsx"}),
+				    #"Consulta Acrescentada" = Table.Combine({#"Colunas Removidas", #"Expedição - DIs Desembaraçadas"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Consulta Acrescentada",{{"Desembaraço", type date}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado2", "Personalizar", each if Date.Year([Desembaraço]) = Date.Year(DateTime.LocalNow()) 
+				then "Atual" 
+				else "Antigo"),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Personalização Adicionada",{{"Personalizar", "Status Ano"}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Renomeadas2",{"Data Agendamento", "Grade", "ID", "Placa", "Horario Agendamento", "Dt. Agendamento"}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Colunas Removidas1",{{"Data_Relatorio", type date}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Tipo Alterado3", "Chave", each Text.Combine({Text.From([Data_Relatorio], "pt-BR"), [DI]}, ""), type text)
+				in
+				    #"Coluna Mesclada Inserida"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

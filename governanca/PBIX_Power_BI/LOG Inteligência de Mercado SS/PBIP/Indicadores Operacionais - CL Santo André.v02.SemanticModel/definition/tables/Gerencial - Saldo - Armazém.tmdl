@@ -1,0 +1,102 @@
+table 'Gerencial - Saldo - Armazém'
+	lineageTag: b8eb2877-b5d7-42c2-abff-05c9a86eafa7
+
+	measure 'Saldo Dia Anterior' = [Saldo Total] - CALCULATE([Saldo Total],DATEADD('Gerencial - Saldo - Armazém'[Data],-1,DAY))
+		formatString: $#,##0.00;-$#,##0.00
+		lineageTag: da77defa-72b1-4d16-aedd-3bde12651b47
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4d73ca2e-abe3-4be4-ba62-174974aa21f2
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'TERMO DE GUARDA     '
+		dataType: double
+		lineageTag: 57e2e97f-d7e9-482b-80a0-187f1c82f6d5
+		summarizeBy: sum
+		sourceColumn: "TERMO DE GUARDA     "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONSUMO
+		dataType: double
+		lineageTag: 87553b26-90ec-4634-86bc-ccefc97c2493
+		summarizeBy: sum
+		sourceColumn: CONSUMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ENTREPOSTO
+		dataType: double
+		lineageTag: af56f247-fa13-47eb-a629-02e4afb6abe6
+		summarizeBy: sum
+		sourceColumn: ENTREPOSTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EXPORTAÇÃO
+		dataType: double
+		lineageTag: 1abbf17e-3ee1-47e4-949d-08dd0b309d12
+		summarizeBy: sum
+		sourceColumn: EXPORTAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Nome do Dia'
+		dataType: string
+		lineageTag: 04b7ef9d-2acc-4c80-b89b-2aa586423e7a
+		summarizeBy: none
+		sourceColumn: Nome do Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Gerencial - Saldo - Armazém' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\Gerencial - Saldo ArmazÃ©m.xlsx"), null, true),
+				    #"Gerencial - Saldo - Armazém_Sheet" = Fonte{[Item="Gerencial - Saldo - Armazém",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Gerencial - Saldo - Armazém_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Gerencial  - Saldo Armazém- Eadi Santo André Terminal de Cargas Ltda", type text}, {"Column2", type date}, {"Column3", type any}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}, {"Column27", type any}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",4),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"Column1", type text}, {"Column2", type date}, {"ARMAZEM 01 - M1     ", type number}, {"ARMAZEM 01 - M2     ", type number}, {"ARMAZEM 01 - M3     ", type number}, {"ARMAZEM 02 - M4     ", type number}, {"CC LOCADO           ", type number}, {"Column8", type any}, {"Column9", type any}, {"CONTEINER CHEIO     ", type number}, {"LONADO - M6         ", type number}, {"PATIO               ", type number}, {"REEFER              ", Int64.Type}, {"SOBRE RODAS         ", type number}, {"ARMAZEM 01 - M1     _1", type number}, {"ARMAZEM 01 - M2     _2", type number}, {"ARMAZEM 01 - M3     _3", type number}, {"ARMAZEM 02 - M4     _4", type number}, {"CC LOCADO           _5", Int64.Type}, {"LONADO -M6          ", type number}, {"PATIO               _6", type number}, {"REEFER              _7", Int64.Type}, {"ARMAZEM 01 - M2     _8", type number}, {"ARMAZEM 02 - M5     ", Int64.Type}, {"LONADO              ", type number}, {"PATIO               _9", Int64.Type}, {"TERMO DE GUARDA     ", type number}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado1",{"Column2", "ARMAZEM 01 - M1     ", "ARMAZEM 01 - M2     ", "ARMAZEM 01 - M3     ", "ARMAZEM 02 - M4     ", "CC LOCADO           ", "CONTEINER CHEIO     ", "LONADO - M6         ", "PATIO               ", "REEFER              ", "SOBRE RODAS         ", "ARMAZEM 01 - M1     _1", "ARMAZEM 01 - M2     _2", "ARMAZEM 01 - M3     _3", "ARMAZEM 02 - M4     _4", "CC LOCADO           _5", "LONADO -M6          ", "PATIO               _6", "REEFER              _7", "ARMAZEM 01 - M2     _8", "ARMAZEM 02 - M5     ", "LONADO              ", "PATIO               _9", "TERMO DE GUARDA     "}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each [#"ARMAZEM 01 - M1     "] <> null and [#"ARMAZEM 01 - M1     "] <> ""),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas",{{"Column2", "Data"}, {"ARMAZEM 01 - M1     ", "ARMAZEM 01 - M1 - CONSUMO"}, {"ARMAZEM 01 - M2     ", "ARMAZEM 01 - M2 - CONSUMO"}, {"ARMAZEM 01 - M3     ", "ARMAZEM 01 - M3 - CONSUMO"}, {"ARMAZEM 02 - M4     ", "ARMAZEM 02 - M4 - CONSUMO"}, {"CC LOCADO           ", "CC LOCADO - CONSUMO"}, {"CONTEINER CHEIO     ", "CONTEINER CHEIO - CONSUMO"}, {"LONADO - M6         ", "LONADO - M6 - CONSUMO"}, {"PATIO               ", "PATIO - CONSUMO"}, {"REEFER              ", "REEFER - CONSUMO"}, {"SOBRE RODAS         ", "SOBRE RODAS - CONSUMO"}, {"ARMAZEM 01 - M1     _1", "ARMAZEM 01 - M1 - ENTREPOSTO"}, {"ARMAZEM 01 - M2     _2", "ARMAZEM 01 - M2 - ENTREPOSTO"}, {"ARMAZEM 01 - M3     _3", "ARMAZEM 01 - M3 - ENTREPOSTO"}, {"ARMAZEM 02 - M4     _4", "ARMAZEM 02 - M4 - ENTREPOSTO"}, {"CC LOCADO           _5", "CC LOCADO - ENTREPOSTO"}, {"LONADO -M6          ", "LONADO -M6 - ENTREPOSTO"}, {"PATIO               _6", "PATIO - ENTREPOSTO"}, {"REEFER              _7", "REEFER - ENTREPOSTO"}, {"ARMAZEM 01 - M2     _8", "ARMAZEM 01 - M2 - EXPORTACAO"}, {"ARMAZEM 02 - M5     ", "ARMAZEM 02 - M5 - EXPORTACAO"}, {"LONADO              ", "LONADO - EXPORTACAO"}, {"PATIO               _9", "PATIO - EXPORTACAO"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"PATIO - EXPORTACAO", type number}, {"ARMAZEM 02 - M5 - EXPORTACAO", type number}, {"REEFER - ENTREPOSTO", type number}, {"CC LOCADO - ENTREPOSTO", type number}, {"REEFER - CONSUMO", type number}}),
+				    #"Soma Inserida" = Table.AddColumn(#"Tipo Alterado2", "Adição", each List.Sum({[#"ARMAZEM 01 - M1 - CONSUMO"], [#"ARMAZEM 01 - M2 - CONSUMO"], [#"ARMAZEM 01 - M3 - CONSUMO"], [#"ARMAZEM 02 - M4 - CONSUMO"], [#"CC LOCADO - CONSUMO"], [#"CONTEINER CHEIO - CONSUMO"], [#"LONADO - M6 - CONSUMO"], [#"PATIO - CONSUMO"], [#"REEFER - CONSUMO"], [#"SOBRE RODAS - CONSUMO"]}), type number),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Soma Inserida",{{"Adição", "CONSUMO"}}),
+				    #"Soma Inserida1" = Table.AddColumn(#"Colunas Renomeadas1", "Adição", each List.Sum({[#"ARMAZEM 01 - M1 - ENTREPOSTO"], [#"ARMAZEM 01 - M2 - ENTREPOSTO"], [#"ARMAZEM 01 - M3 - ENTREPOSTO"], [#"ARMAZEM 02 - M4 - ENTREPOSTO"], [#"CC LOCADO - ENTREPOSTO"], [#"LONADO -M6 - ENTREPOSTO"], [#"PATIO - ENTREPOSTO"], [#"REEFER - ENTREPOSTO"]}), type number),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Soma Inserida1",{{"Adição", "ENTREPOSTO"}}),
+				    #"Soma Inserida2" = Table.AddColumn(#"Colunas Renomeadas2", "Adição", each List.Sum({[#"ARMAZEM 01 - M2 - EXPORTACAO"], [#"ARMAZEM 02 - M5 - EXPORTACAO"], [#"LONADO - EXPORTACAO"], [#"PATIO - EXPORTACAO"]}), type number),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Soma Inserida2",{{"Adição", "EXPORTAÇÃO"}}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas3",{"Data", "TERMO DE GUARDA     ", "CONSUMO", "ENTREPOSTO", "EXPORTAÇÃO"}),
+				    #"Nome do Dia Inserido" = Table.AddColumn(#"Outras Colunas Removidas1", "Nome do Dia", each Date.DayOfWeekName([Data]), type text),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Nome do Dia Inserido",{"Data", "Nome do Dia", "TERMO DE GUARDA     ", "CONSUMO", "ENTREPOSTO", "EXPORTAÇÃO"})
+				in
+				    #"Colunas Reordenadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,105 @@
+table 'f_Saídas Alfandegado CIF'
+	lineageTag: af1b7b38-d0d1-43c4-b037-40fe1334338c
+
+	column 'Doc. Saída'
+		dataType: string
+		lineageTag: 3d5e6d40-bf73-4548-9189-56db6c781834
+		summarizeBy: none
+		sourceColumn: Doc. Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: 9d877d4c-b155-4f06-b928-e1bb6996d230
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 1c6a62d1-341d-4e8f-96f3-8619817571af
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Total DI'
+		dataType: double
+		lineageTag: 39a30c6d-5832-4bb4-9fd8-4365a07f6616
+		summarizeBy: none
+		sourceColumn: Valor Total DI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nome_Padrão
+		dataType: string
+		lineageTag: d0b53f62-64bb-4e38-beb1-b55c671f46cd
+		summarizeBy: none
+		sourceColumn: Nome_Padrão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave
+		dataType: string
+		lineageTag: c2f5909e-10e8-4036-a2ca-6a15706651cf
+		summarizeBy: none
+		sourceColumn: Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: 17840a31-05b5-44d0-bf4a-18bbe6622d34
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entrada
+		dataType: int64
+		formatString: 0
+		lineageTag: c65c0c7c-4aeb-43b0-baf8-ba741f3ebc4a
+		summarizeBy: none
+		sourceColumn: Entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column M3
+		dataType: double
+		lineageTag: c841e78d-0fee-4c5d-8ffa-0aed2226cbfe
+		summarizeBy: none
+		sourceColumn: M3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Peso (kg)'
+		dataType: double
+		lineageTag: 29c153c4-7bd3-45b5-88c2-87be877f765b
+		summarizeBy: none
+		sourceColumn: Peso (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'f_Saídas Alfandegado CIF' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = #"f_Saídas Alfandegado",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Entrada", "Doc. Saída", "Lote", "Cliente", "M3", "Peso (kg)", "Valor Total DI", "Nome_Padrão", "Chave", "Origem"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas", {"Chave"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

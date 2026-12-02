@@ -1,0 +1,105 @@
+table 'Previsão de Chegada - Transporte'
+	lineageTag: 6fdccc28-010c-41c5-9ce0-437e665065dc
+
+	column 'DATA LANÇAMENTO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c01f5458-7c43-4c5c-960e-aa118112d8b2
+		summarizeBy: none
+		sourceColumn: DATA LANÇAMENTO
+
+		variation Variation
+			isDefault
+			relationship: 560dd79b-a3d2-4a65-8474-fe19409605a1
+			defaultHierarchy: LocalDateTable_b3e02bbd-bdbd-469f-ab9f-902be9db801c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 6dd5ca74-16e3-4232-b191-cded31ffd5b8
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: 8b285f63-8f03-47bf-9fe9-65a5079225d2
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Veículo'
+		dataType: string
+		lineageTag: 14d3be3f-1ca1-4f39-8766-ab346ae2de9e
+		summarizeBy: none
+		sourceColumn: Tipo de Veículo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Processo'
+		dataType: string
+		lineageTag: 5464fab6-eabd-412a-97b8-6aeb787cc943
+		summarizeBy: none
+		sourceColumn: Tipo de Processo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº CTE'
+		dataType: int64
+		formatString: 0
+		lineageTag: fbdaed97-b702-4631-978c-0a9a8c130b39
+		summarizeBy: sum
+		sourceColumn: Nº CTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VALOR DA MERCADORIA (R$)'
+		dataType: decimal
+		formatString: "R$"#,0.###############;-"R$"#,0.###############;"R$"#,0.###############
+		lineageTag: 70798c77-a3c9-4cd0-9f59-f928d5b1153c
+		summarizeBy: sum
+		sourceColumn: VALOR DA MERCADORIA (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'VALOR CTE (R$)'
+		dataType: decimal
+		formatString: "R$"#,0.###############;-"R$"#,0.###############;"R$"#,0.###############
+		lineageTag: 2a7672b2-0e24-49ce-9874-f8ad5594ef9e
+		summarizeBy: sum
+		sourceColumn: VALOR CTE (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column STATUS
+		dataType: string
+		lineageTag: 0f24b75f-826f-4a05-8ca9-d560964db973
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Previsão de Chegada - Transporte' = m
+		mode: import
+		queryGroup: Transporte
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vT3JOyloX3WOAusfQO6jLQ0HTuh-dI7QnvTxWkFglERcAqAuOjgvhqXMTwgxlzUVP67FqDauBeQG_US/pub?gid=957809243&single=true&output=csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"DATA LANÇAMENTO", type date}, {"UNIDADE", type text}, {"CLIENTE", type text}, {"Tipo de Veículo", type text}, {"Tipo de Processo", type text}, {"Nº CTE", Int64.Type}, {"VALOR DA MERCADORIA (R$)", Currency.Type}, {"VALOR CTE (R$)", Currency.Type}, {"STATUS", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

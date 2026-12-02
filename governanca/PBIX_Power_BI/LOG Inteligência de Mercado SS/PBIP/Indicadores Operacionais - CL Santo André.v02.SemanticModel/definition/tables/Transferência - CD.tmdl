@@ -1,0 +1,133 @@
+table 'Transferência - CD'
+	lineageTag: 240f2f02-c1e6-4f1f-8124-148c99cee0c1
+
+	column DI
+		dataType: string
+		lineageTag: 0daa88e7-cb32-4dbf-a88a-55bce9410f58
+		summarizeBy: none
+		sourceColumn: DI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: 7a767d68-a058-4357-b842-e5877d870bff
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Transferência'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c7d5614b-97b8-4811-b45b-79973d31d3e0
+		summarizeBy: none
+		sourceColumn: Data Transferência
+
+		variation Variation
+			isDefault
+			relationship: e8c6a200-c3e4-4156-989e-62b30aa3ae77
+			defaultHierarchy: LocalDateTable_19fdddf2-cf09-487b-85ab-f1582020d3e9.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Data última Carga'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c1936c8d-0aa3-4cd1-87b8-275e2140b621
+		summarizeBy: none
+		sourceColumn: Data última Carga
+
+		variation Variation
+			isDefault
+			relationship: b7367bb3-6f3b-4100-8360-6d86facdb198
+			defaultHierarchy: LocalDateTable_ea0d8945-4620-445c-85f4-22dd66344055.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Saldo a Carregar'
+		dataType: double
+		formatString: 0
+		lineageTag: 11f78cbb-9030-443c-97ee-ee077db9f631
+		summarizeBy: sum
+		sourceColumn: Saldo a Carregar
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: bf94b355-63bf-4073-932a-06b4e08996ae
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Corte' = TODAY()
+		formatString: dd/mm/yyyy
+		lineageTag: 3231cd11-e2b1-4ec5-88e0-ce1b349ef8af
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 3f8f1baa-19f7-472f-bc79-9d5aee07e511
+			defaultHierarchy: LocalDateTable_21e166a9-1ad7-4ba4-a74a-1420b1b1642e.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Dias em Aberto' = ```
+			
+			VAR Inicio = 'Transferência - CD'[Data Transferência]
+			VAR Fim    = 'Transferência - CD'[Data Corte]
+			RETURN
+			CALCULATE(
+			    COUNTROWS('dCalendario'),
+			    'dCalendario'[Data] >= Inicio &&
+			    'dCalendario'[Data] <= Fim &&
+			    'dCalendario'[EhDiaUtil] = 1
+			)
+			
+			```
+		formatString: 0
+		lineageTag: c202b211-a015-41a6-9522-af46da8c011d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Prazo' = IF('Transferência - CD'[Dias em Aberto]<=2,"Dentro do Prazo","Fora do Prazo")
+		lineageTag: 54fd5a50-457b-40fb-a6df-4abf13b83f05
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Transferência - CD' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\ExpediÃ§Ã£o - TransferÃªncia para o AG.xlsx"), null, true),
+				    #"Expedição - Transferência para _Sheet" = Fonte{[Item="Expedição - Transferência para ",Kind="Sheet"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Expedição - Transferência para _Sheet",{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type any}, {"Column6", type text}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",5),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Cabeçalhos Promovidos", each [Saldo a Carregar] <> null and [Saldo a Carregar] <> ""),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each [Saldo a Carregar] <> 0),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas1",{{"Saldo a Carregar", type number}, {"Data Transferência", type date}, {"Data última Carga", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,89 @@
+table 'CCT - AÉREO'
+	lineageTag: ab5b876c-48cd-448c-a764-43686f8ac05a
+
+	column DTA
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f837800-7c08-4cd8-bfc3-8cfc344075e2
+		summarizeBy: sum
+		sourceColumn: DTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGISTRO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: bc0d26f6-e646-45f5-9d27-2d690606d6f5
+		summarizeBy: none
+		sourceColumn: REGISTRO
+
+		variation Variation
+			isDefault
+			relationship: 91bcf790-e028-4ead-abdd-4964e3f818ce
+			defaultHierarchy: LocalDateTable_5fae1474-536e-4f60-9348-9ff69407e0bb.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column IMPORTADOR
+		dataType: string
+		lineageTag: 598a366e-70e8-4a7b-a2d9-c9e162aef312
+		summarizeBy: none
+		sourceColumn: IMPORTADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column US$
+		dataType: double
+		lineageTag: 78f81445-7d80-4491-94e1-1f0fe2a19b56
+		summarizeBy: sum
+		sourceColumn: US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME
+		dataType: int64
+		formatString: 0
+		lineageTag: 56642542-06a5-4d56-a57b-454c84798fa4
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PESO
+		dataType: double
+		lineageTag: e6c56710-af2c-471d-a3e2-90b985ba7c1c
+		summarizeBy: sum
+		sourceColumn: PESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ranking = RANKX(ALL('CCT - AÉREO'[US$]),'CCT - AÉREO'[US$],,DESC)
+		formatString: 0
+		lineageTag: f68d4877-3f59-476d-90b9-ce3414b32d54
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CCT - AÉREO' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vSl7Jj0z7Uy7pTjlGAvQGLa3jd9Y57T48wcR_qyc_UnE1O-1ILiE8pdWOhRxY3ZyNo7XnILoJL6tHK6/pub?gid=1862468684&single=true&output=csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"DTA", Int64.Type}, {"REGISTRO", type date}, {"IMPORTADOR", type text}, {"US$", type number}, {"VOLUME", Int64.Type}, {"PESO", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

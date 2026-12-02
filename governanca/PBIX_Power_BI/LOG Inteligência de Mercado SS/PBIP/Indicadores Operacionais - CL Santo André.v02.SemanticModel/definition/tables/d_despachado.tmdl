@@ -1,0 +1,290 @@
+table d_despachado
+	lineageTag: e14e941e-df33-4dbc-a78f-999fc29fb643
+
+	column 'DATA DESP.'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a959234-e8d2-4133-8b4f-0da17bc2e34f
+		summarizeBy: none
+		sourceColumn: DATA DESP.
+
+		variation Variation
+			isDefault
+			relationship: 87282d43-a925-4027-b37e-42ce28cb69be
+			defaultHierarchy: LocalDateTable_fd27c890-9537-46f1-b865-3052f6b36fee.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'DATA ENT.'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ada49418-9bf6-49f9-a7b0-88ae29aa5498
+		summarizeBy: none
+		sourceColumn: DATA ENT.
+
+		variation Variation
+			isDefault
+			relationship: a5a7fc8f-921e-4ff7-9865-f37c44096011
+			defaultHierarchy: LocalDateTable_c73d595a-9ad7-4f3c-960a-020fa185deec.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 6891b3db-7c9f-47e8-b010-83e88cef389f
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b68a699-f23a-4846-b6c0-d810a7dea4d2
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pedidos
+		dataType: string
+		lineageTag: edd15c2a-daa5-486e-a5ed-b030c47ca8b9
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DATA ESTAGIO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 871d41a0-47d9-48b5-97f0-02ddaa1baf26
+		summarizeBy: none
+		sourceColumn: DATA ESTAGIO
+
+		variation Variation
+			isDefault
+			relationship: eb7bc682-db7e-4a16-8e5f-c42bd32f15fe
+			defaultHierarchy: LocalDateTable_347d27a3-e0ee-40bc-91ff-d2ac09972684.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'LEAD TIME' = d_despachado[Data de Despacho]-d_despachado[Data de entrada]
+		dataType: double
+		lineageTag: 374e1757-2065-465b-af13-b5e5a6d8b0a1
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dias Corridos' = (d_despachado[DATA DESP.]-d_despachado[DATA ENT.])+1
+		dataType: double
+		lineageTag: 172a3fc9-1aff-4acb-bc19-d149d3628333
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dias Uteis' = NETWORKDAYS(d_despachado[DATA ENT.],d_despachado[DATA DESP.],1,VALUES(dFeriados[Data]))
+		formatString: 0
+		lineageTag: a71989d0-b583-475a-a3a6-1b64e9f03030
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIFERENÇA = d_despachado[Dias Corridos]-d_despachado[Dias Uteis]
+		lineageTag: 4e2f53d7-7b25-43fa-859e-d5e46741895b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'LEAD TIME DESPACHADO' = d_despachado[LEAD TIME]-d_despachado[DIFERENÇA]
+		lineageTag: 2c18ce1a-fc26-465a-8b15-99efb58cd012
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Status Prazo' = IF(d_despachado[LEAD TIME DESPACHADO]<=0.75,"- 18 hrs",IF(AND(d_despachado[LEAD TIME DESPACHADO]>0.75,d_despachado[LEAD TIME DESPACHADO]<1),"- 24 hrs","+ 24 hrs"))
+		lineageTag: affc7bce-9d10-48b7-b1b5-adf3ab04a43a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Despachado Clientes' = IF(d_despachado[LEAD TIME DESPACHADO]<=1," - 24 hrs",IF(AND(d_despachado[LEAD TIME DESPACHADO]>1,d_despachado[LEAD TIME DESPACHADO]<=2)," + 24 hrs",IF(AND(d_despachado[LEAD TIME DESPACHADO]>2,d_despachado[LEAD TIME DESPACHADO]<=3)," + 48 hrs"," + 72 hrs")))
+		lineageTag: 7f07d7cb-52c3-4ebc-b50e-85d1463ad6cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LEAD TIME CRITICO' = IF(d_despachado[Flag de Urgência]="CRECKED",d_despachado[Data de Despacho]-d_despachado[Data da Urgência])
+		dataType: double
+		lineageTag: 2daeb8b9-00b8-46e3-b34d-f4d553c0b313
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Status Prazo Critico' = IF(d_despachado[LEAD TIME CRITICO]<=0.17,"- 04 hrs","+ 04 hrs")
+		lineageTag: 87af8cb8-95d2-4cea-8356-c46b3fc53ffc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Núm. Pedido Saída'
+		dataType: string
+		lineageTag: 729e3ce2-21d2-48f5-8ab5-03403d346767
+		summarizeBy: none
+		sourceColumn: Núm. Pedido Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Cliente'
+		dataType: string
+		lineageTag: d8e99855-359e-44d3-823f-51d938c961c0
+		summarizeBy: none
+		sourceColumn: ID do Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: d0353f36-dc6f-4754-9556-2a1ffd514ddc
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de entrada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 00897da8-70ce-44a2-a8c8-060b94362bf7
+		summarizeBy: none
+		sourceColumn: Data de entrada
+
+		variation Variation
+			isDefault
+			relationship: a7faa3e9-2e3f-4afc-85c3-9e5b88d1141c
+			defaultHierarchy: LocalDateTable_1cefed18-cb0e-4de2-bce7-8d346ce2ae6b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Família do item'
+		dataType: string
+		lineageTag: 01bd47ec-d1cf-411d-963e-3fb7d66cb03e
+		summarizeBy: none
+		sourceColumn: Família do item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Pedida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 392b2210-df91-4cd6-b46b-b531ec82a3b9
+		summarizeBy: sum
+		sourceColumn: Quantidade Pedida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde. Aplicada'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7dca2624-4db4-4de6-9c6c-e1e86bbaddfe
+		summarizeBy: sum
+		sourceColumn: Qtde. Aplicada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Despacho'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b43810da-0a15-4f9c-b72a-4cbbd32748ee
+		summarizeBy: none
+		sourceColumn: Data de Despacho
+
+		variation Variation
+			isDefault
+			relationship: a5c63d5b-fb5e-44aa-9367-a9ebcfdd20a2
+			defaultHierarchy: LocalDateTable_435f8bfc-41a9-4a86-96bf-a7c2f981d6a8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Estágio'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d9b1677d-10ab-4a3a-8ec1-9275841e287f
+		summarizeBy: none
+		sourceColumn: Data de Estágio
+
+		variation Variation
+			isDefault
+			relationship: 8091131f-5eea-468a-910c-fd9a9ce17b6d
+			defaultHierarchy: LocalDateTable_8a3f05a6-7432-4a20-8470-89701372abe7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Carga'
+		dataType: string
+		lineageTag: 9ac81ae6-a0c8-4bb7-ae53-b2fe40dbf25e
+		summarizeBy: none
+		sourceColumn: ID Carga
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flag de Urgência'
+		dataType: string
+		lineageTag: 6cf0421b-2fbb-43d8-bb58-90f587b9d6ad
+		summarizeBy: none
+		sourceColumn: Flag de Urgência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Urgência'
+		dataType: string
+		lineageTag: 8bb8a146-fa8c-4ca8-8a44-f0089ff41e4e
+		summarizeBy: none
+		sourceColumn: Data da Urgência
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_despachado = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Saídas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Núm. Pedido Saída", "ID do Cliente", "Status", "Data de entrada", "Família do item", "Quantidade Pedida", "Qtde. Aplicada", "Data de Despacho", "Data de Estágio", "ID Carga", "Flag de Urgência", "Data da Urgência"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each [Data de Despacho] <> null and [Data de Despacho] <> ""),
+				    #"Data Inserida" = Table.AddColumn(#"Linhas Filtradas", "Data", each DateTime.Date([Data de Despacho]), type date),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Data Inserida", each [Data de Despacho] <> null and [Data de Despacho] <> ""),
+				    #"Data Inserida1" = Table.AddColumn(#"Linhas Filtradas1", "Data.1", each DateTime.Date([Data de entrada]), type date),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Data Inserida1",{{"Data.1", "DATA ENT."}, {"Data", "DATA DESP."}}),
+				    #"Nome do Mês Inserido" = Table.AddColumn(#"Colunas Renomeadas", "Nome do Mês", each Date.MonthName([Data de Despacho]), type text),
+				    #"Mês Inserido" = Table.AddColumn(#"Nome do Mês Inserido", "Mês", each Date.Month([Data de Despacho]), Int64.Type),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Mês Inserido", "Pedidos", each Text.Combine({[Núm. Pedido Saída], [ID do Cliente]}, " "), type text),
+				    #"Data Inserida2" = Table.AddColumn(#"Coluna Mesclada Inserida", "Data", each DateTime.Date([Data de Estágio]), type date),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Data Inserida2",{{"Data", "DATA ESTAGIO"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

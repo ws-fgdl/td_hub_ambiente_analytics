@@ -1,0 +1,220 @@
+table 'f_Saídas Alfandegado'
+	lineageTag: aa5d86bc-a6e7-40bc-b74b-06dec3e96079
+
+	column Entrada
+		dataType: int64
+		formatString: 0
+		lineageTag: 558b0755-996a-4740-83be-f8ade5c4c519
+		summarizeBy: sum
+		sourceColumn: Entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dt Entra Port.'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 133af106-aade-4d0c-95af-d91cd0836ec7
+		summarizeBy: none
+		sourceColumn: Dt Entra Port.
+
+		variation Variation
+			isDefault
+			relationship: e72cbbe7-f1cc-4b82-a60f-d602ac6df285
+			defaultHierarchy: LocalDateTable_163cb227-731b-400e-9cde-8991b801aea7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Hora
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: c4081566-2625-4f3b-9d5c-2309c9e5a18c
+		summarizeBy: none
+		sourceColumn: Hora
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Doc. Saída'
+		dataType: string
+		lineageTag: 78b37587-527d-490a-b4a5-df2297558399
+		summarizeBy: none
+		sourceColumn: Doc. Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: c2cac640-f4a5-4306-a018-895e717b71be
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: af373bdc-5d64-4d8e-a24c-7d217a8f24a2
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regime
+		dataType: string
+		lineageTag: c4280b2f-c565-4d1a-9ab7-38d6ee53425a
+		summarizeBy: none
+		sourceColumn: Regime
+
+		annotation SummarizationSetBy = Automatic
+
+	column '  Operação'
+		dataType: string
+		lineageTag: e2c88c98-66f5-4938-8e72-f243154bd84b
+		summarizeBy: none
+		sourceColumn: "  Operação"
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sobre - Rodas'
+		dataType: string
+		lineageTag: 56fce454-0d8a-4c21-a588-fbac4088e494
+		summarizeBy: none
+		sourceColumn: Sobre - Rodas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde Volumes'
+		dataType: int64
+		formatString: 0
+		lineageTag: c6bce31e-b8a7-42d3-932f-4c7cad98c063
+		summarizeBy: sum
+		sourceColumn: Qtde Volumes
+
+		annotation SummarizationSetBy = Automatic
+
+	column M3
+		dataType: double
+		lineageTag: 263c33ef-1a1b-48a7-b83d-d05d49c17254
+		summarizeBy: sum
+		sourceColumn: M3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Peso (kg)'
+		dataType: double
+		lineageTag: d20718ad-45f4-4e01-a297-e44e733c9582
+		summarizeBy: sum
+		sourceColumn: Peso (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dt. Saida Port'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7881a4db-776a-4cf8-a4be-9b1e3a8ede83
+		summarizeBy: none
+		sourceColumn: Dt. Saida Port
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Hora_3
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 806e8299-62bc-4a5d-a2f9-66ef933a0d0d
+		summarizeBy: none
+		sourceColumn: Hora_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Valor Total DI'
+		dataType: double
+		lineageTag: 4e50b8c7-1beb-45a4-8300-c4c76282308e
+		summarizeBy: sum
+		sourceColumn: Valor Total DI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nome_Padrão
+		dataType: string
+		lineageTag: e537a670-ec33-48de-8724-27cba10d3a35
+		summarizeBy: none
+		sourceColumn: Nome_Padrão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave
+		dataType: string
+		lineageTag: b39c3953-09d3-481d-a242-ee4a5cef7102
+		summarizeBy: none
+		sourceColumn: Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: 91626178-65bb-4608-ba3e-181e6f095c7a
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave2
+		dataType: string
+		lineageTag: 71c55c9d-d5e1-4f43-aaca-7663d0feca6c
+		summarizeBy: none
+		sourceColumn: Chave2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'f_Saídas Alfandegado' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\ExpediÃ§Ã£o - Performance - Saida - ImportaÃ§Ã£o.xlsx"), null, true),
+				    #"Expedição - Performance - Saida_Sheet" = Fonte{[Item="Expedição - Performance - Saida",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Expedição - Performance - Saida_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Expedição - Performance - Saida -Importação - Eadi Santo André Terminal de Cargas Ltda", type any}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type any}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type any}, {"Column15", type text}, {"Column16", type text}, {"Column17", type text}, {"Column18", type text}, {"Column19", type text}, {"Column20", type text}, {"Column21", type text}, {"Column22", type any}, {"Column23", type text}, {"Column24", type text}, {"Column25", type text}, {"Column26", type text}, {"Column27", type text}, {"Column28", type any}, {"Column29", type text}, {"Column30", type any}, {"Column31", type any}, {"Column32", type text}, {"Column33", type text}, {"Column34", type text}, {"Column35", type text}, {"Column36", type text}, {"Column37", type text}, {"Column38", type text}, {"Column39", type any}, {"Column40", type text}, {"Column41", type text}, {"Column42", type text}, {"Column43", type text}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",3),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"Entrada", Int64.Type}, {"Placa", type text}, {"Placa Boogie", type text}, {"Dt Entra Port.", type date}, {"Hora", type time}, {"Transportadora", type text}, {"Column7", type any}, {"Dt. Solicitação", type date}, {"Solicitação", type text}, {"Início Operação", type date}, {"Hora_1", type time}, {"Término Operação", type date}, {"Hora_2", type time}, {"Diferença (min)", Int64.Type}, {"Doc. Saída", type text}, {"Lote", type text}, {"Cliente", type text}, {"Despachante", type text}, {"Referência", type text}, {"Regime", type text}, {"  Operação", type text}, {"Column22", type any}, {"Conteiner 1", type text}, {"Conteiner 2", type text}, {"Sobre - Rodas", type text}, {"Hora  Extra?", type text}, {"Movimentação", type text}, {"Qtde Volumes", Int64.Type}, {"Embalagem", type text}, {"M3", type number}, {"Peso (kg)", type number}, {"Dt. Saida Port", type date}, {"Hora_3", type time}, {"Cad. Solicitação", type date}, {"Hr.Cad.Solicitação", type time}, {"Dt. Liberação Saísa", type date}, {"Hr.Liberação Saida", type time}, {"Funcionário", type text}, {"Valor Total DI", type number}, {"CNPJ Cliente", type text}, {"Tipo Veículo", type text}, {"Tipo Cntr 1", type text}, {"Tipo Cntr 2", type text}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado1",{"Entrada", "Dt Entra Port.", "Hora", "Doc. Saída", "Lote", "Cliente", "Regime", "  Operação", "Sobre - Rodas", "Qtde Volumes", "M3", "Peso (kg)", "Dt. Saida Port", "Hora_3", "Valor Total DI", "Modal"}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Outras Colunas Removidas",{{"Regime", Text.Proper, type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colocar Cada Palavra Em Maiúscula", "Nome_Padrão", each if [Cliente] = null then null
+				else
+				    let
+				        Texto = Text.Trim(Text.Clean([Cliente]))
+				    in
+				        if Text.Length(Texto) > 15
+				        then Text.Start(Texto, 15) & "..."
+				        else Texto),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Personalização Adicionada", "Chave", each Text.Combine({Text.From([Doc. Saída], "pt-BR"), [Nome_Padrão]}, ""), type text),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Mesclada Inserida",{{"Modal", "Origem"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Origem", type text}}),
+				    #"Colocar Cada Palavra Em Maiúscula1" = Table.TransformColumns(#"Tipo Alterado2",{{"Origem", Text.Proper, type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colocar Cada Palavra Em Maiúscula1","Terrestre","Rodoviário",Replacer.ReplaceText,{"Origem"}),
+				    #"Coluna Mesclada Inserida1" = Table.AddColumn(#"Valor Substituído", "Chave2", each Text.Combine({Text.From([Entrada], "pt-BR"), [Doc. Saída], [Nome_Padrão]}, " "), type text),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Coluna Mesclada Inserida1", each [Doc. Saída] <> "26BR0000235035-2")
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

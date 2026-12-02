@@ -1,0 +1,157 @@
+table dCalendario
+	lineageTag: 148bd224-e1e3-4cc7-9bb4-3969348d2b10
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: aa9e9cbe-d323-442a-abbf-d88fab01bd90
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: a1dacaf7-0d7f-471e-a94c-41b3f2b7697a
+			defaultHierarchy: LocalDateTable_a2e26c4c-c98d-4324-969b-6806f89226bd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e4bcab9-93dc-44fb-8a0d-b6597e196679
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: dca085b0-45bf-49ae-9722-13a5d2c9a91e
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeMes
+		dataType: string
+		lineageTag: afbc8f94-980d-4096-a93a-ad13f0f4780d
+		summarizeBy: none
+		sourceColumn: NomeMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemana
+		dataType: int64
+		formatString: 0
+		lineageTag: c6063a02-5dc1-47ff-9f7a-35b8f0621581
+		summarizeBy: sum
+		sourceColumn: DiaSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeDia
+		dataType: string
+		lineageTag: f2eb1ba8-cd42-45a4-bcad-8d6a9095aaac
+		summarizeBy: none
+		sourceColumn: NomeDia
+
+		annotation SummarizationSetBy = Automatic
+
+	column EhFDS
+		dataType: int64
+		formatString: 0
+		lineageTag: cd9d2f44-9d41-4e06-b22f-a059a237eb45
+		summarizeBy: sum
+		sourceColumn: EhFDS
+
+		annotation SummarizationSetBy = Automatic
+
+	column EhFeriado
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f9846a3-e891-4e92-b5e9-99e0faf372e0
+		summarizeBy: sum
+		sourceColumn: EhFeriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column EhDiaUtil
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f5237b2-11c5-4cdb-a159-d23f526ad711
+		summarizeBy: sum
+		sourceColumn: EhDiaUtil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 28b9699d-30cb-4a1e-bafe-a59d6656fcf0
+		summarizeBy: sum
+		sourceColumn: Semana do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Ano Formatado' = dCalendario[Semana do Ano]&"ª Semana"
+		lineageTag: a4dbbf77-530b-4bd2-bc74-65c500615d52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Eh_Ontem =
+			
+			IF(
+			    dCalendario[Data] = TODAY() - 1,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: a7cfcfe1-25bb-4764-ba6b-c4e05b168f6e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source = ```
+				let
+				    // Definir período do calendário
+				    DataInicial = #date(2025, 1, 1),
+				    DataFinal   = #date(2030, 12, 31),
+				    
+				    // Criar lista de datas
+				    Dias = Duration.Days(DataFinal - DataInicial) + 1,
+				    ListaDatas = List.Dates(DataInicial, Dias, #duration(1,0,0,0)),
+				
+				    // Transformar lista em tabela
+				    Tabela = Table.FromList(ListaDatas, Splitter.SplitByNothing(), {"Data"}, null, ExtraValues.Error),
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"Data", type date}}),
+				
+				    // Colunas auxiliares
+				    AddAno = Table.AddColumn(Tipos, "Ano", each Date.Year([Data]), Int64.Type),
+				    AddMes = Table.AddColumn(AddAno, "Mes", each Date.Month([Data]), Int64.Type),
+				    AddNomeMes = Table.AddColumn(AddMes, "NomeMes", each Date.MonthName([Data]), type text),
+				    AddDiaSemana = Table.AddColumn(AddNomeMes, "DiaSemana", each Date.DayOfWeek([Data], Day.Monday), Int64.Type),  // 0=Segunda ... 6=Domingo
+				    AddNomeDia = Table.AddColumn(AddDiaSemana, "NomeDia", each Date.DayOfWeekName([Data]), type text),
+				    AddEhFDS = Table.AddColumn(AddNomeDia, "EhFDS", each if [DiaSemana] >= 5 then 1 else 0, Int64.Type),
+				
+				    // Marcar feriados usando a tabela Feriados
+				    AddEhFeriado = Table.AddColumn(AddEhFDS, "EhFeriado", each if List.Contains(dFeriados[Data],[Data]) then 1 else 0, Int64.Type),
+				
+				    // Definir dias úteis: não é fim de semana e não é feriado
+				    AddEhDiaUtil = Table.AddColumn(AddEhFeriado, "EhDiaUtil", each if [EhFDS]=0 and [EhFeriado]=0 then 1 else 0, Int64.Type),
+				    #"Semana do Ano Inserida" = Table.AddColumn(AddEhDiaUtil, "Semana do Ano", each Date.WeekOfYear([Data]), Int64.Type)
+				in
+				    #"Semana do Ano Inserida"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

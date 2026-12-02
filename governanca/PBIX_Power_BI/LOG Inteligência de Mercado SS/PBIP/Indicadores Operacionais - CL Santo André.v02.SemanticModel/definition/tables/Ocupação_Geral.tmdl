@@ -1,0 +1,63 @@
+table Ocupação_Geral
+	lineageTag: 481531be-93b1-4c5a-9c22-9e7dbc2f279a
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d9619263-7304-4c1e-a151-0a8f7a362e08
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 030d8743-0444-46fe-8c5f-3b8eea28406d
+			defaultHierarchy: LocalDateTable_a6454d97-d08b-4845-a0c2-b063765e2edc.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Posições Ocupadas'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c305c8c-b16e-4bad-bee8-934171b6d6bb
+		summarizeBy: sum
+		sourceColumn: Posições Ocupadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Capacidade
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5a171b20-c733-4dd3-b622-b4af0510e7f3
+		summarizeBy: sum
+		sourceColumn: Capacidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Ocupação'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8f6e8038-fed1-46f2-af92-2d2434ae3003
+		summarizeBy: sum
+		sourceColumn: % Ocupação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ocupação_Geral = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vQJ96B5TDK358BBbDOwTjKxQhMdcgBlWVkP489KbGMpIh--veaZQhAnaB4T-5P2ZVce9rV5c6GSLiHU/pub?gid=248464236&single=true&output=csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", type date}, {"Posições Ocupadas", Int64.Type}, {"Capacidade", Int64.Type}, {"% Ocupação", Percentage.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

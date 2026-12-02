@@ -1,0 +1,99 @@
+table Previsão
+	lineageTag: 6de4011a-cff6-4aef-8393-3766189f67f0
+
+	column CLIENTES
+		dataType: string
+		lineageTag: 3b97944d-6f87-4186-81c1-7e8c0e213f9e
+		summarizeBy: none
+		sourceColumn: CLIENTES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTA
+		dataType: string
+		lineageTag: f9e7e5a5-2662-4855-b217-526d698d8acf
+		summarizeBy: none
+		sourceColumn: DTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'QUANTIDADE DE CC'
+		dataType: int64
+		formatString: 0
+		lineageTag: 93c91832-3cd1-4ac7-a271-ce7f69456d7b
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE DE CC
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERAÇÃO
+		dataType: string
+		lineageTag: 1d7e45c4-c4a7-46da-9e41-2108dd4922c4
+		summarizeBy: none
+		sourceColumn: OPERAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODALIDADE
+		dataType: string
+		lineageTag: 75225141-c16b-47ce-a5bd-98892517f9ea
+		summarizeBy: none
+		sourceColumn: MODALIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column US$
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 87abd678-269b-4352-84d3-66b6f8866289
+		summarizeBy: sum
+		sourceColumn: US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column PESO
+		dataType: double
+		lineageTag: 24190549-e22b-47aa-a287-ed1866729256
+		summarizeBy: sum
+		sourceColumn: PESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STATUS
+		dataType: string
+		lineageTag: fad05f36-fdf9-499f-9a53-fb4955b68657
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBS
+		dataType: string
+		lineageTag: debdf5ec-7776-42a5-b330-8cdb88b5549b
+		summarizeBy: none
+		sourceColumn: OBS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Previsão = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vQoRpeI67ZFms68_pk6zcH5K6yRSwMxrDgiYGkAaAXLHHZNZChjKJPQY8eSofI4YSx6ovO5wBL7_fCr/pub?gid=0&single=true&output=csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CLIENTES", type text}, {"DTA", type text}, {"QUANTIDADE DE CC", type text}, {"OPERAÇÃO", type text}, {"MODALIDADE", type text}, {"US$", type number}, {"PESO", type number}, {"STATUS", type text}, {"OBS", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado","-","0",Replacer.ReplaceText,{"QUANTIDADE DE CC"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Valor Substituído",{{"QUANTIDADE DE CC", Int64.Type}}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Tipo Alterado1","ÁEREO","AÉREO",Replacer.ReplaceText,{"MODALIDADE"})
+				in
+				    #"Valor Substituído1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

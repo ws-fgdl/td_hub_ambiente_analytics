@@ -1,0 +1,28 @@
+table 'd_Clientes CD'
+	lineageTag: e02e1794-c90d-4396-9260-6f1ae207af67
+
+	column cliente
+		dataType: string
+		lineageTag: 7d55fe74-4aa4-461c-bb63-b20f2b514134
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'd_Clientes CD' = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Entradas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"cliente"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Linhas Classificadas" = Table.Sort(#"Duplicatas Removidas",{{"cliente", Order.Ascending}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas Classificadas", each [cliente] <> null and [cliente] <> "")
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

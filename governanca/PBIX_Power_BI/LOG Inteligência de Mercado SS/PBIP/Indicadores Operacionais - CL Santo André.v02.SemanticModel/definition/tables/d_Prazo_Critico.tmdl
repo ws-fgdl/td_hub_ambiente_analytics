@@ -1,0 +1,22 @@
+table d_Prazo_Critico
+	lineageTag: d1044e91-a7fd-4fdc-90de-21a89921ed00
+
+	column 'Prazo Critico'
+		dataType: string
+		lineageTag: a591e33f-6a63-4f1a-9dcc-8aea8699df17
+		summarizeBy: none
+		sourceColumn: Prazo Critico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_Prazo_Critico = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W0lUwMFHIKCpWitWJVtKGc2IB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Prazo Critico" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Prazo Critico", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

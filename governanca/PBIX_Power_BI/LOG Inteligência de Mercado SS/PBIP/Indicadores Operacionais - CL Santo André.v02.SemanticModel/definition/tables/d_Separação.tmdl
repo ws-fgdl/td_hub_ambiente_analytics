@@ -1,0 +1,178 @@
+table d_Separação
+	lineageTag: 5a34061f-93d5-44bd-9f21-816fa835bb03
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9389db1-f292-4c54-9c00-40fc3045de62
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 760e7fd7-c4ba-450d-8680-20e8b2d93054
+			defaultHierarchy: LocalDateTable_1a8b601a-d2b6-4f41-805f-d83d5e13c521.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Horario
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 96046f2d-82b9-4fa0-8f67-e9229ba77d69
+		summarizeBy: none
+		sourceColumn: Horario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Hora.1'
+		dataType: int64
+		formatString: 0
+		lineageTag: b1cb6657-b388-4a49-963a-93986a637e6f
+		summarizeBy: sum
+		sourceColumn: Hora.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pedidos
+		dataType: string
+		lineageTag: e5688380-e69d-45fc-814f-0f94a5b083f8
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Dia'
+		dataType: string
+		lineageTag: dc8f91be-ffa8-41ee-9679-379d7e0048a5
+		summarizeBy: none
+		sourceColumn: Nome do Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Núm. Pedido Saída'
+		dataType: string
+		lineageTag: a0090e3f-94f1-4aae-bfc2-ab5ad9197c7d
+		summarizeBy: none
+		sourceColumn: Núm. Pedido Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Cliente'
+		dataType: string
+		lineageTag: 243d770c-73c3-40fa-aee5-7fff7b17e7e0
+		summarizeBy: none
+		sourceColumn: ID do Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 5dc925ec-1166-4490-a15e-5a010a3f6f47
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de entrada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1e037a7b-e8f5-4410-b29f-f9a6b52183a1
+		summarizeBy: none
+		sourceColumn: Data de entrada
+
+		variation Variation
+			isDefault
+			relationship: 9fa88ecd-1fb6-498b-ad4d-f38347f43316
+			defaultHierarchy: LocalDateTable_1ea69fde-17f9-4de2-b7f2-b452e12ea1ea.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Família do item'
+		dataType: string
+		lineageTag: 9385dc73-a6ba-436c-afe6-8c5c6e76dab8
+		summarizeBy: none
+		sourceColumn: Família do item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade Pedida'
+		dataType: int64
+		formatString: 0
+		lineageTag: ce9edefe-e539-4959-b4e1-829c3e1981d4
+		summarizeBy: sum
+		sourceColumn: Quantidade Pedida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde. Aplicada'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7912883f-f0d3-46f5-a3a2-e1463c154e08
+		summarizeBy: sum
+		sourceColumn: Qtde. Aplicada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidades Por Caixa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 097fbd2c-0392-452e-b083-2f76f418b8a6
+		summarizeBy: sum
+		sourceColumn: Unidades Por Caixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data do Pick'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab542e3b-496d-44a7-99f4-472403489179
+		summarizeBy: none
+		sourceColumn: Data do Pick
+
+		variation Variation
+			isDefault
+			relationship: 8dce2a69-97ce-4dfd-ae70-bc9ba5ec5aad
+			defaultHierarchy: LocalDateTable_a4170071-8d27-476b-857b-913c029f8eae.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Estágio'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 753fd9b1-0555-486a-bfbc-7172dab607a8
+		summarizeBy: none
+		sourceColumn: Data de Estágio
+
+		variation Variation
+			isDefault
+			relationship: a9ca30f8-c26f-4bd7-9ae7-0174e9fd7c97
+			defaultHierarchy: LocalDateTable_b1544c62-61c8-4f9a-a73a-a737992be335.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_Separação = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Saídas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Núm. Pedido Saída", "ID do Cliente", "Status", "Data de entrada", "Família do item", "Quantidade Pedida", "Qtde. Aplicada", "Unidades Por Caixa", "Data do Pick", "Data de Estágio"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([Data de Estágio] <> null and [Data de Estágio] <> "")),
+				    #"Data Inserida" = Table.AddColumn(#"Linhas Filtradas", "Data", each DateTime.Date([Data de Estágio]), type date),
+				    #"Hora Inserida" = Table.AddColumn(#"Data Inserida", "Hora", each DateTime.Time([Data de Estágio]), type time),
+				    #"Hora Inserida1" = Table.AddColumn(#"Hora Inserida", "Hora.1", each Time.Hour([Hora]), Int64.Type),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Hora Inserida1",{{"Hora", "Horario"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Hora.1", Int64.Type}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Tipo Alterado", "Pedidos", each Text.Combine({[Núm. Pedido Saída], [ID do Cliente]}, " "), type text),
+				    #"Nome do Dia Inserido" = Table.AddColumn(#"Coluna Mesclada Inserida", "Nome do Dia", each Date.DayOfWeekName([Data de entrada]), type text)
+				in
+				    #"Nome do Dia Inserido"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

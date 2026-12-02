@@ -1,0 +1,22 @@
+table 'd_prazo MBB'
+	lineageTag: fe53b892-98bc-428e-86fa-ecbdbdb14258
+
+	column Prazo_MBB
+		dataType: string
+		lineageTag: 80fe3ef7-a7c9-4d68-b505-e0018eaee2d0
+		summarizeBy: none
+		sourceColumn: Prazo_MBB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'd_prazo MBB' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W0lUwtFDIKCpWitUBcYxM4BxtOCcWAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Prazo_MBB = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Prazo_MBB", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

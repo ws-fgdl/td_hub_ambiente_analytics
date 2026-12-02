@@ -1,0 +1,197 @@
+table 'Expedição - DIs Desembaraçadas'
+	lineageTag: 1e76eee0-ecd0-4ee6-b881-f0a9b24f28fe
+
+	column Desembaraço
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5ce7a0ba-0e65-4221-a2ba-0f929cdecf93
+		summarizeBy: none
+		sourceColumn: Desembaraço
+
+		variation Variation
+			isDefault
+			relationship: fffc13c0-101a-4872-91e9-64c8e8b563ae
+			defaultHierarchy: LocalDateTable_a963becc-132d-4d0d-b22b-4b929e337c6a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Comissária
+		dataType: string
+		lineageTag: be7f054c-fe61-4f9f-957c-828b6d535f7f
+		summarizeBy: none
+		sourceColumn: Comissária
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CNPJ Despachante'
+		dataType: string
+		lineageTag: 93585d63-3c45-4541-946a-8478dc5ef0e9
+		summarizeBy: none
+		sourceColumn: CNPJ Despachante
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 0bc26062-dbcf-4f93-83c3-a51d1a92578a
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CNPJ Clientes'
+		dataType: string
+		lineageTag: bd035eb4-0c57-4ee0-9e94-9b9a4f8853ab
+		summarizeBy: none
+		sourceColumn: CNPJ Clientes
+
+		annotation SummarizationSetBy = Automatic
+
+	column DI
+		dataType: string
+		lineageTag: 0586943f-b4f6-4b10-8e70-6ba38d61bc29
+		summarizeBy: none
+		sourceColumn: DI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: 59b56afd-7fe9-45ff-b340-b58a38674e66
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Item (Saldo)'
+		dataType: double
+		lineageTag: ef2582fa-e722-4e78-bc49-1c0a63091d43
+		summarizeBy: sum
+		sourceColumn: Peso Item (Saldo)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CIF Item (Saldo)'
+		dataType: double
+		lineageTag: 003e3e46-6669-44aa-9aec-0ec2bfadebf7
+		summarizeBy: sum
+		sourceColumn: CIF Item (Saldo)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Agendamento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b016d4f9-0f2a-40d8-8068-7716e4ed4d5f
+		summarizeBy: none
+		sourceColumn: Data Agendamento
+
+		variation Variation
+			isDefault
+			relationship: ea82d001-3c6b-4cec-b28b-741e65af9e7c
+			defaultHierarchy: LocalDateTable_833da67f-1032-4ba4-b5c5-8bcdda1189d7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Grade
+		dataType: string
+		lineageTag: d9403c37-3778-4bc3-9fe0-fe0cecba9102
+		summarizeBy: none
+		sourceColumn: Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Placa
+		dataType: string
+		lineageTag: 192ea019-e565-4aac-94bd-e6b1d7089c42
+		summarizeBy: none
+		sourceColumn: Placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Horario Agendamento'
+		dataType: string
+		lineageTag: 87199a07-1312-4385-ac22-7fc215c38b16
+		summarizeBy: none
+		sourceColumn: Horario Agendamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dt. Agendamento'
+		dataType: string
+		lineageTag: babe4639-7982-4f9e-b1be-2955d52a1920
+		summarizeBy: none
+		sourceColumn: Dt. Agendamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 475190eb-fdc1-4071-b7e1-725fa1f8aa21
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Relatorio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a925e8c3-2dfc-4248-95af-daec1472fa4b
+		summarizeBy: none
+		sourceColumn: Data_Relatorio
+
+		variation Variation
+			isDefault
+			relationship: 3875f6de-3895-4015-9fa3-45bffdb6523e
+			defaultHierarchy: LocalDateTable_42c43547-49a5-4ef8-8ca5-a4c563e8f350.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Expedição - DIs Desembaraçadas' = m
+		mode: import
+		source = ```
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\ExpediÃ§Ã£o - DIs DesembaraÃ§adas e nÃ£o Carregadas.xlsx"), null, true),
+				    #"Expedição - DIs Desembaraçadas _Sheet" = Fonte{[Item="Expedição - DIs Desembaraçadas ",Kind="Sheet"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Expedição - DIs Desembaraçadas _Sheet",{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",3),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Desembaraço", type date}, {"Comissária", type text}, {"CNPJ Despachante", type text}, {"Cliente", type text}, {"CNPJ Clientes", type text}, {"DI", type text}, {"Lote", type text}, {"Peso Item (Saldo)", type number}, {"CIF Item (Saldo)", type number}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado1", {"DI"}, rptagendadocs, {"Nro. Doc. "}, "rptagendadocs", JoinKind.LeftOuter),
+				    #"rptagendadocs Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "rptagendadocs", {"Agend. ", "Grade ", "id ", "Placa "}, {"rptagendadocs.Agend. ", "rptagendadocs.Grade ", "rptagendadocs.id ", "rptagendadocs.Placa "}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"rptagendadocs Expandido",{{"rptagendadocs.Agend. ", "Data Agendamento"}, {"rptagendadocs.Grade ", "Grade"}, {"rptagendadocs.Placa ", "Placa"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "Horario Agendamento", each let
+				    num = Text.Select([Grade], {"0".."9"}),
+				    temH = Text.Contains([Grade], "H")
+				in
+				    if num = "" or temH = false 
+				    then null 
+				    else Text.PadStart(num, 2, "0") & "H"),
+				    #"Linhas Classificadas" = Table.Sort(#"Personalização Adicionada",{{"Horario Agendamento", Order.Ascending}, {"Data Agendamento", Order.Ascending}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Linhas Classificadas", "Dt. Agendamento", each Text.Combine({Text.From([Data Agendamento], "pt-BR"), Text.From([Horario Agendamento], "pt-BR")}, " - "), type text),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Coluna Mesclada Inserida",{{"rptagendadocs.id ", "ID"}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Colunas Renomeadas1", "Data_Relatorio", each Date.From(DateTime.LocalNow())),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Data_Relatorio", type date}})
+				in
+				    #"Tipo Alterado2"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

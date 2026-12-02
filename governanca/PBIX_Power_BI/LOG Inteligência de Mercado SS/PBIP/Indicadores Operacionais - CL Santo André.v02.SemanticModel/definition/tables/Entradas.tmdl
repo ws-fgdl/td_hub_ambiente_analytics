@@ -1,0 +1,266 @@
+table Entradas
+	lineageTag: ceecda7f-2246-40bc-b7ec-4386d6ea7298
+
+	column cliente
+		dataType: string
+		lineageTag: 5a5ead6c-c6de-4fba-9a90-deb5fccd51d0
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_docto
+		dataType: string
+		lineageTag: cc00a980-76a6-4d0c-bcbb-28a2e5e759ba
+		summarizeBy: none
+		sourceColumn: num_docto
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer
+		dataType: string
+		lineageTag: a767241e-3fd9-4afc-bc07-f0380ceb6e0e
+		summarizeBy: none
+		sourceColumn: trailer
+
+		annotation SummarizationSetBy = Automatic
+
+	column produto
+		dataType: string
+		lineageTag: 54040799-edc8-4516-a86a-9e00abc99662
+		summarizeBy: none
+		sourceColumn: produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column lote
+		dataType: string
+		lineageTag: 1815255d-17cd-4196-9034-467d2498dd72
+		summarizeBy: none
+		sourceColumn: lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column familia
+		dataType: string
+		lineageTag: 7f8c7264-a941-40b1-a65b-690567e965d7
+		summarizeBy: none
+		sourceColumn: familia
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_und_cx_fp
+		dataType: int64
+		formatString: 0
+		lineageTag: 94969a09-cf19-4d56-97e8-d010720d1aa1
+		summarizeBy: sum
+		sourceColumn: qtd_und_cx_fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_und_pl_fp
+		dataType: int64
+		formatString: 0
+		lineageTag: cf9d3751-2243-48ce-83b3-afa16a673f4e
+		summarizeBy: sum
+		sourceColumn: qtd_und_pl_fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ocupacao_posicao
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be73811-33bf-4faa-917d-6e54727f9b08
+		summarizeBy: sum
+		sourceColumn: ocupacao_posicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_cad_doc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a85443e2-7126-4e97-8875-20696dcff818
+		summarizeBy: none
+		sourceColumn: dt_cad_doc
+
+		variation Variation
+			isDefault
+			relationship: 83b483d2-0724-4cca-a8a6-1979484aee7a
+			defaultHierarchy: LocalDateTable_fe4212cb-ddd1-4048-858c-869af7560e75.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_esperada_un
+		dataType: int64
+		formatString: 0
+		lineageTag: 7220c305-8cc6-4eb7-a7e2-dc0d5a8ba6c3
+		summarizeBy: sum
+		sourceColumn: qtd_esperada_un
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_identificada_un
+		dataType: int64
+		formatString: 0
+		lineageTag: 231ee53f-2a88-43b5-9ef3-40b4b000b182
+		summarizeBy: sum
+		sourceColumn: qtd_identificada_un
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_despacho
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 28aabe7a-5e72-421e-bd92-c3676c84cdb4
+		summarizeBy: none
+		sourceColumn: dt_despacho
+
+		variation Variation
+			isDefault
+			relationship: b4727d56-9ed1-435b-ae1d-c17af853d96e
+			defaultHierarchy: LocalDateTable_e8632f56-ece5-4b7f-a366-94baa0df9b54.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Entrada
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a38b47ea-bc50-4d48-919d-52df4ff74d1a
+		summarizeBy: none
+		sourceColumn: Data_Entrada
+
+		variation Variation
+			isDefault
+			relationship: 5e5d6ef9-dd19-4026-8a4d-37bb9cedabe5
+			defaultHierarchy: LocalDateTable_7ddbac1a-8d52-4662-ae92-20a1a2d51cca.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 92b17dc8-9480-479d-be8c-99a6a273f129
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Recebimento' = ```
+			
+			VAR Agora = NOW()
+			VAR Lead_Time_Rec = IF('Entradas'[dt_despacho] = BLANK(),
+			Agora - Entradas[dt_cad_doc],
+			'Entradas'[dt_despacho] - Entradas[dt_cad_doc])
+			
+			VAR Dias_Corridos_Rec = IF('Entradas'[dt_despacho] = BLANK(),
+			INT(Agora)-INT(Entradas[dt_cad_doc]),
+			INT('Entradas'[dt_despacho])-INT(Entradas[dt_cad_doc]))
+			
+			VAR Dias_uteis_Rec = IF('Entradas'[dt_despacho] = BLANK(), 
+			NETWORKDAYS(Entradas[dt_cad_doc],Agora,1,VALUES(dFeriados[Data]))-1,
+			NETWORKDAYS(Entradas[dt_cad_doc],Entradas[dt_despacho],1,VALUES(dFeriados[Data]))-1)
+			
+			VAR Lead_Time_Atualizado = (Lead_Time_Rec - (Dias_Corridos_Rec - Dias_uteis_Rec))
+			
+			VAR Lead_Time_Corrido = IF(Lead_Time_Atualizado < 0, 
+			Lead_Time_Rec, 
+			Lead_Time_Atualizado)
+			
+			VAR TotalSegundos = Lead_Time_Corrido * 86400
+			
+			VAR Horas = INT(TotalSegundos / 3600)
+			
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60)
+			
+			VAR Segundos = INT(MOD(TotalSegundos, 60))
+			
+			RETURN
+			
+			    FORMAT(Horas, "00") & ":" &
+			    FORMAT(Minutos, "00") & ":" &
+			    FORMAT(Segundos, "00")
+			
+			
+			```
+		lineageTag: fef97ed7-20c5-4390-9f94-0917540f9b11
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias em Aberto' = ```
+			
+			VAR Agora = NOW()
+			VAR Lead_Time_Rec = IF('Entradas'[dt_despacho] = BLANK(),
+			Agora - Entradas[dt_cad_doc],
+			'Entradas'[dt_despacho] - Entradas[dt_cad_doc])
+			
+			RETURN 
+			INT(Lead_Time_Rec)
+			
+			
+			
+			```
+		dataType: int64
+		lineageTag: 942c4b0c-1900-45d4-b66f-f40c51470979
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observacao_completa
+		dataType: string
+		lineageTag: a1dc5886-9188-461b-8fc4-5b051c7dda64
+		summarizeBy: none
+		sourceColumn: observacao_completa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status de Envio de Entrada'
+		dataType: string
+		lineageTag: d59eb016-da0e-461f-8a04-1ee7a6fce628
+		summarizeBy: none
+		sourceColumn: Status de Envio de Entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Equip Transporte'
+		dataType: string
+		lineageTag: 8158c00a-37e9-4bf5-b376-1b2f96d81416
+		summarizeBy: none
+		sourceColumn: Status Equip Transporte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: cfe5a7bc-049d-498a-8670-eb73db8ac985
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Entradas = m
+		mode: import
+		queryGroup: CD
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\CD\Entradas.csv"),[Delimiter=";", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cliente", type text}, {"num_docto", type text}, {"trailer", type text}, {"Status de Envio de Entrada", type text}, {"Status Equip Transporte", type text}, {"produto", type text}, {"lote", type text}, {"Status", type text}, {"familia", type text}, {"qtd_und_cx_fp", Int64.Type}, {"qtd_und_pl_fp", Int64.Type}, {"ocupacao_posicao", Int64.Type}, {"dt_cad_doc", type datetime}, {"qtd_esperada_un", Int64.Type}, {"qtd_identificada_un", Int64.Type}, {"dt_despacho", type datetime}, {"observacao_completa", type text}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"cliente", "num_docto", "trailer", "Status de Envio de Entrada", "Status Equip Transporte", "produto", "lote", "Status", "familia", "qtd_und_cx_fp", "qtd_und_pl_fp", "ocupacao_posicao", "dt_cad_doc", "qtd_esperada_un", "qtd_identificada_un", "dt_despacho","observacao_completa"}),
+				    #"Data Inserida" = Table.AddColumn(#"Outras Colunas Removidas", "Data", each DateTime.Date([dt_cad_doc]), type date),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Data Inserida",{{"Data", "Data_Entrada"}}),
+				    #"Nome do Mês Inserido" = Table.AddColumn(#"Colunas Renomeadas", "Nome do Mês", each Date.MonthName([dt_cad_doc]), type text)
+				in
+				    #"Nome do Mês Inserido"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

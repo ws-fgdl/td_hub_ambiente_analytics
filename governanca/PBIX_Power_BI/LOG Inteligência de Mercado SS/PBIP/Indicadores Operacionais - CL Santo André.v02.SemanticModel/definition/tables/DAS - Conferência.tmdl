@@ -1,0 +1,488 @@
+table 'DAS - Conferência'
+	lineageTag: c5b3b6f6-3081-4a62-be25-735761ec162e
+
+	column DA
+		dataType: string
+		lineageTag: 28c5288b-1e76-4ce4-8f19-9170ca2a800d
+		summarizeBy: none
+		sourceColumn: DA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: 8e120edb-4cf5-4ef5-a686-b382ba21919f
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column Averbação
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6f607e28-5e70-4d47-9b4e-134fb00428a1
+		summarizeBy: none
+		sourceColumn: Averbação
+
+		variation Variation
+			isDefault
+			relationship: 0c127036-2a6a-493e-b5f6-563f203f8775
+			defaultHierarchy: LocalDateTable_7bd38285-66e1-448a-8a75-f5324557b88c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Adições'
+		dataType: int64
+		formatString: 0
+		lineageTag: ab66d0b3-705e-4a5a-85c3-afae3ee3c480
+		summarizeBy: sum
+		sourceColumn: Qtd Adições
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Declarada'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d6a97c4-82a2-415f-99c2-7f197d6bcee0
+		summarizeBy: sum
+		sourceColumn: Qtd Declarada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Bruto  (kg)'
+		dataType: int64
+		formatString: #,0
+		lineageTag: c9cfb980-4a25-42de-b36d-9e38f74dfe4a
+		summarizeBy: sum
+		sourceColumn: Peso Bruto  (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Cliente
+		dataType: string
+		lineageTag: e7eabb07-c689-4d7e-bd3b-1ded21d6578b
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: 1d8b80dd-0574-430c-9f61-4ca0fdd322bd
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Despachante
+		dataType: string
+		lineageTag: 83fd53a1-a9f2-44f8-8ab3-9c1bfe982736
+		summarizeBy: none
+		sourceColumn: Despachante
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ_1
+		dataType: string
+		lineageTag: 4d840feb-80fa-4b0b-865c-de0c0c6d59e7
+		summarizeBy: none
+		sourceColumn: CNPJ_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início Conferência'
+		dataType: string
+		lineageTag: 87a5273e-c3e9-4892-ae70-fbc0a1d6f0ee
+		summarizeBy: none
+		sourceColumn: Início Conferência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Término Conferência'
+		dataType: string
+		lineageTag: 0c50bfa6-88c9-4003-a412-a9400c7f4003
+		summarizeBy: none
+		sourceColumn: Término Conferência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Liberação  DA'
+		dataType: string
+		lineageTag: af0f6f48-12e2-4c6f-8d4a-19f031624a7a
+		summarizeBy: none
+		sourceColumn: Liberação  DA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DI Registrada'
+		dataType: string
+		lineageTag: 5487e55e-fe6f-431e-869f-657746a30dd3
+		summarizeBy: none
+		sourceColumn: DI Registrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias em aberto'
+		dataType: int64
+		formatString: 0
+		lineageTag: ea6256ad-8edc-48d1-b90c-32fe3135db95
+		summarizeBy: sum
+		sourceColumn: Dias em aberto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modal
+		dataType: string
+		lineageTag: f5d88471-97f7-4117-82e0-f8b1e745853f
+		summarizeBy: none
+		sourceColumn: Modal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'm3 entrada'
+		dataType: double
+		lineageTag: 2623ba03-6631-4bb5-bd5e-5e4d5f1dc2ea
+		summarizeBy: sum
+		sourceColumn: m3 entrada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Corte' = TODAY()
+		formatString: dd/mm/yyyy
+		lineageTag: 612fcb0d-2fd7-4750-b29b-427a1c3470a5
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: d98fd050-ab17-4da1-ae5f-3782618054ab
+			defaultHierarchy: LocalDateTable_da4e6529-8f5a-49ab-9fe8-f979037545bd.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Data Averbação' = INT('DAS - Conferência'[Averbação])
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 66ddede2-073b-4244-affc-ea8918123d0e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 102478e9-3d1e-4ac0-bb53-bd0ad22c9c97
+			defaultHierarchy: LocalDateTable_3c6c182f-7cc8-4396-9af8-08445e37c7ab.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Dias em Aberto uteis' = ```
+			
+			VAR Inicio = 'DAS - Conferência'[Data Averbação]
+			VAR Fim    = 'DAS - Conferência'[Data Corte]
+			RETURN
+			CALCULATE(
+			    COUNTROWS('dCalendario'),
+			    'dCalendario'[Data] >= Inicio &&
+			    'dCalendario'[Data] <= Fim &&
+			    'dCalendario'[EhDiaUtil] = 1
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6f2ba08f-490b-435b-b901-9e168f368bba
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Movimentação =
+			
+			LOOKUPVALUE(
+			    'Gerencial - Performance - Entra'[Movimentação_Ajustada],
+			    'Gerencial - Performance - Entra'[Lote], 'DAS - Conferência'[Lote]
+			)
+		lineageTag: 3511beb7-40ab-48d8-a1dd-afe7ac405718
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Prazo' = IF('DAS - Conferência'[Dias em Aberto uteis]<=2,"Dentro do Prazo","Fora do Prazo")
+		lineageTag: 8c73c7a9-ab39-42f1-891f-6d64fa332bc5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Extrato'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 21385021-ee51-4306-9ada-dcb4897eb2ca
+		summarizeBy: none
+		sourceColumn: Data Extrato
+
+		variation Variation
+			isDefault
+			relationship: 91c5480a-dbaa-417f-8a87-d1c0352e5999
+			defaultHierarchy: LocalDateTable_c01e966c-e3a6-465a-a746-4af47618888e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Inicio Conferencia'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c6c6d8c5-ff83-43ab-9300-c1390d224d64
+		summarizeBy: none
+		sourceColumn: Data Inicio Conferencia
+
+		variation Variation
+			isDefault
+			relationship: e5e38437-9185-4e05-b26c-4376a820b365
+			defaultHierarchy: LocalDateTable_2740b982-6386-4105-b04a-5f7d3ea16ebb.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Termino Conferencia'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 347594b8-cc58-4d4d-81f5-edac19ba401d
+		summarizeBy: none
+		sourceColumn: Data Termino Conferencia
+
+		variation Variation
+			isDefault
+			relationship: 8d5b5adf-0b2e-4eda-be99-56c8ef987c2d
+			defaultHierarchy: LocalDateTable_36d72435-d0ee-44a1-bcad-248eab4bdca1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Retorno da Retificação'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 21998e64-f6f2-470c-8659-f5077bbc3a2d
+		summarizeBy: none
+		sourceColumn: Data Retorno da Retificação
+
+		variation Variation
+			isDefault
+			relationship: 03aff3c7-e266-4312-8c96-793a8a9a7924
+			defaultHierarchy: LocalDateTable_732ac8a6-3b40-4a17-96ad-8cf84f950a8a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status do Processo'
+		dataType: string
+		lineageTag: 2d45dcd3-9485-4b6e-8afe-9820aaf89693
+		summarizeBy: none
+		sourceColumn: Status do Processo
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSERVAÇÃO
+		dataType: string
+		lineageTag: 19e5ed41-f10d-430c-aa03-1b8682b6b553
+		summarizeBy: none
+		sourceColumn: OBSERVAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Retificação
+		dataType: string
+		lineageTag: 0b627f38-24c1-4732-b277-4a1952404224
+		summarizeBy: none
+		sourceColumn: Retificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead_Time_Conferencia.DA_Segundos'
+		dataType: int64
+		formatString: 0
+		lineageTag: f0f903b3-a6d8-45fb-9b69-49299fc6934d
+		summarizeBy: sum
+		sourceColumn: Lead_Time_Conferencia.DA_Segundos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead_Time_TotalConf.DA_Formatado'
+		dataType: string
+		lineageTag: 1c73b986-0a50-44bb-88a2-49a814e3c1a0
+		summarizeBy: none
+		sourceColumn: Lead_Time_TotalConf.DA_Formatado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde DTA'
+		dataType: string
+		lineageTag: 006a4cc0-2d24-4cd5-8d97-801ba907e828
+		summarizeBy: none
+		sourceColumn: Qtde DTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Movim.'
+		dataType: string
+		lineageTag: 9a59f0ac-981b-4c5f-bdd8-ddf6aa64fa0a
+		summarizeBy: none
+		sourceColumn: Movim.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cad. DA'
+		dataType: string
+		lineageTag: 4fece04b-9b01-4f5c-89e2-5a07d5f8b077
+		summarizeBy: none
+		sourceColumn: Cad. DA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DAS - Conferência' = m
+		mode: import
+		queryGroup: Alfandegado
+		source = ```
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\Operacional - Performance ConferÃªncia de DA.xlsx"), null, true),
+				    #"Operacional - Performance Confe_Sheet" = Fonte{[Item="Operacional - Performance Confe",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Operacional - Performance Confe_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Operacional - Performance Conferência de DA", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type text}, {"Column15", type any}, {"Column16", type text}, {"Column17", type any}, {"Column18", type any}}),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"DA", type text}, {"Lote", type text}, {"Averbação", type datetime}, {"Qtd Adições", Int64.Type}, {"Qtd Declarada", Int64.Type}, {"Peso Bruto  (kg)", Int64.Type}, {"Cliente", type text}, {"CNPJ", type text}, {"Despachante", type text}, {"CNPJ_1", type text}, {"Início Conferência", type text}, {"Término Conferência#(lf)", type text}, {"Liberação  DA", type text}, {"DI Registrada", type text}, {"Dias em aberto", Int64.Type}, {"Modal", type text}, {"Column17", type any}, {"m3 entrada", type number}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"Column17"}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Colunas Removidas",{{"Modal", Text.Proper, type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colocar Cada Palavra Em Maiúscula", each [DA] <> null and [DA] <> ""),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Linhas Filtradas", {"DA"}, #"Consulta DIDA", {"DIs, DAs, DUIMP"}, "Consulta DIDA", JoinKind.LeftOuter),
+				    #"Consulta DIDA Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Consulta DIDA", {"INICIO DO PROCESSO", "PREVISÃO INICIO DO PROCESSO", "HORA TERMINO DO PROCESSO", "Retificação", "Data/Hora do retorno da Retificação", "OBSERVAÇÃO", "Status do Processo"}, {"Consulta DIDA.INICIO DO PROCESSO", "Consulta DIDA.PREVISÃO INICIO DO PROCESSO", "Consulta DIDA.HORA TERMINO DO PROCESSO", "Consulta DIDA.Retificação", "Consulta DIDA.Data/Hora do retorno da Retificação", "Consulta DIDA.OBSERVAÇÃO", "Consulta DIDA.Status do Processo"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Consulta DIDA Expandido",{{"Consulta DIDA.Retificação", "Retificação"}, {"Consulta DIDA.OBSERVAÇÃO", "OBSERVAÇÃO"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Retificação", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado2","true","Em Retificação",Replacer.ReplaceText,{"Retificação"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","false"," ",Replacer.ReplaceText,{"Retificação"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Valor Substituído1",{{"Consulta DIDA.INICIO DO PROCESSO", "Data Extrato"}, {"Consulta DIDA.PREVISÃO INICIO DO PROCESSO", "Data Inicio Conferencia"}, {"Consulta DIDA.HORA TERMINO DO PROCESSO", "Data Termino Conferencia"}, {"Consulta DIDA.Data/Hora do retorno da Retificação", "Data Retorno da Retificação"}}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"Data Retorno da Retificação", type datetime}}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Tipo Alterado3",{{"Consulta DIDA.Status do Processo", "Status do Processo"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas2",{"DA", "Lote", "Qtd Adições", "Qtd Declarada", "Peso Bruto  (kg)", "Cliente", "CNPJ", "Despachante", "CNPJ_1", "Averbação", "Data Extrato", "Data Inicio Conferencia", "Data Termino Conferencia", "Data Retorno da Retificação", "Status do Processo", "OBSERVAÇÃO", "Início Conferência", "Término Conferência#(lf)", "Liberação  DA", "DI Registrada", "Dias em aberto", "Modal", "m3 entrada", "Retificação"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Reordenadas", "DataInicioDate", each Date.From(
+				    if [Data Extrato] = null
+				    then [Averbação]
+				    else [Data Extrato]
+				)),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"DataInicioDate", type date}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado4", "DataFimDate", each Date.From(
+				    if [Data Termino Conferencia] = null
+				    then DateTime.LocalNow()
+				    else [Data Termino Conferencia]
+				)),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"DataFimDate", type date}}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Tipo Alterado5", {"DataInicioDate"}, dCalendario, {"Data"}, "dCalendario", JoinKind.LeftOuter),
+				    #"dCalendario Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "dCalendario", {"EhDiaUtil"}, {"dCalendario.EhDiaUtil"}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"dCalendario Expandido",{{"dCalendario.EhDiaUtil", "Inicio_EhDiaUtil"}}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Colunas Renomeadas3", {"DataFimDate"}, dCalendario, {"Data"}, "dCalendario", JoinKind.LeftOuter),
+				    #"dCalendario Expandido1" = Table.ExpandTableColumn(#"Consultas Mescladas2", "dCalendario", {"EhDiaUtil"}, {"dCalendario.EhDiaUtil"}),
+				    #"Colunas Renomeadas4" = Table.RenameColumns(#"dCalendario Expandido1",{{"dCalendario.EhDiaUtil", "Fim_EhDiaUtil"}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Colunas Renomeadas4", "Lead_Time_Conferencia.DA_Segundos", each let
+				    // Datas base
+				    DataInicio = 
+					     if [Data Extrato] = null
+				         then [Averbação]
+				         else [Data Extrato],
+				
+				    DataFim =
+				        if [Data Termino Conferencia] = null
+				        then DateTime.LocalNow()
+				        else [Data Termino Conferencia],
+				
+				    // Datas puras
+				    DataInicioDate = Date.From(DataInicio),
+				    DataFimDate    = Date.From(DataFim),
+				
+				    // Total direto (fallback)
+				    SegundosTotais =
+				        Duration.TotalSeconds(DataFim - DataInicio),
+				
+				    // Dias úteis (vindos do merge)
+				    InicioDiaUtil = [Inicio_EhDiaUtil],
+				    FimDiaUtil    = [Fim_EhDiaUtil],
+				
+				    // Dias úteis completos entre as datas
+				    DiasUteis =
+				        Table.RowCount(
+				            Table.SelectRows(
+				                dCalendario,
+				                each
+				                    [Data] > DataInicioDate
+				                    and [Data] < DataFimDate
+				                    and [EhDiaUtil] = 1
+				            )
+				        ),
+				
+				    // Segundos parciais
+				    SegundosPrimeiroDia =
+				        if InicioDiaUtil = 1 then
+				            Duration.TotalSeconds(
+				                (DateTime.From(DataInicioDate) + #duration(1,0,0,0)) - DataInicio
+				            )
+				        else 0,
+				
+				    SegundosUltimoDia =
+				        if FimDiaUtil = 1 then
+				            Duration.TotalSeconds(
+				                DataFim - DateTime.From(DataFimDate)
+				            )
+				        else 0,
+				
+				    SegundosDiasInteiros =
+				        DiasUteis * 86400,
+				
+				    ResultadoDiasUteis =
+				        SegundosPrimeiroDia
+				        + SegundosUltimoDia
+				        + SegundosDiasInteiros,
+				
+				    // Regra final
+				    ResultadoFinal =
+				        if
+				            DataInicioDate = DataFimDate
+				            or FimDiaUtil <> 1
+				        then SegundosTotais
+				        else ResultadoDiasUteis
+				in
+				    Number.Abs(ResultadoFinal)),
+				    #"Tipo Alterado6" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Lead_Time_Conferencia.DA_Segundos", Int64.Type}}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Tipo Alterado6", "Lead_Time_TotalConf.DA_Formatado", each let
+				    LeadTime = [Lead_Time_Conferencia.DA_Segundos],
+				
+				    Horas =
+				        Number.IntegerDivide(LeadTime, 3600),
+				
+				    Minutos =
+				        Number.IntegerDivide(
+				            Number.Mod(LeadTime, 3600),
+				            60
+				        ),
+				
+				    Segundos =
+				        Number.Mod(LeadTime, 60)
+				in
+				    Text.PadStart(Text.From(Horas), 2, "0")
+				        & ":"
+				        & Text.PadStart(Text.From(Minutos), 2, "0")
+				        & ":"
+				        & Text.PadStart(Text.From(Segundos), 2, "0")),
+				    #"Tipo Alterado7" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Lead_Time_TotalConf.DA_Formatado", type text}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado7",{"DataInicioDate", "DataFimDate", "Inicio_EhDiaUtil", "Fim_EhDiaUtil"})
+				in
+				    #"Colunas Removidas1"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

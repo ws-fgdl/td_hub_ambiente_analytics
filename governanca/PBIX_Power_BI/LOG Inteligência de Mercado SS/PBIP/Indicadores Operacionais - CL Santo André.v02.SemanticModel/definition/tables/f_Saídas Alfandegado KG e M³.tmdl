@@ -1,0 +1,136 @@
+table 'f_Saídas Alfandegado KG e M³'
+	lineageTag: 109a5f13-d7a2-4b61-b88e-12c6b57c2d9d
+
+	column Entrada
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c3fb6c0-8293-4673-981b-145bf3390037
+		summarizeBy: sum
+		sourceColumn: Entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dt Entra Port.'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca1f9785-bfbc-43fb-a9b1-a31349a5f1f0
+		summarizeBy: none
+		sourceColumn: Dt Entra Port.
+
+		variation Variation
+			isDefault
+			relationship: 6bacf22c-484d-47a6-85ac-469cf6b2b7f7
+			defaultHierarchy: LocalDateTable_69f92891-de3b-45e4-8064-80258dcb3aee.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Doc. Saída'
+		dataType: string
+		lineageTag: 56365adc-5df3-4473-8eb6-3ce1560976f9
+		summarizeBy: none
+		sourceColumn: Doc. Saída
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: d7fae0d0-8e15-4622-91c5-632c0655ba96
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: bc6a76b7-3655-4ebd-91e4-2ae4ee06752b
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column M3
+		dataType: double
+		lineageTag: afc242ea-42c0-4736-a5d2-b8c6797f3df6
+		summarizeBy: sum
+		sourceColumn: M3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Peso (kg)'
+		dataType: double
+		lineageTag: 14618d5a-1b25-450b-80ac-c3ea78d06ef2
+		summarizeBy: sum
+		sourceColumn: Peso (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dt. Saida Port'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e63845f8-c156-4393-8091-9ee384e35bdb
+		summarizeBy: none
+		sourceColumn: Dt. Saida Port
+
+		variation Variation
+			isDefault
+			relationship: ad09c688-137f-4f21-8e2b-b995d3da5929
+			defaultHierarchy: LocalDateTable_2d8a340a-792d-4f04-aa6c-2f15697b1b69.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Origem
+		dataType: string
+		lineageTag: 64e9fd20-38da-4d7d-b2cc-286a399b9891
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Padrão
+		dataType: string
+		lineageTag: 395578f0-3331-493a-845b-c0aa887ed61b
+		summarizeBy: none
+		sourceColumn: Nome_Padrão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave
+		dataType: string
+		lineageTag: 474b1a71-0ce5-4d2d-8f76-b906f6bacecb
+		summarizeBy: none
+		sourceColumn: Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave2
+		dataType: string
+		lineageTag: 5a7d0b28-f2a9-4bc3-801d-d4f1561908e1
+		summarizeBy: none
+		sourceColumn: Chave2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'f_Saídas Alfandegado KG e M³' = m
+		mode: import
+		queryGroup: Alfandegado
+		source =
+				let
+				    Fonte = #"f_Saídas Alfandegado",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Entrada", "Dt Entra Port.", "Doc. Saída", "Lote", "Cliente", "M3", "Peso (kg)", "Dt. Saida Port", "Origem", "Nome_Padrão", "Chave"}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Outras Colunas Removidas", "Chave2", each Text.Combine({Text.From([Entrada], "pt-BR"), [Doc. Saída], [Nome_Padrão]}, " "), type text),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Coluna Mesclada Inserida", each ([Origem] = "Marítimo") and ([Dt. Saida Port] = #date(2026, 3, 5)))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

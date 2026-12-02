@@ -1,0 +1,355 @@
+expression 'Fonte Agendamento' =
+		let
+		    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Agendamento\agendamento_eventos_2026-02-26.xlsx"), null, true),
+		    rptagenda_Sheet = Fonte{[Item="rptagenda",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(rptagenda_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Ev. ", Int64.Type}, {"Ocorrência ", type datetime}, {"Evento ", type text}, {"Status ", type text}, {"id ", Int64.Type}, {"Unid. Neg. ", type text}, {"Agenda ", type text}, {"Grade ", type text}, {"Tipo Operação ", type text}, {"Transportadora ", type text}, {"Cliente ", type text}, {"Placa ", type text}, {"Localização ", type text}, {"Usuário ", type text}, {"...", type text}, {"Column1", type text}}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Tipo Alterado",{"id ", "ID Ev. ", "Ocorrência ", "Evento ", "Status ", "Unid. Neg. ", "Agenda ", "Grade ", "Tipo Operação ", "Transportadora ", "Cliente ", "Placa ", "Localização ", "Usuário ", "...", "Column1"}),
+		    #"Linhas Classificadas" = Table.Sort(#"Colunas Reordenadas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Ascending}})
+		in
+		    #"Linhas Classificadas"
+	lineageTag: d19b3687-65a1-49b4-b696-d1ba53174aa3
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'INCLUSÃO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "INCLUSÃO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"Ocorrência ", "Evento ", "Status ", "id ", "Localização ", "Usuário "}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"Colunas Reordenadas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Ascending}})
+		in
+		    #"Linhas Classificadas"
+	lineageTag: 5a9b4577-ebe5-45af-92fa-47a431c00c1a
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'AGENDADO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "AGENDADO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"Outras Colunas Removidas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Descending}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"id "})
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: b9264082-5806-4c79-a682-8d258748f6ad
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'AGENDAMENTO REPROVADO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "AGENDAMENTO REPROVADO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"Outras Colunas Removidas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Descending}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"id "})
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: c24b854b-aaa9-404c-8144-3e8f20aabe35
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'AGENDAMENTO APROVADO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "AGENDAMENTO APROVADO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"Outras Colunas Removidas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Descending}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"id "})
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: 4d61d7a5-d0cc-4380-abdc-12f7eb483331
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'CANCELADO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "CANCELADO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"Outras Colunas Removidas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Descending}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"id "})
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: 94cb4e43-1ebf-4512-9e69-6b49b8c822db
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'ADMITIDO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "ADMITIDO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"Outras Colunas Removidas",{{"id ", Order.Ascending}, {"Ocorrência ", Order.Descending}})
+		in
+		    #"Linhas Classificadas"
+	lineageTag: ab9d3837-8135-480f-900a-7a26cfb43138
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'PROCESSAMENTO LOGISTICO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "PROCESSAMENTO LOGISTICO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "})
+		in
+		    #"Outras Colunas Removidas"
+	lineageTag: 876ed253-42be-4f67-b191-e9fde899477b
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'MOVIMENTAÇÃO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "MOVIMENTAÇÃO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "})
+		in
+		    #"Outras Colunas Removidas"
+	lineageTag: 3eb41ff6-c8b8-4ae7-8c41-4b078a64b970
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'LIBERADO Evento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([#"Evento "] = "LIBERADO")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"id ", "Ocorrência ", "Evento ", "Status ", "Localização ", "Usuário "})
+		in
+		    #"Outras Colunas Removidas"
+	lineageTag: 0a048f4f-611c-4379-8817-7d53e4612414
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Consulta DIDA' =
+		let
+		    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vTQoePqt-JdxSSI6hXEdZRiN99UWouZAgzGv8QaCP9fmQGr7MJ4n3JMxVw8eMhZRbkkEcXRy-44hMFP/pub?gid=737570161&single=true&output=csv"),[Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type text}, {"Column15", type text}, {"Column16", type text}, {"Column17", type text}, {"Column18", type text}, {"Column19", type text}, {"Column20", type text}, {"Column21", type text}, {"Column22", type text}, {"Column23", type text}, {"Column24", type text}, {"Column25", type text}, {"Column26", type text}, {"Column27", type text}}),
+		    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",2),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"INICIO DO PROCESSO", type datetime}, {"CCO LANÇ", type text}, {"CLIENTE", type text}, {"DIs, DAs, DUIMP", type text}, {"DOCUMENTO", type text}, {"INICIO", type text}, {"SEPARADOR", type text}, {"CONFERENTE", type text}, {"PREVISÃO INICIO DO PROCESSO", type datetime}, {"HORA TERMINO DO PROCESSO", type datetime}, {"AMBOS FINAL", type text}, {"Retificação", type logical}, {"Data/Hora do retorno da Retificação", type text}, {"OBSERVAÇÃO", type text}, {"Status do Processo", type text}, {"Mês", Int64.Type}, {"Time", type text}, {"Dia trabalho", Int64.Type}, {"Dia Total", Int64.Type}, {"Tag", type text}, {"Duração Real", type text}, {"Drive", type text}, {"Duração", type text}, {"Número do Documento Bruto#(lf)(NÃO APAGAR)", type text}, {"Separação em Andamento #(lf)(NÃO APAGAR)", type text}, {"Semana ISO#(lf)Lançamento", Int64.Type}, {"Semana ISO#(lf)Finalizadas", Int64.Type}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: bea45458-14bd-478b-bd5e-a41904f2a3f8
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression rptagendadocs =
+		let
+		    Fonte = Csv.Document(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Agendamento\rptagendadocs.csv"),[Delimiter=";", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"id ", Int64.Type}, {"Status ", type text}, {"Unid. ", type text}, {"Tipo Doc. ", type text}, {"Nro. Doc. ", type text}, {"Agend. ", type date}, {"Grade ", type text}, {"Tipo Operação ", type text}, {"Cliente ", type text}, {"Placa ", type text}, {"Arquivos", type text}, {"", type text}}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{""}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each ([#"Status "] <> "Agendamento reprovado"))
+		in
+		    #"Linhas Filtradas"
+	lineageTag: dce29ace-0e95-4888-a671-def7142eb09a
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression rptlogsagenda = ```
+		let
+		    Fonte = Csv.Document(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Agendamento\rptlogsagenda.csv"),[Delimiter=";", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Ev. ", Int64.Type}, {"Ocorrência ", type datetime}, {"Evento ", type text}, {"Status ", type text}, {"id ", type text}, {"Unid. Neg. ", type text}, {"Agenda ", type text}, {"Grade ", type text}, {"Tipo Operação ", type text}, {"Transportadora ", type text}, {"Cliente ", type text}, {"Placa ", type text}, {"Localização ", type text}, {"Usuário ", type text}, {"...", type text}, {"", type text}}),
+		    #"Últimos caracteres inseridos" = Table.AddColumn(#"Tipo Alterado", "Últimos caracteres", each Text.End([#"Agenda "], 11), type text),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Últimos caracteres inseridos",{{"Últimos caracteres", "Grade"}}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Colunas Renomeadas",{"ID Ev. ", "Ocorrência ", "Evento ", "Status ", "id ", "Unid. Neg. ", "Agenda ", "Grade ", "Tipo Operação ", "Transportadora ", "Cliente ", "Placa ", "Localização ", "Usuário ", "Grade"}),
+		    #"Personalização Adicionada" = Table.AddColumn(#"Outras Colunas Removidas", "teste", each let
+		    horas = Text.Split([Grade], "-"),
+		    inicio = horas{0},
+		    fim = horas{1},
+		    fim_corrigido = 
+		        if Text.EndsWith(fim, ":00") then
+		            Time.ToText(Time.From(fim) - #duration(0,0,1,0), "HH:mm")
+		        else
+		            fim
+		in
+		    inicio & "-" & fim_corrigido),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada",{"Grade"}),
+		    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas",{{"teste", "Grade"}})
+		in
+		    #"Colunas Renomeadas1"
+		```
+	lineageTag: 160663ec-eb0b-4e03-a950-6eab90fb20c0
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Base Agendamento' =
+		let
+		    Fonte = #"Fonte Agendamento",
+		    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"id ", "Unid. Neg. ", "Agenda ", "Grade ", "Tipo Operação ", "Transportadora ", "Cliente ", "Placa "}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"Unid. Neg. ", "id ", "Agenda ", "Cliente ", "Grade ", "Tipo Operação ", "Transportadora ", "Placa "}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Reordenadas", {"id "}),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Duplicatas Removidas", {"id "}, #"INCLUSÃO Evento", {"id "}, "INCLUSÃO Evento", JoinKind.LeftOuter),
+		    #"INCLUSÃO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "INCLUSÃO Evento", {"Ocorrência ", "Usuário "}, {"INCLUSÃO Evento.Ocorrência ", "INCLUSÃO Evento.Usuário "}),
+		    #"Consultas Mescladas1" = Table.NestedJoin(#"INCLUSÃO Evento Expandido", {"id "}, #"AGENDADO Evento", {"id "}, "AGENDADO Evento", JoinKind.LeftOuter),
+		    #"AGENDADO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "AGENDADO Evento", {"Ocorrência ", "Usuário "}, {"AGENDADO Evento.Ocorrência ", "AGENDADO Evento.Usuário "}),
+		    #"Consultas Mescladas2" = Table.NestedJoin(#"AGENDADO Evento Expandido", {"id "}, #"AGENDAMENTO REPROVADO Evento", {"id "}, "AGENDAMENTO REPROVADO Evento", JoinKind.LeftOuter),
+		    #"AGENDAMENTO REPROVADO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "AGENDAMENTO REPROVADO Evento", {"Ocorrência ", "Usuário "}, {"AGENDAMENTO REPROVADO Evento.Ocorrência ", "AGENDAMENTO REPROVADO Evento.Usuário "}),
+		    #"Linhas Classificadas" = Table.Sort(#"AGENDAMENTO REPROVADO Evento Expandido",{{"id ", Order.Ascending}}),
+		    #"Consultas Mescladas3" = Table.NestedJoin(#"Linhas Classificadas", {"id "}, #"AGENDAMENTO APROVADO Evento", {"id "}, "AGENDAMENTO APROVADO Evento", JoinKind.LeftOuter),
+		    #"AGENDAMENTO APROVADO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas3", "AGENDAMENTO APROVADO Evento", {"Ocorrência ", "Usuário "}, {"AGENDAMENTO APROVADO Evento.Ocorrência ", "AGENDAMENTO APROVADO Evento.Usuário "}),
+		    #"Consultas Mescladas4" = Table.NestedJoin(#"AGENDAMENTO APROVADO Evento Expandido", {"id "}, #"CANCELADO Evento", {"id "}, "CANCELADO Evento", JoinKind.LeftOuter),
+		    #"CANCELADO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas4", "CANCELADO Evento", {"Ocorrência ", "Usuário "}, {"CANCELADO Evento.Ocorrência ", "CANCELADO Evento.Usuário "}),
+		    #"Consultas Mescladas5" = Table.NestedJoin(#"CANCELADO Evento Expandido", {"id "}, #"ADMITIDO Evento", {"id "}, "ADMITIDO Evento", JoinKind.LeftOuter),
+		    #"ADMITIDO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas5", "ADMITIDO Evento", {"Ocorrência ", "Localização ", "Usuário "}, {"ADMITIDO Evento.Ocorrência ", "ADMITIDO Evento.Localização ", "ADMITIDO Evento.Usuário "}),
+		    #"Consultas Mescladas6" = Table.NestedJoin(#"ADMITIDO Evento Expandido", {"id "}, #"PROCESSAMENTO LOGISTICO Evento", {"id "}, "PROCESSAMENTO LOGISTICO Evento", JoinKind.LeftOuter),
+		    #"PROCESSAMENTO LOGISTICO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas6", "PROCESSAMENTO LOGISTICO Evento", {"Ocorrência ", "Localização ", "Usuário "}, {"PROCESSAMENTO LOGISTICO Evento.Ocorrência ", "PROCESSAMENTO LOGISTICO Evento.Localização ", "PROCESSAMENTO LOGISTICO Evento.Usuário "}),
+		    #"Consultas Mescladas7" = Table.NestedJoin(#"PROCESSAMENTO LOGISTICO Evento Expandido", {"id "}, #"MOVIMENTAÇÃO Evento", {"id "}, "MOVIMENTAÇÃO Evento", JoinKind.LeftOuter),
+		    #"MOVIMENTAÇÃO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas7", "MOVIMENTAÇÃO Evento", {"Ocorrência ", "Localização ", "Usuário "}, {"MOVIMENTAÇÃO Evento.Ocorrência ", "MOVIMENTAÇÃO Evento.Localização ", "MOVIMENTAÇÃO Evento.Usuário "}),
+		    #"Consultas Mescladas8" = Table.NestedJoin(#"MOVIMENTAÇÃO Evento Expandido", {"id "}, #"LIBERADO Evento", {"id "}, "LIBERADO Evento", JoinKind.LeftOuter),
+		    #"LIBERADO Evento Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas8", "LIBERADO Evento", {"Ocorrência ", "Usuário "}, {"LIBERADO Evento.Ocorrência ", "LIBERADO Evento.Usuário "}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"LIBERADO Evento Expandido",{{"INCLUSÃO Evento.Ocorrência ", "DATA - INCLUSÃO"}, {"INCLUSÃO Evento.Usuário ", "USUARIO - INCLUSÃO"}, {"AGENDADO Evento.Ocorrência ", "DATA - AGENDADO"}, {"AGENDADO Evento.Usuário ", "USUARIO - AGENDADO"}, {"AGENDAMENTO REPROVADO Evento.Ocorrência ", "DATA - AGENDAMENTO REPROVADO"}, {"AGENDAMENTO REPROVADO Evento.Usuário ", "USUARIO - AGENDAMENTO REPROVADO"}, {"AGENDAMENTO APROVADO Evento.Ocorrência ", "DATA - AGENDAMENTO APROVADO"}, {"AGENDAMENTO APROVADO Evento.Usuário ", "USUARIO - AGENDAMENTO APROVADO"}, {"CANCELADO Evento.Ocorrência ", "DATA - AGENDAMENTO CANCELADO"}, {"CANCELADO Evento.Usuário ", "USUARIO - AGENDAMENTO CANCELADO"}, {"ADMITIDO Evento.Ocorrência ", "DATA - CHEGADA RECINTO"}, {"ADMITIDO Evento.Localização ", "LOCALIZACAO - CHEGADA RECINTO"}, {"ADMITIDO Evento.Usuário ", "USUARIO - CHEGADA RECINTO"}, {"PROCESSAMENTO LOGISTICO Evento.Ocorrência ", "DATA - INICIO CARREGAMENTO"}, {"PROCESSAMENTO LOGISTICO Evento.Localização ", "LOCALIZACAO - INICIO CARREGAMENTO"}, {"PROCESSAMENTO LOGISTICO Evento.Usuário ", "USUARIO - INICIO CARREGAMENTO"}, {"MOVIMENTAÇÃO Evento.Ocorrência ", "DATA - FIM DO CARREGAMENTO"}, {"MOVIMENTAÇÃO Evento.Localização ", "LOCALIZACAO - FIM DO CARREGAMENTO"}, {"MOVIMENTAÇÃO Evento.Usuário ", "USUARIO - FIM DO CARREGAMENTO"}, {"LIBERADO Evento.Ocorrência ", "DATA - SAÍDA PORTARIA"}, {"LIBERADO Evento.Usuário ", "USUARIO - SAÍDA PORTARIA"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 1681a371-d803-48b0-9e44-fae2f592003c
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'rptlogsagenda (1)' =
+		let
+		    Fonte = Csv.Document(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Agendamento\rptlogsagenda (1).csv"),[Delimiter=";", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Ev. ", Int64.Type}, {"Ocorrência ", type datetime}, {"Evento ", type text}, {"Status ", type text}, {"id ", Int64.Type}, {"Unid. Neg. ", type text}, {"Agenda ", type text}, {"Grade ", type text}, {"Tipo Operação ", type text}, {"Transportadora ", type text}, {"Cliente ", type text}, {"Placa ", type text}, {"Localização ", type text}, {"Usuário ", type text}, {"...", type text}, {"", type text}}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"Ocorrência ", "Evento ", "Status ", "id "}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each [#"Evento "] = "CHECK-IN"),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"id ", type text}}),
+		    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado1",{{"Ocorrência ", Order.Ascending}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"id "})
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: f2a27036-c106-48cd-bdba-8f2fe119795a
+	queryGroup: Agendamento
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Parâmetro1 = #"Arquivo de Amostra" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 601ec6db-a217-40a4-9ab6-f65da9bcccbf
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (2)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parâmetro2 = #"Arquivo de Amostra (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: a841387d-4a55-44fe-8be3-5b2fe5493b3c
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (3)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo' =
+		let
+		    Fonte = Excel.Workbook(Parâmetro1, null, true),
+		    #"Expedição - DIs Desembaraçadas _Sheet" = Fonte{[Item="Expedição - DIs Desembaraçadas ",Kind="Sheet"]}[Data]
+		in
+		    #"Expedição - DIs Desembaraçadas _Sheet"
+	lineageTag: 236840ee-7a0b-4af1-baa0-c599964499d9
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Arquivo de Amostra' =
+		let
+		    Fonte = Folder.Files("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\DIs Desembaraçadas e Não Carregadas"),
+		    Navegação1 = Fonte{0}[Content]
+		in
+		    Navegação1
+	lineageTag: da6db54c-a78e-4242-9b6b-ebcde7972874
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (2)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar Arquivo' =
+		let
+		    Fonte = (Parâmetro1 as binary) => let
+		    Fonte = Excel.Workbook(Parâmetro1, null, true),
+		    #"Expedição - DIs Desembaraçadas _Sheet" = Fonte{[Item="Expedição - DIs Desembaraçadas ",Kind="Sheet"]}[Data]
+		in
+		    #"Expedição - DIs Desembaraçadas _Sheet"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo""}" ]
+	lineageTag: 9ae87d44-d659-443b-8482-ac185c44ccbb
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (2)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Transformar o Arquivo de Exemplo (2)' =
+		let
+		    Fonte = Excel.Workbook(Parâmetro2, null, true),
+		    #"Expedição - DIs Desembaraçadas _Sheet" = Fonte{[Item="Expedição - DIs Desembaraçadas ",Kind="Sheet"]}[Data]
+		in
+		    #"Expedição - DIs Desembaraçadas _Sheet"
+	lineageTag: 56cc85a6-d4a4-4497-a9db-0794d794fda6
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (3)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Arquivo de Amostra (2)' =
+		let
+		    Fonte = Folder.Files("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\DIs Desembaraçadas e Não Carregadas"),
+		    Navegação1 = Fonte{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 6bcb5a28-23d0-424b-8bc9-38b0a08237c5
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (3)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar Arquivo (2)' =
+		let
+		    Fonte = (Parâmetro2 as binary) => let
+		    Fonte = Excel.Workbook(Parâmetro2, null, true),
+		    #"Expedição - DIs Desembaraçadas _Sheet" = Fonte{[Item="Expedição - DIs Desembaraçadas ",Kind="Sheet"]}[Data]
+		in
+		    #"Expedição - DIs Desembaraçadas _Sheet"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo (2)""}" ]
+	lineageTag: 2590e8a1-d9e1-4dbc-8dfe-50b0ce2e47ef
+	queryGroup: 'Transformar Arquivo de DIs Desembaraçadas e Não Carregadas (3)\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+

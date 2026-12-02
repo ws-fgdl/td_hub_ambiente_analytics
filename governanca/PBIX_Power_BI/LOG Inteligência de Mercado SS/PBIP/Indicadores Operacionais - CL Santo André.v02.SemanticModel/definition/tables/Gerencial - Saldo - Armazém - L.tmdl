@@ -1,0 +1,113 @@
+table 'Gerencial - Saldo - Armazém - L'
+	lineageTag: 10c2c433-6882-411f-810a-e567c98ed65d
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: daa70eb2-ad61-40b0-bee4-4112a16997d5
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Regime
+		dataType: string
+		lineageTag: 00584ba7-4909-454e-9e55-71009b6bfa4f
+		summarizeBy: none
+		sourceColumn: Regime
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lote
+		dataType: string
+		lineageTag: 07f753d4-ff52-4160-ac8b-2194e4f528c6
+		summarizeBy: none
+		sourceColumn: Lote
+
+		annotation SummarizationSetBy = Automatic
+
+	column Documento
+		dataType: string
+		lineageTag: 32e3693d-f2d0-4c87-9c48-6590ee9e8fd2
+		summarizeBy: none
+		sourceColumn: Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modal
+		dataType: string
+		lineageTag: e67e407e-8ca8-4a37-afc1-01085814ec78
+		summarizeBy: none
+		sourceColumn: Modal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 492e3c89-0594-4c0f-b66a-93d7180beaf3
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Total'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 38472d87-4e3b-4a93-a3a2-10e7d837730f
+		summarizeBy: sum
+		sourceColumn: Valor Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Cliente_Abreviado
+		dataType: string
+		lineageTag: 5a2d7f46-4cfa-457e-be77-66c366534337
+		summarizeBy: none
+		sourceColumn: Cliente_Abreviado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Gerencial - Saldo - Armazém - L' = m
+		mode: import
+		queryGroup: Alfandegado
+		source = ```
+				let
+				    Fonte = Excel.Workbook(File.Contents("G:\Drives compartilhados\LOG_SANDRE_IM\1. Indicadores\2. Indicadores Operacionais\2. Alfandegado\Controle Operacional - Alfandegado\Alfandegado\Gerencial - Saldo - ArmazÃ©m - Lotes.xlsx"), null, true),
+				    #"Gerencial - Saldo - Armazém - L_Sheet" = Fonte{[Item="Gerencial - Saldo - Armazém - L",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Gerencial - Saldo - Armazém - L_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Gerencial  - Saldo Armazém Lotes - Eadi Santo André Terminal de Cargas Ltda", type text}, {"Column2", type date}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type text}, {"Column16", type any}, {"Column17", type text}, {"Column18", type any}, {"Column19", type any}, {"Column20", type text}}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Tipo Alterado",3),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"Column1", type text}, {"Column2", type date}, {"Regime", type text}, {"Lote", type text}, {"Documento", type text}, {"Modal", type text}, {"Cliente", type text}, {"ARMAZEM 01 - M1", type number}, {"Column9", type any}, {"Column10", type any}, {"ARMAZEM 01 - M2", type number}, {"ARMAZEM 01 - M3", type number}, {"ARMAZEM 02 - M4", type number}, {"CONTEINER CHEIO", type number}, {"LONADO", type text}, {"LONADO - M6", type number}, {"LONADO -M6", type text}, {"PATIO", type number}, {"SOBRE RODAS", type number}, {"TERMO DE GUARDA", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"Column1", "Column9", "Column10"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Removidas",null,0,Replacer.ReplaceValue,{"ARMAZEM 01 - M1", "ARMAZEM 01 - M2", "ARMAZEM 01 - M3", "ARMAZEM 02 - M4", "CONTEINER CHEIO", "LONADO", "LONADO - M6", "LONADO -M6", "PATIO", "SOBRE RODAS", "TERMO DE GUARDA"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Valor Substituído",{{"LONADO", type number}, {"LONADO -M6", type number}, {"TERMO DE GUARDA", type number}}),
+				    #"Soma Inserida" = Table.AddColumn(#"Tipo Alterado2", "Adição", each List.Sum({[#"ARMAZEM 01 - M1"], [#"ARMAZEM 01 - M2"], [#"ARMAZEM 01 - M3"], [#"ARMAZEM 02 - M4"], [CONTEINER CHEIO], [LONADO], [#"LONADO - M6"], [#"LONADO -M6"], [PATIO], [SOBRE RODAS], [TERMO DE GUARDA]}), type number),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Soma Inserida",{{"Adição", "Total"}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Renomeadas",{"ARMAZEM 01 - M1", "ARMAZEM 01 - M2", "ARMAZEM 01 - M3", "ARMAZEM 02 - M4", "CONTEINER CHEIO", "LONADO", "LONADO - M6", "LONADO -M6", "PATIO", "SOBRE RODAS", "TERMO DE GUARDA"}),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Colunas Removidas1",{"Regime"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Preenchido Abaixo",{{"Column2", "Data"}}),
+				    #"Preenchido Abaixo1" = Table.FillDown(#"Colunas Renomeadas1",{"Data"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Preenchido Abaixo1", "Valor Total", each if [Regime] = "EXPORTACAO" 
+				then [Total] / 6.2086 
+				else [Total]),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Valor Total", type number}}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Tipo Alterado3",{"Total"}),
+				    #"Primeiros Caracteres Inseridos" = Table.AddColumn(#"Colunas Removidas2", "Primeiros caracteres", each Text.Start([Cliente], 15), type text),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Primeiros Caracteres Inseridos",{{"Primeiros caracteres", "Cliente_Abreviado"}}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Colunas Renomeadas2",{{"Modal", Text.Proper, type text}}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Colocar Cada Palavra Em Maiúscula","Terrestre","Rodoviário",Replacer.ReplaceText,{"Modal"})
+				in
+				    #"Valor Substituído1"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

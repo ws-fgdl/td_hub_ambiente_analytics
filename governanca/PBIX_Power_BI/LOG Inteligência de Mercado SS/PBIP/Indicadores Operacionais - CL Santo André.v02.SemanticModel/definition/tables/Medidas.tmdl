@@ -1,0 +1,869 @@
+table Medidas
+	lineageTag: 10fd1a5d-5d3b-43f5-b854-dbd4bbb3c416
+
+	measure Qtd_DTA_Pendentes = DISTINCTCOUNT('DTA - Averbação'[DTA])
+		formatString: 0
+		displayFolder: DTA - Averbação
+		lineageTag: 41a48dd3-b50a-423d-a9b8-d40f19ce509b
+
+	measure Qtd_Veículos_Pendentes = SUM('DTA - Averbação'[Qtde_de_Veiculos])
+		formatString: 0
+		displayFolder: DTA - Averbação
+		lineageTag: f8f88bbc-6efa-4a28-aadd-6faeb5a52f31
+
+	measure Lead_Time_Recebimento_Medio_HHMMSS = ```
+			
+			VAR TotalSegundos = [Lead_Time_Recebimento_Medio_Segundos]
+			
+			VAR Horas    = INT ( TotalSegundos / 3600 )
+			VAR Minutos  = INT ( MOD ( TotalSegundos, 3600 ) / 60 )
+			VAR Segundos = INT ( MOD ( TotalSegundos, 60 ) )
+			
+			RETURN
+			FORMAT ( Horas, "00" ) & ":" &
+			FORMAT ( Minutos, "00" ) & ":" &
+			FORMAT ( Segundos, "00" )
+			
+			```
+		displayFolder: DTA - Averbação
+		lineageTag: 68b4f565-8fdf-4c8c-aacb-9efc7edfe092
+
+	measure Lead_Time_Recebimento_Medio_Segundos = ```
+			
+			AVERAGE ( 'Gerencial - Performance - Entra'[Lead_Time_Recebimento_Segundos] )
+			
+			```
+		displayFolder: DTA - Averbação
+		lineageTag: be993880-bc6e-43c1-8beb-a0acbfc234ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure M3 = DIVIDE(SUM('Gerencial - Performance - Entra'[M3]),[Qtd_Veículos],0)
+		displayFolder: DTA - Averbação
+		lineageTag: 746faae6-be16-46c8-96fa-0b0d18c9f9fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_Veículos = DISTINCTCOUNT('Gerencial - Performance - Entra'[Entrada])
+		formatString: 0
+		displayFolder: DTA - Averbação
+		lineageTag: 47879882-00da-4770-8876-6714f137a522
+
+	measure DA = DISTINCTCOUNT('DAS - Conferência'[DA])
+		formatString: 0
+		displayFolder: DAS - Conferência
+		lineageTag: 4b202bc0-2d8b-4d22-a8bb-bfed7afcda41
+
+	measure 'Quantidade Declarada' = SUM('DAS - Conferência'[Qtd Declarada])
+		formatString: 0
+		displayFolder: DAS - Conferência
+		lineageTag: 6a3d2848-95e4-4715-9854-ebcc723c98a7
+
+	measure Qtd_DIs_em_Separação = DISTINCTCOUNT('DIs - Em Separação'[DIs, DAs, DUIMP])
+		formatString: 0
+		displayFolder: DIs - Em Separação
+		lineageTag: c2473c6d-c7c5-402e-85e1-b57fd8f1beb9
+
+	measure 'Qtd_DI_Tranf.' = DISTINCTCOUNT('Transferência - CD'[DI])
+		formatString: 0
+		displayFolder: Transferência - CD
+		lineageTag: ea0ad8db-ceb3-46fa-a87f-ea1a84656147
+
+	measure Qtde_Veiculos_Rec_CD = DISTINCTCOUNT('Entradas'[trailer])
+		formatString: #,0
+		displayFolder: Entradas CD
+		lineageTag: 19b78786-5ec8-48bf-9d03-36db937dde35
+
+	measure Qtde_NFs_Rec = DISTINCTCOUNT('Entradas'[num_docto])
+		formatString: 0
+		displayFolder: Entradas CD
+		lineageTag: 92616225-dc5f-4a18-9627-09ed9b27d647
+
+	measure Qtde_Pedidos_CD = DISTINCTCOUNT('d_controle_pedidos'[Núm. Pedido Saída])-0
+		formatString: #,0
+		displayFolder: Saídas CD
+		lineageTag: 0eec426c-f4f4-4a94-af7d-888591a029e6
+
+	measure Valor_CIF_Previsto_Formatado = ```
+			
+			FORMAT(
+			    CALCULATE(
+			        SUM('Previsão'[US$]),
+			        FILTER('Previsão','Previsão'[STATUS]="Previsto")
+			    ),
+			    "$ #,##0.00"
+			)
+			
+			```
+		displayFolder: Previsão de Chegada
+		lineageTag: c22df02c-6044-4acf-a29a-e194ebf4b069
+
+	measure Texto_Privisto_Hoje = ```
+			
+			"Previsto Hoje | Valor CIF US" & [Valor_CIF_Previsto_Formatado]
+			
+			```
+		displayFolder: Previsão de Chegada
+		lineageTag: 245026cf-67c2-4e6a-8e7f-64625d156ae3
+
+	measure Qtd_Processos = DISTINCTCOUNT('Previsão'[DTA])
+		formatString: 0
+		displayFolder: Previsão de Chegada
+		lineageTag: d378b0cc-d19d-45cd-b393-4a0627820cac
+
+	measure Peso = SUM('Previsão'[PESO])
+		displayFolder: Previsão de Chegada
+		lineageTag: b7c3a2b6-42b9-47d0-9c87-cdae01f1fa78
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Texto_Recebido_Hoje = ```
+			
+			"Recebido Hoje | Valor CIF US" & [Valor_CIF_Recebido_Formatado]
+			
+			```
+		displayFolder: Previsão de Chegada
+		lineageTag: e0858593-cf7f-45e7-b65a-2a5edaac02ef
+
+	measure Valor_CIF_Recebido_Formatado = ```
+			
+			FORMAT(
+			    CALCULATE(
+			        SUM('Previsão'[US$]),
+			        FILTER('Previsão','Previsão'[STATUS]="Recebido")
+			    ),
+			    "$ #,##0.00"
+			)
+			
+			```
+		displayFolder: Previsão de Chegada
+		lineageTag: b0ab6bde-6211-4aad-bbbb-149ed884bc61
+
+	measure Qtd_CNT = SUM('Previsão'[QUANTIDADE DE CC])
+		formatString: 0
+		displayFolder: Previsão de Chegada
+		lineageTag: a79265f8-daa7-44eb-bb77-36b13a9fb8e1
+
+	measure Valor_CIF = SUM('Previsão'[US$])
+		displayFolder: Previsão de Chegada
+		lineageTag: 9e971080-a33f-455d-9413-6ed22a103911
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Texto_Acumulado_DiaAnterior = ```
+			
+			"Acumulado Dia Anterior | Valor CIF US" & [Valor_CIF_DiaAnterior_Formatado]
+			
+			```
+		displayFolder: Previsão de Chegada
+		lineageTag: 5d0493ee-11cc-450d-8215-49402ec6ac1b
+
+	measure Valor_CIF_DiaAnterior_Formatado = ```
+			
+			FORMAT(
+			    CALCULATE(
+			        SUM('Previsão'[US$]),
+			        FILTER('Previsão','Previsão'[STATUS]="Recebido (Dia Anterior)")
+			    ),
+			    "$ #,##0.00"
+			)
+			
+			```
+		displayFolder: Previsão de Chegada
+		lineageTag: 7579110a-bd67-45a0-b264-118eed6a67cf
+
+	measure Texto_NovosClientes =
+			
+			"Novos Clientes - Mês Atual | Valor CIF US" & [Valor_CIF_NovosClientes_Formatado]
+		displayFolder: Novos Clientes
+		lineageTag: a2d30376-e149-4b5d-840a-9d00e4a83f1c
+
+	measure Valor_CIF_NovosClientes_Formatado =
+			
+			FORMAT(
+			    SUM('Novos Clientes'[Valor_Ajustado]),
+			    "$ #,##0.00"
+			)
+		displayFolder: Novos Clientes
+		lineageTag: d72b4c20-00b1-447b-b9d0-ae3aa345b6e3
+
+	measure Qtd_Processo_ClienteNovos = DISTINCTCOUNT('Novos Clientes'[Documento])
+		formatString: 0
+		displayFolder: Novos Clientes
+		lineageTag: e950ae82-1cbe-4be2-a254-07ce67382f28
+
+	measure 'Valor_CIF_NovosCliente.' = SUM('Novos Clientes'[Valor_Ajustado])
+		displayFolder: Novos Clientes
+		lineageTag: 35110e11-4560-467c-bf57-c6d01eafaa1d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CCT_CIF = SUM('CCT - AÉREO'[US$])
+		displayFolder: CCT - Aéreo
+		lineageTag: e78b5598-fc62-40ac-abc5-6e84e59e2510
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_Processos_CCT = DISTINCTCOUNT('CCT - AÉREO'[DTA])
+		formatString: 0
+		displayFolder: CCT - Aéreo
+		lineageTag: 5fdee482-cf19-4b30-b113-3e9c819c46f4
+
+	measure Valor_Mercadoria_Formatado =
+			
+			FORMAT(
+			    CALCULATE(
+			        SUM('Previsão de Chegada - Transporte'[VALOR DA MERCADORIA (R$)]),
+			        FILTER('Previsão de Chegada - Transporte','Previsão de Chegada - Transporte'[STATUS]="Previsto")
+			    ),
+			    "R$ #,##0.00"
+			)
+		displayFolder: Transporte
+		lineageTag: de534c6a-9a85-47ec-8f43-5491e155f472
+
+	measure Texto_ValorMercadoria =
+			
+			"Transporte Previsto | Valor Mercadoria " & [Valor_Mercadoria_Formatado]
+		displayFolder: Transporte
+		lineageTag: d8c37005-56f9-452c-a6ae-c603f393a53f
+
+	measure Valor_Mercadoria =
+			
+			VAR vTotal = SUM('Previsão de Chegada - Transporte'[VALOR DA MERCADORIA (R$)])
+			RETURN
+			    IF(vTotal = 0, "-",vTotal)
+		formatString: #,0
+		displayFolder: Transporte
+		lineageTag: c78656ce-6a96-414d-9e30-b019dd9891ea
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Qtd_Veiculos_Transporte = DISTINCTCOUNT('Previsão de Chegada - Transporte'[Nº CTE])
+		formatString: 0
+		displayFolder: Transporte
+		lineageTag: 0c0ce1f2-cbe6-4c5d-ae40-98b7b69f4177
+
+	measure Valor_Mercadoria_Programado_Formatado =
+			
+			FORMAT(
+			    CALCULATE(
+			        SUM('Previsão de Chegada - Transporte'[VALOR DA MERCADORIA (R$)]),
+			        FILTER('Previsão de Chegada - Transporte','Previsão de Chegada - Transporte'[STATUS]="Realizado (Dia Atual)")
+			    ),
+			    "R$ #,##0.00"
+			)
+		displayFolder: Transporte
+		lineageTag: 72ef0c97-cfef-41ca-904a-3eafa78ed5ea
+
+	measure Texto_ValorMercadoria_Programado =
+			
+			"Programado Hoje | Valor Mercadoria " & [Valor_Mercadoria_Programado_Formatado]
+		displayFolder: Transporte
+		lineageTag: f5eec304-55f9-4f33-b8ec-4518842ca56e
+
+	measure Valor_CTE =
+			
+			VAR vTotal = SUM('Previsão de Chegada - Transporte'[VALOR CTE (R$)])
+			RETURN
+			    IF(vTotal = 0, "-",vTotal)
+		displayFolder: Transporte
+		lineageTag: 7b90f78f-4881-4c09-98ad-bc96e14f6b6f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Valor_Mercadoria_DiaAnterior_Formatado =
+			
+			FORMAT(
+			    CALCULATE(
+			        SUM('Previsão de Chegada - Transporte'[VALOR DA MERCADORIA (R$)]),
+			        FILTER('Previsão de Chegada - Transporte','Previsão de Chegada - Transporte'[STATUS]="Realizado (Dia Anterior)")
+			    ),
+			    "R$ #,##0.00"
+			)
+		displayFolder: Transporte
+		lineageTag: ae3a7dad-8b6c-41c5-b66c-8d3c65e58370
+
+	measure Texto_ValorMercadoria_DiaAnterior_Programado =
+			
+			"Transportado Dia Anterior | Valor Mercadoria " & [Valor_Mercadoria_DiaAnterior_Formatado]
+		displayFolder: Transporte
+		lineageTag: cd5f8b49-b72a-40c6-8ab0-3caa6b7030c1
+
+	measure Qtd_Veiculos_Agendamento = DISTINCTCOUNT(rptagenda[id ])-0
+		formatString: #,0
+		displayFolder: Agendamento
+		lineageTag: d00b3989-4303-4675-8109-f056bcf13003
+
+	measure 'Qtde Uni Esperada' = SUM(Entradas[qtd_esperada_un])
+		formatString: #,0
+		displayFolder: Entradas CD
+		lineageTag: 506cb1dd-4fe0-48db-b356-1e254bc48643
+
+	measure 'Qtde Uni Rec.' = SUM(Entradas[qtd_identificada_un])
+		formatString: #,0
+		displayFolder: Entradas CD
+		lineageTag: e36e0fc9-9efb-48fe-9fb0-4dacc23234f2
+
+	measure '% Recebida' = [Qtde Uni Rec.]/[Qtde Uni Esperada]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Entradas CD
+		lineageTag: 87a9ae91-15c6-4762-b434-2fa9419bf4c9
+
+	measure 'Qtde Pedidos Sem Saldo' =
+			CALCULATE(
+			                         DISTINCTCOUNT(d_controle_pedidos[Pedidos]),
+			                         FILTER(d_controle_pedidos,d_controle_pedidos[Status] = "    Sem Saldo"))-0
+		formatString: 0
+		displayFolder: Saídas CD
+		lineageTag: ee4e35b1-0dc4-4be7-bdb3-04fdd6ea2c44
+
+	measure 'Qtde Pedidos Alocado' =
+			CALCULATE(
+			                         DISTINCTCOUNT(d_controle_pedidos[Pedidos]),
+			                         FILTER(d_controle_pedidos,d_controle_pedidos[Status]="   Sob Análise (Alocado)"))-0
+		formatString: 0
+		displayFolder: Saídas CD
+		lineageTag: 83f88c17-3825-41e6-a857-96deecd0bbfa
+
+	measure 'Qtde Pedidos Em Separação' =
+			CALCULATE(
+			                         DISTINCTCOUNT(d_controle_pedidos[Pedidos]),
+			                         FILTER(d_controle_pedidos,d_controle_pedidos[Status]="  Em Separação"))-0
+		formatString: #,0
+		displayFolder: Saídas CD
+		lineageTag: d1bf0db3-7469-4564-a2b8-85407b6cb383
+
+	measure 'Qtde Pedidos Separado' =
+			CALCULATE(
+			                         DISTINCTCOUNT(d_controle_pedidos[Pedidos]),
+			                         FILTER(d_controle_pedidos,d_controle_pedidos[Status]=" Separado"))-0
+		formatString: #,0
+		displayFolder: Saídas CD
+		lineageTag: 1aaa3db0-7da7-4c21-9016-06d09f71e6ce
+
+	measure 'Qtde Pedidos Desp. Mês' =
+			CALCULATE(
+			                                     DISTINCTCOUNT(d_despachado[Pedidos]),FILTER(d_despachado,d_despachado[Mês]=MONTH(TODAY())))-0
+		formatString: #,0
+		displayFolder: Saídas CD
+		lineageTag: 7dd3158d-c759-4d56-b884-5d0327d76476
+
+	measure 'Total Pedidos Pendentes' = ```
+			CALCULATE(
+			                               DISTINCTCOUNT(d_controle_pedidos[Pedidos]),
+			                               FILTER(d_controle_pedidos,d_controle_pedidos[Status]<>"Despachado"))-0
+			                 
+			```
+		formatString: 0
+		displayFolder: Saídas CD
+		lineageTag: e71a8489-04e0-4fd6-8861-e35df655404a
+
+	measure Qtde_Veiculos_Status = ```
+			
+			VAR StatusAtual =
+			    SELECTEDVALUE('Entradas'[Status Equip Transporte])
+			
+			VAR InicioMes =
+			    DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+			
+			VAR FimMes =
+			    EOMONTH(TODAY(), 0)
+			
+			RETURN
+			IF(
+			    StatusAtual = "Despachado",
+			
+			    -- Regra especial
+			    CALCULATE(
+			        DISTINCTCOUNT('Entradas'[trailer]),
+			        'Entradas'[Status Equip Transporte] = "Despachado",
+			        'Entradas'[Data_Entrada] >= InicioMes,
+			        'Entradas'[Data_Entrada] <= FimMes
+			    ),
+			
+			    -- Todos os outros status
+			    CALCULATE(
+			        DISTINCTCOUNT('Entradas'[trailer])
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Entradas CD
+		lineageTag: fbf6dd55-4b79-47d9-b695-c483599dd2b7
+
+	measure 'Saldo Consumo' = SUM('Gerencial - Saldo - Armazém'[CONSUMO])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 1e7ab221-1272-4d1e-b312-080c0192985e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Saldo Entreposto' = SUM('Gerencial - Saldo - Armazém'[ENTREPOSTO])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 3c27ccfb-3513-4cb7-820f-0dcd20f54d13
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Saldo TG' = SUM('Gerencial - Saldo - Armazém'[TERMO DE GUARDA     ])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 43016867-0af5-4531-b5cb-c1d3f4247a9a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Saldo Exportação' = SUM('Gerencial - Saldo - Armazém'[EXPORTAÇÃO])/6.2086
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 8ce6c409-7ea5-4778-9dc0-30f501cff57e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Saldo Total' = [Saldo Consumo]+[Saldo Entreposto]+[Saldo Exportação]+[Saldo TG]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 4121700d-bc2c-4594-bee4-6f3d4cdd3d9b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Diferença %' =
+			DIVIDE(
+			    ([Saldo Total] - CALCULATE([Saldo Total],DATEADD('Gerencial - Saldo - Armazém'[Data],-1,DAY))),
+			    CALCULATE([Saldo Total],DATEADD('Gerencial - Saldo - Armazém'[Data],-1,DAY)))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Saldo de Estoque
+		lineageTag: a5b5a8c6-a2bf-46cd-9f4c-53a715cb666a
+
+	measure DataAtualizacao = ```
+			
+			"Atualizado em " & 
+			FORMAT(MAX('Data Atualização'[Data Atualização]), "dd/MM/yyyy HH:mm:ss")
+			
+			```
+		lineageTag: 2417ab75-681c-4595-8fc2-b24524c172cb
+
+	measure 'Saldo Total - Lote' = SUM('Gerencial - Saldo - Armazém - L'[Valor Total])
+		displayFolder: Saldo de Estoque
+		lineageTag: f6c04e92-55d1-4613-8872-792d2eaa8aa7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saldo Dia Anterior Lote' =
+			
+			VAR DataAtual =
+			    SELECTEDVALUE(dCalendario[Data])
+			
+			VAR DataAnterior =
+			    CALCULATE(
+			        MAX(dCalendario[Data]),
+			        FILTER(
+			            ALL(dCalendario),
+			            dCalendario[Data] < DataAtual
+			        )
+			    )
+			
+			VAR SaldoAtual =
+			    CALCULATE(
+			        [Saldo Total - Lote],
+			        dCalendario[Data] = DataAtual
+			    )
+			
+			VAR SaldoAnterior =
+			    CALCULATE(
+			        [Saldo Total - Lote],
+			        dCalendario[Data] = DataAnterior
+			    )
+			
+			RETURN
+			SaldoAtual - SaldoAnterior
+		formatString: $#,##0.00;-$#,##0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 29d47284-c008-4ae3-88d0-545776d7b1c1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Qtd Veiculos Entrada' = DISTINCTCOUNT('f_Entradas Alfandegado'[Entrada]) -0
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: d0f73f86-9055-4c75-8190-765388d214c3
+
+	measure 'Qtd Processo Entrada' = DISTINCTCOUNT('f_Entradas Alfandegado'[DTA])-0
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 0da705d2-6be3-47a0-adef-7ba2edbb1c5c
+
+	measure 'Média Entrada CIF Veiculo' = SUM('f_Entradas Alfandegado CIF'[FOB US$]) / [Qtd Veiculos Entrada] - 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 60e8ec32-7c99-437b-b256-eaeb1b6beeb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Entrada CIF' = SUM('f_Entradas Alfandegado CIF'[FOB US$])-0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 4d1804c1-adf2-46f7-94f6-8f10aec071ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Média Entrada M³ Veiculos' = SUM('f_Entradas Alfandegado KG e M³'[M3]) / [Qtd Veiculos Entrada] - 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: e754cca1-0c4e-4922-a421-cc5f91309cfc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Entrada KG' = SUM('f_Entradas Alfandegado CIF'[Peso (kg)])
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 56a6c496-1983-4456-9d5d-1c81cec8ef7c
+
+	measure 'Média Entrada CIF Processo' = [Entrada CIF] / [Qtd Processo Entrada] - 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 5e2331f9-c0ed-4d95-897a-80789ebe34ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Média Entrada M³ Processos' = SUM('f_Entradas Alfandegado KG e M³'[M3]) / [Qtd Processo Entrada] - 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 299bbf4e-01ea-46b2-8089-c8aee0372d42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Texto_Entradas dia Anterior CIF' = ```
+			
+			"Recebimento Dia Anterior | Valor CIF US" & [Valor_CIF_DiaAnterior_Formatado Novo] & " - Total: " & [Qtd Veiculos Entrada] & " Veículos"
+			
+			```
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 7960a16b-9dea-4984-9ca8-72851fbc4760
+
+	measure 'Valor_CIF_DiaAnterior_Formatado Novo' =
+			
+			FORMAT([Entrada CIF],
+			    "$ #,##0.00"
+			)
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 757c5ac2-71ad-44bd-b9a8-d178fc5f9ded
+
+	measure 'Saídas CIF' = SUM('f_Saídas Alfandegado CIF'[Valor Total DI])-0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 7ecf021d-530d-4e70-926b-4fc8b01ced7f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saídas KG' = SUM('f_Saídas Alfandegado CIF'[Peso (kg)])
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 03d2437a-6f61-4f62-9b32-92fce81e65a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd Veículos Saída' = DISTINCTCOUNT('f_Saídas Alfandegado'[Entrada])-0
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: bf945967-b8c9-4afa-a521-9412fbc5825c
+
+	measure 'Média Saída CIF Veiculo' = [Saídas CIF] / [Qtd Veículos Saída] - 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 3dd210b6-d9d4-401b-b584-e012555e367a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Média saídas M³ Veiculos' = SUM('f_Saídas Alfandegado'[M3]) / [Qtd Veículos Saída] - 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: f316efad-2d1f-4cc8-af2b-d76c41afc7d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor_CIF_SAÍDA_DiaAnterior_Formatado Novo' =
+			
+			FORMAT([Saídas CIF],
+			    "$ #,##0.00"
+			)
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: e77deaaf-12b3-44c4-b0b6-07522f6eb173
+
+	measure 'Texto_Saídas dia Anterior CIF' = ```
+			
+			"Saídas Dia Anterior | Valor CIF US" & [Valor_CIF_SAÍDA_DiaAnterior_Formatado Novo]& " - Total: " & [Qtd Veículos Saída] & " Veículos"
+			
+			```
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: a443a984-0ae6-4630-b479-63b9c497a216
+
+	measure 'Texto Saldo de Estoque' = "Saldo de Estoque"
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: a15b085b-540a-4db8-87f4-0e6c4cd4583b
+
+	measure 'Entrada Processos por Origem' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE('f_Entradas Alfandegado'[Origem]),
+			
+			    "Aéreo",
+			        DISTINCTCOUNT('f_Entradas Alfandegado'[DTA]),
+			
+			    "Marítimo",
+			        DISTINCTCOUNT('f_Entradas Alfandegado'[Entrada]),
+			
+			    "Rodoviário",
+			        DISTINCTCOUNT('f_Entradas Alfandegado'[Entrada])
+			    
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 8dfae5f5-17e8-494e-8d77-22f615bc8aa2
+
+	measure 'Texto_Entradas dia Anterior CIF Semana' = ```
+			
+			"Recebimentos Por Semana | Valor CIF US" & [Valor_CIF_DiaAnterior_Formatado Novo]
+			
+			```
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 34a2e92a-c69a-4de0-b5ee-b7bfcdf7e9b7
+
+	measure 'Total Processos e Veiculos Semana' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('f_Entradas Alfandegado'[DTA]),
+			    'f_Entradas Alfandegado'[Origem] = "Aéreo"
+			)
+			+
+			CALCULATE(
+			    DISTINCTCOUNT('f_Entradas Alfandegado'[Entrada]),
+			    'f_Entradas Alfandegado'[Origem] IN {"Marítimo","Rodoviário"}
+			)
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 9c084f95-ffff-46fc-8112-148456751521
+
+	measure 'Saída Processos por Origem' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE('f_Saídas Alfandegado'[Origem]),
+			
+			    "Aéreo",
+			        DISTINCTCOUNT('f_Saídas Alfandegado'[Doc. Saída]),
+			
+			    "Marítimo",
+			        DISTINCTCOUNT('f_Saídas Alfandegado'[Entrada]),
+			
+			    "Rodoviário",
+			        DISTINCTCOUNT('f_Saídas Alfandegado'[Entrada])
+			    
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 3e98ce2a-685a-4d13-b9e0-1ffdd4a45ddf
+
+	measure 'Saída Total Processos e Veiculos Semana' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('f_Saídas Alfandegado'[Doc. Saída]),
+			    'f_Saídas Alfandegado'[Origem] = "Aéreo"
+			)
+			+
+			CALCULATE(
+			    DISTINCTCOUNT('f_Saídas Alfandegado'[Entrada]),
+			    'f_Saídas Alfandegado'[Origem] IN {"Marítimo","Rodoviário"}
+			)
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 5aeb53e9-34e5-4977-9601-e2849a254bee
+
+	measure 'Texto_Saídas dia Anterior CIF Semana' = ```
+			
+			"Saídas Por Semana | Valor CIF US" & [Valor_CIF_SAÍDA_DiaAnterior_Formatado Novo]
+			
+			```
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 31409166-813f-43a3-96d5-33d2e74a71a6
+
+	measure 'Qtd Veículos Pendentes Alf' = DISTINCTCOUNT('f_Portaria - Entrada e Saída'[CESV])
+		formatString: 0
+		displayFolder: Veículos Pendentes
+		lineageTag: 8d46dced-c378-4130-8bde-f32aecd8f51a
+
+	measure 'Qtd Entrada M³' = SUM('f_Entradas Alfandegado KG e M³'[M3]) - 0
+		displayFolder: Previsão de Chegada\Novo\Entradas
+		lineageTag: 02f1211a-0bab-48af-9b23-dae778d5381a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd saídas M³ Veiculos' = SUM('f_Saídas Alfandegado'[M3]) - 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 6df4812e-0034-4ab3-84e7-5bd12ef40325
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Texto CCT' = "CCT - AÉREO"
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 9b2849a0-8ab5-41f4-a005-fce25783da0d
+
+	measure 'Qtd Processos Saída' = DISTINCTCOUNT('f_Saídas Alfandegado'[Doc. Saída])-0
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: a87989ca-647f-4136-a24d-82b3812c98f0
+
+	measure 'Média Saída CIF Processo' = [Saídas CIF] / [Qtd Processos Saída] - 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 0611ae2c-3c2c-45b7-811c-a922d18a02fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saídas Processos por Origem' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE('f_Saídas Alfandegado'[Origem]),
+			
+			    "Aéreo",
+			        DISTINCTCOUNT('f_Saídas Alfandegado'[Doc. Saída]),
+			
+			    "Marítimo",
+			        DISTINCTCOUNT('f_Saídas Alfandegado'[Entrada]),
+			
+			    "Rodoviário",
+			        DISTINCTCOUNT('f_Saídas Alfandegado'[Entrada])
+			    
+			)
+			
+			
+			```
+		formatString: 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 9ef5c9c6-e0fc-4200-8454-a3d01af2459a
+
+	measure 'Qtd Saída M³ Processo' = [] / [Qtd Veículos Saída] - 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: f1a77c17-d64c-42f5-be42-a91d4203ac16
+
+	measure 'Média saídas M³ Processos' = SUM('f_Saídas Alfandegado'[M3]) / [Qtd Processos Saída] - 0
+		displayFolder: Previsão de Chegada\Novo\Saídas
+		lineageTag: 4faa52ea-4566-4e0c-9ea5-c76a4bbd7268
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd DI Desembaraçadas' =
+			CALCULATE(
+			                                   DISTINCTCOUNT('Expedição - DIs Desembaraçadas'[DI]),
+			                                   'Expedição - DIs Desembaraçadas'[Desembaraço] <> BLANK())
+		formatString: 0
+		displayFolder: DIs - Em Separação
+		lineageTag: a27180ae-f9a5-42b1-b27d-d89a441ef554
+
+	measure Qtd_Veiculos_Carga =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           AND(rptagenda[Tipo_Operação] = "CARGA",rptagenda[Status_Agendamento] = "Agendado"))
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: 609c1bc0-c839-4e65-8032-37ac10afbe89
+
+	measure Qtd_Veiculos_Descarga =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           AND(rptagenda[Tipo_Operação] = "Descarga",rptagenda[Status_Agendamento] = "Agendado"))
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: 3850b2ce-1ef9-49ce-90cf-fe6af7a20f8c
+
+	measure Qtd_Veiculos_Serviço =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           AND(rptagenda[Tipo_Operação] = "SERVIÇOS",rptagenda[Status_Agendamento] = "Agendado"))
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: a76fc136-9dee-4d6c-98e9-3bc4cb62a3e1
+
+	measure Qtd_Veiculos_SOBRE-RODAS =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           AND(rptagenda[Tipo_Operação] = "SOBRE-RODAS",rptagenda[Status_Agendamento] = "Agendado"))
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: a4e95054-3310-4f40-a2fd-200f64077a86
+
+	measure Qtd_Veiculos_Cancelados =
+			CALCULATE(
+			                          DISTINCTCOUNT(rptagenda[id ]),
+			                          rptagenda[Status_Agendamento] = "Cancelado")-0
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: b5fa246f-9672-40ec-8766-e2cf3af0dd48
+
+	measure 'Eixo Y' = DISTINCTCOUNT(rptagenda[id ])
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: 7d4401ce-fc88-46b0-a374-27e322fae855
+
+	measure Qtd_Veiculos_ForaDoPrazo =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           or(rptagenda[Status_Prazo] = "Fora do Prazo - Chegou Antes",rptagenda[Status_Prazo] = "Fora do Prazo - Chegou Depois"))-0
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: cfb210ee-846a-4822-b3f3-bcfd9d4ec0c2
+
+	measure Qtd_Veiculos_NoPrazo =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           AND(rptagenda[Status_Prazo] = "No Prazo",rptagenda[Status_Agendamento]="Agendado"))-0
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: e5abbaf2-783c-459c-a2a0-e26697f7ebb0
+
+	measure Qtd_Veiculos_NãoChegou =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           And(rptagenda[Status_Prazo] = "Não Chegou",rptagenda[Status_Agendamento]="Agendado"))-0
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: b31c0b86-affe-43ed-9eba-3d91f523e28f
+
+	measure Qtd_Veiculos_Chegou =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           rptagenda[Status_Prazo] <> "Não Chegou")
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: c232bbef-26fa-4ea7-8567-927d6fdaf58d
+
+	measure Qtd_Veiculos_Encaixe =
+			CALCULATE(
+			                           DISTINCTCOUNT(rptagenda[id ]),
+			                           AND(rptagenda[Encaixe] = "Sim",rptagenda[Status_Agendamento] = "Agendado"))
+		formatString: 0
+		displayFolder: Agendamento
+		lineageTag: ecd7b4fb-4cf9-4cf4-82ac-3788297f6aad
+
+	measure 'Saldo Importação' = [Saldo Consumo] + [Saldo Entreposto] + [Saldo TG]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Saldo de Estoque
+		lineageTag: 3a418549-ee97-44d6-b5d7-97dc8c2ec645
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Qtd DI Desembaraçadas Semanal' =
+			CALCULATE(
+			                                   DISTINCTCOUNT('DIs Desembaraçadas e Não Carregadas - Semanal'[Chave]),
+			                                   'DIs Desembaraçadas e Não Carregadas - Semanal'[Desembaraço] <> BLANK())
+		formatString: 0
+		displayFolder: DIs Desembaraçadas e Não Carregadas
+		lineageTag: e4d267d4-6351-421c-af5e-0d1eb735ca74
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
