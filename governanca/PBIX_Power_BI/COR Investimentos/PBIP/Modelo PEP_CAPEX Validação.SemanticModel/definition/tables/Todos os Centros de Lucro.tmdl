@@ -1,0 +1,147 @@
+table 'Todos os Centros de Lucro'
+	isHidden
+	lineageTag: ee69ab56-ef17-42ca-ace3-baf0c46285e4
+
+	column CLUCRO_SAP_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab15cfd3-fa41-40a7-a5fe-5e437763df35
+		summarizeBy: none
+		sourceColumn: CLUCRO_SAP_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COD_CLUCRO_SAP
+		dataType: string
+		isHidden
+		lineageTag: 93ba10b8-f47c-45ac-a087-5cbdadec3175
+		summarizeBy: none
+		sourceColumn: COD_CLUCRO_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CLUCRO_SAP
+		dataType: string
+		isHidden
+		lineageTag: 9f20ea55-ba67-4053-9809-6d69f03ee0f0
+		summarizeBy: none
+		sourceColumn: DSC_CLUCRO_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SEGMENTO_SAP
+		dataType: string
+		isHidden
+		lineageTag: f08ef33f-b24a-4998-b13a-a4c208a1a56f
+		summarizeBy: none
+		sourceColumn: COD_SEGMENTO_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_ALT_REG
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f260533a-c7d3-4d54-9b84-591fbb1fa073
+		summarizeBy: none
+		sourceColumn: DAT_ALT_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL_REG
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 0a06253b-9a75-46fa-bd2c-47d8d898360c
+		summarizeBy: none
+		sourceColumn: DAT_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HIERARQ_CL_SAP_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47cdb4ac-abf2-4209-ab55-586a8dfa96b9
+		summarizeBy: none
+		sourceColumn: HIERARQ_CL_SAP_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column SET_SAP
+		dataType: string
+		isHidden
+		lineageTag: 74b2c13a-37f8-4cf0-9de1-56814a35ff10
+		summarizeBy: none
+		sourceColumn: SET_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISPLAY_CLUCRO
+		dataType: string
+		isHidden
+		lineageTag: 53d2979f-2373-48a3-b4c0-1ab8d1067fcf
+		summarizeBy: none
+		sourceColumn: DISPLAY_CLUCRO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_SEGMENTO_SAP
+		dataType: string
+		isHidden
+		lineageTag: 3a6f0638-bccb-4388-8bed-e9243e0166e6
+		summarizeBy: none
+		sourceColumn: DSC_SEGMENTO_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Todos os Centros de Lucro'
+		isHidden
+		lineageTag: 658522da-248d-42b9-94af-51fc839cd7c5
+
+		level DSC_SEGMENTO_SAP
+			lineageTag: 6601cec4-3c01-4ad3-9d34-68c36accab5d
+			column: DSC_SEGMENTO_SAP
+
+		level DISPLAY_CLUCRO
+			lineageTag: 1b9dfe89-3194-40fd-b26c-0a60b0228990
+			column: DISPLAY_CLUCRO
+
+		changedProperty = IsHidden
+
+	partition 'Todos os Centros de Lucro' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_CL_SAP"".""CLUCRO_SAP_ID"" ""CLUCRO_SAP_ID"", ""BI_CL_SAP"".""COD_CLUCRO_SAP"" ""COD_CLUCRO_SAP"", ""BI_CL_SAP"".""DSC_CLUCRO_SAP"" ""DSC_CLUCRO_SAP"", ""BI_CL_SAP"".""COD_SEGMENTO_SAP"" ""COD_SEGMENTO_SAP"", ""BI_CL_SAP"".""DAT_ALT_REG"" ""DAT_ALT_REG"", ""BI_CL_SAP"".""DAT_INCL_REG"" ""DAT_INCL_REG"", ""BI_CL_SAP"".""HIERARQ_CL_SAP_ID"" ""HIERARQ_CL_SAP_ID"", ""BI_CL_SAP"".""SET_SAP"" ""SET_SAP"", case  when ""BI_CL_SAP"".""COD_CLUCRO_SAP"" is null  or ""BI_CL_SAP"".""DSC_CLUCRO_SAP"" is null  then  null  else ""BI_CL_SAP"".""COD_CLUCRO_SAP"" || ' - ' || ""BI_CL_SAP"".""DSC_CLUCRO_SAP"" end  ""DISPLAY_CLUCRO""#(lf) , (select distinct ""BI_NEGC"".""DSC_SEGMENTO_SAP"" from ""ADMBSIN2"".""BI_NEGC"" where ""BI_CL_SAP"".""COD_SEGMENTO_SAP"" = ""BI_NEGC"".""COD_SEGMENTO_SAP"")  ""DSC_SEGMENTO_SAP"" #(lf) from ""ADMBSIN2"".""BI_CL_SAP"" ""BI_CL_SAP""#(lf) ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"CLUCRO_SAP_ID", Int64.Type}, {"HIERARQ_CL_SAP_ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

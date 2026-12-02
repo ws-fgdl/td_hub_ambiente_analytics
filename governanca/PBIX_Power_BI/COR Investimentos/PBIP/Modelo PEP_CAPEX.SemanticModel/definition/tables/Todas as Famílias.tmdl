@@ -1,0 +1,84 @@
+table 'Todas as Famílias'
+	lineageTag: 1593bcbd-a32e-400c-8553-041825525346
+
+	column FAMILIA_PEP_CAPEX_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b68db33f-3edb-4830-8323-9f1ee88e51e5
+		summarizeBy: none
+		sourceColumn: FAMILIA_PEP_CAPEX_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COD_FAMILIA_PEP_CAPEX
+		dataType: string
+		isHidden
+		lineageTag: 8dedb968-1daa-4b55-8909-d63d54f4899a
+		summarizeBy: none
+		sourceColumn: COD_FAMILIA_PEP_CAPEX
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Família'
+		dataType: string
+		isHidden
+		lineageTag: 09685dbd-8f9f-498d-84a7-b3b55ccd693a
+		summarizeBy: none
+		sourceColumn: Grupo Família
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL_REG
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: edb3f0cf-06af-4ae7-8867-e42c6fae35e5
+		summarizeBy: none
+		sourceColumn: DAT_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CH_USR_INCL_REG
+		dataType: string
+		isHidden
+		lineageTag: 1c5e97ce-3816-499f-b267-d37d1b67b99f
+		summarizeBy: none
+		sourceColumn: CH_USR_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Família
+		dataType: string
+		lineageTag: f17d95d8-9411-4ff4-be76-889634732514
+		summarizeBy: none
+		sourceColumn: Família
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Todas as Famílias' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_FAMILIA_PEP_CAPEX"".""FAMILIA_PEP_CAPEX_ID"" ""FAMILIA_PEP_CAPEX_ID"", ""BI_FAMILIA_PEP_CAPEX"".""COD_FAMILIA_PEP_CAPEX"" ""COD_FAMILIA_PEP_CAPEX"", ""BI_FAMILIA_PEP_CAPEX"".""DSC_FAMILIA_PEP_CAPEX"" ""DSC_FAMILIA_PEP_CAPEX"", ""BI_FAMILIA_PEP_CAPEX"".""DAT_INCL_REG"" ""DAT_INCL_REG"", ""BI_FAMILIA_PEP_CAPEX"".""CH_USR_INCL_REG"" ""CH_USR_INCL_REG"", case  when ""BI_FAMILIA_PEP_CAPEX"".""COD_FAMILIA_PEP_CAPEX"" is null  or ""BI_FAMILIA_PEP_CAPEX"".""DSC_FAMILIA_PEP_CAPEX"" is null  then  null  else ""BI_FAMILIA_PEP_CAPEX"".""COD_FAMILIA_PEP_CAPEX"" || ' - ' || ""BI_FAMILIA_PEP_CAPEX"".""DSC_FAMILIA_PEP_CAPEX"" end  ""DISPLAY_FAMILIA""#(lf) from ""ADMBSIN2"".""BI_FAMILIA_PEP_CAPEX"" ""BI_FAMILIA_PEP_CAPEX""", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"FAMILIA_PEP_CAPEX_ID", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"DISPLAY_FAMILIA", "Família"}, {"DSC_FAMILIA_PEP_CAPEX", "Grupo Família"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

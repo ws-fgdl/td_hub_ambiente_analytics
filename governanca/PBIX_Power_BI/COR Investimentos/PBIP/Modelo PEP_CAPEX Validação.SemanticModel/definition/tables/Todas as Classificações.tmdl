@@ -1,0 +1,73 @@
+table 'Todas as Classificações'
+	lineageTag: 591771eb-a40b-455f-94cf-730bc34ad821
+
+	column CLASSIF_PEP_CAPEX_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fb3a4ae-1aa0-4744-9697-980729a39180
+		summarizeBy: none
+		sourceColumn: CLASSIF_PEP_CAPEX_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COD_CLASSIF_PEP_CAPEX
+		dataType: string
+		isHidden
+		lineageTag: c6eedfec-9a9f-4ba2-8ca8-5711a59e044b
+		summarizeBy: none
+		sourceColumn: COD_CLASSIF_PEP_CAPEX
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: d86e2e3c-2233-497a-80bc-a20c21f6f5fc
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL_REG
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 0b176792-2290-4a63-972e-c2606c6cc4f1
+		summarizeBy: none
+		sourceColumn: DAT_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CH_USR_INCL_REG
+		dataType: string
+		isHidden
+		lineageTag: 754e476a-2c12-4d0b-8b48-b94971d3b3f6
+		summarizeBy: none
+		sourceColumn: CH_USR_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Todas as Classificações' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_CLASSIF_PEP_CAPEX"".""CLASSIF_PEP_CAPEX_ID"" ""CLASSIF_PEP_CAPEX_ID"", ""BI_CLASSIF_PEP_CAPEX"".""COD_CLASSIF_PEP_CAPEX"" ""COD_CLASSIF_PEP_CAPEX"", ""BI_CLASSIF_PEP_CAPEX"".""DSC_CLASSIF_PEP_CAPEX"" ""DSC_CLASSIF_PEP_CAPEX"", ""BI_CLASSIF_PEP_CAPEX"".""DAT_INCL_REG"" ""DAT_INCL_REG"", ""BI_CLASSIF_PEP_CAPEX"".""CH_USR_INCL_REG"" ""CH_USR_INCL_REG""#(lf) from ""ADMBSIN2"".""BI_CLASSIF_PEP_CAPEX"" ""BI_CLASSIF_PEP_CAPEX""", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"CLASSIF_PEP_CAPEX_ID", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"DSC_CLASSIF_PEP_CAPEX", "Classificação"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

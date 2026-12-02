@@ -1,0 +1,94 @@
+table _Medidas
+	lineageTag: 1b15ee6b-5383-4e38-a0c9-8234a4487531
+
+	measure 'Realizado (R$)' = sum('Todas as Contas (Oficial)'[VALOR_MOVTO_RESULT_REAL_BRL])
+		formatString: #,0.00
+		lineageTag: 7fc19b65-7297-4e6a-aa23-716d0ba5b4eb
+
+	measure 'Realizado (US$)' = sum('Todas as Contas (Oficial)'[VALOR_MOVTO_RESULT_REAL_USD])
+		formatString: #,0.00
+		lineageTag: e5e4c94f-8930-46e3-bbf7-2201b41e86a2
+
+	measure 'Orçado (R$)' = sum('Todas as Contas (Oficial)'[VALOR_MOVTO_RESULT_ORC_BRL])
+		formatString: #,0.00
+		lineageTag: 322b62e8-ef10-4c8c-b640-867062c3721b
+
+	measure 'Orçado (US$)' = sum('Todas as Contas (Oficial)'[VALOR_MOVTO_RESULT_ORC_USD])
+		formatString: #,0.00
+		lineageTag: be157383-70a8-444e-b581-e6ada1ca36b0
+
+	measure 'Liberado (R$)' = sum('Todas as Contas (Oficial)'[VALOR_MOVTO_ORC_LIBER_BRL])
+		formatString: #,0.00
+		lineageTag: 09512170-be04-48d8-b3e4-7f7e67e56993
+
+	measure 'Liberado (US$)' = sum('Todas as Contas (Oficial)'[VALOR_MOVTO_ORC_LIBER_USD])
+		formatString: #,0.00
+		lineageTag: bb94212c-1704-4aba-9197-9208b1fc497b
+
+	measure 'Validação Realizado (R$)' = sum('Todas as Contas'[VALOR_MOVTO_RESULT_REAL_BRL])
+		formatString: #,0.00
+		isHidden
+		lineageTag: 7faeaa51-c643-43d8-aa7b-ee29f05c82b4
+
+		changedProperty = IsHidden
+
+	measure 'Validação Realizado (US$)' = sum('Todas as Contas'[VALOR_MOVTO_RESULT_REAL_USD])
+		formatString: #,0.00
+		isHidden
+		lineageTag: 49d0d6ba-a1ef-410b-b724-843a828326bb
+
+		changedProperty = IsHidden
+
+	measure 'Validação Orçado (R$)' = sum('Todas as Contas'[VALOR_MOVTO_RESULT_ORC_BRL])
+		formatString: #,0.00
+		isHidden
+		lineageTag: a215e62d-f91c-4f82-a896-fcd074e365da
+
+		changedProperty = IsHidden
+
+	measure 'Validação Orçado (US$)' = sum('Todas as Contas'[VALOR_MOVTO_RESULT_ORC_USD])
+		formatString: #,0.00
+		isHidden
+		lineageTag: c7708ee4-cc9d-417b-ae7e-e210b40ddb0d
+
+		changedProperty = IsHidden
+
+	measure 'Validação Liberado (R$)' = sum('Todas as Contas'[VALOR_MOVTO_ORC_LIBER_BRL])
+		formatString: #,0.00
+		isHidden
+		lineageTag: d9f800c0-fc6a-4a64-94d5-5e294e3e1a35
+
+		changedProperty = IsHidden
+
+	measure 'Validação Liberado (US$)' = sum('Todas as Contas'[VALOR_MOVTO_ORC_LIBER_USD])
+		formatString: #,0.00
+		isHidden
+		lineageTag: 45f54f8a-0243-41f8-a889-55deea95ce0d
+
+		changedProperty = IsHidden
+
+	column Column1
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c148b15-4220-4f90-9127-62d459a88084
+		summarizeBy: sum
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlCKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

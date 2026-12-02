@@ -1,0 +1,82 @@
+table 'Todos os Status Usuário'
+	lineageTag: f274b503-c7e0-4904-bf96-a757af693f5d
+
+	column STATUS_USR_PEP_CAPEX_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ce19d44f-36ea-4fe7-aafe-a730f28289b9
+		summarizeBy: none
+		sourceColumn: STATUS_USR_PEP_CAPEX_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COD_STATUS_USR_PEP_CAPEX
+		dataType: string
+		isHidden
+		lineageTag: c71f5b10-eef2-4b1b-800e-eeb86af14ef4
+		summarizeBy: none
+		sourceColumn: COD_STATUS_USR_PEP_CAPEX
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_STATUS_USR_PEP_CAPEX
+		dataType: string
+		isHidden
+		lineageTag: afc89540-adb1-4375-a6ec-b095d59a616a
+		summarizeBy: none
+		sourceColumn: DSC_STATUS_USR_PEP_CAPEX
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL_REG
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: a286ced3-1162-4a81-b0d7-d3820a82e88b
+		summarizeBy: none
+		sourceColumn: DAT_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CH_USR_INCL_REG
+		dataType: string
+		isHidden
+		lineageTag: 6f999e7f-c366-44c2-946f-4ae48726c00c
+		summarizeBy: none
+		sourceColumn: CH_USR_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Usuário'
+		dataType: string
+		lineageTag: 90a0d242-b3ef-4f18-b63a-b25a739d72db
+		summarizeBy: none
+		sourceColumn: Status Usuário
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Todos os Status Usuário' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_STATUS_USR_PEP_CAPEX"".""STATUS_USR_PEP_CAPEX_ID"" ""STATUS_USR_PEP_CAPEX_ID"", ""BI_STATUS_USR_PEP_CAPEX"".""COD_STATUS_USR_PEP_CAPEX"" ""COD_STATUS_USR_PEP_CAPEX"", ""BI_STATUS_USR_PEP_CAPEX"".""DSC_STATUS_USR_PEP_CAPEX"" ""DSC_STATUS_USR_PEP_CAPEX"", ""BI_STATUS_USR_PEP_CAPEX"".""DAT_INCL_REG"" ""DAT_INCL_REG"", ""BI_STATUS_USR_PEP_CAPEX"".""CH_USR_INCL_REG"" ""CH_USR_INCL_REG"", case  when ""BI_STATUS_USR_PEP_CAPEX"".""COD_STATUS_USR_PEP_CAPEX"" is null  or ""BI_STATUS_USR_PEP_CAPEX"".""DSC_STATUS_USR_PEP_CAPEX"" is null  then  null  else ""BI_STATUS_USR_PEP_CAPEX"".""COD_STATUS_USR_PEP_CAPEX"" || ' - ' || ""BI_STATUS_USR_PEP_CAPEX"".""DSC_STATUS_USR_PEP_CAPEX"" end  ""DISPLAY_STATUS_USR""#(lf) from ""ADMBSIN2"".""BI_STATUS_USR_PEP_CAPEX"" ""BI_STATUS_USR_PEP_CAPEX""", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"STATUS_USR_PEP_CAPEX_ID", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"DISPLAY_STATUS_USR", "Status Usuário"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

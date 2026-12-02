@@ -1,0 +1,47 @@
+table 'Todas as Divisões'
+	lineageTag: 3e1df280-d6dc-408c-a45d-5afcea90926d
+
+	column COD_DIVISAO_SAP
+		dataType: string
+		isHidden
+		lineageTag: f49cf394-9529-42bf-9587-aace69f2d8ad
+		summarizeBy: none
+		sourceColumn: COD_DIVISAO_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Divisão
+		dataType: string
+		lineageTag: bb049d26-e4cf-4e2d-9e59-670143b84bb0
+		summarizeBy: none
+		sourceColumn: Divisão
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNDADMGRP_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf6b8d09-5222-428c-8478-87dc17f2a1a5
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	partition 'Todas as Divisões' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_UNIDADE_ADMNT_GRUPO"".""COD_DIVISAO_SAP"" ""COD_DIVISAO_SAP"", ""BI_UNIDADE_ADMNT_GRUPO"".""DSC_DIVISAO_SAP"" ""DSC_DIVISAO_SAP"", ""BI_UNIDADE_ADMNT_GRUPO"".""UNDADMGRP_ID"" ""UNDADMGRP_ID""#(lf) from ""ADMBSIN2"".""BI_UNIDADE_ADMNT_GRUPO"" ""BI_UNIDADE_ADMNT_GRUPO""#(lf) where not ""BI_UNIDADE_ADMNT_GRUPO"".""COD_DIVISAO_SAP"" is null", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"DSC_DIVISAO_SAP", "Divisão"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,74 @@
+table NEGOCIO_WS
+	lineageTag: cec42109-b6d9-4b98-930d-86626f391ce5
+
+	column COD_CCUSTO_SAP
+		dataType: string
+		lineageTag: f11e987e-ebdd-4fae-af34-cfe6754a3213
+		summarizeBy: none
+		sourceColumn: COD_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLUCRO_SAP_ID
+		dataType: string
+		lineageTag: 87580472-02c5-420a-8d68-092a2ebfbd77
+		summarizeBy: none
+		sourceColumn: CLUCRO_SAP_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Negócio
+		dataType: string
+		lineageTag: 5156c4e3-0bb4-47c2-b407-bc4e67b96b0c
+		summarizeBy: none
+		sourceColumn: Negócio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição negócio'
+		dataType: string
+		lineageTag: ba5cbe6b-1823-4283-ba94-81e0465c5db2
+		summarizeBy: none
+		sourceColumn: Descrição negócio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Divisão
+		dataType: string
+		lineageTag: c0fbdb50-57c5-4009-b19f-27e41b337b6c
+		summarizeBy: none
+		sourceColumn: Divisão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição divisão'
+		dataType: string
+		lineageTag: c2f4dc76-118e-4d1a-888e-b2293f43de9f
+		summarizeBy: none
+		sourceColumn: Descrição divisão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agrup
+		dataType: string
+		lineageTag: b6e3c164-b47c-4917-a185-417475696da4
+		summarizeBy: none
+		sourceColumn: Agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition NEGOCIO_WS = m
+		mode: import
+		source =
+				let
+				  Origem = PowerPlatform.Dataflows([]),
+				  #"Navegação 1" = Origem{[Id = "Workspaces"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[workspaceId = "32f3318a-c48e-4f2a-8461-9b69654868cd"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[dataflowId = "79fe5871-5bae-4eba-bab6-c37eb94f1079"]}[Data],
+				  #"Navegação 4" = #"Navegação 3"{[entity = "NEGOCIO_CCUSTO", version = ""]}[Data],
+				  #"Duplicatas removidas" = Table.Distinct(#"Navegação 4", {"CLUCRO_SAP_ID"})
+				in
+				  #"Duplicatas removidas"
+
+	annotation PBI_ResultType = Table
+

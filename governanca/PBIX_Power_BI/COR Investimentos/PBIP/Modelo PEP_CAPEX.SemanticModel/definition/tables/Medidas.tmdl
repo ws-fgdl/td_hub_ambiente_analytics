@@ -1,0 +1,52 @@
+table Medidas
+	lineageTag: 546202eb-e331-48bb-b80e-09998c967247
+
+	column Medidas
+		lineageTag: 7a132b23-43bb-41f6-9ee8-f1e1c8b7d15b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Medidas Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'Medidas Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medidas Campos'
+		isHidden
+		lineageTag: ffbcff93-c655-49f1-8761-f4206d6af16c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Medidas Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medidas Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 858ec19b-0cec-4f7c-aa55-201e7211cdc1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source =
+				{
+				    ("Liberado (R$)", NAMEOF('_Medidas'[Liberado (R$)]), 0),
+				    ("Liberado (US$)", NAMEOF('_Medidas'[Liberado (US$)]), 1),
+				    ("Orçado (R$)", NAMEOF('_Medidas'[Orçado (R$)]), 2),
+				    ("Orçado (US$)", NAMEOF('_Medidas'[Orçado (US$)]), 3),
+				    ("Realizado (R$)", NAMEOF('_Medidas'[Realizado (R$)]), 4),
+				    ("Realizado (US$)", NAMEOF('_Medidas'[Realizado (US$)]), 5)
+				}
+
+	annotation PBI_Id = 2634bf8aa01d4125918691d0ac6a188a
+

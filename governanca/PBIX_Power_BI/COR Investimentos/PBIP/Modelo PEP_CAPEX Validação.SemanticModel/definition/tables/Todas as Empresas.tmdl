@@ -1,0 +1,38 @@
+table 'Todas as Empresas'
+	lineageTag: 663f6250-c206-4a21-96ac-c81abe9e90ca
+
+	column EPRGRP_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6895f537-e2cd-4b3e-a50a-3cb88a7f16f6
+		summarizeBy: none
+		sourceColumn: EPRGRP_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Empresa
+		dataType: string
+		lineageTag: 4a3c46c0-4658-4408-8ec8-51e2869d1ed0
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Todas as Empresas' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_EMPR_GRUPO"".""EPRGRP_ID"" ""EPRGRP_ID"", trim(both#(lf) from CASE WHEN(CASE WHEN(nvl(""BI_EMPR_GRUPO"".""COD_EMPR_SAP"", ' ') IS NULL) THEN NULL ELSE (nvl(""BI_EMPR_GRUPO"".""COD_EMPR_SAP"", ' ')||' ') END IS NULL) THEN NULL ELSE (CASE WHEN(nvl(""BI_EMPR_GRUPO"".""COD_EMPR_SAP"", ' ') IS NULL) THEN NULL ELSE (nvl(""BI_EMPR_GRUPO"".""COD_EMPR_SAP"", ' ')||' ') END||""BI_EMPR_GRUPO"".""DSC_EMPR_GRUPO"") END) ""DSC_EMPR""#(lf) from ""ADMBSIN2"".""BI_EMPR_GRUPO"" ""BI_EMPR_GRUPO""", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"DSC_EMPR", "Empresa"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

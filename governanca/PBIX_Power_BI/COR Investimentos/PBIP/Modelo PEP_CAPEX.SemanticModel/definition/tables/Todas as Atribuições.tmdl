@@ -1,0 +1,71 @@
+table 'Todas as Atribuições'
+	lineageTag: 5d8d8f94-ae8f-45e4-acb9-54d30f842b6a
+
+	column ATRIB_PEP_CAPEX_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86fa4545-f0fa-411c-aaee-3e102415d067
+		summarizeBy: none
+		sourceColumn: ATRIB_PEP_CAPEX_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COD_ATRIB_PEP_CAPEX
+		dataType: string
+		isHidden
+		lineageTag: dc613c3a-fc68-4748-9dbe-33a6e9c984a4
+		summarizeBy: none
+		sourceColumn: COD_ATRIB_PEP_CAPEX
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atribuição
+		dataType: string
+		lineageTag: 1a0c1850-bd3f-4bd7-a46a-a4e046f020aa
+		summarizeBy: none
+		sourceColumn: Atribuição
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL_REG
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 7a13d097-1d55-4112-ad20-40b1b8bfa414
+		summarizeBy: none
+		sourceColumn: DAT_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CH_USR_INCL_REG
+		dataType: string
+		isHidden
+		lineageTag: 2e2cf2fe-90b3-4c42-ac98-c5de483ce154
+		summarizeBy: none
+		sourceColumn: CH_USR_INCL_REG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Todas as Atribuições' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [Query="select ""BI_ATRIBUICAO_PEP_CAPEX"".""ATRIB_PEP_CAPEX_ID"" ""ATRIB_PEP_CAPEX_ID"", ""BI_ATRIBUICAO_PEP_CAPEX"".""COD_ATRIB_PEP_CAPEX"" ""COD_ATRIB_PEP_CAPEX"", ""BI_ATRIBUICAO_PEP_CAPEX"".""DSC_ATRIB_PEP_CAPEX"" ""DSC_ATRIB_PEP_CAPEX"", ""BI_ATRIBUICAO_PEP_CAPEX"".""DAT_INCL_REG"" ""DAT_INCL_REG"", ""BI_ATRIBUICAO_PEP_CAPEX"".""CH_USR_INCL_REG"" ""CH_USR_INCL_REG""#(lf) from ""ADMBSIN2"".""BI_ATRIBUICAO_PEP_CAPEX"" ""BI_ATRIBUICAO_PEP_CAPEX""", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 10, 0)]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"ATRIB_PEP_CAPEX_ID", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"DSC_ATRIB_PEP_CAPEX", "Atribuição"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

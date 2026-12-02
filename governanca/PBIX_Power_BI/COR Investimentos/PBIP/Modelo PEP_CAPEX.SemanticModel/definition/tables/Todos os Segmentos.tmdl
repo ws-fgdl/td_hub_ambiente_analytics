@@ -1,0 +1,63 @@
+table 'Todos os Segmentos'
+	lineageTag: 4633a0fc-190f-4ffe-83ac-a07741bcdf15
+
+	column COD_SEGMENTO_SAP
+		dataType: string
+		isHidden
+		lineageTag: 384b749c-c5e5-4652-8245-b2eecf85b767
+		summarizeBy: none
+		sourceColumn: COD_SEGMENTO_SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 5293ec5d-aab2-4720-baa8-8017c30e6889
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column NGC_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03d2e4f2-3489-4fd1-a256-6bc96a4ebd08
+		summarizeBy: none
+		sourceColumn: NGC_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column DSC_NEGC_BR
+		dataType: string
+		lineageTag: 65d85c26-cb27-4449-864a-5943445e7279
+		summarizeBy: none
+		sourceColumn: DSC_NEGC_BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NEGOCIO
+		dataType: string
+		lineageTag: b2c54466-7fe4-4d53-9848-e0092a2f25be
+		summarizeBy: none
+		sourceColumn: NEGOCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Todos os Segmentos' = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE, [CommandTimeout = #duration(0, 0, 10, 0), Query = "#(lf)select ""BI_NEGC"".""COD_SEGMENTO_SAP"" ""COD_SEGMENTO_SAP"",#(lf)       ""BI_NEGC"".""DSC_SEGMENTO_SAP"" ""DSC_SEGMENTO_SAP"",#(lf)       ""BI_NEGC"".""NGC_ID"" ""NGC_ID"",#(lf)       ""DSC_NEGC_BR"",#(lf)       CASE #(lf)         WHEN DSC_SEGMENTO_SAP = 'OPERAÇÃO PORTUÁRIA' AND UPPER(DSC_NEGC_BR) = 'OPERAÇÃO PORTUÁRIA' THEN 'TECON RIO GRANDE'#(lf)         WHEN DSC_SEGMENTO_SAP = 'OPERAÇÃO PORTUÁRIA' AND UPPER(DSC_NEGC_BR) != 'OPERAÇÃO PORTUÁRIA' THEN 'TECON SALVADOR'  ELSE DSC_SEGMENTO_SAP END AS NEGOCIO#(lf)#(lf) from ""ADMBSIN2"".""BI_NEGC"" ""BI_NEGC""#(lf) where not ""BI_NEGC"".""COD_SEGMENTO_SAP"" is null#(lf)#(lf)#(lf)#(lf)/*#(lf)select ""BI_NEGC"".""COD_SEGMENTO_SAP"" ""COD_SEGMENTO_SAP"", ""BI_NEGC"".""DSC_SEGMENTO_SAP"" ""DSC_SEGMENTO_SAP"", ""BI_NEGC"".""NGC_ID"" ""NGC_ID"",#(lf)""DSC_NEGC_BR""#(lf) from ""ADMBSIN2"".""BI_NEGC"" ""BI_NEGC""#(lf) where not ""BI_NEGC"".""COD_SEGMENTO_SAP"" is null#(lf)#(lf)*/", CreateNavigationProperties = false]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"DSC_SEGMENTO_SAP", "Segmento"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
