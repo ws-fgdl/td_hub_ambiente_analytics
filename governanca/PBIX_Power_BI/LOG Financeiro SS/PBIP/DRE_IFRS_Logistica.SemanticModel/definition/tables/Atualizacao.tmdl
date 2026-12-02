@@ -1,0 +1,22 @@
+table Atualizacao
+	lineageTag: ab476351-bf3e-4156-8b73-c7c44742a8bb
+	sourceLineageTag: 4bd82b41-6879-472b-a48d-9266cd589d01
+
+	column 'Data Atualização'
+		dataType: string
+		lineageTag: cf4cfa97-3c5d-4980-938a-ab66b462a63f
+		sourceLineageTag: fcad2c3d-88e1-450d-8ca3-68d115b9962d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Data Atualização
+
+		annotation SummarizationSetBy = User
+
+	partition Atualizacao = entity
+		mode: directQuery
+		source
+			entityName: Atualizacao
+			expressionSource: 'DirectQuery para AS – OF_IFRS Gerencial WS'
+
+	annotation PBI_ResultType = Exception
+

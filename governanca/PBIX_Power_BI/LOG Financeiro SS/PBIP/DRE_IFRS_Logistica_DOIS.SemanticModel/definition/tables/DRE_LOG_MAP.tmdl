@@ -1,0 +1,85 @@
+table DRE_LOG_MAP
+	lineageTag: bf80419d-19be-4c37-ab9d-5a07f64b3e8e
+
+	column HierarquiaN1
+		dataType: string
+		lineageTag: 5a1fa2bf-006e-4e32-bc60-1c86d69aa321
+		summarizeBy: none
+		sourceColumn: HierarquiaN1
+		sortByColumn: OrdemN1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN2
+		dataType: string
+		lineageTag: ff0f8cc6-5406-4442-b3bf-b9cd9f6e36d8
+		summarizeBy: none
+		sourceColumn: HierarquiaN2
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN3
+		dataType: string
+		lineageTag: 9c10551e-c306-4d1f-b2ee-50b6f0b7e40b
+		summarizeBy: none
+		sourceColumn: HierarquiaN3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 0adbd23f-2ea8-4df7-921f-5182b77ccfe5
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemN1
+		dataType: int64
+		formatString: 0
+		lineageTag: 16b82b46-2824-4044-a5b7-1599c04e91bf
+		summarizeBy: sum
+		sourceColumn: OrdemN1
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemN2
+		dataType: int64
+		formatString: 0
+		lineageTag: d8b5f07c-fd95-4570-8f46-56eab47fd7b3
+		summarizeBy: sum
+		sourceColumn: OrdemN2
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemN3
+		dataType: int64
+		formatString: 0
+		lineageTag: d86a9bef-86df-40e4-98bb-ec19cdc7b4fa
+		summarizeBy: sum
+		sourceColumn: OrdemN3
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveLinha
+		dataType: string
+		lineageTag: dc5d201d-7450-4cd7-8625-7c3bad386ba4
+		summarizeBy: none
+		sourceColumn: ChaveLinha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DRE_LOG_MAP = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/1f9oeiSbv9LxBbfrIftDPlcddXdjcYRX534KBBlXKccw/export?format=csv&gid=1002432533"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"HierarquiaN1", type text}, {"HierarquiaN2", type text}, {"HierarquiaN3", type text}, {"Tipo", type text}, {"OrdemN1", Int64.Type}, {"OrdemN2", Int64.Type}, {"OrdemN3", Int64.Type}, {"ChaveLinha", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

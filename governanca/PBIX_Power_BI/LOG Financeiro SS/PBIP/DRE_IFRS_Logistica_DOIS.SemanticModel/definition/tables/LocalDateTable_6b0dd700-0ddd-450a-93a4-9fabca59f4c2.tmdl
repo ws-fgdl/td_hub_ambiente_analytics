@@ -1,0 +1,117 @@
+table LocalDateTable_6b0dd700-0ddd-450a-93a4-9fabca59f4c2
+	showAsVariationsOnly
+	lineageTag: 1e57fd5b-e179-44f3-b14b-eb34bde66b28
+	sourceLineageTag: 5aa4475d-c103-4ad0-a5b4-7826fc448438
+
+	column Date
+		dataType: dateTime
+		isHidden
+		isNullable: false
+		lineageTag: c8c601a7-65cc-44bc-a291-0a1aa2b2b844
+		sourceLineageTag: 62d0c795-7e3f-4a2e-81a7-7d0ccb89a1ee
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Ano
+		dataType: int64
+		isHidden
+		lineageTag: 3a1b4099-fa02-4d7d-a94e-abffa2cc4ad0
+		sourceLineageTag: b8eada0e-4762-4c8a-9c6e-2dfcf4785c4c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		lineageTag: e9e4502e-72ca-4870-b968-9c584f88f4e9
+		sourceLineageTag: 5903ef31-a0ba-4aac-b8eb-b021c358f507
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+	column Mês
+		dataType: string
+		isHidden
+		lineageTag: 38bff503-995a-40c1-8fb0-4edfa4825b75
+		sourceLineageTag: f90f176b-dedb-4941-ad03-af984bce216a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+	column QuarterNo
+		dataType: int64
+		isHidden
+		lineageTag: d9dff6b9-12fa-4372-84cf-85de6590b09c
+		sourceLineageTag: 99e92b12-0145-4866-861b-7320f2d8047a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: string
+		isHidden
+		lineageTag: e2e036de-be40-41b4-bfad-aa84fbcaa5d7
+		sourceLineageTag: 657e7362-a64f-4ed4-8110-5b6b6dcee36e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+	column Dia
+		dataType: int64
+		isHidden
+		lineageTag: 707c0b15-ea8a-45e6-b34b-bb4cc608efff
+		sourceLineageTag: 85f51271-af86-4835-8370-dace608b8bcc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Hierarquia de datas'
+		lineageTag: fa51a3cf-24a0-43fc-856b-f316aad41284
+		sourceLineageTag: d3690ecb-37c2-4e78-b544-04549de97b4b
+
+		level Ano
+			lineageTag: 119c2ecb-2718-4adf-84e8-4be35d4dcf45
+			sourceLineageTag: c5dda71f-bf49-4c9e-b200-c73249be0b25
+			column: Ano
+
+		level Trimestre
+			lineageTag: c5c576fb-4a7b-4e83-a0e7-240efba7a2fb
+			sourceLineageTag: dac9d0cc-9a3f-4956-9306-ad18396ade28
+			column: Trimestre
+
+		level Mês
+			lineageTag: 8045bf43-9792-4e04-bdeb-859e51e1a685
+			sourceLineageTag: f7cca7ab-0243-4002-a1e3-6f17ee7679cf
+			column: Mês
+
+		level Dia
+			lineageTag: 57f3073d-5650-42eb-a118-bcf165ef14d7
+			sourceLineageTag: 022cffb4-0dec-4ca4-8114-3b268b0ce5f1
+			column: Dia
+
+	partition LocalDateTable_6b0dd700-0ddd-450a-93a4-9fabca59f4c2 = entity
+		mode: directQuery
+		source
+			entityName: LocalDateTable_6b0dd700-0ddd-450a-93a4-9fabca59f4c2
+			expressionSource: 'DirectQuery para AS – OF_IFRS Gerencial WS'
+
+	annotation PBI_ResultType = Exception
+

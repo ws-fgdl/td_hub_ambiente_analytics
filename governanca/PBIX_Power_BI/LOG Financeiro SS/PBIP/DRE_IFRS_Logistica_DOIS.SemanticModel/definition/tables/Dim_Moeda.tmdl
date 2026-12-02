@@ -1,0 +1,44 @@
+table Dim_Moeda
+	lineageTag: 7972923a-96fa-498b-b1f2-203aa3f462d9
+	sourceLineageTag: 9285bf82-929f-478c-b697-4fc04a41ae5f
+
+	column MOEDA
+		dataType: string
+		isNullable: false
+		lineageTag: 330b4cc4-a3d2-4bef-8b7a-49468849c25c
+		sourceLineageTag: dbdb1344-12eb-4e1a-9b0c-5bd53f03558c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = User
+
+	column ID_Moeda
+		dataType: int64
+		formatString: 0
+		lineageTag: fdafd009-5306-4b09-aa95-234acdbfb96c
+		sourceLineageTag: 4d4ae7e6-0fe7-48ad-ad41-3d08e729dcbf
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: ID_Moeda
+
+		annotation SummarizationSetBy = User
+
+	column Sinal
+		dataType: string
+		lineageTag: 88558b3c-28f5-417f-bf7f-5d258d431fb4
+		sourceLineageTag: d7dbe030-da32-4021-86d4-462f1d18cd55
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Sinal
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Moeda = entity
+		mode: directQuery
+		source
+			entityName: Dim_Moeda
+			expressionSource: 'DirectQuery para AS – OF_IFRS Gerencial WS'
+
+	annotation PBI_ResultType = Exception
+

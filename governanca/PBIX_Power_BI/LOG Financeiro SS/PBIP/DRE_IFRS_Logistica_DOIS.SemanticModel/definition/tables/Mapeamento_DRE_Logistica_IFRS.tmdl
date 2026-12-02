@@ -1,0 +1,72 @@
+table Mapeamento_DRE_Logistica_IFRS
+	lineageTag: 9aa1e652-5389-4d4f-a003-d663853c5474
+
+	column HierarquiaN1
+		dataType: string
+		lineageTag: e3329bbb-65ae-4065-995f-59402268f4f6
+		summarizeBy: none
+		sourceColumn: HierarquiaN1
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN2
+		dataType: string
+		lineageTag: 0a56168b-e075-4964-9e65-e7c50dabe832
+		summarizeBy: none
+		sourceColumn: HierarquiaN2
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN3
+		dataType: string
+		lineageTag: cab5da4f-5e1b-4999-a6f9-fa4fc012e539
+		summarizeBy: none
+		sourceColumn: HierarquiaN3
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeafAccount
+		dataType: string
+		lineageTag: a7d82a8f-7fb3-4eb6-9e1a-17e034e1f187
+		summarizeBy: none
+		sourceColumn: LeafAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LeafAccount - Desc'
+		dataType: string
+		lineageTag: 059dc1cc-efb9-4978-9f29-766d45dd4434
+		summarizeBy: none
+		sourceColumn: LeafAccount - Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soma de Ordem'
+		dataType: int64
+		formatString: 0
+		lineageTag: d2d801ef-7aff-4379-80e1-d0afca23a5f4
+		summarizeBy: sum
+		sourceColumn: Soma de Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveLinha
+		dataType: string
+		lineageTag: a1ba030e-cdc9-4768-966c-262ca65bfc2b
+		summarizeBy: none
+		sourceColumn: ChaveLinha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mapeamento_DRE_Logistica_IFRS = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/1f9oeiSbv9LxBbfrIftDPlcddXdjcYRX534KBBlXKccw/export?format=csv&gid=0"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"HierarquiaN1", type text}, {"HierarquiaN2", type text}, {"HierarquiaN3", type text}, {"LeafAccount", type text}, {"LeafAccount - Desc", type text}, {"Soma de Ordem", Int64.Type}, {"ChaveLinha", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

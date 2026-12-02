@@ -1,0 +1,44 @@
+table Unidades
+	lineageTag: 177dc6cf-1885-462e-80bd-ddfbaa2323e6
+	sourceLineageTag: 0fb09e3d-a1a8-4ff4-80c6-736f39058fa4
+
+	column 'UN ID'
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 74f12143-8e15-48ec-bbc1-5af795990881
+		sourceLineageTag: 1847de8f-a40e-42ae-bae9-8cf97013dbfc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: UN ID
+
+		annotation SummarizationSetBy = User
+
+	column UN
+		dataType: string
+		lineageTag: 5e7fe079-01cc-4c82-b693-4329100620ae
+		sourceLineageTag: e1d78b89-fb04-4a81-bbb2-746c70b8d55b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: UN
+
+		annotation SummarizationSetBy = User
+
+	column 'Unidade DRE'
+		dataType: string
+		lineageTag: 16e0569f-2169-4531-b507-2d768d3f565d
+		sourceLineageTag: aaf9b10d-cd90-4ff3-bc59-a33033b8e095
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Unidade DRE
+
+		annotation SummarizationSetBy = User
+
+	partition Unidades = entity
+		mode: directQuery
+		source
+			entityName: Unidades
+			expressionSource: 'DirectQuery para AS – OF_IFRS Gerencial WS'
+
+	annotation PBI_ResultType = Exception
+

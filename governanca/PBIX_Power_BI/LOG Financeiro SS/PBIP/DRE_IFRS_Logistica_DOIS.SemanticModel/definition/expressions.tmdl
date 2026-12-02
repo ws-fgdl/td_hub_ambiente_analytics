@@ -1,0 +1,13 @@
+expression 'DirectQuery para AS – OF_IFRS Gerencial WS' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/COR%20Controladoria%20OF", "OF_IFRS Gerencial WS"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 44ae14df-ef33-4546-9077-ae870072ce6b
+
+	annotation PBI_IncludeFutureArtifacts = True
+
+	annotation PBI_ResultType = Exception
+

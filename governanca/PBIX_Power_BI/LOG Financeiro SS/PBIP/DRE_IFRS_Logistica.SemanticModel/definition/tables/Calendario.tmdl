@@ -1,0 +1,101 @@
+table Calendario
+	lineageTag: 68fc1430-a6a7-44bd-a02b-7ff1377ba1ba
+	sourceLineageTag: a042b4bf-71cc-4a95-abcd-0ea64c0caf50
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 0739dc83-bee7-43cd-9c98-36a27f7258d2
+		sourceLineageTag: 0e4ea953-a9ae-4f28-8238-e346549b7220
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column NumeroMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ea5434f-9356-44a5-9214-aaa81c83c265
+		sourceLineageTag: 8237057c-458f-42ff-84d8-b0dae9254a95
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = User
+
+	column AbreviacaoMes
+		dataType: string
+		lineageTag: 42c05ac9-76dd-4387-b9ae-9091be6cb46a
+		sourceLineageTag: de2df27f-6ab5-46e5-bab0-3210aea5ed93
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: AbreviacaoMes
+
+		annotation SummarizationSetBy = User
+
+	column DataInicioMes
+		dataType: dateTime
+		isNullable: false
+		formatString: Short Date
+		lineageTag: 865591ab-9fb0-4c43-9aa1-2a8555698c07
+		sourceLineageTag: a3c6aa4b-e242-4cac-9c2b-4d4c024d7d2f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DataInicioMes
+
+		variation Variation
+			isDefault
+			relationship: 7993c57f-44f8-49ad-9135-5745fe2d76d3
+			defaultHierarchy: LocalDateTable_4ac70548-9433-4ee0-8938-471d57ede8fa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = User
+
+	column NomeMesCompleto
+		dataType: string
+		lineageTag: 7ce235d8-a5bc-49d1-87fd-6e274619cdb8
+		sourceLineageTag: 0660506b-3e0a-4635-b7f4-6833cd368319
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: NomeMesCompleto
+
+		annotation SummarizationSetBy = User
+
+	column AnoMes
+		dataType: string
+		lineageTag: ea35a25f-21f3-4135-b9cb-5c6185ae7b72
+		sourceLineageTag: 8e4b91e6-3420-4548-b0f9-7ba05fb807cb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = User
+
+	column 'DRE Mês'
+		dataType: string
+		lineageTag: 3810a31f-b4ca-4882-afdb-5f3d80a4c121
+		sourceLineageTag: 7772f03e-1678-4efa-8943-33ffdaea98de
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DRE Mês
+
+		annotation SummarizationSetBy = User
+
+	column DRE
+		dataType: string
+		lineageTag: bb2ceb59-5e06-4c24-89a3-338e8e972d43
+		sourceLineageTag: 9f17a67d-3536-4f75-b2f2-6e6d5ad8e73e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: DRE
+
+		annotation SummarizationSetBy = User
+
+	partition Calendario = entity
+		mode: directQuery
+		source
+			entityName: Calendario
+			expressionSource: 'DirectQuery para AS – OF_IFRS Gerencial WS'
+
+	annotation PBI_ResultType = Exception
+

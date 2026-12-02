@@ -1,0 +1,80 @@
+table Mapeamento_DRE_Logistica_EX_IFRS
+	lineageTag: cbc82aea-b0d4-4488-90ef-e8bd05e45297
+
+	column HierarquiaN1
+		dataType: string
+		lineageTag: 3049fe30-914a-4f67-a403-4806210889de
+		summarizeBy: none
+		sourceColumn: HierarquiaN1
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN2
+		dataType: string
+		lineageTag: 08cfc4c8-fd24-49e5-be10-054bb64d9bb1
+		summarizeBy: none
+		sourceColumn: HierarquiaN2
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarquiaN3
+		dataType: string
+		lineageTag: 20f9cb10-b202-49de-a2e9-ac6fb3586bf4
+		summarizeBy: none
+		sourceColumn: HierarquiaN3
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeafAccount
+		dataType: string
+		lineageTag: c3b1be05-4a89-42e3-be02-b38988631974
+		summarizeBy: none
+		sourceColumn: LeafAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LeafAccount - Desc'
+		dataType: string
+		lineageTag: b3d576b2-e395-43cd-bb2e-31cfdca3a20b
+		summarizeBy: none
+		sourceColumn: LeafAccount - Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soma de Ordem'
+		dataType: int64
+		formatString: 0
+		lineageTag: 42c97a6d-4507-4321-bb26-729d0e1af4d3
+		summarizeBy: sum
+		sourceColumn: Soma de Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveLinha
+		dataType: string
+		lineageTag: cd679632-7c83-42bd-a9e0-612772ba5ce7
+		summarizeBy: none
+		sourceColumn: ChaveLinha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Layout
+		dataType: string
+		lineageTag: c5a0a799-80ab-49ed-962d-1280e975762b
+		summarizeBy: none
+		sourceColumn: Layout
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mapeamento_DRE_Logistica_EX_IFRS = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/1f9oeiSbv9LxBbfrIftDPlcddXdjcYRX534KBBlXKccw/export?format=csv&gid=176753054"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"HierarquiaN1", type text}, {"HierarquiaN2", type text}, {"HierarquiaN3", type text}, {"LeafAccount", type text}, {"LeafAccount - Desc", type text}, {"Soma de Ordem", Int64.Type}, {"ChaveLinha", type text}, {"Layout", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

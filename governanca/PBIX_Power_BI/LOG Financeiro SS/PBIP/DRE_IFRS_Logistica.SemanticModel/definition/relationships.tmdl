@@ -1,0 +1,68 @@
+relationship 05c3da00-07e1-4132-8d48-e95d135f08bc
+	fromColumn: FIN.Data
+	toColumn: Calendario.DataInicioMes
+
+relationship 08cf055b-3e33-48f1-8303-660f652e43bd
+	toCardinality: many
+	fromColumn: FIN.CONTA
+	toColumn: Hierarquia.LeafAccount
+
+relationship 9e8f9300-9361-4e2f-becc-73ca110821ab
+	fromColumn: FIN.UN_id
+	toColumn: Unidades.'UN ID'
+
+relationship 13fbd3fa-a9dc-4bff-bbe4-7e25921f5d75
+	fromColumn: FIN.'ENTIDADE - Chave'
+	toColumn: 'Hierarquia de Produtos'.'ENTIDADE - Chave'
+
+relationship 6da4619e-e969-4958-8fcd-3acbaa0c970d
+	fromColumn: FIN.MOEDA
+	toColumn: Dim_Moeda.MOEDA
+
+relationship 7993c57f-44f8-49ad-9135-5745fe2d76d3
+	fromColumn: Calendario.DataInicioMes
+	toColumn: LocalDateTable_4ac70548-9433-4ee0-8938-471d57ede8fa.Date
+
+relationship 8b5ebd60-52f8-4559-9133-6718c5437999
+	fromColumn: 'FIN VALIDAÇÃO'.Data
+	toColumn: Calendario.DataInicioMes
+
+relationship 229ba706-536b-481c-a052-c0aa18b69eb7
+	toCardinality: many
+	fromColumn: 'FIN VALIDAÇÃO'.CONTA
+	toColumn: Hierarquia.LeafAccount
+
+relationship 1b0a9dac-c2c5-400d-9e91-e685dca388d2
+	fromColumn: 'FIN VALIDAÇÃO'.UN_id
+	toColumn: Unidades.'UN ID'
+
+relationship f5bf0710-75c6-47fa-94c5-17a429b208f8
+	fromColumn: 'FIN VALIDAÇÃO'.'ENTIDADE - Chave'
+	toColumn: 'Hierarquia de Produtos'.'ENTIDADE - Chave'
+
+relationship 72ee1fbd-c091-4594-9c94-eb5b14b3d4b9
+	fromColumn: 'FIN VALIDAÇÃO'.MOEDA
+	toColumn: Dim_Moeda.MOEDA
+
+relationship c5adf0bf-7e1c-4ac3-8bb0-5f46851bdfd0
+	toCardinality: many
+	fromColumn: Hierarquia.'Chave Indicador'
+	toColumn: 'Indicador Hierarquia'.'Chave Indicador'
+
+relationship d40c2b8d-8c9f-442a-8822-9303cde5427b
+	fromColumn: Hierarquia.data_modificacao_s3
+	toColumn: LocalDateTable_6b0dd700-0ddd-450a-93a4-9fabca59f4c2.Date
+
+relationship 4065b1b2-d911-4ca4-b365-dc9419b56e22
+	fromColumn: 'Hierarquia de Produtos'.data_modificacao_s3
+	toColumn: LocalDateTable_8ffc01f2-3beb-4930-a18f-23bd4984d3de.Date
+
+relationship 122f8243-77df-b836-a15a-ec73447cb444
+	fromColumn: Mapeamento_DRE_Logistica.ChaveLinha
+	toColumn: DRE_LOG_MAP.ChaveLinha
+
+relationship 2edf1a54-e674-2fb9-f77d-2c506fa95e14
+	securityFilteringBehavior: none
+	fromColumn: FIN.CONTA
+	toColumn: Mapeamento_DRE_Logistica.LeafAccount
+
