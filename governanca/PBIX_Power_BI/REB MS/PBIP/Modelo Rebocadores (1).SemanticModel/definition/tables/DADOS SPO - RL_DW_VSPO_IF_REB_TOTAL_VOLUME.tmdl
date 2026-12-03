@@ -1,0 +1,185 @@
+table 'DADOS SPO - RL_DW_VSPO_IF_REB_TOTAL_VOLUME'
+	lineageTag: 26b1d12f-4915-40fd-872b-194dd5030615
+
+	column ORIGEM
+		dataType: string
+		lineageTag: 27c5de06-c9eb-4faf-a2fc-3342e1ba1cf0
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNDADMGRP_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 20429958-3ee8-4f92-a067-cba1d2b48b7e
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_UNIDADE_ADMNT_GRUPO
+		dataType: int64
+		formatString: 0
+		lineageTag: eef09ae9-90b8-4ef6-a1ce-4007b89ca865
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: fddf75af-eb44-418c-adf3-38f209485761
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_UNIDADE_ADMNT_GRUPO
+		dataType: string
+		lineageTag: 9b9423b1-2206-43f7-94bf-031f2cb99193
+		summarizeBy: none
+		sourceColumn: DSC_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_DIVISAO_SAP
+		dataType: string
+		lineageTag: 88547d80-412f-4236-a95f-e3a7d5331218
+		summarizeBy: none
+		sourceColumn: COD_DIVISAO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_DIVISAO_SAP
+		dataType: string
+		lineageTag: feac1a7a-be0f-4c45-b31d-12327846afee
+		summarizeBy: none
+		sourceColumn: DSC_DIVISAO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_ORC
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d72df8e-4b97-4fbd-ab71-c747d6f6e6e7
+		summarizeBy: none
+		sourceColumn: ANO_ORC
+
+		annotation SummarizationSetBy = User
+
+	column TIPO_PROP_TERC
+		dataType: string
+		lineageTag: cda9afb2-7723-4ae8-9e61-2e94650e6c32
+		summarizeBy: none
+		sourceColumn: TIPO_PROP_TERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_MOV
+		dataType: string
+		lineageTag: 7612dc82-6b02-4a55-856d-645102fd0b80
+		summarizeBy: none
+		sourceColumn: DAT_MOV
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_VOLUME_ORCADO
+		dataType: double
+		lineageTag: b2cc4379-176c-442b-8742-f01407f09732
+		summarizeBy: sum
+		sourceColumn: QTD_VOLUME_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAT_COMPET
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 69e8763c-66b7-495b-be01-044bb3c55dd0
+		summarizeBy: none
+		sourceColumn: DAT_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column COMPETENCIA_ANO_MES
+		dataType: string
+		lineageTag: 6af46abc-92f6-410b-9101-2978b83564b6
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO_MES_13
+		dataType: string
+		lineageTag: 267b9779-9356-46d0-bd7d-91f534c2dcdb
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_MES_13
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO
+		dataType: string
+		lineageTag: ec0e47dc-5cc2-4215-bfd3-1136c01312f3
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_LABEL
+		dataType: string
+		lineageTag: bde3861c-4d77-4c66-9a48-b1ba1475e1c5
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_TIPO_DADO
+		dataType: string
+		lineageTag: 0607d9a9-0239-44aa-a171-503dcce48afb
+		summarizeBy: none
+		sourceColumn: IND_TIPO_DADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_TIPO_INDICADOR
+		dataType: string
+		lineageTag: 15e75b01-6d59-40e0-8a75-0d50e33d11d6
+		summarizeBy: none
+		sourceColumn: IND_TIPO_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_MES
+		dataType: string
+		lineageTag: ae4d840b-296d-4f72-b441-2682e3ddbdeb
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: 975b6624-7655-4668-b21e-a4a633d41384
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DADOS SPO - RL_DW_VSPO_IF_REB_TOTAL_VOLUME' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   RL_DW_VSPO_IF_REB_TOTAL_VOLUME.* #(lf),case when ( RL_DW_VSPO_IF_REB_TOTAL_VOLUME.NM_UNIDADE_ADMNT_GRUPO   IN (54,59,51,61,41,53,43) ) THEN#(lf)( 'SUL' )#(lf)ELSE#(lf)( 'NORTE' ) end COD_REGIONAL#(lf) from  ADMBIRB.RL_DW_VSPO_IF_REB_TOTAL_VOLUME#(lf)", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT_GRUPO", Int64.Type}, {"ANO_ORC", Int64.Type}, {"DAT_COMPET", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

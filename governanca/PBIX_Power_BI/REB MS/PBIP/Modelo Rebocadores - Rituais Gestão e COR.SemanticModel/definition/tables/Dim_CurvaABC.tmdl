@@ -1,0 +1,127 @@
+table Dim_CurvaABC
+	lineageTag: ba1816c7-55b8-4ab1-84c7-f7e9dc03383b
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 140942d5-4ce2-4aa2-8947-c75a65114b14
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DIV_COMERCIAL
+		dataType: string
+		lineageTag: 40327545-1752-44d2-af0e-c716a0aba9a4
+		summarizeBy: none
+		sourceColumn: DIV_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: acb7a434-b0eb-45d6-8b90-79d398821ac9
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE
+		dataType: string
+		lineageTag: 6d94292a-90bb-4871-9867-d14110758b33
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: b7349dc8-6a50-44c4-82dd-748cb6f05633
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column USD_FMR_RECEITA_BRUTA
+		dataType: double
+		lineageTag: be282f43-3502-4892-a648-fee205574226
+		summarizeBy: sum
+		sourceColumn: USD_FMR_RECEITA_BRUTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME
+		dataType: double
+		lineageTag: 64f8a690-58e3-4865-aa42-06c1192e37b3
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GRUPO_CLIENTE_AJUSTADO =
+			
+			-- RCAC 29.04.2026 - Sulnorte -> Petrobras em Temadre ( Solicitação LHDL )
+			IF(
+			    AND(
+			        OR(
+			            Dim_CurvaABC[GRUPO_CLIENTE] = "SULNORTE",
+			            Dim_CurvaABC[GRUPO_CLIENTE] = "SULNORTE SERVICOS MARITIMOS LTDA"
+			        ),
+			        Dim_CurvaABC[DIV_COMERCIAL]="TEMADRE"
+			    ),
+			    "FROTA NACIONAL DE PETROLEIROS - FRONAPE",
+			    Dim_CurvaABC[GRUPO_CLIENTE]
+			)
+		lineageTag: 30daa788-fd75-4445-bc67-ea647650cc86
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCADORIA
+		dataType: string
+		lineageTag: e625baf7-d8f2-43e7-92fd-13e9fb58de74
+		summarizeBy: none
+		sourceColumn: MERCADORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 7023b5e6-012b-4a5a-b8e9-4b0afe7040ea
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_PORTCALL
+		dataType: double
+		lineageTag: 026596fb-4521-44e4-9363-e37980bff120
+		summarizeBy: sum
+		sourceColumn: QTD_PORTCALL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_CurvaABC = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"93250fb7-a79f-4ed4-8a33-11f1e0f34e47" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="93250fb7-a79f-4ed4-8a33-11f1e0f34e47"]}[Data],
+				    Dim_CurvaABC_ = #"93250fb7-a79f-4ed4-8a33-11f1e0f34e47"{[entity="Dim_CurvaABC",version=""]}[Data]
+				in
+				    Dim_CurvaABC_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,156 @@
+table 'DADOS SPO - RL_DW_AJUSTE_INDICADOR_ADMFIN'
+	lineageTag: 0dae256f-92c1-437f-a831-b8b8870cd756
+
+	column ID_DWVOLORC
+		dataType: int64
+		formatString: 0
+		lineageTag: 644a4229-94b2-4021-a6be-4d98e0f05eaa
+		summarizeBy: none
+		sourceColumn: ID_DWVOLORC
+
+		annotation SummarizationSetBy = User
+
+	column DAT_COMPET
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d7a48917-836f-4fa4-84ab-0c19ee38a641
+		summarizeBy: none
+		sourceColumn: DAT_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UNDADMGRP_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cef4045-210c-4bbe-8fa4-807aae47ae88
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID
+
+		annotation SummarizationSetBy = User
+
+	column QTD_VOLUME_ORC
+		dataType: double
+		lineageTag: a4832791-9313-40e2-8b70-23ebe7076067
+		summarizeBy: sum
+		sourceColumn: QTD_VOLUME_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_VOLUME_REAL
+		dataType: double
+		lineageTag: fe12b98d-9336-4f24-8fdb-dee85482f9e4
+		summarizeBy: sum
+		sourceColumn: QTD_VOLUME_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_REAL_REAL
+		dataType: double
+		lineageTag: eccea0c3-826f-4a54-8d9c-686af6ed10b4
+		summarizeBy: sum
+		sourceColumn: VALOR_REAL_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_REAL_DOLAR
+		dataType: double
+		lineageTag: a9dc9218-11da-4bd2-a9e8-81041486c39a
+		summarizeBy: sum
+		sourceColumn: VALOR_REAL_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_ORC_REAL
+		dataType: double
+		lineageTag: c4156262-b535-4b81-a04c-56f8489e3a16
+		summarizeBy: sum
+		sourceColumn: VALOR_ORC_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_ORC_DOLAR
+		dataType: double
+		lineageTag: 0a77016b-645c-40fb-9ec2-e955c1f16410
+		summarizeBy: sum
+		sourceColumn: VALOR_ORC_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IND_TIPO_DADO
+		dataType: string
+		lineageTag: 2cd226c7-a080-48d5-9cb9-52de99e23ff8
+		summarizeBy: none
+		sourceColumn: IND_TIPO_DADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_TIPO_PROP_TERC
+		dataType: string
+		lineageTag: df256b29-a786-458c-8908-fad5c03a4f93
+		summarizeBy: none
+		sourceColumn: IND_TIPO_PROP_TERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_TIPO_INDICADOR
+		dataType: string
+		lineageTag: b925b278-edd1-412f-a343-152da1258712
+		summarizeBy: none
+		sourceColumn: IND_TIPO_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_OBS_INDICADOR
+		dataType: string
+		lineageTag: 8ef74a7b-096c-4b9c-9927-b1a9e0ddc68f
+		summarizeBy: none
+		sourceColumn: DSC_OBS_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CLASSIF_CLIENTE
+		dataType: string
+		lineageTag: 944d653e-2208-4947-9141-b063494f6102
+		summarizeBy: none
+		sourceColumn: DSC_CLASSIF_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_ORC_OPESPECIAL_DOLAR
+		dataType: double
+		lineageTag: 7d96460f-75c5-41d2-9e98-b93f19105c4e
+		summarizeBy: sum
+		sourceColumn: VALOR_ORC_OPESPECIAL_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DADOS SPO - RL_DW_AJUSTE_INDICADOR_ADMFIN' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   * from  ADMBIRB.RL_DW_AJUSTE_INDICADOR_ADMFIN", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DAT_COMPET", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

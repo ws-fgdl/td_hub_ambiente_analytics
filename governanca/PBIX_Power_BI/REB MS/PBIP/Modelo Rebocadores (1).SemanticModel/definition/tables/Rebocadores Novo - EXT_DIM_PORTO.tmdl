@@ -1,0 +1,58 @@
+table 'Rebocadores Novo - EXT_DIM_PORTO'
+	lineageTag: caaa222c-ed38-43f8-826c-677a8c593a2a
+
+	column PORTO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d5fa0223-46af-42ce-bfa3-71a48be3386d
+		summarizeBy: none
+		sourceColumn: PORTO_ID
+
+		annotation SummarizationSetBy = User
+
+	column CD_PORTO
+		dataType: string
+		lineageTag: a76de3ba-a552-4cee-bb9e-7ed0b66b5219
+		summarizeBy: none
+		sourceColumn: CD_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_PORTO
+		dataType: string
+		lineageTag: 4dd31e30-7290-4cc8-84e3-c7395d2fc152
+		summarizeBy: none
+		sourceColumn: DSC_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAIS_CD_PAIS
+		dataType: string
+		lineageTag: 0d67d274-d43f-4818-bc72-8816842785cf
+		summarizeBy: none
+		sourceColumn: PAIS_CD_PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARCNN_CD_AREA
+		dataType: string
+		lineageTag: bbaaf789-db6f-4832-9389-beb048b46e77
+		summarizeBy: none
+		sourceColumn: ARCNN_CD_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_PORTO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_PORTO.PORTO_ID,#(lf)#(tab)BI_PORTO.CD_PORTO_CO,#(lf)#(tab)BI_PORTO.DSC_PORTO,#(lf)#(tab)BI_PORTO.PAIS_CD_PAIS,#(lf)#(tab)BI_PORTO.ARCNN_CD_AREA #(lf)From #(lf)#(tab)ADMBSIN2.BI_PORTO BI_PORTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"CD_PORTO_CO", "CD_PORTO"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

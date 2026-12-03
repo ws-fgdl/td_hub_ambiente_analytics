@@ -1,0 +1,33 @@
+table 'Painel Acidentes e Incidentes SGQ - SGQ_ORIGEM'
+	lineageTag: 5b3c6326-ca87-450b-8c5c-09fa12a271a4
+
+	column NRSEQORIGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 5485202d-59e3-4d19-bcaa-8b6809138aaf
+		summarizeBy: none
+		sourceColumn: NRSEQORIGEM
+
+		annotation SummarizationSetBy = User
+
+	column ORIGEM
+		dataType: string
+		lineageTag: 6e1f2e39-cce2-4db4-8f0d-04f0598d1274
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Painel Acidentes e Incidentes SGQ - SGQ_ORIGEM' = m
+		mode: import
+		queryGroup: TPIWSSGQ
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select   NRSEQORIGEM,#(lf)NOORIGEM ORIGEM#(lf) from  TPIWSSGQ.SGQ_ORIGEM#(lf)where FLGATIVO = 'S'", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

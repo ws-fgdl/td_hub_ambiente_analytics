@@ -1,0 +1,69 @@
+table 'Rebocadores Novo - EXT_DIM_CLIENTE'
+	lineageTag: 7529ec10-ff84-4143-b96b-8c6983dc1bd4
+
+	column NM_EMP_PARC_COMERC_CLI
+		dataType: int64
+		formatString: 0
+		lineageTag: cfbb72d2-9827-4f24-b7dc-3750a98a6825
+		summarizeBy: none
+		sourceColumn: NM_EMP_PARC_COMERC_CLI
+
+		annotation SummarizationSetBy = User
+
+	column 'Razão Social'
+		dataType: string
+		lineageTag: 1be299a8-68d2-456e-a0f9-7fe5204a35da
+		summarizeBy: none
+		sourceColumn: Razão Social
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Fantasia'
+		dataType: string
+		lineageTag: d234d5d3-0d4d-49f5-a41f-19e87555ec42
+		summarizeBy: none
+		sourceColumn: Nome Fantasia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 610ffffa-ed85-433d-87b2-9efbd115ddf8
+		summarizeBy: none
+		sourceColumn: Índice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column ChaveCliSemNull
+		dataType: int64
+		formatString: 0
+		lineageTag: 01462db7-5c60-4d62-ad92-a3f1115996de
+		summarizeBy: none
+		sourceColumn: ChaveCliSemNull
+
+		annotation SummarizationSetBy = User
+
+	partition 'Rebocadores Novo - EXT_DIM_CLIENTE' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_CLI_GER.COD_EMPPRCCMR_CO,#(lf)#(tab)BI_CLI_GER.RAZAO_SOCIAL,#(lf)#(tab)BI_CLI_GER.NOME_FANT #(lf)From #(lf)#(tab)ADMBSIN2.BI_CLI_GER  BI_CLI_GER", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"COD_EMPPRCCMR_CO", "NM_EMP_PARC_COMERC_CLI"}, {"RAZAO_SOCIAL", "Razão Social"}, {"NOME_FANT", "Nome Fantasia"}}),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Colunas Renomeadas", "Índice", 1, 1, Int64.Type),
+				    #"Coluna multiplicada" = Table.TransformColumns(#"Índice Adicionado", {{"Índice", each _ * -1, type number}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna multiplicada",{{"Índice", Int64.Type}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado", "Personalizar", each if [NM_EMP_PARC_COMERC_CLI] = null then [Índice] else [NM_EMP_PARC_COMERC_CLI]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Personalizar", Int64.Type}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado1",{{"Personalizar", "ChaveCliSemNull"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

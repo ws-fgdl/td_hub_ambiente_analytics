@@ -1,0 +1,257 @@
+table 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_SAC_SAP'
+	lineageTag: 8dff07be-ae71-4812-b2b2-3439be1f7fe0
+
+	measure INDICADOR_ANO_YTD_BRASIL_MESM = calculate(AVERAGE('INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_SAC_SAP'[INDICADOR_ANO_YTD_BRASIL_MES]), 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_SAC_SAP'[IND_REAL_META] = "M")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3d9d6722-641c-40bd-9429-082eabc9dd0f
+
+	measure INDICADOR_ANO_YTD_BRASIL_MESR = calculate(AVERAGE('INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_SAC_SAP'[INDICADOR_ANO_YTD_BRASIL_MES]), 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_SAC_SAP'[IND_REAL_META] = "R")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7463fc95-35f1-46b3-ba5e-baf30a1c2a53
+
+	column STATUS
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 40b43f01-4164-4a13-94d7-7fb661a7a025
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRAZO_IMPLEM_APROV
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: Date
+		lineageTag: 6715fac9-485d-40a4-ad10-e7e0d0eb0c90
+		summarizeBy: none
+		sourceColumn: PRAZO_IMPLEM_APROV
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_PRAZO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: c6838b09-3fa1-4fc2-83dd-c41f8dd9ba78
+		summarizeBy: none
+		sourceColumn: MESANO_PRAZO
+		sortByColumn: ORDEM_MESANO
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_AREA
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: a8dd5a3e-2978-48e4-8836-0b1da784b65e
+		summarizeBy: none
+		sourceColumn: FILIAL_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		sourceProviderType: Char
+		lineageTag: 83f4ba75-378b-455c-a7e9-0bd0f766c0bf
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 31ea4af0-dd01-4354-a352-12d184ebc667
+		summarizeBy: none
+		sourceColumn: CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: f02a36cf-f858-4d23-b9a4-a46f5caab9a8
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_IMPLEM_APROV
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: Date
+		lineageTag: c5078977-84a1-4233-ab3a-532b5cbc1de0
+		summarizeBy: none
+		sourceColumn: DATA_IMPLEM_APROV
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: double
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 805f9ab4-74e9-410f-a8a2-b45895a43610
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column APROV_NO_PRAZO
+		dataType: double
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: c52f0851-c8c7-4c9c-808a-f5592216d285
+		summarizeBy: sum
+		sourceColumn: APROV_NO_PRAZO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANO_DATA_IMPLEM_APROV
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: aca19a75-b45b-4309-adf3-f37fc86ed642
+		summarizeBy: none
+		sourceColumn: ANO_DATA_IMPLEM_APROV
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDICADOR
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 9f3d4580-64fd-44d1-8c4e-ed6a349a9948
+		summarizeBy: average
+		sourceColumn: INDICADOR
+
+		annotation SummarizationSetBy = User
+
+	column DSC_TIPO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 9163cb08-4721-467a-acb3-81c48541fbb8
+		summarizeBy: none
+		sourceColumn: DSC_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_REAL_META
+		dataType: string
+		sourceProviderType: Char
+		lineageTag: 5b79ce02-f11c-43d0-ba0d-08d48dddeada
+		summarizeBy: none
+		sourceColumn: IND_REAL_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_STATUS
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: a1d7d228-ab2e-42b6-a699-62b218fc32dd
+		summarizeBy: none
+		sourceColumn: DSC_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_PRAZO_IMPLEM_APROV
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: ab06b9f1-df35-4763-b524-68ddbf6f2f5d
+		summarizeBy: none
+		sourceColumn: ANO_PRAZO_IMPLEM_APROV
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEM_MESANO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 2d87318b-8090-4185-8721-73e88a304454
+		summarizeBy: none
+		sourceColumn: ORDEM_MESANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDICADOR_ANO_YTD
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 1bf9ef67-0b7e-4ff7-8690-72ce96d9e4a4
+		summarizeBy: average
+		sourceColumn: INDICADOR_ANO_YTD
+
+		annotation SummarizationSetBy = User
+
+	column QUANTIDADE_ANO_YTD
+		dataType: double
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 876e8b7f-1f07-4d4d-910e-df1ede30bc11
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE_ANO_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column APROV_NO_PRAZO_ANO_YTD
+		dataType: double
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 6417c842-29ac-4926-accb-f60b66de31db
+		summarizeBy: sum
+		sourceColumn: APROV_NO_PRAZO_ANO_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INDICADOR_ANO_YTD_BRASIL
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 556c53f9-39d8-42c1-969d-5eca536c1dc0
+		summarizeBy: average
+		sourceColumn: INDICADOR_ANO_YTD_BRASIL
+
+		annotation SummarizationSetBy = User
+
+	column INDICADOR_ANO_YTD_BRASIL_MES
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		sourceProviderType: Decimal(38, 127)
+		lineageTag: 3fc73bba-0c71-4c81-a8d2-935025dd9dc9
+		summarizeBy: average
+		sourceColumn: INDICADOR_ANO_YTD_BRASIL_MES
+
+		annotation SummarizationSetBy = User
+
+	column TPO_INDICADOR
+		dataType: string
+		sourceProviderType: Char
+		lineageTag: 74e37f1e-465c-4474-9482-f3ce294d01c1
+		summarizeBy: none
+		sourceColumn: TPO_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_DE_DADOS1
+		dataType: string
+		sourceProviderType: Char
+		lineageTag: ec82116e-be3c-4e58-9662-8e2a24b7be31
+		summarizeBy: none
+		sourceColumn: ITEM_DE_DADOS1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_SAC_SAP' = m
+		mode: directQuery
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="SELECT#(lf)    SQ0_Consulta1.STATUS AS STATUS, #(lf)    SQ0_Consulta1.PRAZO_IMPLEM_APROV AS PRAZO_IMPLEM_APROV, #(lf)    SQ0_Consulta1.MESANO_PRAZO AS MESANO_PRAZO, #(lf)    SQ0_Consulta1.FILIAL_AREA AS FILIAL_AREA, #(lf)    SQ0_Consulta1.TIPO AS TIPO, #(lf)    SQ0_Consulta1.CODIGO AS CODIGO, #(lf)    SQ0_Consulta1.DESCRICAO AS DESCRICAO, #(lf)    SQ0_Consulta1.DATA_IMPLEM_APROV AS DATA_IMPLEM_APROV, #(lf)    SQ0_Consulta1.QUANTIDADE AS QUANTIDADE, #(lf)    SQ0_Consulta1.APROV_NO_PRAZO AS APROV_NO_PRAZO, #(lf)    ANO_DATA_IMPLEM_APROV AS ANO_DATA_IMPLEM_APROV, #(lf)    CASE #(lf)        WHEN SQ0_Consulta1.INDICADOR = 'R'#(lf)            THEN#(lf)                CAST(SUM(SQ0_Consulta1.SumAP)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.MESANO_PRAZO, #(lf)                            SQ0_Consulta1.FILIAL_AREA#(lf)                    ) AS DOUBLE PRECISION) / SUM(SQ0_Consulta1.QUANTIDADE)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.MESANO_PRAZO, #(lf)                            SQ0_Consulta1.FILIAL_AREA#(lf)                    )#(lf)        ELSE SQ0_Consulta1.INDICADOR1#(lf)    END AS INDICADOR, #(lf)    SQ0_Consulta1.DSC_TIPO AS DSC_TIPO, #(lf)    SQ0_Consulta1.IND_REAL_META AS IND_REAL_META, #(lf)    SQ0_Consulta1.DSC_STATUS AS DSC_STATUS, #(lf)    SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV AS ANO_PRAZO_IMPLEM_APROV, #(lf)    SQ0_Consulta1.ORDEM_MESANO AS ORDEM_MESANO, #(lf)    CASE #(lf)        WHEN SQ0_Consulta1.INDICADOR = 'R'#(lf)            THEN#(lf)                CAST(SUM(SQ0_Consulta1.SumAP)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.FILIAL_AREA, #(lf)                            SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV#(lf)                    ) AS DOUBLE PRECISION) / SUM(SQ0_Consulta1.QUANTIDADE)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.FILIAL_AREA, #(lf)                            SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV#(lf)                    )#(lf)        ELSE SQ0_Consulta1.INDICADOR1#(lf)    END AS INDICADOR_ANO_YTD, #(lf)    SQ0_Consulta1.QUANTIDADE AS QUANTIDADE_ANO_YTD, #(lf)    SQ0_Consulta1.APROV_NO_PRAZO AS APROV_NO_PRAZO_ANO_YTD, #(lf)    CASE #(lf)        WHEN SQ0_Consulta1.INDICADOR = 'R'#(lf)            THEN#(lf)                CAST(SUM(SQ0_Consulta1.SumAP)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV#(lf)                    ) AS DOUBLE PRECISION) / SUM(SQ0_Consulta1.QUANTIDADE)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV#(lf)                    )#(lf)        ELSE SQ0_Consulta1.INDICADOR1#(lf)    END AS INDICADOR_ANO_YTD_BRASIL, #(lf)    CASE #(lf)        WHEN SQ0_Consulta1.INDICADOR = 'R'#(lf)            THEN#(lf)                CAST(SUM(SQ0_Consulta1.SumAP)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.MESANO_PRAZO, #(lf)                            SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV#(lf)                    ) AS DOUBLE PRECISION) / SUM(SQ0_Consulta1.QUANTIDADE)#(lf)                    OVER(#(lf)                        PARTITION BY#(lf)                            SQ0_Consulta1.TIPO, #(lf)                            SQ0_Consulta1.MESANO_PRAZO, #(lf)                            SQ0_Consulta1.ANO_PRAZO_IMPLEM_APROV#(lf)                    )#(lf)        ELSE SQ0_Consulta1.INDICADOR1#(lf)    END AS INDICADOR_ANO_YTD_BRASIL_MES,#(lf)    TPO_INDICADOR AS TPO_INDICADOR,#(lf)    Item_de_dados1 AS Item_de_dados1#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.STATUS AS STATUS, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV AS PRAZO_IMPLEM_APROV, #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'MM/YYYY') AS MESANO_PRAZO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.FILIAL_AREA AS FILIAL_AREA, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.TIPO AS TIPO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.CODIGO AS CODIGO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.DESCRICAO AS DESCRICAO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.DATA_IMPLEM_APROV AS DATA_IMPLEM_APROV, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'AP' THEN 1#(lf)            ELSE 0#(lf)        END AS APROV_NO_PRAZO, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.TIPO = 'I' THEN 'Implementação'#(lf)            ELSE 'Aprovação'#(lf)        END AS DSC_TIPO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.IND_REAL_META AS IND_REAL_META, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'P' THEN 'Pendente'#(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'AP' THEN 'Tratado no Prazo'#(lf)            ELSE 'Tratado fora do Prazo'#(lf)        END AS DSC_STATUS, #(lf)        to_char(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYY') AS ANO_PRAZO_IMPLEM_APROV, #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYYMM') AS ORDEM_MESANO, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN RL_VW_INDIC_PROCESS_SAC_SAP.IND_REAL_META = 'R' THEN 1#(lf)                ELSE 0#(lf)            END) AS QUANTIDADE, #(lf)        MIN(RL_VW_INDIC_PROCESS_SAC_SAP.IND_REAL_META) AS INDICADOR, #(lf)        SUM(RL_VW_INDIC_PROCESS_SAC_SAP.PRC_META) AS INDICADOR1, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'AP' THEN 1#(lf)                ELSE 0#(lf)            END) AS SumAP,#(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.DATA_IMPLEM_APROV IS NULL THEN 'P'#(lf)            ELSE 'N'#(lf)        END AS Item_de_dados1,#(lf)        to_char(RL_VW_INDIC_PROCESS_SAC_SAP.DATA_IMPLEM_APROV, 'YYYY') AS ANO_DATA_IMPLEM_APROV, #(lf)        '% Realizado' AS TPO_INDICADOR #(lf)#(tab)FROM#(lf)        ADMREBL.RL_VW_INDIC_PROCESS_SAC_SAP RL_VW_INDIC_PROCESS_SAC_SAP #(lf)    WHERE #(lf)        to_char(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYY') >= 2018 AND#(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') #(lf)    GROUP BY #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.STATUS, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'MM/YYYY'), #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.FILIAL_AREA, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.TIPO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.CODIGO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.DESCRICAO, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.DATA_IMPLEM_APROV, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'AP' THEN 1#(lf)            ELSE 0#(lf)        END, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.TIPO = 'I' THEN 'Implementação'#(lf)            ELSE 'Aprovação'#(lf)        END, #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.IND_REAL_META, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'P' THEN 'Pendente'#(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.STATUS = 'AP' THEN 'Tratado no Prazo'#(lf)            ELSE 'Tratado fora do Prazo'#(lf)        END, #(lf)        to_char(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYY'), #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYYMM')#(lf)    ) SQ0_Consulta1", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

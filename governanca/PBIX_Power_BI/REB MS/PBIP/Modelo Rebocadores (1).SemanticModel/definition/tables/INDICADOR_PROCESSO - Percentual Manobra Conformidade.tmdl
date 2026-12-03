@@ -1,0 +1,324 @@
+table 'INDICADOR_PROCESSO - Percentual Manobra Conformidade'
+	lineageTag: a63465a4-5e4f-40d3-a811-ca56e7879a26
+
+	measure PERC_CONFORME = ```
+			
+			VAR __table =
+			ADDCOLUMNS(
+			    SUMMARIZE(
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade',
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade'[ORDEM_ANOMES_YTD],
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade'[FILIAL]
+			    ),
+			    "@VAR_PERC_CONFORME", divide(sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[QTD_CONFORMIDADE]), sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[QTD_TOTAL_MANOBRA]))
+			)
+			RETURN
+			averagex(__table, [@VAR_PERC_CONFORME])	
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 742df8fe-f374-4501-ade7-3a4000c6ec17
+
+	measure 'INDICADOR_YTD_BRASIL Medida' = divide(sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[INDICADOR_YTD_BRASIL]) , sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[INDICADOR_YTD_BRASIL1]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2d9e0ca7-3905-490c-9f59-943db65e8053
+
+	measure 'INDICADOR_YTD_BRASIL_MES Medida' = ```
+			
+			VAR __table =
+			ADDCOLUMNS(
+			    SUMMARIZE(
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade',
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade'[ORDEM_ANOMES_YTD]
+			    ),
+			    "@VAR_INDICADOR_YTD_BRASIL_MES", divide((sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[INDICADOR_YTD_BRASIL1]) - sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[Sum1RN])), sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[INDICADOR_YTD_BRASIL1]))
+			)
+			RETURN
+			averagex(__table, [@VAR_INDICADOR_YTD_BRASIL_MES])	
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 76d2a27e-9120-4382-a2e0-a754e0bd4e18
+
+	measure 'INDICADOR_YTD_FILIAL Medida' = ```
+			
+			VAR __table =
+			ADDCOLUMNS(
+			    SUMMARIZE(
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade',
+			        'INDICADOR_PROCESSO - Percentual Manobra Conformidade'[FILIAL],
+					'INDICADOR_PROCESSO - Percentual Manobra Conformidade'[ANO_PRAZO_COMPET]
+			    ),
+			    "@VAR_INDICADOR_YTD_FILIAL", divide((sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[INDICADOR_YTD_BRASIL1]) - sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[Sum1RN])), sum('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[INDICADOR_YTD_BRASIL1]))
+			)
+			RETURN
+			averagex(__table, [@VAR_INDICADOR_YTD_FILIAL])	
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bae0022f-b0c8-4cfa-b73f-373e943efaa9
+
+	measure 'INDICADOR_YTD Medida' = ```
+			
+			(  divide( (sum ('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[QTD_TOT_MANOBRA_YTD] )  -  
+			     sum ('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD] )  ) ,
+				sum ('INDICADOR_PROCESSO - Percentual Manobra Conformidade'[QTD_TOT_MANOBRA_YTD] ) ))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dd7d5500-d20b-49a0-ada6-22b0dc49094a
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fcb3dc8e-35e6-4d47-b036-9c4827885b3d
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FILIAL
+		dataType: string
+		lineageTag: ecd82192-79e1-4221-af79-2c1493111edf
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TOTAL_MANOBRA
+		dataType: double
+		lineageTag: 796d0caf-1553-4e8b-9cc5-dac2dafc70e5
+		summarizeBy: none
+		sourceColumn: QTD_TOTAL_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TOTAL_MANOBRA_OLD
+		dataType: double
+		lineageTag: 71c02226-9fa3-48ea-b8a9-a7b208fdbab9
+		summarizeBy: none
+		sourceColumn: QTD_TOTAL_MANOBRA_OLD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MESANO_COMPET
+		dataType: string
+		lineageTag: 51a40f3d-7005-4119-aeef-b7cb0815a870
+		summarizeBy: none
+		sourceColumn: MESANO_COMPET
+		sortByColumn: COMPETENCIA
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_PRAZO_COMPET
+		dataType: string
+		lineageTag: 7c91b148-0e83-47b7-8e8d-e4e7f912bb22
+		summarizeBy: none
+		sourceColumn: ANO_PRAZO_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TOTAL_MANOBRA_NAO_CONFORME
+		dataType: double
+		lineageTag: 968ac39d-0a05-4af1-bbde-8dfd84ced9b5
+		summarizeBy: none
+		sourceColumn: QTD_TOTAL_MANOBRA_NAO_CONFORME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CONFORMIDADE
+		dataType: double
+		lineageTag: c036f90c-4da2-4bd0-8da5-38875dc3fdd4
+		summarizeBy: none
+		sourceColumn: QTD_CONFORMIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORDEM_ANOMES_YTD
+		dataType: string
+		lineageTag: 9fe38e35-4fb8-447c-9561-8c9af2153920
+		summarizeBy: none
+		sourceColumn: ORDEM_ANOMES_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TOT_MANOBRA_YTD
+		dataType: double
+		lineageTag: 4bbcbf40-3177-42c0-a5cd-2c2f4517ed0d
+		summarizeBy: none
+		sourceColumn: QTD_TOT_MANOBRA_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TOT_MANOBRA_YTD_OLD
+		dataType: double
+		lineageTag: 4ec85649-a249-45b2-a256-ffa20ddbef22
+		summarizeBy: none
+		sourceColumn: QTD_TOT_MANOBRA_YTD_OLD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CONFORMIDADE_YTD
+		dataType: double
+		lineageTag: 68ff1fd1-f04a-4713-bf18-ec910cf0ffcb
+		summarizeBy: none
+		sourceColumn: QTD_CONFORMIDADE_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CONFORMIDADE_YTD_OLD
+		dataType: double
+		lineageTag: 0634a0aa-0857-40d3-9202-a2e5e91add9c
+		summarizeBy: none
+		sourceColumn: QTD_CONFORMIDADE_YTD_OLD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DETALHE_DRILL
+		dataType: string
+		lineageTag: 934985ff-1ca4-4471-b459-d14b562f319f
+		summarizeBy: none
+		sourceColumn: DETALHE_DRILL
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDICADOR_YTD_BRASIL
+		dataType: double
+		lineageTag: 2b90aee7-326e-43e6-96ee-fd3d675bc688
+		summarizeBy: average
+		sourceColumn: INDICADOR_YTD_BRASIL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INDICADOR_YTD_BRASIL_MES_META
+		dataType: double
+		lineageTag: 5dcd6c18-208e-4544-9bdf-9d461e80d425
+		summarizeBy: average
+		sourceColumn: INDICADOR_YTD_BRASIL_MES_META
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INDICADOR_META_FILIAL
+		dataType: double
+		lineageTag: a4f60a5d-d9c7-4a8b-8fb2-ca384838cc22
+		summarizeBy: average
+		sourceColumn: INDICADOR_META_FILIAL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD
+		dataType: double
+		lineageTag: 3b90c84c-a078-4dbb-ab9d-5a1df1e499ee
+		summarizeBy: none
+		sourceColumn: QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD-OLD
+		dataType: double
+		lineageTag: 88646896-112d-46bd-a9b3-a5e526ef2cdc
+		summarizeBy: none
+		sourceColumn: QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD-OLD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INDICADOR_YTD_BRASIL1
+		dataType: double
+		lineageTag: 6485d1cf-4a46-4fc8-8710-989bdbbcae97
+		summarizeBy: none
+		sourceColumn: INDICADOR_YTD_BRASIL1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUM1RN
+		dataType: double
+		lineageTag: 48a59882-8cd1-41e9-810d-01c9cacb3862
+		summarizeBy: none
+		sourceColumn: SUM1RN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META
+		dataType: double
+		lineageTag: f039cbee-4ec2-4108-bd96-1502ddb81491
+		summarizeBy: none
+		sourceColumn: META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_AVG
+		dataType: double
+		lineageTag: fb6658ea-8fa9-4fbc-91dc-858370042271
+		summarizeBy: none
+		sourceColumn: META_AVG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INDICADOR
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 44909452-fa18-4c7a-9828-50285c43bf71
+		summarizeBy: average
+		sourceColumn: INDICADOR
+
+		annotation SummarizationSetBy = User
+
+	column Competencia_Filial
+		dataType: string
+		lineageTag: 0bba9758-8217-40e0-bed9-ba3c156a3522
+		summarizeBy: none
+		sourceColumn: Competencia_Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'INDICADOR_PROCESSO - Percentual Manobra Conformidade' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="select #(lf)    COMPETENCIA AS COMPETENCIA, #(lf)    FILIAL AS FILIAL, #(lf)    MESANO_COMPET AS MESANO_COMPET, #(lf)    ANO_PRAZO_COMPET AS ANO_PRAZO_COMPET, #(lf)    DETALHE_DRILL AS DETALHE_DRILL, #(lf)    ORDEM_ANOMES_YTD AS ORDEM_ANOMES_YTD, #(lf)#(lf)    sum(QTD_TOTAL_MANOBRA) AS QTD_TOTAL_MANOBRA, #(lf)    sum(QTD_TOTAL_MANOBRA_old) AS QTD_TOTAL_MANOBRA_old, #(lf)    sum(QTD_TOTAL_MANOBRA_NAO_CONFORME) AS QTD_TOTAL_MANOBRA_NAO_CONFORME, #(lf)    sum(QTD_CONFORMIDADE) AS QTD_CONFORMIDADE, #(lf)#(tab)#(lf)#(tab)#(lf)    sum(""QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD"") AS ""QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD"", #(lf)    sum(""QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD-OLD"") AS ""QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD-OLD"", #(lf)#(tab)#(lf)    sum(QTD_TOT_MANOBRA_YTD) AS QTD_TOT_MANOBRA_YTD, #(lf)    sum(QTD_TOT_MANOBRA_YTD_OLD) AS QTD_TOT_MANOBRA_YTD_OLD, #(lf)    sum(QTD_CONFORMIDADE_YTD) AS QTD_CONFORMIDADE_YTD, #(lf)    sum(QTD_CONFORMIDADE_YTD_OLD) AS QTD_CONFORMIDADE_YTD_OLD, #(lf)#(tab)#(lf)#(tab)sum(INDICADOR_YTD_BRASIL1) INDICADOR_YTD_BRASIL1,#(lf)#(tab)sum(INDICADOR_YTD_BRASIL) INDICADOR_YTD_BRASIL,#(lf)#(tab)sum(Sum1RN) Sum1RN,#(lf)#(tab)#(lf)    avg(INDICADOR_YTD_BRASIL_MES_META) AS INDICADOR_YTD_BRASIL_MES_META, #(lf)    avg(INDICADOR_META_FILIAL) AS INDICADOR_META_FILIAL, #(lf)#(tab)#(lf)    SUM(META) AS META,#(lf)    AVG(META_AVG) AS META_AVG,#(lf)#(tab)#(lf)#(tab)AVG(INDICADOR) AS INDICADOR#(lf)#(lf)from (#(lf)SELECT#(lf)    IND_REALZ_META, #(lf)    COMPETENCIA AS COMPETENCIA, #(lf)    FILIAL AS FILIAL, #(lf)    MESANO_COMPET AS MESANO_COMPET, #(lf)    ANO_PRAZO_COMPET AS ANO_PRAZO_COMPET, #(lf)    DETALHE_DRILL AS DETALHE_DRILL, #(lf)    ORDEM_ANOMES_YTD AS ORDEM_ANOMES_YTD, #(lf)#(lf)    sum(QTD_TOTAL_MANOBRA) AS QTD_TOTAL_MANOBRA, #(lf)    sum(QTD_TOTAL_MANOBRA_old) AS QTD_TOTAL_MANOBRA_old, #(lf)    sum(QTD_TOTAL_MANOBRA_NAO_CONFORME) AS QTD_TOTAL_MANOBRA_NAO_CONFORME, #(lf)    sum(QTD_CONFORMIDADE) AS QTD_CONFORMIDADE, #(lf)#(tab)#(lf)#(tab)#(lf)    sum(C11) AS ""QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD"", #(lf)    sum(C12) AS ""QTD_TOTAL_MANOBRA_NAO_CONFORME_YTD-OLD"", #(lf)#(tab)#(lf)    sum(QTD_TOT_MANOBRA_YTD) AS QTD_TOT_MANOBRA_YTD, #(lf)    sum(QTD_TOT_MANOBRA_YTD_OLD) AS QTD_TOT_MANOBRA_YTD_OLD, #(lf)    sum(QTD_CONFORMIDADE_YTD) AS QTD_CONFORMIDADE_YTD, #(lf)    sum(QTD_CONFORMIDADE_YTD_OLD) AS QTD_CONFORMIDADE_YTD_OLD, #(lf)#(tab)#(lf)#(tab)#(lf)#(tab)sum(INDICADOR_YTD_BRASIL1) INDICADOR_YTD_BRASIL1,#(lf)#(tab)sum(INDICADOR_YTD_BRASIL) INDICADOR_YTD_BRASIL,#(lf)#(tab)sum(Sum1RN) Sum1RN,#(lf)#(tab)#(lf)    avg(INDICADOR_YTD_BRASIL_MES_META) AS INDICADOR_YTD_BRASIL_MES_META, #(lf)    avg(INDICADOR_META_FILIAL) AS INDICADOR_META_FILIAL, #(lf)#(tab)#(lf)    SUM(META) AS META,#(lf)    AVG(META) AS META_AVG,#(lf)#(tab)#(lf)#(tab)case when IND_REALZ_META = 'R' then case when sum(QTD_TOTAL_MANOBRA) = 0 then 0 else sum(QTD_CONFORMIDADE) / sum(QTD_TOTAL_MANOBRA) end else avg(Meta) end INDICADOR#(lf)#(tab)#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META AS IND_REALZ_META, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.ORIGEM_ID AS ORIGEM_ID, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA AS COMPETENCIA, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.FILIAL AS FILIAL, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.MANOBRA AS MANOBRA, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.DSC_OPER_ESPECIAL AS DSC_OPER_ESPECIAL, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME AS IND_CONFORME, #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'MM/YYYY') AS MESANO_COMPET, #(lf)        to_char(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYY') AS ANO_PRAZO_COMPET, #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') AS ORDEM_ANOMES_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                THEN#(lf)                    1#(lf)            ELSE 0#(lf)        END AS C11, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N' AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') >= TO_CHAR(SYSDATE, 'YYYY')#(lf)                THEN#(lf)                    1#(lf)            ELSE 0#(lf)        END AS C12, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)            ELSE 0#(lf)        END AS QTD_TOT_MANOBRA_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') >= TO_CHAR(SYSDATE, 'YYYY')#(lf)                THEN#(lf)                    1#(lf)            ELSE 0#(lf)        END AS QTD_TOT_MANOBRA_YTD_OLD, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R'#(lf)                THEN#(lf)                    CASE #(lf)                        WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)                        ELSE 0#(lf)                    END - CASE #(lf)                        WHEN #(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                            THEN#(lf)                                1#(lf)                        ELSE 0#(lf)                    END#(lf)            ELSE 0#(lf)        END AS QTD_CONFORMIDADE_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') >= TO_CHAR(SYSDATE, 'YYYY')#(lf)                THEN#(lf)                    CASE #(lf)                        WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)                        ELSE 0#(lf)                    END - CASE #(lf)                        WHEN #(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                            THEN#(lf)                                1#(lf)                        ELSE 0#(lf)                    END#(lf)            ELSE 0#(lf)        END AS QTD_CONFORMIDADE_YTD_OLD, #(lf)        'Ver detalhes do período ' || TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'MM/YYYY') AS DETALHE_DRILL, #(lf)        SUM(RL_VW_INDIC_PROCESS_MANOBCONF.FILIAL_ID) AS FILIAL_ID, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN RL_VW_INDIC_PROCESS_MANOBCONF.QTD_TOTAL_MANOBRA#(lf)                ELSE 0#(lf)            END) AS QTD_TOTAL_MANOBRA, #(lf)        SUM(RL_VW_INDIC_PROCESS_MANOBCONF.QTD_TOTAL_MANOBRA) AS QTD_TOTAL_MANOBRA_old, #(lf)        SUM(RL_VW_INDIC_PROCESS_MANOBCONF.META) AS META, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                    RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                    THEN#(lf)                        RL_VW_INDIC_PROCESS_MANOBCONF.QTD_TOTAL_MANOBRA#(lf)                ELSE 0#(lf)            END) AS QTD_TOTAL_MANOBRA_NAO_CONFORME, #(lf)        SUM(CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN RL_VW_INDIC_PROCESS_MANOBCONF.QTD_TOTAL_MANOBRA#(lf)            ELSE 0#(lf)        END - CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                THEN#(lf)                    RL_VW_INDIC_PROCESS_MANOBCONF.QTD_TOTAL_MANOBRA#(lf)            ELSE 0#(lf)        END) AS QTD_CONFORMIDADE, #(lf)        MIN(RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META) AS INDICADOR, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R'#(lf)                    THEN#(lf)                        CASE #(lf)                            WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)                            ELSE 0#(lf)                        END - CASE #(lf)                            WHEN #(lf)                                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                                RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                                THEN#(lf)                                    1#(lf)                            ELSE 0#(lf)                        END#(lf)                ELSE 0#(lf)            END) AS INDICADOR_YTD_BRASIL, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)                ELSE 0#(lf)            END) AS INDICADOR_YTD_BRASIL1, #(lf)        AVG(#(lf)            CASE #(lf)                WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'M' THEN RL_VW_INDIC_PROCESS_MANOBCONF.META#(lf)                ELSE 0#(lf)            END) AS INDICADOR_YTD_BRASIL_MES_META, #(lf)        AVG(RL_VW_INDIC_PROCESS_MANOBCONF.META) AS INDICADOR_META_FILIAL, #(lf)        SUM(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                    RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                    THEN#(lf)                        1#(lf)                ELSE 0#(lf)            END) AS Sum1RN#(lf)    FROM#(lf)        ADMREBL.RL_VW_INDIC_PROCESS_MANOBCONF RL_VW_INDIC_PROCESS_MANOBCONF #(lf)    WHERE #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA >= to_date('01/01/2018', 'dd/mm/yyyy') #(lf)    GROUP BY #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.ORIGEM_ID, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.FILIAL, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.MANOBRA, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.DSC_OPER_ESPECIAL, #(lf)        RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME, #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'MM/YYYY'), #(lf)        to_char(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYY'), #(lf)        TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM'), #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                THEN#(lf)                    1#(lf)            ELSE 0#(lf)        END, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N' AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') >= TO_CHAR(SYSDATE, 'YYYY')#(lf)                THEN#(lf)                    1#(lf)            ELSE 0#(lf)        END, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)            ELSE 0#(lf)        END, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') >= TO_CHAR(SYSDATE, 'YYYY')#(lf)                THEN#(lf)                    1#(lf)            ELSE 0#(lf)        END, #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R'#(lf)                THEN#(lf)                    CASE #(lf)                        WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)                        ELSE 0#(lf)                    END - CASE #(lf)                        WHEN #(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                            THEN#(lf)                                1#(lf)                        ELSE 0#(lf)                    END#(lf)            ELSE 0#(lf)        END, #(lf)        CASE #(lf)            WHEN #(lf)                RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') <= TO_CHAR(SYSDATE, 'YYYYMM') AND#(lf)                TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'YYYYMM') >= TO_CHAR(SYSDATE, 'YYYY')#(lf)                THEN#(lf)                    CASE #(lf)                        WHEN RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' THEN 1#(lf)                        ELSE 0#(lf)                    END - CASE #(lf)                        WHEN #(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_REALZ_META = 'R' AND#(lf)                            RL_VW_INDIC_PROCESS_MANOBCONF.IND_CONFORME = 'N'#(lf)                            THEN#(lf)                                1#(lf)                        ELSE 0#(lf)                    END#(lf)            ELSE 0#(lf)        END, #(lf)        'Ver detalhes do período ' || TO_CHAR(RL_VW_INDIC_PROCESS_MANOBCONF.COMPETENCIA, 'MM/YYYY')#(lf)    ) SQ0_Consulta1 #(lf)#(tab)group by     #(lf)#(tab)IND_REALZ_META ,#(lf)#(tab)COMPETENCIA,#(lf)    FILIAL , #(lf)    MESANO_COMPET , #(lf)    ANO_PRAZO_COMPET, #(lf)    ORDEM_ANOMES_YTD, #(lf)    DETALHE_DRILL#(lf)) V#(lf)group by #(lf)#(tab)COMPETENCIA,#(lf)    FILIAL , #(lf)    MESANO_COMPET , #(lf)    ANO_PRAZO_COMPET, #(lf)    ORDEM_ANOMES_YTD, #(lf)    DETALHE_DRILL#(lf)", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COMPETENCIA", type date}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Tipo Alterado", "Competencia_Filial", each Text.Combine({Text.From([COMPETENCIA], "pt-BR"), [FILIAL]}, "#"), type text)
+				in
+				    #"Inserted Merged Column"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+table 'Dim Grupo Cliente'
+	lineageTag: 80ee9e4f-6f4b-4f4c-9081-6409dbb5b1e6
+
+	column GRUPO_CLIENTE
+		dataType: string
+		lineageTag: 300dae4f-4ac6-4c8c-ac9a-3c109f048d67
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_GRUPO
+		dataType: string
+		lineageTag: ddc07b11-550c-401a-b757-4d16b7cae95d
+		summarizeBy: none
+		sourceColumn: TIPO_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e8ba3d54-a5b2-4c33-8437-c39a0468ed5b
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c934766f-a4df-4592-b259-eace586db140
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_GRUPO
+		dataType: string
+		lineageTag: ecee7bdd-3f94-45df-88af-71cf534f66d6
+		summarizeBy: none
+		sourceColumn: CHAVE_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE_AJUSTE_VALE = IF('Dim Grupo Cliente'[GRUPO_CLIENTE]="VALE SA", "VALE", 'Dim Grupo Cliente'[GRUPO_CLIENTE])
+		lineageTag: 8eb12e79-6dcc-4d72-926b-c63172786e74
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Grupo Cliente' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Grupo_Cliente AS #(lf)    (#(lf)    SELECT#(lf)        GRUPO_CLIENTE_SEQ_ID, #(lf)        GRUPO_CLIENTE_ID, #(lf)        GRUPO_CLIENTE, #(lf)        CHAVE_GRUPO, #(lf)        TIPO_GRUPO#(lf)    FROM#(lf)         ADMBIRB.RL_VW_DIM_GRUPO_CLIENTE#(lf)    )#(lf)SELECT#(lf)    Dim_Grupo_Cliente.GRUPO_CLIENTE AS Grupo_Cliente, #(lf)    Dim_Grupo_Cliente.TIPO_GRUPO AS Tipo_Grupo, #(lf)    Dim_Grupo_Cliente.GRUPO_CLIENTE_SEQ_ID AS GRUPO_CLIENTE_SEQ_ID, #(lf)    Dim_Grupo_Cliente.GRUPO_CLIENTE_ID AS GRUPO_CLIENTE_ID, #(lf)    Dim_Grupo_Cliente.CHAVE_GRUPO AS CHAVE_GRUPO#(lf)FROM#(lf)    Dim_Grupo_Cliente", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"GRUPO_CLIENTE_SEQ_ID", Int64.Type}, {"GRUPO_CLIENTE_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,185 @@
+table 'CONEXAO_DHO - RL_DW_CARGA_CONEXAO_DHO'
+	lineageTag: 2c303300-bec3-4d61-af4e-f0b858ff611b
+
+	column CARCONDHO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c614b904-6f4b-425f-97b6-eeea35be111e
+		summarizeBy: none
+		sourceColumn: CARCONDHO_ID
+
+		annotation SummarizationSetBy = User
+
+	column NOME_SOLIC
+		dataType: string
+		lineageTag: 1509fff1-4009-41db-9f06-564d4908ac51
+		summarizeBy: none
+		sourceColumn: NOME_SOLIC
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATRICULA
+		dataType: string
+		lineageTag: 05ed2d57-cb57-4b09-a8c4-5e42ba52060a
+		summarizeBy: none
+		sourceColumn: MATRICULA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARGO
+		dataType: string
+		lineageTag: 9de0ff3a-63cc-40b1-b822-eb47d32564af
+		summarizeBy: none
+		sourceColumn: CARGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TELEFONE
+		dataType: string
+		lineageTag: d0183f05-e4b7-4066-9b84-d67f9f2701a0
+		summarizeBy: none
+		sourceColumn: TELEFONE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: fb300a84-f758-4ef7-bf36-fc4ac84e3cf4
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATENDENTE
+		dataType: string
+		lineageTag: 89de065b-d302-4672-903d-0ea66988f988
+		summarizeBy: none
+		sourceColumn: ATENDENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASSUNTO
+		dataType: string
+		lineageTag: a132bef0-f254-48f1-a632-2d83dcb0771f
+		summarizeBy: none
+		sourceColumn: ASSUNTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBS
+		dataType: string
+		lineageTag: 676c0c47-7f69-414b-a6a1-130ed77201f8
+		summarizeBy: none
+		sourceColumn: OBS
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: adc76538-a176-4fa9-ba86-0adef61da32f
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_DMA
+		dataType: string
+		lineageTag: 85b8986b-e424-4c41-b0c2-00c3282a7962
+		summarizeBy: none
+		sourceColumn: DT_DMA
+		sortByColumn: DT_DMAORDERBY
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_MA
+		dataType: string
+		lineageTag: 238bcd6b-747b-4d11-bbff-946b372cbbd0
+		summarizeBy: none
+		sourceColumn: DT_MA
+		sortByColumn: DT_MA_ORDERBY
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQ_DMA
+		dataType: string
+		lineageTag: 0a42c34f-540c-4a2c-a949-7ac12fb510d6
+		summarizeBy: none
+		sourceColumn: SEQ_DMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORA
+		dataType: string
+		lineageTag: be6d03be-08b6-4849-9e24-f8a9227b1836
+		summarizeBy: none
+		sourceColumn: HORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ATEND
+		dataType: double
+		lineageTag: 590d8b25-513d-42a4-9b83-4593e8f6724a
+		summarizeBy: sum
+		sourceColumn: TEMPO_ATEND
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAT_INCL_CARGA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f3f7077f-1ec2-408c-977a-9494af1059a2
+		summarizeBy: none
+		sourceColumn: DAT_INCL_CARGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NEGOCIO
+		dataType: string
+		lineageTag: 4393a729-a543-4c86-aa1e-7eaa695d445e
+		summarizeBy: none
+		sourceColumn: NEGOCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_MA_ORDERBY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c89e51ab-a58e-41c9-b87e-30bf95c98b95
+		summarizeBy: none
+		sourceColumn: DT_MA_ORDERBY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_DMAORDERBY
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: df07065e-be0e-464a-88f2-2a2bf1f9492b
+		summarizeBy: none
+		sourceColumn: DT_DMAORDERBY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'CONEXAO_DHO - RL_DW_CARGA_CONEXAO_DHO' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select RL_DW_CARGA_CONEXAO_DHO.* #(lf),to_date(substr(DT_MA,1,2) || substr(DT_MA,4,4) || '01', 'MMYYYYDD') DT_MA_ORDERBY #(lf),to_date(DT_DMA, 'DD/MM/YYYY') DT_DMAORDERBY #(lf)from ADMREBL.RL_DW_CARGA_CONEXAO_DHO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"CARCONDHO_ID", Int64.Type}, {"DT_MA_ORDERBY", type date}, {"DT_DMAORDERBY", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

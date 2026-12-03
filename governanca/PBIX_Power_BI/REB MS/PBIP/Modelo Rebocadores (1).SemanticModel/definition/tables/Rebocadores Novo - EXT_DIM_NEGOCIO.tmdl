@@ -1,0 +1,63 @@
+table 'Rebocadores Novo - EXT_DIM_NEGOCIO'
+	lineageTag: 8af21064-3cf5-47c2-9740-c4f001441560
+
+	column NEGC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9de59643-46b0-447d-9731-91a7b542ba74
+		summarizeBy: none
+		sourceColumn: NEGC_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_NEGC
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b7bcf7-8b9b-44dd-b8ae-41043d12d0f8
+		summarizeBy: none
+		sourceColumn: NM_NEGC
+
+		annotation SummarizationSetBy = User
+
+	column Negócio_Inglês
+		dataType: string
+		lineageTag: c80ceb1b-f337-4b72-b829-3ea9bea2aff3
+		summarizeBy: none
+		sourceColumn: Negócio_Inglês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Negócio
+		dataType: string
+		lineageTag: e8ec7c10-ad31-4144-82f9-70f915b93d5a
+		summarizeBy: none
+		sourceColumn: Negócio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveNmNegcSemDuplicadosLigaMarketShare
+		dataType: string
+		lineageTag: e883ddd1-e78d-4183-bdf2-7b46ee12617c
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicadosLigaMarketShare
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_NEGOCIO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_NEGC.NGC_ID,#(lf)#(tab)BI_NEGC.NM_NEGC_IQ,#(lf)#(tab)BI_NEGC.DSC_NEGC,#(lf)#(tab)BI_NEGC.DSC_NEGC_BR #(lf)From #(lf)#(tab)ADMBSIN2.BI_NEGC BI_NEGC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_NEGC_IQ", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"NGC_ID", "NEGC_ID"}, {"NM_NEGC_IQ", "NM_NEGC"}, {"DSC_NEGC_BR", "Negócio"}, {"DSC_NEGC", "Negócio_Inglês"}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "ChaveNmNegcSemDuplicadosLigaMarketShare", each if [NM_NEGC] = 91 then Number.ToText([NM_NEGC]) &"#"& Number.ToText([NEGC_ID]) else if [NM_NEGC] = 95 then Number.ToText([NM_NEGC]) &"#"& Number.ToText([NEGC_ID]) else Number.ToText([NM_NEGC]) &"#"& "9999999"),
+				    #"Linhas Classificadas" = Table.Sort(#"Coluna Condicional Adicionada",{{"NM_NEGC", Order.Ascending}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"ChaveNmNegcSemDuplicadosLigaMarketShare", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

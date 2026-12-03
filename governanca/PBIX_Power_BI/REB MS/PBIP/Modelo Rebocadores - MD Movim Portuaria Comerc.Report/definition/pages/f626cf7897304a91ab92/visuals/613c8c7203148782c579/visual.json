@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "613c8c7203148782c579",
+  "position": {
+    "x": 14.545454545454545,
+    "y": 1009.2307692307692,
+    "z": 18000,
+    "height": 155.52447552447552,
+    "width": 1567.5524475524476,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Trimestre"
+                }
+              },
+              "queryRef": "Calendario.Trimestre",
+              "nativeQueryRef": "Trimestre",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MD Movim Portuaria Detalhe - Excel 2"
+                    }
+                  },
+                  "Property": "DONA_MANOBRA*"
+                }
+              },
+              "queryRef": "MD Movim Portuaria Detalhe - Excel 2.DONA_MANOBRA*",
+              "nativeQueryRef": "DONA_MANOBRA*",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "INEFICIENCIA"
+                }
+              },
+              "queryRef": "Medidas.INEFICIENCIA",
+              "nativeQueryRef": "% INEF.",
+              "displayName": "% INEF."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DELTA_NEGATIVO"
+                }
+              },
+              "queryRef": "Medidas.DELTA_NEGATIVO",
+              "nativeQueryRef": "DELTA_NEGATIVO"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

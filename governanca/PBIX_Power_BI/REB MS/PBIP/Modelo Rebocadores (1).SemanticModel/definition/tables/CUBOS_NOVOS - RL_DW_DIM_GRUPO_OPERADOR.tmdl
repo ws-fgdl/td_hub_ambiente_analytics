@@ -1,0 +1,43 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_OPERADOR'
+	lineageTag: 6e77fd21-61bd-4462-89cf-6a536cba7cfa
+
+	column GRUPO_OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fe4625b-f712-49b3-b65c-f9a4c42848a2
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_OPERADOR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ecc83d7-69e1-44ce-9c79-8c9ced6a053c
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_OPERADOR
+		dataType: string
+		lineageTag: 5eaa9f22-3da7-456c-863c-f78493fd98cb
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_OPERADOR' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_GRUPO_OPERADOR", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"GRUPO_OPERADOR_SEQ_ID", Int64.Type}, {"GRUPO_OPERADOR_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

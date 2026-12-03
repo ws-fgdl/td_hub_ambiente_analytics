@@ -1,0 +1,37 @@
+table Equipamento
+	lineageTag: 75c6b9e5-f04b-40db-9662-f2d1d4e84b9d
+
+	column EQUIPAMENTO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05711d46-6841-47db-9448-d04b5070c1c7
+		summarizeBy: none
+		sourceColumn: EQUIPAMENTO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipamento
+		dataType: string
+		lineageTag: 0d9850e9-abab-437c-b423-b1ae503a3a3f
+		summarizeBy: none
+		sourceColumn: Equipamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Equipamento = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_EQUIPAMENTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"EQUIPAMENTO", "Equipamento"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

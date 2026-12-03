@@ -1,0 +1,465 @@
+table _Tempo
+	lineageTag: f06ea0a0-0ffc-4542-9112-0c8acff81c2d
+	dataCategory: Time
+
+	measure 'Horas Sum' = sum('_Tempo'[Horas])
+		formatString: 0
+		lineageTag: 6a472a39-7556-41ff-a75e-4d6f536e9005
+
+	measure 'Horas Mês (Média)' = averagex(values( '_Tempo'[#Ano/Mês] ), [Horas Sum])
+		lineageTag: 0d3b73bb-37b2-44d7-874a-8d045f3fd31f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Anos Selecionados' =
+			
+			var _tabela = CALCULATETABLE('_Tempo')
+			var _tabeladeduplicada = SUMMARIZE (
+			    _tabela,
+			    '_Tempo'[Ano])
+			var _Itens = CONCATENATEX(_tabeladeduplicada, '_Tempo'[Ano],/*UNICHAR(10)*/";", '_Tempo'[Ano])
+			
+			return _Itens
+		lineageTag: bdbd6e80-1afe-4f41-a01b-103ae0977cfd
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c4c1b824-3025-4f3b-b25b-bb3243cf72b1
+		summarizeBy: count
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: f6e7a2cf-2acc-417c-8048-de489fb85967
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: string
+		lineageTag: 8f5372b2-aee2-4665-9687-e26de0bcc504
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: string
+		lineageTag: d1a55a26-982a-4e5f-aa0d-daf6e9d4ee72
+		summarizeBy: none
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 4838aae9-1e8b-4e97-856b-bb5c1f805385
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bimestre
+		dataType: string
+		lineageTag: 42988ff5-ad17-4cea-96d1-74eca31a6ed8
+		summarizeBy: none
+		sourceColumn: Bimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano'
+		dataType: string
+		lineageTag: 919d91d1-0323-473c-801f-6b254b788424
+		summarizeBy: none
+		sourceColumn: Mês Ano
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev US'
+		dataType: string
+		lineageTag: bede10a4-71e7-490e-9d33-9b7cee45d667
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev US
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev BR'
+		dataType: string
+		lineageTag: 11b48e36-892c-4c3f-95f5-0e34ed3431dd
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev BR
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano US'
+		dataType: string
+		lineageTag: a9b05927-fcfe-4be0-9e77-5da62cde4182
+		summarizeBy: none
+		sourceColumn: Mês Ano US
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano BR'
+		dataType: string
+		lineageTag: c7dc3291-d437-43d1-ac91-aab2215fbac7
+		summarizeBy: none
+		sourceColumn: Mês Ano BR
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês US'
+		dataType: string
+		lineageTag: 258d8098-58de-43eb-a5d7-5c1521813817
+		summarizeBy: none
+		sourceColumn: Mês US
+		sortByColumn: #Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 7ad64f08-b343-450a-9f52-b3c777b9fafe
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: #Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Mês'
+		dataType: string
+		lineageTag: c2dc6499-003d-49ef-8b09-256920fdccb8
+		summarizeBy: none
+		sourceColumn: Semana Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Ano'
+		dataType: string
+		lineageTag: 1a054d09-db1a-4163-8069-542834c0d44c
+		summarizeBy: none
+		sourceColumn: Semana Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Ano Seg Dom'
+		dataType: string
+		lineageTag: 22f1f58d-5cf1-4415-a6e4-15f5c0165596
+		summarizeBy: none
+		sourceColumn: Semana Ano Seg Dom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: string
+		lineageTag: e99c0935-505a-42e1-88e9-7db94478d7e5
+		summarizeBy: none
+		sourceColumn: Dia
+		sortByColumn: Data
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana US'
+		dataType: string
+		lineageTag: a1e521b5-828e-4094-b2b2-62ce8c95e6ae
+		summarizeBy: none
+		sourceColumn: Dia Semana US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana BR'
+		dataType: string
+		lineageTag: b4d86177-1059-49d3-b8e8-855688773827
+		summarizeBy: none
+		sourceColumn: Dia Semana BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Extenso US'
+		dataType: string
+		lineageTag: f17f62ca-5a18-4619-b0ec-672032343db3
+		summarizeBy: none
+		sourceColumn: Dia Extenso US
+		sortByColumn: Data
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev US YY'
+		dataType: string
+		lineageTag: eb11788e-58dc-4e4a-8138-e99c24f083ac
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev US YY
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev BR YY'
+		dataType: string
+		lineageTag: cab831a5-13dc-48f6-82b0-6e26248344b9
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev BR YY
+		sortByColumn: #Ano/Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dezena Mês'
+		dataType: string
+		lineageTag: 8921d62b-f3e5-41a8-b800-dde0f326c801
+		summarizeBy: none
+		sourceColumn: Dezena Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quinzena Mês'
+		dataType: string
+		lineageTag: bfba5ff4-cc92-4929-a0f8-d47e906a5a45
+		summarizeBy: none
+		sourceColumn: Quinzena Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 97c4ebfe-ee90-41b6-b93b-d4588ff71219
+		summarizeBy: none
+		sourceColumn: #Trimestre
+
+		annotation SummarizationSetBy = User
+
+	column #Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 23c0d632-71e4-4fb7-bd27-59e961376fdc
+		summarizeBy: none
+		sourceColumn: #Mês
+
+		annotation SummarizationSetBy = User
+
+	column '#Semana Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90b08edb-35e8-47e5-806f-827623a13862
+		summarizeBy: none
+		sourceColumn: #Semana Ano
+
+		annotation SummarizationSetBy = User
+
+	column #Ano/Mês
+		dataType: string
+		lineageTag: bc13249b-d790-4001-ab07-11f093d31582
+		summarizeBy: none
+		sourceColumn: #Ano/Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Atual'
+		dataType: string
+		lineageTag: 5dd44af7-c57b-40cf-9e4b-072e7f65174a
+		summarizeBy: none
+		sourceColumn: Ano Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês atual'
+		dataType: string
+		lineageTag: 95ff5bce-e2ec-4469-9588-e2f6aeb58156
+		summarizeBy: none
+		sourceColumn: Mês atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano/Mês Atual'
+		dataType: string
+		lineageTag: 5b476855-c67c-43ba-9ed6-de8127187d6c
+		summarizeBy: none
+		sourceColumn: Ano/Mês Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Atual'
+		dataType: string
+		lineageTag: 99e805a6-e1b8-4ded-a102-0b41c1a1dda8
+		summarizeBy: none
+		sourceColumn: Dia Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas = 24
+		formatString: 0
+		lineageTag: 4e2af411-244c-468b-a75f-ff2bcae7b213
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '#Semana Ano Seg Dom'
+		dataType: string
+		lineageTag: 48939984-831d-4c66-a972-c092e79c0f93
+		summarizeBy: none
+		sourceColumn: #Semana Ano Seg Dom
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Mês'
+		dataType: string
+		lineageTag: 8ff426e0-59f5-4550-99e2-3a299d1bcf7a
+		summarizeBy: none
+		sourceColumn: Dia Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column DD
+		dataType: int64
+		formatString: 0
+		lineageTag: ee3a62a4-60d9-4e22-b839-68f72dec1d64
+		summarizeBy: none
+		sourceColumn: DD
+
+		annotation SummarizationSetBy = User
+
+	column #Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: f25abdee-1ade-4870-a82e-f75f039c750e
+		summarizeBy: none
+		sourceColumn: #Ano
+
+		annotation SummarizationSetBy = User
+
+	column ANO_ANTERIOR
+		dataType: string
+		lineageTag: f7c5ff8b-0807-4f00-8932-8d873118fd32
+		summarizeBy: none
+		sourceColumn: ANO_ANTERIOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_ANTERIOR
+		dataType: string
+		lineageTag: 569eccef-0b33-4665-a8b0-587761d7e134
+		summarizeBy: none
+		sourceColumn: MES_ANTERIOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_MES_ANTERIOR
+		dataType: string
+		lineageTag: 1e2acea2-846d-4fd3-b8d6-48a0d3b8679f
+		summarizeBy: none
+		sourceColumn: ANO_MES_ANTERIOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_ANO_ANTERIOR
+		dataType: string
+		lineageTag: 5739f4f8-0725-4530-8433-06d51a2ca6cc
+		summarizeBy: none
+		sourceColumn: DIA_ANO_ANTERIOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ULTIMOS_12_MESES
+		dataType: string
+		lineageTag: 6e4f3043-ed0f-48fa-a9c1-477cce2e23bb
+		summarizeBy: none
+		sourceColumn: ULTIMOS_12_MESES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA01
+		dataType: int64
+		formatString: 0
+		lineageTag: ed0361f8-d75a-4673-92b8-92ebb612afbe
+		summarizeBy: none
+		sourceColumn: DIA01
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês Abrev'
+		dataType: string
+		lineageTag: 936b0db4-363f-4da5-8040-5666e5f3a2b1
+		summarizeBy: none
+		sourceColumn: Mês Abrev
+		sortByColumn: #Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Anterior' = '_Tempo'[#Ano] - 1
+		formatString: 0
+		lineageTag: 10161da2-a6ae-4f4f-b26f-e807f4cc8707
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto Real Ano Anterior' = "Real " & VALUE(_Tempo[Ano Anterior])
+		lineageTag: 15afbe83-7997-4081-b5fa-afc4d5073d74
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto Real Ano' = "Real " & VALUE(_Tempo[Ano])
+		lineageTag: b504afab-e0db-40c1-8e42-6317488be47a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Texto Orçado Ano' = "Orçado " & VALUE(_Tempo[Ano])
+		lineageTag: 7134a547-98a7-4d9d-bff1-882dd96692b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Tempo = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   VBI_TEMPO.*, TO_CHAR(DATA, 'YYYYMM') ANOMES#(lf), CASE when TO_CHAR(DATA, 'YYYY') = TO_CHAR(SYSDATE, 'YYYY') Then 'Ano Atual' Else null end ANO_ATUAL #(lf), CASE when TO_CHAR(DATA, 'MM') = TO_CHAR(SYSDATE, 'MM') Then 'Mês Atual' Else null end MES_ATUAL #(lf), CASE when TO_CHAR(DATA, 'YYYYMM') = TO_CHAR(SYSDATE, 'YYYYMM') Then 'Ano e Mês Atual' Else null end ANO_MES_ATUAL #(lf), CASE when TO_CHAR(DATA, 'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD') Then 'Dia Atual' Else null end DIA_ATUAL #(lf), substr(semana_ano_seg_dom, 1, instr(semana_ano_seg_dom, 'ª')-1) as ""#Semana Ano Seg Dom""#(lf), TO_CHAR(DATA, 'DD/MM') DiaMes#(lf)#(lf), CASE when TO_CHAR(DATA, 'YYYY') = TO_CHAR(TO_NUMBER(TO_CHAR(SYSDATE, 'YYYY')) - 1) Then 'Ano Anterior' Else null end ANO_ANTERIOR #(lf), CASE when TO_CHAR(DATA, 'MM') = TO_CHAR(add_months(SYSDATE, -1), 'MM') Then 'Mês Anterior' Else null end MES_ANTERIOR  #(lf), CASE when TO_CHAR(DATA, 'YYYYMM') = TO_CHAR(add_months(SYSDATE, -12), 'YYYYMM') Then 'Ano e Mês Anterior' Else null end ANO_MES_ANTERIOR #(lf), CASE when TO_CHAR(DATA, 'YYYYMMDD') = TO_CHAR(add_months(SYSDATE, -12), 'YYYYMMDD') Then 'Dia Ano Anterior' Else null end DIA_ANO_ANTERIOR #(lf), case when months_between(to_date(TO_CHAR(DATA, 'YYYYMM') || '01','YYYYMMDD'), sysdate) >= -12 and months_between(data, sysdate) <= 0 Then 'Ultimos 12 meses' else null end Ultimos_12_Meses#(lf), case when TO_CHAR(DATA, 'DD') = '01' then 1 else null end Dia01 #(lf), to_char(DATA, 'Mon', 'NLS_DATE_LANGUAGE = ''BRAZILIAN PORTUGUESE''') ""Mês Abrev"" #(lf), to_number(to_char(DATA, 'DD')) ""DD"" #(lf) from  admbitecon.VBI_TEMPO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DATA", type date}, {"COD_TRIMESTRE", Int64.Type}, {"COD_MES", Int64.Type}, {"COD_SEMANA_ANO", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"ANO", "Ano"}, {"ANO_ATUAL", "Ano Atual"}, {"ANO_MES_ATUAL", "Ano/Mês Atual"}, {"ANOMES", "#Ano/Mês"}, {"BIMESTRE", "Bimestre"}, {"COD_MES", "#Mês"}, {"COD_SEMANA_ANO", "#Semana Ano"}, {"COD_TRIMESTRE", "#Trimestre"}, {"DATA", "Data"}, {"DEZENA_MES", "Dezena Mês"}, {"DIA", "Dia"}, {"DIA_ATUAL", "Dia Atual"}, {"DIA_EXTENSO_US", "Dia Extenso US"}, {"DIA_SEMANA_BR", "Dia Semana BR"}, {"DIA_SEMANA_US", "Dia Semana US"}, {"MES_ATUAL", "Mês atual"}, {"MES_BR", "Mês"}, {"MES_US", "Mês US"}, {"MESANO", "Mês Ano"}, {"MESANO_ABREV_BR", "Mês Ano Abrev BR"}, {"MESANO_ABREV_BR_YY", "Mês Ano Abrev BR YY"}, {"MESANO_ABREV_US", "Mês Ano Abrev US"}, {"MESANO_ABREV_US_YY", "Mês Ano Abrev US YY"}, {"MESANO_COMP_BR", "Mês Ano BR"}, {"MESANO_COMP_US", "Mês Ano US"}, {"QUINZENA_MES", "Quinzena Mês"}, {"SEMANA_ANO", "Semana Ano"}, {"SEMANA_ANO_SEG_DOM", "Semana Ano Seg Dom"}, {"SEMANA_MES", "Semana Mês"}, {"SEMESTRE", "Semestre"}, {"TRIMESTRE", "Trimestre"}, {"DIAMES", "Dia Mês"}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Colunas Renomeadas", "Ano", "Ano - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"Ano - Copy", "#Ano"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"#Ano", Int64.Type}, {"DD", Int64.Type}, {"DIA01", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

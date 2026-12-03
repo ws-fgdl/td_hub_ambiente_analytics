@@ -1,0 +1,206 @@
+table 'Custo e Preco Medio Afretamento-Consulta_union_afretamento_orcado_realizado'
+	lineageTag: 126fd4a4-175c-4186-a18e-3dabaed595ed
+
+	measure VAL_INDICADOR_CUSTOAFRETAMENTOVARIAVEL = sum('Custo e Preco Medio Afretamento-Consulta_union_afretamento_orcado_realizado'[VAL_INDICADOR]) / 1000
+		formatString: #,0.00
+		lineageTag: 735d0591-2481-49b4-a4c2-79bd180b00c9
+
+	measure VAL_INDICADOR_CUSTOAFRETAMENTOVARIAVEL_13 =
+			CALCULATE([VAL_INDICADOR_CUSTOAFRETAMENTOVARIAVEL],
+			          FILTER('Custo e Preco Medio Afretamento-Consulta_union_afretamento_orcado_realizado',
+					         'Custo e Preco Medio Afretamento-Consulta_union_afretamento_orcado_realizado'[ANOMES] <= selectedvalue('Custo e Preco Medio Afretamento-Competencia'[COMPETENCIA_ANO_MES]) &&
+					         'Custo e Preco Medio Afretamento-Consulta_union_afretamento_orcado_realizado'[ANOMES] >= selectedvalue('Custo e Preco Medio Afretamento-Competencia'[COMPETENCIA_ANO_MES_13])
+							 )
+				     )
+		formatString: #,0.00
+		lineageTag: b2af74c5-2d5f-4074-a57b-faf14b09a992
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c00e37d6-f318-4549-814f-55f7869e5557
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FILIAL
+		dataType: string
+		lineageTag: d12f8ae7-6cab-4822-a796-6b959b83be76
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VOLUME
+		dataType: double
+		lineageTag: a7a8ccf9-9dc6-483f-9f8e-acb98207d6b5
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OPER_ESPECIAL
+		dataType: string
+		lineageTag: 9d3e551b-61d8-400a-a3d2-90a58aff2fc3
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANOMES
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bf6e9c3-3c64-41fe-8a24-caf7ada6f505
+		summarizeBy: none
+		sourceColumn: ANOMES
+
+		annotation SummarizationSetBy = User
+
+	column ANO
+		dataType: string
+		lineageTag: fd4ba3ec-7d75-4d07-8e03-1e65e0f1e939
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISPLAY_ANOMES
+		dataType: string
+		lineageTag: fb5bd9cf-d58e-47bd-9988-e3749e92f64d
+		summarizeBy: none
+		sourceColumn: DISPLAY_ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: 5bd9050f-8de4-40a0-ba90-7de1d9733992
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR
+		dataType: string
+		lineageTag: 702f5dbc-9aab-47e3-bb9a-d2e506849401
+		summarizeBy: none
+		sourceColumn: OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR_TUG
+		dataType: string
+		lineageTag: 346c2e2e-8cc5-4707-96f1-dfbf9a4f5805
+		summarizeBy: none
+		sourceColumn: OPERADOR_TUG
+
+		annotation SummarizationSetBy = Automatic
+
+	column TPO_VOLUME
+		dataType: string
+		lineageTag: 06b4416e-f649-4545-9912-d012cb2791aa
+		summarizeBy: none
+		sourceColumn: TPO_VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA
+		dataType: string
+		lineageTag: 8a933faa-d5de-452c-8b31-a6db1294fb78
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_DONO_MANOBRA
+		dataType: string
+		lineageTag: ffd3f462-4786-481d-945c-af8cbfa1695c
+		summarizeBy: none
+		sourceColumn: TIPO_DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column USD_FMR_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+		dataType: double
+		lineageTag: 7ffff54c-dc5e-4fea-ac3d-6edeeed224f1
+		summarizeBy: sum
+		sourceColumn: USD_FMR_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TIPO
+		dataType: string
+		lineageTag: 50c22c2c-829a-4493-851b-cf93212412a7
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_PROP_TERC
+		dataType: string
+		lineageTag: c3886b9d-7a1e-4ffe-915c-50b0b8f3110d
+		summarizeBy: none
+		sourceColumn: TIPO_PROP_TERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_RELAT
+		dataType: string
+		lineageTag: 34e8aacd-7786-4f3c-952a-ceb2980982aa
+		summarizeBy: none
+		sourceColumn: TIPO_RELAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_ORC_DOLAR
+		dataType: double
+		lineageTag: 20ee4dcc-744a-466d-811a-9326cc9cf09f
+		summarizeBy: sum
+		sourceColumn: VALOR_ORC_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_REAL_DOLAR
+		dataType: double
+		lineageTag: 06278591-61af-4c1a-9146-47111452409c
+		summarizeBy: sum
+		sourceColumn: VALOR_REAL_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_INDICADOR
+		dataType: double
+		lineageTag: 645909d9-bc73-4f14-83f4-95056c0b90f3
+		summarizeBy: sum
+		sourceColumn: VAL_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Custo e Preco Medio Afretamento-Consulta_union_afretamento_orcado_realizado' = m
+		mode: import
+		queryGroup: 'Custo e Preco Medio Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Uniao1.DAT_COMPET AS COMPETENCIA, #(lf)    Uniao1.FILIAL AS FILIAL, #(lf)    0 AS VOLUME, #(lf)    'NA' AS OPER_ESPECIAL, #(lf)    TO_NUMBER(Uniao1.ANOMES) AS ANOMES, #(lf)    Uniao1.ANO AS ANO, #(lf)    Uniao1.DISPLAY_ANOMES AS DISPLAY_ANOMES, #(lf)    Uniao1.COD_REGIONAL AS COD_REGIONAL, #(lf)    'NA' AS OPERADOR, #(lf)    'NA' AS OPERADOR_TUG, #(lf)    'NA' AS TPO_VOLUME, #(lf)    'NA' AS DONO_MANOBRA, #(lf)    'NA' AS TIPO_DONO_MANOBRA, #(lf)    SUM(0) AS C14, #(lf)    Uniao1.TIPO AS TIPO, #(lf)    'NA' AS TIPO_PROP_TERC, #(lf)    'CUSTO_AFRETAMENTO' AS TIPO_RELAT, #(lf)    Uniao1.VALOR_ORC_DOLAR AS VALOR_ORC_DOLAR, #(lf)    Uniao1.VALOR_REAL_DOLAR AS VALOR_REAL_DOLAR, #(lf)    CASE #(lf)        WHEN Uniao1.TIPO = 'Orçado' THEN ABS(Uniao1.VALOR_ORC_DOLAR)#(lf)        ELSE ABS(Uniao1.VALOR_REAL_DOLAR)#(lf)    END AS VAL_INDICADOR#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        *#(lf)    FROM#(lf)        (#(lf)        SELECT#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'SAO LUIS'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)            END AS FILIAL, #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4) AS ANO, #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6) AS ANOMES, #(lf)            to_char(add_months(to_date(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID, 'yyyy/mm/dd'), -12), 'YYYYMM') AS ANOMES_13, #(lf)            SUM(#(lf)                CASE #(lf)                    WHEN #(lf)                        CASE #(lf)                            WHEN #(lf)                                RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                                    'SAO LUIS', #(lf)                                    'SAO LUIS - CRBSM' )#(lf)                                THEN#(lf)                                    'SAO LUIS'#(lf)                            ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)                        END = 'PORTO DO AÇU'#(lf)                        THEN#(lf)                            0#(lf)                    WHEN #(lf)                        RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'AJUSTE' AND#(lf)                        RL_DW_BI_WSR_CONSOL_SALDO_CTA0.IND_TIPO_INDICADOR = 'CUSTO_MEDIO_AFRETAMENTO'#(lf)                        THEN#(lf)                            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.VALOR_ORC_DOLAR#(lf)                    WHEN RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'FMR' THEN RL_DW_BI_WSR_CONSOL_SALDO_CTA0.VALOR_ORC_DOLAR#(lf)                    ELSE 0#(lf)                END) AS VALOR_ORC_DOLAR, #(lf)            SUM(0) AS VALOR_REAL_DOLAR, #(lf)            CASE #(lf)                WHEN #(lf)                    CASE #(lf)                        WHEN #(lf)                            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                                'SAO LUIS', #(lf)                                'SAO LUIS - CRBSM' )#(lf)                            THEN#(lf)                                'SAO LUIS'#(lf)                        ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)                    END IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'CRBSM'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.COD_REGIONAL#(lf)            END AS COD_REGIONAL, #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON/YY') AS DISPLAY_ANOMES, #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON') AS MES, #(lf)            'Orçado' AS TIPO, #(lf)            TO_DATE(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 'YYYYMMDD') AS DAT_COMPET, #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM AS ORIGEM, #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.IND_TIPO_INDICADOR AS IND_TIPO_INDICADOR#(lf)        FROM#(lf)            (#(lf)            SELECT#(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.ORIGEM AS ORIGEM, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.INDICADOR_ID AS INDICADOR_ID, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.FILIAL AS FILIAL, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID AS TEMPO_ID, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.VALOR_ORC_DOLAR AS VALOR_ORC_DOLAR, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.NM_UNIDADE_ADMNT_GRUPO AS NM_UNIDADE_ADMNT_GRUPO, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.IND_TIPO_INDICADOR AS IND_TIPO_INDICADOR, #(lf)                CASE #(lf)                    WHEN #(lf)                        RL_DW_BI_WSR_CONSOL_SALDO_CTA.NM_UNIDADE_ADMNT_GRUPO IN ( #(lf)                            54, #(lf)                            59, #(lf)                            51, #(lf)                            61, #(lf)                            41, #(lf)                            53, #(lf)                            43 )#(lf)                        THEN#(lf)                            'SUL'#(lf)                    ELSE 'NORTE'#(lf)                END AS COD_REGIONAL, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.VALOR_REAL_DOLAR AS VALOR_REAL_DOLAR#(lf)            FROM#(lf)                ADMBIRB.RL_DW_BI_WSR_CONSOL_SALDO_CTA RL_DW_BI_WSR_CONSOL_SALDO_CTA#(lf)            ) RL_DW_BI_WSR_CONSOL_SALDO_CTA0 #(lf)        WHERE #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6) <= TO_CHAR(SYSDATE, 'YYYYMM') - 1 AND#(lf)            (RL_DW_BI_WSR_CONSOL_SALDO_CTA0.INDICADOR_ID IN ( #(lf)                7, #(lf)                8 ) AND#(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4) <= 2019 OR#(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'AJUSTE' OR#(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.INDICADOR_ID IN ( #(lf)                14 ) AND#(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4) > 2019 OR#(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'AJUSTE') #(lf)        GROUP BY #(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'SAO LUIS'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)            END, #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4), #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), #(lf)            to_char(add_months(to_date(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID, 'yyyy/mm/dd'), -12), 'YYYYMM'), #(lf)            CASE #(lf)                WHEN #(lf)                    CASE #(lf)                        WHEN #(lf)                            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                                'SAO LUIS', #(lf)                                'SAO LUIS - CRBSM' )#(lf)                            THEN#(lf)                                'SAO LUIS'#(lf)                        ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)                    END IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'CRBSM'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.COD_REGIONAL#(lf)            END, #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON/YY'), #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON'), #(lf)            'Orçado', #(lf)            TO_DATE(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 'YYYYMMDD'), #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM, #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.IND_TIPO_INDICADOR#(lf)        ) T2#(lf)    #(lf)    UNION#(lf)    #(lf)    SELECT#(lf)        *#(lf)    FROM#(lf)        (#(lf)        SELECT#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'SAO LUIS'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)            END AS FILIAL, #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4) AS ANO, #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6) AS ANOMES, #(lf)            to_char(add_months(to_date(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID, 'yyyy/mm/dd'), -12), 'YYYYMM') AS ANOMES_13, #(lf)            SUM(0) AS VALOR_ORC_DOLAR, #(lf)            SUM(#(lf)                CASE #(lf)                    WHEN #(lf)                        CASE #(lf)                            WHEN #(lf)                                RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                                    'SAO LUIS', #(lf)                                    'SAO LUIS - CRBSM' )#(lf)                                THEN#(lf)                                    'SAO LUIS'#(lf)                            ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)                        END = 'PORTO DO AÇU'#(lf)                        THEN#(lf)                            0#(lf)                    WHEN #(lf)                        RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'AJUSTE' AND#(lf)                        RL_DW_BI_WSR_CONSOL_SALDO_CTA0.IND_TIPO_INDICADOR = 'CUSTO_MEDIO_AFRETAMENTO'#(lf)                        THEN#(lf)                            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.VALOR_REAL_DOLAR#(lf)                    WHEN RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'FMR' THEN RL_DW_BI_WSR_CONSOL_SALDO_CTA0.VALOR_REAL_DOLAR#(lf)                    ELSE 0#(lf)                END) AS VALOR_REAL_DOLAR, #(lf)            CASE #(lf)                WHEN #(lf)                    CASE #(lf)                        WHEN #(lf)                            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                                'SAO LUIS', #(lf)                                'SAO LUIS - CRBSM' )#(lf)                            THEN#(lf)                                'SAO LUIS'#(lf)                        ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)                    END IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'CRBSM'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.COD_REGIONAL#(lf)            END AS COD_REGIONAL, #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON/YY') AS DISPLAY_ANOMES, #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON') AS MES, #(lf)            'Realizado' AS TIPO, #(lf)            TO_DATE(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 'YYYYMMDD') AS DAT_COMPET, #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM AS ORIGEM, #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.IND_TIPO_INDICADOR AS IND_TIPO_INDICADOR#(lf)        FROM#(lf)            (#(lf)            SELECT#(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.ORIGEM AS ORIGEM, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.INDICADOR_ID AS INDICADOR_ID, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.FILIAL AS FILIAL, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID AS TEMPO_ID, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.VALOR_ORC_DOLAR AS VALOR_ORC_DOLAR, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.NM_UNIDADE_ADMNT_GRUPO AS NM_UNIDADE_ADMNT_GRUPO, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.IND_TIPO_INDICADOR AS IND_TIPO_INDICADOR, #(lf)                CASE #(lf)                    WHEN #(lf)                        RL_DW_BI_WSR_CONSOL_SALDO_CTA.NM_UNIDADE_ADMNT_GRUPO IN ( #(lf)                            54, #(lf)                            59, #(lf)                            51, #(lf)                            61, #(lf)                            41, #(lf)                            53, #(lf)                            43 )#(lf)                        THEN#(lf)                            'SUL'#(lf)                    ELSE 'NORTE'#(lf)                END AS COD_REGIONAL, #(lf)                RL_DW_BI_WSR_CONSOL_SALDO_CTA.VALOR_REAL_DOLAR AS VALOR_REAL_DOLAR#(lf)            FROM#(lf)                ADMBIRB.RL_DW_BI_WSR_CONSOL_SALDO_CTA RL_DW_BI_WSR_CONSOL_SALDO_CTA#(lf)            ) RL_DW_BI_WSR_CONSOL_SALDO_CTA0 #(lf)        WHERE #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6) <= TO_CHAR(SYSDATE, 'YYYYMM') - 1 AND#(lf)            (RL_DW_BI_WSR_CONSOL_SALDO_CTA0.INDICADOR_ID IN ( #(lf)                7, #(lf)                8 ) AND#(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4) <= 2019 OR#(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'AJUSTE' OR#(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.INDICADOR_ID IN ( #(lf)                14 ) AND#(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4) > 2019 OR#(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM = 'AJUSTE') #(lf)        GROUP BY #(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'SAO LUIS'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)            END, #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 4), #(lf)            SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), #(lf)            to_char(add_months(to_date(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID, 'yyyy/mm/dd'), -12), 'YYYYMM'), #(lf)            CASE #(lf)                WHEN #(lf)                    CASE #(lf)                        WHEN #(lf)                            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL IN ( #(lf)                                'SAO LUIS', #(lf)                                'SAO LUIS - CRBSM' )#(lf)                            THEN#(lf)                                'SAO LUIS'#(lf)                        ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.FILIAL#(lf)                    END IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'CRBSM'#(lf)                ELSE RL_DW_BI_WSR_CONSOL_SALDO_CTA0.COD_REGIONAL#(lf)            END, #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON/YY'), #(lf)            TO_CHAR(TO_DATE(SUBSTR(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 1, 6), 'YYYYMM'), 'MON'), #(lf)            'Realizado', #(lf)            TO_DATE(TO_CHAR(RL_DW_BI_WSR_CONSOL_SALDO_CTA0.TEMPO_ID), 'YYYYMMDD'), #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.ORIGEM, #(lf)            RL_DW_BI_WSR_CONSOL_SALDO_CTA0.IND_TIPO_INDICADOR#(lf)        ) T3#(lf)    ) Uniao1 /*(FILIAL, ANO, ANOMES, ANOMES_13, VALOR_ORC_DOLAR, VALOR_REAL_DOLAR, COD_REGIONAL, DISPLAY_ANOMES, MES, TIPO, DAT_COMPET, ORIGEM, IND_TIPO_INDICADOR) */#(lf)GROUP BY #(lf)    Uniao1.DAT_COMPET, #(lf)    Uniao1.FILIAL, #(lf)    0, #(lf)    'NA', #(lf)    TO_NUMBER(Uniao1.ANOMES), #(lf)    Uniao1.ANO, #(lf)    Uniao1.DISPLAY_ANOMES, #(lf)    Uniao1.COD_REGIONAL, #(lf)    'NA', #(lf)    'NA', #(lf)    'NA', #(lf)    'NA', #(lf)    'NA', #(lf)    Uniao1.TIPO, #(lf)    'NA', #(lf)    'CUSTO_AFRETAMENTO', #(lf)    Uniao1.VALOR_ORC_DOLAR, #(lf)    Uniao1.VALOR_REAL_DOLAR, #(lf)    CASE #(lf)        WHEN Uniao1.TIPO = 'Orçado' THEN ABS(Uniao1.VALOR_ORC_DOLAR)#(lf)        ELSE ABS(Uniao1.VALOR_REAL_DOLAR)#(lf)    END", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COMPETENCIA", type date}, {"ANOMES", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"C14", "USD_FMR_RECEITA_BRUTA_LIQUIDA_DESCONTOS"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

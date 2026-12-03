@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a10c1c5fcc906d426597",
+  "position": {
+    "x": 598.26173826173829,
+    "y": 362.92707292707297,
+    "z": 10000,
+    "height": 261.42857142857144,
+    "width": 992.85714285714289,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MD Movim Portuaria Detalhe - Excel 2"
+                    }
+                  },
+                  "Property": "FILIAL"
+                }
+              },
+              "queryRef": "MD Movim Portuaria Detalhe - Excel 2.FILIAL",
+              "nativeQueryRef": "FILIAL",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MD Movim Portuaria Detalhe - Excel 2"
+                        }
+                      },
+                      "Property": "AFRETAMENTO_VOLUME"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "CountNonNull(MD Movim Portuaria Detalhe - Excel 2.AFRETAMENTO_VOLUME)",
+              "nativeQueryRef": "Soma de AFRETAMENTO_VOLUME"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "TARGET_VOLUME*"
+                }
+              },
+              "queryRef": "MD Movim Portuaria Detalhe - Excel.TARGET_VOLUME*",
+              "nativeQueryRef": "TARGET_VOLUME*"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MD Movim Portuaria Detalhe - Excel 2"
+                        }
+                      },
+                      "Property": "WS_VOLUME"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(MD Movim Portuaria Detalhe - Excel 2.WS_VOLUME)",
+              "nativeQueryRef": "WS_VOLUME",
+              "displayName": "WS_VOLUME"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "DELTA_VOLUME"
+                }
+              },
+              "queryRef": "MD Movim Portuaria Detalhe - Excel.DELTA_VOLUME",
+              "nativeQueryRef": "DELTA_VOLUME"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "MD Movim Portuaria Detalhe - Excel 2"
+                      }
+                    },
+                    "Property": "AFRETAMENTO_VOLUME"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "alignZeros": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "secShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "zoom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#999999'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CountNonNull(MD Movim Portuaria Detalhe - Excel 2.AFRETAMENTO_VOLUME)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#118DFF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(MD Movim Portuaria Detalhe - Excel 2.WS_VOLUME)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

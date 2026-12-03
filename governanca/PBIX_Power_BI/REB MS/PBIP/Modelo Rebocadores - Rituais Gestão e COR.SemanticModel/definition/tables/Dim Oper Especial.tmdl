@@ -1,0 +1,43 @@
+table 'Dim Oper Especial'
+	lineageTag: cf4cddb1-0623-476c-b953-ba4c0248626c
+
+	column OPERAÇÃO_ESPECIAL
+		dataType: string
+		lineageTag: a5a80afe-dcfe-4de1-a6a6-7d9ad8554ad8
+		summarizeBy: none
+		sourceColumn: OPERAÇÃO_ESPECIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPER_ESPECIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 69d04f31-1026-4bb8-b34d-c558208c8ef3
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPER_ESPECIAL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b89fd47d-b423-48f7-b372-1ba52e83d435
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Oper Especial' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Oper_Especial.OPER_ESPECIAL AS Operação_Especial, #(lf)    Dim_Oper_Especial.OPER_ESPECIAL_SEQ_ID AS OPER_ESPECIAL_SEQ_ID, #(lf)    Dim_Oper_Especial.OPER_ESPECIAL_ID AS OPER_ESPECIAL_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_OPER_ESPECIAL Dim_Oper_Especial  ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"OPER_ESPECIAL_SEQ_ID", Int64.Type}, {"OPER_ESPECIAL_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+table 'Dim Comandante'
+	lineageTag: 756c55cb-f9fe-4eca-9e75-5fababfd4d09
+
+	column COMANDANTE
+		dataType: string
+		lineageTag: 4b90c9e7-390f-41c0-87bb-c95f2a261722
+		summarizeBy: none
+		sourceColumn: COMANDANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMANDANTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 815cbba6-5a84-4e62-97ac-65c698d9fc55
+		summarizeBy: none
+		sourceColumn: COMANDANTE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Comandante' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Comandante.COMANDANTE AS Comandante, #(lf)    Dim_Comandante.COMANDANTE_SEQ_ID AS COMANDANTE_SEQ_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_COMANDANTE Dim_Comandante", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COMANDANTE_SEQ_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

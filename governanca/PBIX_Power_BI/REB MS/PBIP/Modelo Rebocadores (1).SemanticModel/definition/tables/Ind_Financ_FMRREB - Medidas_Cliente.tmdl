@@ -1,0 +1,148 @@
+table 'Ind_Financ_FMRREB - Medidas_Cliente'
+	lineageTag: 544f1c9e-382d-410b-bf4a-32ca8c6de2dd
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ceca4dd-e833-406d-9104-b255c80f75ff
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_CLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 14d57179-3dc5-4554-bcee-061b4efd1206
+		summarizeBy: none
+		sourceColumn: COD_CLIENTE
+
+		annotation SummarizationSetBy = User
+
+	column COD_EMBARCACAO
+		dataType: int64
+		formatString: 0
+		lineageTag: 7faa7bb3-c4b3-43af-bd61-bc55d367242e
+		summarizeBy: none
+		sourceColumn: COD_EMBARCACAO
+
+		annotation SummarizationSetBy = User
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: e1ed100a-91de-4636-b3fd-e9bc2022c695
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_MOEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 82922e27-61b1-453d-8ed2-8730ddb63ff1
+		summarizeBy: none
+		sourceColumn: COD_MOEDA
+
+		annotation SummarizationSetBy = User
+
+	column COD_NAVIO
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e49b53a-0830-4188-92fa-dc6eb3d35c7e
+		summarizeBy: none
+		sourceColumn: COD_NAVIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_NEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: fc286437-f70a-4711-9a5b-f0fd1ccccf59
+		summarizeBy: none
+		sourceColumn: COD_NEGOCIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 232aaf3b-a58f-4689-a455-ac8419f06941
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TIPO_SERVICO
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d7a6a96-f482-4c0c-8e09-b589221fa523
+		summarizeBy: none
+		sourceColumn: COD_TIPO_SERVICO
+
+		annotation SummarizationSetBy = User
+
+	column VALOR_COTACAO_DOLAR
+		dataType: double
+		lineageTag: b8fb359e-d1c2-4325-8796-c5f00935b175
+		summarizeBy: sum
+		sourceColumn: VALOR_COTACAO_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_FATURAMENTO
+		dataType: double
+		lineageTag: bae6ca2d-00aa-48b6-a522-7ec507012de5
+		summarizeBy: sum
+		sourceColumn: VALOR_FATURAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_PRECO
+		dataType: double
+		lineageTag: 6428554d-e060-4d52-8060-dedb15533c8e
+		summarizeBy: sum
+		sourceColumn: VALOR_PRECO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_VOLUME
+		dataType: double
+		lineageTag: c26114f4-e74f-40e9-b0da-23330881dd61
+		summarizeBy: sum
+		sourceColumn: VALOR_VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: 28704807-083a-40ca-8e57-f23f5cabc3c4
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Medidas_Cliente' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_RESULTADO_CLIENTE.NUM_RESULTADO_CLIENTE AS Id, #(lf)    RL_RESULTADO_CLIENTE.NUM_GRUPO_CLIENTE AS Cod_Cliente, #(lf)    RL_RESULTADO_CLIENTE.EMB_ID AS Cod_Embarcacao, #(lf)    RL_RESULTADO_CLIENTE.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_RESULTADO_CLIENTE.INDFNN_ID AS Cod_Moeda, #(lf)    RL_RESULTADO_CLIENTE.NAVIO_ID AS Cod_Navio, #(lf)    RL_RESULTADO_CLIENTE.NEGC_ID AS Cod_Negocio, #(lf)    RL_RESULTADO_CLIENTE.TEMPO_ID AS Cod_Tempo, #(lf)    RL_RESULTADO_CLIENTE.TPOSRV_ID AS Cod_Tipo_Servico, #(lf)    RL_RESULTADO_CLIENTE.VAL_COTACAO_DOLAR AS Valor_Cotacao_Dolar, #(lf)    RL_RESULTADO_CLIENTE.VAL_FATURAMENTO AS Valor_Faturamento, #(lf)    RL_RESULTADO_CLIENTE.VAL_PRECO AS Valor_Preco, #(lf)    RL_RESULTADO_CLIENTE.VAL_VOLUME AS Valor_Volume#(lf)FROM#(lf)    ADMBIRB.RL_RESULTADO_CLIENTE RL_RESULTADO_CLIENTE ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"COD_CLIENTE", Int64.Type}, {"COD_EMBARCACAO", Int64.Type}, {"COD_FILIAL", Int64.Type}, {"COD_NAVIO", Int64.Type}, {"COD_NEGOCIO", Int64.Type}, {"COD_TIPO_SERVICO", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "ChaveNmNegcSemDuplicados", each Number.ToText([COD_NEGOCIO]) &"#"& "9999999"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"ChaveNmNegcSemDuplicados", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

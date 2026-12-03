@@ -1,0 +1,37 @@
+table Supervisor
+	lineageTag: add33a7d-e287-4b32-a38e-58fd1ff33a6e
+
+	column SUPERVISOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44f454d5-5d1d-4d63-94a4-7cd683b4a8aa
+		summarizeBy: none
+		sourceColumn: SUPERVISOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supervisor
+		dataType: string
+		lineageTag: 76f2bff0-d10c-4622-8d30-ec1366f4faf0
+		summarizeBy: none
+		sourceColumn: Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Supervisor = m
+		mode: import
+		queryGroup: Ordem
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_SUPERVISOR", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"SUPERVISOR", "Supervisor"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

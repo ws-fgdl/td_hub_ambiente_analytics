@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b824c1710282e3231c49",
+  "position": {
+    "x": 600.57088982086543,
+    "y": 268.99183978672909,
+    "z": 4,
+    "height": 113.18963555382165,
+    "width": 679.1378133229299,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Comercial"
+                    }
+                  },
+                  "Property": "DSC_GRP_COMERC"
+                }
+              },
+              "queryRef": "Dim Grupo Comercial.DSC_GRP_COMERC",
+              "nativeQueryRef": "DSC_GRP_COMERC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Comercial"
+                    }
+                  },
+                  "Property": "GRP_COMERC_ID"
+                }
+              },
+              "queryRef": "Dim Grupo Comercial.GRP_COMERC_ID",
+              "nativeQueryRef": "GRP_COMERC_ID"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Rlz Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Rlz Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Rlz Mes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Orc Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Orc Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Orc Mes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "679cef4c9acb57bdb409",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Comercial"
+              }
+            },
+            "Property": "DSC_GRP_COMERC"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim Grupo Comercial",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "DSC_GRP_COMERC"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'MSC - CONTAINER'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'MSC - PASSAGEIROS'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "997d3bd724d493074550",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Comercial"
+              }
+            },
+            "Property": "GRP_COMERC_ID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f2144a07c9e6b2bcd41c",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Rlz Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "70e718ad184c729a9bac",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Orc Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+table 'Custo e Preco Medio Afretamento-Filial'
+	lineageTag: 823ced1e-c434-4b48-90b8-25f5c02496d5
+
+	column FILIAL
+		dataType: string
+		lineageTag: c860a441-5334-496e-9f30-b8779ffdbef4
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Custo e Preco Medio Afretamento-Filial' = m
+		mode: import
+		queryGroup: 'Custo e Preco Medio Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select CASE WHEN ( FILIAL in ( 'SAO LUIS' ,'SAO LUIS - CRBSM' ) ) THEN 'SAO LUIS'#(lf)                                                            ELSE FILIAL END FILIAL#(lf)from (#(lf)   Select F.* #(lf)         ,case when ( FILIAL_ID  IN (54,59,51,61,41,53,43,31,35,37) ) THEN ( 'SUL' )#(lf)               ELSE ( 'NORTE' ) end COD_REGIONAL#(lf)     from  ADMBIRB.RL_DW_DIM_FILIAL F#(lf)) F2", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Linhas Classificadas" = Table.Sort(Fonte,{{"FILIAL", Order.Ascending}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

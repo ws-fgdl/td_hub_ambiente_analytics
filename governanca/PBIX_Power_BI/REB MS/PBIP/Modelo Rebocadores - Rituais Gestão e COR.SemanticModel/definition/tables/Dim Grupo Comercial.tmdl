@@ -1,0 +1,80 @@
+table 'Dim Grupo Comercial'
+	lineageTag: ff5de9e5-d445-4c2b-81b2-50e702292d08
+
+	column GRP_COMERC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cc8f7bc9-3cfd-477e-ade1-533752e0bc34
+		summarizeBy: none
+		sourceColumn: GRP_COMERC_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_GRP_COMERC
+		dataType: string
+		lineageTag: 7b5403e7-dcf5-428c-ae3c-dbbb190423f0
+		summarizeBy: none
+		sourceColumn: DSC_GRP_COMERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRP_ECONOM_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f6a5199-e37f-4c77-bf8b-01b402ad13ef
+		summarizeBy: none
+		sourceColumn: GRP_ECONOM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_GRP_LOGICO
+		dataType: string
+		lineageTag: c4ebb5ea-00a2-442d-8b8d-10b27db9b046
+		summarizeBy: none
+		sourceColumn: FLG_GRP_LOGICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRPECNM_ID
+		dataType: double
+		lineageTag: f06425e6-ac14-4529-a552-d9338296f6bf
+		summarizeBy: none
+		sourceColumn: GRPECNM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IND_TIPO_GRP
+		dataType: string
+		lineageTag: 97e54259-92c4-40a3-83ba-af05c0bc7be7
+		summarizeBy: none
+		sourceColumn: IND_TIPO_GRP
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_ATIVO
+		dataType: string
+		lineageTag: 7bff243d-729a-4430-b110-e5f426289261
+		summarizeBy: none
+		sourceColumn: IND_ATIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Grupo Comercial' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"9568d3d4-a372-4eb3-95cb-55e5b4b9e4ea" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="9568d3d4-a372-4eb3-95cb-55e5b4b9e4ea"]}[Data],
+				    RL_DW_DIM_GRUPO_COMERCIAL_ = #"9568d3d4-a372-4eb3-95cb-55e5b4b9e4ea"{[entity="RL_DW_DIM_GRUPO_COMERCIAL",version=""]}[Data]
+				in
+				    RL_DW_DIM_GRUPO_COMERCIAL_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

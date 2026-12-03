@@ -1,0 +1,60 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_OPERADOR'
+	lineageTag: 96767353-950a-4df8-8a83-ad54f7199b0c
+
+	column OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f3fafafd-3e85-42fb-9b5b-d8bec4a25711
+		summarizeBy: none
+		sourceColumn: OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column OPERADOR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 877779d2-e136-4d5b-b180-146a5e2b9411
+		summarizeBy: none
+		sourceColumn: OPERADOR_ID
+
+		annotation SummarizationSetBy = User
+
+	column OPERADOR
+		dataType: string
+		lineageTag: 8c2adc93-bf93-4bef-b956-11081519fa37
+		summarizeBy: none
+		sourceColumn: OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_OPERADOR_ID_SEQ
+		dataType: int64
+		formatString: 0
+		lineageTag: b06b2483-4a40-4370-bcce-d47790a3c0e6
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_ID_SEQ
+
+		annotation SummarizationSetBy = User
+
+	column OPERADOR_TUG
+		dataType: string
+		lineageTag: e13c4e82-156b-4e0b-bca8-b2a4aa3d6e5b
+		summarizeBy: none
+		sourceColumn: OPERADOR_TUG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_OPERADOR' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select RL_DW_DIM_OPERADOR.*#(lf),case when (OPERADOR LIKE 'SAVEIROS%' OR#(lf)      OPERADOR LIKE '%BAIA DE SAO MARCOS' OR#(lf)      OPERADOR LIKE 'WILSON SONS%'#(lf)) THEN#(lf)( '1-WILSON SONS' )#(lf)ELSE#(lf)( case when (OPERADOR LIKE '%SVITZER%' OR #(lf)        OPERADOR LIKE 'ZPORT OPERA%' OR#(lf)        OPERADOR LIKE 'ALIANCA NAVEGACAO E LOGISTICA LTDA'#(lf)        ) THEN#(lf)  ( '2-SVITZER')#(lf)  ELSE#(lf)  ( case when (OPERADOR LIKE 'SAAM%' OR#(lf)          OPERADOR LIKE 'TUGBRASIL%' ) THEN#(lf)    ( '3-SAAM' )#(lf)    ELSE#(lf)    ( case when (OPERADOR LIKE 'SULNORTE%') THEN#(lf)      ( '4-SULNORTE' )#(lf)      ELSE#(lf)      ( case when (OPERADOR LIKE 'CAMORIM%') THEN#(lf)        ( '5-CAMORIM' )#(lf)        ELSE#(lf)        ( case when (OPERADOR LIKE '%VALE%') THEN#(lf)          ( '6-VALE' )#(lf)          ELSE#(lf)          ( '7-DEMAIS' ) end #(lf)        ) end #(lf)      ) end #(lf)    ) end #(lf)  ) end #(lf)) end OPERADOR_TUG#(lf)  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_OPERADOR", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"OPERADOR_SEQ_ID", Int64.Type}, {"OPERADOR_ID", Int64.Type}, {"GRUPO_OPERADOR_ID_SEQ", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

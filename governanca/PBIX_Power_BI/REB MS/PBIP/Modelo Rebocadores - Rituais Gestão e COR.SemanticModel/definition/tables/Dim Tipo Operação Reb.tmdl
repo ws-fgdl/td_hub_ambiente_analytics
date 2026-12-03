@@ -1,0 +1,33 @@
+table 'Dim Tipo Operação Reb'
+	lineageTag: c04cf54f-6ecf-445e-b861-ecd2c1e4f03a
+
+	column TIPO_OPERAÇÃO
+		dataType: string
+		lineageTag: f3b83e43-16a8-4c67-ac07-1f972518f0cf
+		summarizeBy: none
+		sourceColumn: TIPO_OPERAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_OPERACAO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f6159736-e2b9-4584-b016-c2119049749f
+		summarizeBy: none
+		sourceColumn: TIPO_OPERACAO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Tipo Operação Reb' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Tipo_Operação_Reb.TIPO_OPERACAO AS Tipo_Operação, #(lf)    Dim_Tipo_Operação_Reb.TIPO_OPERACAO_SEQ_ID AS TIPO_OPERACAO_SEQ_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_TIPO_OPERACAO_REB Dim_Tipo_Operação_Reb ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

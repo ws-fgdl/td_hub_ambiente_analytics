@@ -1,0 +1,32 @@
+table 'Dim DRE Produto'
+	lineageTag: 9e8bd207-2c31-4f79-a514-555bf9c0e6f1
+
+	column COD_DEPTO
+		dataType: string
+		lineageTag: 4730fe2c-c79c-419f-aa91-384c6f931d33
+		summarizeBy: none
+		sourceColumn: COD_DEPTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUTO
+		dataType: string
+		lineageTag: b42e1c4f-9b60-4810-90ad-e88270e9cecb
+		summarizeBy: none
+		sourceColumn: PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim DRE Produto' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_DRE_Produto AS #(lf)    (#(lf)    SELECT#(lf)        RL_DW_REL_COD_DEPTO_PRODUTO.COD_DEPTO, #(lf)        RL_DW_REL_COD_DEPTO_PRODUTO.DSC_PRODUTO AS PRODUTO#(lf)    FROM#(lf)         ADMBIRB.RL_DW_REL_COD_DEPTO_PRODUTO RL_DW_REL_COD_DEPTO_PRODUTO#(lf)    )#(lf)SELECT#(lf)    Dim_DRE_Produto.COD_DEPTO AS COD_DEPTO, #(lf)    Dim_DRE_Produto.PRODUTO AS PRODUTO#(lf)FROM#(lf)    Dim_DRE_Produto ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

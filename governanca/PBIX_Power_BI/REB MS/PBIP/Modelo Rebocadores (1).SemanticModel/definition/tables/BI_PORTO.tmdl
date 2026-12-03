@@ -1,0 +1,57 @@
+table BI_PORTO
+	lineageTag: 0bb939a6-7fa3-4f24-9134-e155e160ce98
+
+	column PORTO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 273d4f7f-ef80-490e-a6e0-89c9609457ce
+		summarizeBy: none
+		sourceColumn: PORTO_ID
+
+		annotation SummarizationSetBy = User
+
+	column CD_PORTO_CO
+		dataType: string
+		lineageTag: 5b16f82d-936b-4055-9ff4-c2c512a293eb
+		summarizeBy: none
+		sourceColumn: CD_PORTO_CO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_PORTO
+		dataType: string
+		lineageTag: 668487b8-e9b0-4a08-b1fa-aaf401dfa176
+		summarizeBy: none
+		sourceColumn: DSC_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAIS_CD_PAIS
+		dataType: string
+		lineageTag: f1675cea-5b80-4937-b2d0-2c04d89a6abf
+		summarizeBy: none
+		sourceColumn: PAIS_CD_PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARCNN_CD_AREA
+		dataType: string
+		lineageTag: ef1d62b3-f571-4ba0-bc49-57a5d523a483
+		summarizeBy: none
+		sourceColumn: ARCNN_CD_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_PORTO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select  * #(lf) from  ADMBSIN2.BI_PORTO ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

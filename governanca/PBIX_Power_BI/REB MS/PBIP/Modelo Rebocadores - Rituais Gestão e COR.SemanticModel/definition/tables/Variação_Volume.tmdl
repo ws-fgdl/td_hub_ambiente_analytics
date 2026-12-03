@@ -1,0 +1,87 @@
+/// Tabela calculada para disponibilização de gráfico stepchart referente a variação entre volume orç e realizado.
+table Variação_Volume
+	lineageTag: aee19cd6-34cc-40b6-948d-30a831840373
+
+	column Tempo_ID
+		formatString: 0
+		lineageTag: 2b85edef-74f5-41a5-942b-751a648e5be4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tempo_ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial_Seq_Id
+		formatString: 0
+		lineageTag: 3ff6271c-6768-47d3-8f7d-f6e306d18f08
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Filial_Seq_Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		lineageTag: aff2eaae-9284-4e8c-91d6-6842e46ab338
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Categoria]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		lineageTag: d1a2c5f7-486d-4c8e-9601-6c597ab5ace0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ordem
+		formatString: 0
+		lineageTag: 0b6d3e5c-4ae6-4870-bb89-15f9776c03e2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Variação_Volume = calculated
+		mode: import
+		source = ```
+				
+				VAR Base = 
+				    CALCULATETABLE(
+				        SUMMARIZE(
+				            '_Medidas Operação Mercadoria',
+				            '_Tempo Mês'[TEMPO_ID],
+				            'Dim Filial'[FILIAL_SEQ_ID],
+				            "Var_Proprio", - SUM('_Medidas Operação Mercadoria'[Qtd Volume Próprio Saveiros Orc Mes]) + SUM('_Medidas Operação Mercadoria'[Qtd Volume Próprio Saveiros Rlz Mes]),
+				            "Var_Terceiros", - SUM('_Medidas Operação Mercadoria'[Qtd Volume Terceiro Saveiros Orc Mes]) + SUM('_Medidas Operação Mercadoria'[Qtd Volume Terceiro Saveiros Rlz Mes]),
+				            "Orçado_Total", SUM('_Medidas Operação Mercadoria'[Qtd Volume Saveiros Orc Mes]),
+				            "Realizado_Total", SUM('_Medidas Operação Mercadoria'[Qtd Volume Saveiros Rlz Mes]),
+				            "Var_Proprio_YTD", - SUM('_Medidas Operação Mercadoria'[Qtd Volume Próprio Saveiros Orc YTD]) + SUM('_Medidas Operação Mercadoria'[Qtd Volume Próprio Saveiros Rlz YTD]),
+				            "Var_Terceiros_YTD", - SUM('_Medidas Operação Mercadoria'[Qtd Volume Terceiro Saveiros Orc YTD]) + SUM('_Medidas Operação Mercadoria'[Qtd Volume Terceiro Saveiros Rlz YTD]),
+				            "Orçado_Total_YTD", SUM('_Medidas Operação Mercadoria'[Qtd Volume Saveiros Orc YTD]),
+				            "Realizado_Total_YTD", SUM('_Medidas Operação Mercadoria'[Qtd Volume Saveiros Rlz YTD])
+				        )
+				    )
+				RETURN
+				UNION(
+				    -- Seção Mensal
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "Orçado Total", "Valor", [Orçado_Total], "Ordem", 1),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "Realizado Total", "Valor", [Realizado_Total], "Ordem", 2),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "Volume Próprio", "Valor", [Var_Proprio], "Ordem", 3),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "Volume Terceiros", "Valor", [Var_Terceiros], "Ordem", 4),
+				    
+				    -- Seção Acumulada (YTD)
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "YTD Orçado Total", "Valor", [Orçado_Total_YTD], "Ordem", 5),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "YTD Realizado Total", "Valor", [Realizado_Total_YTD], "Ordem", 6),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "YTD Volume Próprio", "Valor", [Var_Proprio_YTD], "Ordem", 7),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID], "Filial_Seq_Id", [FILIAL_SEQ_ID], "Categoria", "YTD Volume Terceiros", "Valor", [Var_Terceiros_YTD], "Ordem", 8)
+				)
+				```
+
+	annotation PBI_Id = af8006678d254e04b423040542428d73
+

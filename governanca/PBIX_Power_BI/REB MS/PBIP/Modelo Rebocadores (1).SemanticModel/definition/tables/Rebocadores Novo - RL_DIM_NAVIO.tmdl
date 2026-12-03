@@ -1,0 +1,96 @@
+table 'Rebocadores Novo - RL_DIM_NAVIO'
+	lineageTag: 56cbbdf9-7a93-4878-afe8-b3d47915afeb
+
+	column RLNVO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b348b49-ce6b-4c4c-9874-3ce4c6e60a7b
+		summarizeBy: none
+		sourceColumn: RLNVO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_NAVIO
+		dataType: string
+		lineageTag: d71c6821-5579-400d-8233-2b057f341b73
+		summarizeBy: none
+		sourceColumn: DSC_NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DWT
+		dataType: double
+		lineageTag: 76c1ebde-976a-41a2-a7b4-315d959e9370
+		summarizeBy: none
+		sourceColumn: DWT
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FILIAL
+		dataType: string
+		lineageTag: 629cd5dc-9418-4946-9df7-ebf57ea75653
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAVIO_FILIAL
+		dataType: string
+		lineageTag: 781ed00c-4388-4078-9abb-dd47d6dd9647
+		summarizeBy: none
+		sourceColumn: NAVIO_FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DWT Gerencial'
+		dataType: string
+		lineageTag: 179e479a-1ec0-4c1b-99fa-c5e9a46134b5
+		summarizeBy: none
+		sourceColumn: DWT Gerencial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DWT Operacional'
+		dataType: string
+		lineageTag: 53beb9e7-6003-45c3-bf90-7ca59b960ed8
+		summarizeBy: none
+		sourceColumn: DWT Operacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORD_DWT_GERENCIAL
+		dataType: double
+		lineageTag: 49ffcd70-7c8b-4eed-b06c-45ab1c6bf97c
+		summarizeBy: none
+		sourceColumn: ORD_DWT_GERENCIAL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORD_DWT_OPERACIONAL
+		dataType: double
+		lineageTag: 465ddb34-2677-4cd1-9f0d-9f0ced444578
+		summarizeBy: none
+		sourceColumn: ORD_DWT_OPERACIONAL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Rebocadores Novo - RL_DIM_NAVIO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DIM_NAVIO.COD_NAVIO RLNVO_ID,#(lf)#(tab)RL_DIM_NAVIO.DSC DSC_NAVIO,#(lf)#(tab)RL_DIM_NAVIO.DWT,#(lf)#(tab)RL_DIM_NAVIO.DSC_FILIAL Filial #(lf),RL_DIM_NAVIO.DSC || '-' || RL_DIM_NAVIO.DSC_FILIAL Navio_Filial#(lf),DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  25000)),'-1','          0 -   20000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  50000)),'-1','  20001 -   50000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-100000)),'-1','  50001 - 100000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-200000)),'-1','100001 - 200000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-270000)),'-1','200001 - 270000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-400000)),'-1','270001 - 400000','400001 - 999999')))))) ""DWT Gerencial""#(lf),DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  10000)),'-1' ,'          0 -   10000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  20000)),'-1' ,'  10001 -   20000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  30000)),'-1' ,'  20001 -   30000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  40000)),'-1' ,'  30001 -   40000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  50000)),'-1' ,'  40001 -   50000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  60000)),'-1' ,'  50001 -   60000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  70000)),'-1' ,'  60001 -   70000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  80000)),'-1' ,'  70001 -   80000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-  90000)),'-1' ,'  80001 -   90000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-100000)),'-1' ,'  90001 - 100000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-110000)),'-1' ,'100001 - 110000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-120000)),'-1' ,'110001 - 120000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-130000)),'-1' ,'120001 - 130000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-200000)),'-1' ,'130001 - 200000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-270000)),'-1' ,'200001 - 270000', #(lf)       DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT,0)-900000)),'-1' ,'270001 - 900000','900001 - 999999')))))))))))))))) ""DWT Operacional""#(lf),TO_NUMBER(DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-20000)),'-1','0',  #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-50000)),'-1','20001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-100000)),'-1','50001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-200000)),'-1','100001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-270000)),'-1','200001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-400000)),'-1','270001','400001'))))))) ORD_DWT_Gerencial#(lf),TO_NUMBER(DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 10000)),'-1' ,'0',  #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 20000)),'-1' ,'10001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 30000)),'-1' ,'20001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 40000)),'-1' ,'30001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 50000)),'-1' ,'40001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 60000)),'-1' ,'50001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 70000)),'-1' ,'60001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 80000)),'-1' ,'70001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)- 90000)),'-1' ,'80001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-100000)),'-1' ,'90001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-110000)),'-1','100001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-120000)),'-1','110001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-130000)),'-1','120001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-200000)),'-1','130001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-270000)),'-1','200001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-400000)),'-1','270001', #(lf)                 DECODE(TO_CHAR(SIGN(NVL(RL_DIM_NAVIO.DWT ,0)-900000)),'-1','400001','9000001')))))))))))))))))) ORD_DWT_Operacional#(lf)From #(lf)#(tab)ADMBIRB.RL_DIM_NAVIO RL_DIM_NAVIO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"RLNVO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

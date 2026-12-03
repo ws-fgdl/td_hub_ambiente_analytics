@@ -1,0 +1,43 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_MANOBRA'
+	lineageTag: db0a823b-b8d3-4963-be84-9177b6ba63f2
+
+	column MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1995044b-a4c4-44d3-a889-c448f1be4cb5
+		summarizeBy: none
+		sourceColumn: MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column MANOBRA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 43c892e2-1b3d-4b8e-b883-2e521629d8d5
+		summarizeBy: none
+		sourceColumn: MANOBRA_ID
+
+		annotation SummarizationSetBy = User
+
+	column MANOBRA
+		dataType: string
+		lineageTag: 8fffd807-d662-4174-87ba-c52bea021093
+		summarizeBy: none
+		sourceColumn: MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_MANOBRA' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_MANOBRA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"MANOBRA_SEQ_ID", Int64.Type}, {"MANOBRA_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

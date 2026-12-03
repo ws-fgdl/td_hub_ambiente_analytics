@@ -1,0 +1,973 @@
+table '_Medidas Operação Detalhada'
+	lineageTag: b0718b01-6f7a-4f73-9208-4dac6b127ef0
+
+	measure Slicer_Possui_Operação_Detalhada_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas Operação Detalhada' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: d210abc1-bc55-4467-a2b7-bfc639cbb23a
+
+	measure 'Var Receita Mes 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Vl Receita Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operação Detalhada'[Vl Receita Rlz MES]) > SUM('_Medidas Operação Detalhada'[Vl Receita Orc MES]) 
+			, ABS(DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz MES]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc MES])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz MES]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc MES])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 40a622fc-e8b9-497b-8b98-ac28c39baee6
+
+	measure 'Var Volume Mes 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc Mes]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz Mes]) > SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc Mes]) 
+			, ABS(DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz Mes]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc Mes])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz Mes]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc Mes])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b0fed02c-08e7-4422-aa6c-ab9a9ffb40ea
+
+	measure 'Perfil Afretamento Mes 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz Mes]) <> 0 , DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Terceiro Saveiros Rlz Mes]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz Mes]))
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: da195d21-61fa-41ce-8a86-005efb8b8e28
+
+	measure 'Var Receita YTD 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Vl Receita Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operação Detalhada'[Vl Receita Rlz YTD]) > SUM('_Medidas Operação Detalhada'[Vl Receita Orc YTD]) 
+			, ABS(DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: aa6058ab-8135-474b-a797-61c798a9a5ad
+
+	measure 'Var Volume YTD 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz YTD]) > SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc YTD]) 
+			, ABS(DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 000aff42-a442-4937-864f-7fab46cc9152
+
+	measure 'Perfil Afretamento YTD 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz YTD]) <> 0 , DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Terceiro Saveiros Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Saveiros Rlz YTD]))
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 45e0ca11-d873-4015-a076-91dacb2f289b
+
+	measure 'Percentual Saveiro Total Mes 1' = ```
+			    DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Próprio Rlz Mes]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Total Rlz MES]))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1cd565f5-c23d-48a1-813a-4ce16050c538
+
+	measure 'Percentual Saveiro Total YTD 1' = ```
+			    DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Próprio Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Total Rlz YTD]))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8b288b6e-38ae-47f2-9c59-fee9849bb434
+
+	measure 'Percentual Dono Manobra Total Mes 1' = ```
+			    DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Dono Manobra Rlz Mes]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Total Rlz MES]))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 274d2fd0-c5cc-4046-95ec-4b5ac2a52528
+
+	measure 'Percentual Dono Manobra Total YTD 1' = ```
+			    DIVIDE(SUM('_Medidas Operação Detalhada'[Qtd Volume Dono Manobra Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Qtd Volume Total Rlz YTD]))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6ca3340f-70e1-43ce-9f67-4bfc8f018198
+
+	measure 'Var Receita exc VC Mes 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operação Detalhada'[Vl Receita Rlz MES]) > SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC MES]) 
+			, ABS(DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz MES]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC MES])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz MES]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC MES])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 729c38b7-d448-4d6c-a425-4cf9999f230e
+
+	measure 'Var Receita exc VC YTD 1' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operação Detalhada'[Vl Receita Rlz YTD]) > SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC YTD]) 
+			, ABS(DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operação Detalhada'[Vl Receita Rlz YTD]) , SUM('_Medidas Operação Detalhada'[Vl Receita Orc exc VC YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: da97890b-849b-48aa-a14f-ddae7f21f72f
+
+	measure 'Qtd Vol Total Rlz Mes' = sum('_Medidas Operação Detalhada'[Qtd Volume Total Rlz Mes])
+		formatString: #,0.00
+		lineageTag: 64904dc6-53cc-4e4e-aff7-dbb2f023ad1e
+
+	measure 'Qtd Vol total Rlz PY' = SUM('_Medidas Operação Detalhada'[Qtd Volume Total Rlz PY])
+		formatString: #,0.00
+		lineageTag: e7bcbb6c-19f4-46c6-9412-f7e42354c360
+
+	measure 'Variação Ano vs Ano' = DIVIDE([Qtd Vol Total Rlz Mes]-[Qtd Vol total Rlz PY],[Qtd Vol total Rlz PY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 010537d0-9430-4b24-a11e-2f97fd36b460
+
+	column DWT_NAVIO
+		dataType: double
+		lineageTag: edabd109-1e32-4929-b1e1-8eed6c4a783c
+		summarizeBy: sum
+		sourceColumn: DWT_NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Vl Receita Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 00948783-ca16-4e55-b346-6096aacf33b3
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b051d280-519d-40a3-9e2f-c9209e1a09c5
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cf61d7ca-5d07-45d9-b933-e46d003b48d9
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34b8e731-e260-4fa7-91d3-15b78eb1d47d
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b4e49752-1276-4f78-aa03-ce04f67d708d
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7907b8a7-beb1-4895-9a26-9ca273292f1b
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 84f516a0-7e73-4e20-bebc-bc3b075bab5a
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 75ca5379-8b3a-4bb5-af15-c62f72ef4e31
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 37f28b0a-fc5d-4009-b65a-76506ddf700a
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 071354d4-c0d9-4418-8db5-36aa5ca76e6e
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: de15caf3-9cc4-4bbe-bb3d-c2a16f55950f
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f15e4f20-5b01-4a38-a22a-dad2bc7fd879
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Saveiros Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5fb8ff6-4227-49db-b899-44597e725cbc
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Saveiros Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Saveiros Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d04a0a89-579c-45dc-b4e4-32063fe4c535
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Saveiros Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e0f6f9e2-4dd4-4fad-af27-581030cebd32
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1b2fa210-c9da-4cec-aa67-e1dfba68c93e
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Saveiros Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3c72e613-bf75-488c-8549-f80b68e8b5ba
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Saveiros Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Saveiros Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b4acecc6-204d-48f0-a7b8-3447602877ec
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Saveiros Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros com BSM Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bf915306-3242-42c9-a664-7135e3695e32
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros com BSM Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2e304496-e28a-4608-8b33-b64d38b87926
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e25213f4-4916-432e-8693-33a1afb322d5
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aa7ca8dd-5f7f-4f9e-8010-bf5704295e84
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d66b98e2-f737-4645-8584-0872ff5b2449
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d18be3df-3136-4cec-aba1-fcb9c98ef032
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b2912da9-70e5-4232-a46f-fb38ed810c22
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 79d1e3b1-4bbe-4a91-97fe-19e501ffd1ce
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 505e9553-b7ad-49ec-8640-90c329506545
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f733ef6d-3be0-4dac-87f5-9efa54b7b0f6
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 35e6c932-9e3f-4b9a-b6de-5f512d4d3bb1
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 50741b47-e31e-4979-8483-8980152263f2
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1a5641ac-e6f1-4b91-af81-83f24c1bb450
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: edb2e456-daf3-401c-8328-99c16be6275f
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 932db1d3-5fb3-444b-a1f8-b54bb310241a
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Saveiros Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 395ba394-ea69-4633-aac1-a96a33fd62a9
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Saveiros Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Terceiro Saveiros Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b6f6b40b-4f56-44d7-b31d-0342241fd685
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Terceiro Saveiros Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Saveiros Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 29bf4132-faab-404d-8858-6c8e2782be3b
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Saveiros Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Próprio Saveiros Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 326c5d69-b1ea-43f2-afa4-98ded06c1de5
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Próprio Saveiros Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros com BSM Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ac383cd8-3c75-4f8d-a213-9d99ee6848a9
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros com BSM Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 854dca09-3e13-4abe-8c44-ab9920b11ce0
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7298d13f-7b78-4806-91f7-4a6b1ffe70f8
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 649df713-35e4-46b4-882a-aba61732a81e
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 68786a17-5dc7-4223-8541-c01cdce83254
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5aeeb2c7-d1c4-44c0-bcab-33f501638b17
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: db63a483-3b57-47bc-a679-321aab252cd5
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Perfil Carteira Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e901456-c929-48db-a5f6-45bdd7a8a45e
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Perfil Carteira Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4c577975-cde6-4f6c-a263-22bf7771f43e
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 407f2ca8-de25-406c-b656-e67bf80de8da
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a562b116-4c73-4d6b-b938-8faa27186298
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros com BSM Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ba41ffad-1ea9-44a0-8f0f-67d3b64f2684
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros com BSM Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6a123421-3cc9-46f9-b79c-5020314197e3
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9494b3cc-a489-4abc-add2-1dd8db83b6d5
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f93b5dee-5947-4d57-b073-d7427bcd1eda
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 43be5642-16be-4ce8-a222-0ec17192a93b
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 16b00ac1-42de-466b-abc8-697d83271ce2
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b1ffd82e-c56e-4c96-b9e1-61cffe767493
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2b384969-81f7-4d0b-a438-49093a00ec97
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Total Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7e186aa3-fd27-47e2-ad26-a0006eabf389
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Total Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 787c3eda-457b-4c6f-bc77-9c9aaf83ff4d
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Preço Médio Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e8552a4-ecb3-4974-9f94-7fb248915913
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Preço Médio Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Saveiros com BSM Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c47d5a22-108c-40fa-9784-d1b6c5e809ae
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Saveiros com BSM Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Dono Manobra Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 29f25fbb-6bfb-469a-9525-16bc79ff3d43
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Dono Manobra Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Dono Manobra Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 679b0576-1d54-4196-9e5e-357ada1152c6
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Dono Manobra Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64a77ddf-0e08-4c94-873b-fcac15fc0b68
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 60b4ee35-912c-48aa-b774-df0aff738fcc
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1a78dc01-c61e-42f7-8655-8a1d94cc50d2
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8015ed46-da90-4c52-9044-869f7b0fbad1
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc exc.VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5da159e8-14ff-4324-a3f1-c729bcc30f90
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc exc.VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc exc.VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11ab2736-b443-491d-a100-f81220220b2f
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc exc.VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc exc.VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 107742e9-4006-449a-8e84-ee50c26aa2a4
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc exc.VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Perfil Carteira Orc exc.VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c736ddd4-3d9a-4237-8b6d-01df4579c412
+		summarizeBy: sum
+		sourceColumn: Vl Receita Perfil Carteira Orc exc.VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro Volume Saveiros'
+		dataType: string
+		lineageTag: fffe5bd0-f72a-4df5-b1c4-6db9c7d9b240
+		summarizeBy: none
+		sourceColumn: Filtro Volume Saveiros
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro Volume Saveiros com BSM'
+		dataType: string
+		lineageTag: 4c359458-446b-438b-8f36-857cdbf6cbe8
+		summarizeBy: none
+		sourceColumn: Filtro Volume Saveiros com BSM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: 1f98c3ec-58a4-4f0a-a1b2-d26e2e8b59b1
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8f5f1cd8-290c-473a-885c-7cbfd6be77b6
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 59c8ae69-8f75-4330-868d-a0fa2f087d5f
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column DIV_COMERCIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 40b37113-0d6e-4460-a293-4fe79e739abc
+		summarizeBy: none
+		sourceColumn: DIV_COMERCIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAVIO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 733a4ccc-304d-41b6-8d81-57d3c3bcee87
+		summarizeBy: none
+		sourceColumn: NAVIO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ff369ff6-49d3-47cd-997a-0d5de2798745
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 29fcd76c-67a9-4ea8-b404-3c7d05fec351
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 94a504ce-7ab3-4e94-bbbc-28df9c4e75ae
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_CARTEIRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c44c13bb-a745-45dd-ac48-d1870e25bbb3
+		summarizeBy: none
+		sourceColumn: PERFIL_CARTEIRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_OPERACAO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: caddcced-1f82-4d25-9b6b-17135203d53e
+		summarizeBy: none
+		sourceColumn: TIPO_OPERACAO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_OPERACAO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: aa0dd1f1-e3a7-45fb-93b7-6067cca54bad
+		summarizeBy: none
+		sourceColumn: DONO_OPERACAO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b0068136-0419-4eb0-9390-d1d12976329d
+		summarizeBy: none
+		sourceColumn: CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b7530cbc-2b46-4bae-b161-86032bcb8efa
+		summarizeBy: none
+		sourceColumn: OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3f73fd9b-177b-4717-839f-8cba58b28d6c
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: a4687b6b-e668-4fc6-a786-e9cc730cad24
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FILTRO PETROBRAS'
+		dataType: string
+		lineageTag: 810600cc-f2fb-4cb2-ae07-e58ce4ca87ac
+		summarizeBy: none
+		sourceColumn: FILTRO PETROBRAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_DWTPLNAVEG
+		dataType: int64
+		formatString: 0
+		lineageTag: bc5a7cc5-f0ee-4378-a9ad-8ebcc77a73a8
+		summarizeBy: count
+		sourceColumn: ID_DWTPLNAVEG
+
+		annotation SummarizationSetBy = User
+
+	partition '_Medidas Operação Detalhada' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH Operacao_Detalhada0 AS #(lf)    (#(lf)    SELECT#(lf)        Operacao_Detalhada.DWT_NAVIO AS DWT_NAVIO, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_MES AS VALOR_RECEITA_ORCADO_MES, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS C1, #(lf)        Operacao_Detalhada.VALOR_RECEITA_REALIZADO_MES AS VALOR_RECEITA_REALIZADO_MES, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS C4, #(lf)        Operacao_Detalhada.QTD_VOLUME_ORCADO_MES AS QTD_VOLUME_ORCADO_MES, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Orc Mes"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS C7, #(lf)        Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES AS QTD_VOLUME_REALIZADO_MES, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Rlz Mes"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS C11, #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2 THEN Operacao_Detalhada.QTD_VOLUME_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Terceiro Orc Mes"", #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2 THEN Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Terceiro Rlz Mes"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS C15, #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS C19, #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1 THEN Operacao_Detalhada.QTD_VOLUME_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Próprio Orc Mes"", #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1 THEN Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Próprio Rlz Mes"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS C21, #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS C25, #(lf)        CASE #(lf)            WHEN #(lf)                CASE #(lf)                    WHEN #(lf)                        Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                            60, #(lf)                            47, #(lf)                            86, #(lf)                            53, #(lf)                            103 ) OR#(lf)                        Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                            40, #(lf)                            45, #(lf)                            96, #(lf)                            49, #(lf)                            131 )#(lf)                        THEN#(lf)                            'Sim'#(lf)                    ELSE 'Não'#(lf)                END = 'Sim'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS C27, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_YTD AS VALOR_RECEITA_ORCADO_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS C29, #(lf)        Operacao_Detalhada.VALOR_RECEITA_REALIZADO_YTD AS VALOR_RECEITA_REALIZADO_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS C32, #(lf)        Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD AS QTD_VOLUME_ORCADO_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Orc YTD"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS C35, #(lf)        Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD AS QTD_VOLUME_REALIZADO_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Rlz YTD"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS C39, #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2 THEN Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Terceiro Orc YTD"", #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2 THEN Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Terceiro Rlz YTD"", #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1 THEN Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Próprio Orc YTD"", #(lf)        CASE #(lf)            WHEN Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1 THEN Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Próprio Rlz YTD"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS C43, #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 2#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS C49, #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS C51, #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )) AND#(lf)                Operacao_Detalhada.DONO_OPERACAO_SEQ_ID = 1#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS C53, #(lf)        CASE #(lf)            WHEN #(lf)                CASE #(lf)                    WHEN #(lf)                        Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                            60, #(lf)                            47, #(lf)                            86, #(lf)                            53, #(lf)                            103 ) OR#(lf)                        Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                            40, #(lf)                            45, #(lf)                            96, #(lf)                            49, #(lf)                            131 )#(lf)                        THEN#(lf)                            'Sim'#(lf)                    ELSE 'Não'#(lf)                END = 'Sim'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS C55, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_PY AS VALOR_RECEITA_ORCADO_PY, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_PY#(lf)            ELSE 0#(lf)        END AS C57, #(lf)        Operacao_Detalhada.VALOR_RECEITA_REALIZADO_PY AS VALOR_RECEITA_REALIZADO_PY, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_REALIZADO_PY#(lf)            ELSE 0#(lf)        END AS C60, #(lf)        Operacao_Detalhada.QTD_VOLUME_ORCADO_PY AS QTD_VOLUME_ORCADO_PY, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_PY#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Orc PY"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_PY#(lf)            ELSE 0#(lf)        END AS C63, #(lf)        Operacao_Detalhada.QTD_VOLUME_REALIZADO_PY AS QTD_VOLUME_REALIZADO_PY, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_PY#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Rlz PY"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_PY#(lf)            ELSE 0#(lf)        END AS C67, #(lf)        CASE #(lf)            WHEN #(lf)                CASE #(lf)                    WHEN #(lf)                        Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                            60, #(lf)                            47, #(lf)                            86, #(lf)                            53, #(lf)                            103 ) OR#(lf)                        Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                            40, #(lf)                            45, #(lf)                            96, #(lf)                            49, #(lf)                            131 )#(lf)                        THEN#(lf)                            'Sim'#(lf)                    ELSE 'Não'#(lf)                END = 'Sim'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_PY#(lf)            ELSE 0#(lf)        END AS C71, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_PYYTD AS VALOR_RECEITA_ORCADO_PYYTD, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_PYYTD#(lf)            ELSE 0#(lf)        END AS C73, #(lf)        Operacao_Detalhada.VALOR_RECEITA_REALIZADO_PYYTD AS VALOR_RECEITA_REALIZADO_PYYTD, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_REALIZADO_PYYTD#(lf)            ELSE 0#(lf)        END AS C76, #(lf)        Operacao_Detalhada.QTD_VOLUME_ORCADO_PYYTD AS QTD_VOLUME_ORCADO_PYYTD, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_PYYTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Orc PYYTD"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_ORCADO_PYYTD#(lf)            ELSE 0#(lf)        END AS C79, #(lf)        Operacao_Detalhada.QTD_VOLUME_REALIZADO_PYYTD AS QTD_VOLUME_REALIZADO_PYYTD, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_PYYTD#(lf)            ELSE 0#(lf)        END AS ""Qtd Volume Saveiros Rlz PYYTD"", #(lf)        CASE #(lf)            WHEN #(lf)                (Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )) AND#(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_PYYTD#(lf)            ELSE 0#(lf)        END AS C83, #(lf)        CASE #(lf)            WHEN #(lf)                CASE #(lf)                    WHEN #(lf)                        Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                            60, #(lf)                            47, #(lf)                            86, #(lf)                            53, #(lf)                            103 ) OR#(lf)                        Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                            40, #(lf)                            45, #(lf)                            96, #(lf)                            49, #(lf)                            131 )#(lf)                        THEN#(lf)                            'Sim'#(lf)                    ELSE 'Não'#(lf)                END = 'Sim'#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_PYYTD#(lf)            ELSE 0#(lf)        END AS C87, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    49, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS C89, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    49, #(lf)                    131 )#(lf)                THEN#(lf)                    Operacao_Detalhada.QTD_VOLUME_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS C91, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_MES AS VALOR_RECEITA_ORCADO_EXVC_MES, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_YTD AS VALOR_RECEITA_ORCADO_EXVC_YTD, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_PY AS VALOR_RECEITA_ORCADO_EXVC_PY, #(lf)        Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_PYTD AS VALOR_RECEITA_ORCADO_EXVC_PYTD, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_MES#(lf)            ELSE 0#(lf)        END AS C93, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_YTD#(lf)            ELSE 0#(lf)        END AS C99, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_PY#(lf)            ELSE 0#(lf)        END AS C101, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Tipo_Operação_Reb.TIPO_OPERACAO <> 'Especial' AND#(lf)                Dim_Filial.FILIAL_ID <> 1 AND#(lf)                Operacao_Detalhada.ORIGEM <> 'OS'#(lf)                THEN#(lf)                    Operacao_Detalhada.VALOR_RECEITA_ORCADO_EXVC_PYTD#(lf)            ELSE 0#(lf)        END AS C103, #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    'Sim'#(lf)            ELSE 'Não'#(lf)        END AS ""Filtro Volume Saveiros"", #(lf)        CASE #(lf)            WHEN #(lf)                Operacao_Detalhada.OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                Operacao_Detalhada.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )#(lf)                THEN#(lf)                    'Sim'#(lf)            ELSE 'Não'#(lf)        END AS ""Filtro Volume Saveiros com BSM"", #(lf)        Operacao_Detalhada.ORIGEM AS ORIGEM, #(lf)        Operacao_Detalhada.USD_MEDIO_RLZ AS USD_MEDIO_RLZ, #(lf)        Operacao_Detalhada.USD_MEDIO_ORC AS USD_MEDIO_ORC, #(lf)        Operacao_Detalhada.DIV_COMERCIAL_SEQ_ID AS DIV_COMERCIAL_SEQ_ID, #(lf)        Operacao_Detalhada.NAVIO_SEQ_ID AS NAVIO_SEQ_ID, #(lf)        Operacao_Detalhada.TEMPO_ID AS TEMPO_ID, #(lf)        Operacao_Detalhada.FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)        Operacao_Detalhada.DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)        Operacao_Detalhada.PERFIL_CARTEIRA_SEQ_ID AS PERFIL_CARTEIRA_SEQ_ID, #(lf)        Operacao_Detalhada.TIPO_OPERACAO_SEQ_ID AS TIPO_OPERACAO_SEQ_ID, #(lf)        Operacao_Detalhada.DONO_OPERACAO_SEQ_ID AS DONO_OPERACAO_SEQ_ID, #(lf)        Operacao_Detalhada.CLIENTE_SEQ_ID AS CLIENTE_SEQ_ID, #(lf)        Operacao_Detalhada.OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)        Operacao_Detalhada.DAT_INCL AS DAT_INCL, #(lf)        Operacao_Detalhada.USU_INCL AS USU_INCL, #(lf)        Operacao_Detalhada.FILTRO_PETROBRAS_E_GUAIBA AS FILTRO_PETROBRAS_E_GUAIBA, #(lf)        Operacao_Detalhada.ID_DWTPLNAVEG AS ID_DWTPLNAVEG#(lf)    FROM#(lf)        ADMBIRB.RL_DW_DIM_DONO_MANOBRA Dim_Dono_Manobra#(lf)            INNER JOIN ADMBIRB.RL_DW_FATO_OPERACAO_DET_REB Operacao_Detalhada#(lf)            ON Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID = Operacao_Detalhada.DONO_MANOBRA_SEQ_ID#(lf)                INNER JOIN ADMBIRB.RL_DW_DIM_FILIAL Dim_Filial#(lf)                ON Dim_Filial.FILIAL_SEQ_ID = Operacao_Detalhada.FILIAL_SEQ_ID#(lf)                    INNER JOIN ADMBIRB.RL_DW_DIM_TIPO_OPERACAO_REB Dim_Tipo_Operação_Reb#(lf)                    ON Dim_Tipo_Operação_Reb.TIPO_OPERACAO_SEQ_ID = Operacao_Detalhada.TIPO_OPERACAO_SEQ_ID#(lf)    )#(lf)SELECT#(lf)     DWT_NAVIO AS DWT_NAVIO, #(lf)     VALOR_RECEITA_ORCADO_MES AS ""Vl Receita Orc Mes"", #(lf)     C1 AS ""Vl Receita Perfil Carteira Orc Mes"", #(lf)     VALOR_RECEITA_REALIZADO_MES AS ""Vl Receita Rlz Mes"", #(lf)     C4 AS ""Vl Receita Perfil Carteira Rlz Mes"", #(lf)     QTD_VOLUME_ORCADO_MES AS ""Qtd Volume Total Orc Mes"", #(lf)     ""Qtd Volume Saveiros Orc Mes"" AS ""Qtd Volume Saveiros Orc Mes"", #(lf)     C7 AS ""Qtd Volume Preço Médio Orc Mes"", #(lf)     QTD_VOLUME_REALIZADO_MES AS ""Qtd Volume Total Rlz Mes"", #(lf)     ""Qtd Volume Saveiros Rlz Mes"" AS ""Qtd Volume Saveiros Rlz Mes"", #(lf)     C11 AS ""Qtd Volume Preço Médio Rlz Mes"", #(lf)     ""Qtd Volume Terceiro Orc Mes"" AS ""Qtd Volume Terceiro Orc Mes"", #(lf)     ""Qtd Volume Terceiro Rlz Mes"" AS ""Qtd Volume Terceiro Rlz Mes"", #(lf)     C15 AS ""Qtd Volume Terceiro Saveiros Orc Mes"", #(lf)     C19 AS ""Qtd Volume Terceiro Saveiros Rlz Mes"", #(lf)     ""Qtd Volume Próprio Orc Mes"" AS ""Qtd Volume Próprio Orc Mes"", #(lf)     ""Qtd Volume Próprio Rlz Mes"" AS ""Qtd Volume Próprio Rlz Mes"", #(lf)     C21 AS ""Qtd Volume Próprio Saveiros Orc Mes"", #(lf)     C25 AS ""Qtd Volume Próprio Saveiros Rlz Mes"", #(lf)     C27 AS ""Qtd Volume Saveiros com BSM Rlz Mes"", #(lf)     VALOR_RECEITA_ORCADO_YTD AS ""Vl Receita Orc YTD"", #(lf)     C29 AS ""Vl Receita Perfil Carteira Orc YTD"", #(lf)     VALOR_RECEITA_REALIZADO_YTD AS ""Vl Receita Rlz YTD"", #(lf)     C32 AS ""Vl Receita Perfil Carteira Rlz YTD"", #(lf)     QTD_VOLUME_ORCADO_YTD AS ""Qtd Volume Total Orc YTD"", #(lf)     ""Qtd Volume Saveiros Orc YTD"" AS ""Qtd Volume Saveiros Orc YTD"", #(lf)     C35 AS ""Qtd Volume Preço Médio Orc YTD"", #(lf)     QTD_VOLUME_REALIZADO_YTD AS ""Qtd Volume Total Rlz YTD"", #(lf)     ""Qtd Volume Saveiros Rlz YTD"" AS ""Qtd Volume Saveiros Rlz YTD"", #(lf)     C39 AS ""Qtd Volume Preço Médio Rlz YTD"", #(lf)     ""Qtd Volume Terceiro Orc YTD"" AS ""Qtd Volume Terceiro Orc YTD"", #(lf)     ""Qtd Volume Terceiro Rlz YTD"" AS ""Qtd Volume Terceiro Rlz YTD"", #(lf)     ""Qtd Volume Próprio Orc YTD"" AS ""Qtd Volume Próprio Orc YTD"", #(lf)     ""Qtd Volume Próprio Rlz YTD"" AS ""Qtd Volume Próprio Rlz YTD"", #(lf)     C43 AS ""Qtd Volume Terceiro Saveiros Orc YTD"", #(lf)     C49 AS ""Qtd Volume Terceiro Saveiros Rlz YTD"", #(lf)     C51 AS ""Qtd Volume Próprio Saveiros Orc YTD"", #(lf)     C53 AS ""Qtd Volume Próprio Saveiros Rlz YTD"", #(lf)     C55 AS ""Qtd Volume Saveiros com BSM Rlz YTD"", #(lf)     VALOR_RECEITA_ORCADO_PY AS ""Vl Receita Orc PY"", #(lf)     C57 AS ""Vl Receita Perfil Carteira Orc PY"", #(lf)     VALOR_RECEITA_REALIZADO_PY AS ""Vl Receita Rlz PY"", #(lf)     C60 AS ""Vl Receita Perfil Carteira Rlz PY"", #(lf)     QTD_VOLUME_ORCADO_PY AS ""Qtd Volume Total Orc PY"", #(lf)     ""Qtd Volume Saveiros Orc PY"" AS ""Qtd Volume Saveiros Orc PY"", #(lf)     C63 AS ""Qtd Volume Perfil Carteira Orc PY"", #(lf)     QTD_VOLUME_REALIZADO_PY AS ""Qtd Volume Total Rlz PY"", #(lf)     ""Qtd Volume Saveiros Rlz PY"" AS ""Qtd Volume Saveiros Rlz PY"", #(lf)     C67 AS ""Qtd Volume Preço Médio Rlz PY"", #(lf)     C71 AS ""Qtd Volume Saveiros com BSM Rlz PY"", #(lf)     VALOR_RECEITA_ORCADO_PYYTD AS ""Vl Receita Orc PYYTD"", #(lf)     C73 AS ""Vl Receita Perfil Carteira Orc PYYTD"", #(lf)     VALOR_RECEITA_REALIZADO_PYYTD AS ""Vl Receita Rlz PYYTD"", #(lf)     C76 AS ""Vl Receita Perfil Carteira Rlz PYYTD"", #(lf)     QTD_VOLUME_ORCADO_PYYTD AS ""Qtd Volume Total Orc PYYTD"", #(lf)     ""Qtd Volume Saveiros Orc PYYTD"" AS ""Qtd Volume Saveiros Orc PYYTD"", #(lf)     C79 AS ""Qtd Volume Preço Médio Orc PYYTD"", #(lf)     QTD_VOLUME_REALIZADO_PYYTD AS ""Qtd Volume Total Rlz PYYTD"", #(lf)     ""Qtd Volume Saveiros Rlz PYYTD"" AS ""Qtd Volume Saveiros Rlz PYYTD"", #(lf)     C83 AS ""Qtd Volume Preço Médio Rlz PYYTD"", #(lf)     C87 AS ""Qtd Volume Saveiros com BSM Rlz PYYTD"", #(lf)     C89 AS ""Qtd Volume Dono Manobra Rlz Mes"", #(lf)     C91 AS ""Qtd Volume Dono Manobra Rlz YTD"", #(lf)     VALOR_RECEITA_ORCADO_EXVC_MES AS ""Vl Receita Orc exc VC Mes"", #(lf)     VALOR_RECEITA_ORCADO_EXVC_YTD AS ""Vl Receita Orc exc VC YTD"", #(lf)     VALOR_RECEITA_ORCADO_EXVC_PY AS ""Vl Receita Orc exc VC PY"", #(lf)     VALOR_RECEITA_ORCADO_EXVC_PYTD AS ""Vl Receita Orc exc VC PYYTD"", #(lf)     C93 AS ""Vl Receita Perfil Carteira Orc exc.VC Mes"", #(lf)     C99 AS ""Vl Receita Perfil Carteira Orc exc.VC YTD"", #(lf)     C101 AS ""Vl Receita Perfil Carteira Orc exc.VC PY"", #(lf)     C103 AS ""Vl Receita Perfil Carteira Orc exc.VC PYYTD"", #(lf)     ""Filtro Volume Saveiros"" AS ""Filtro Volume Saveiros"", #(lf)     ""Filtro Volume Saveiros com BSM"" AS ""Filtro Volume Saveiros com BSM"", #(lf)     ORIGEM AS ""Origem"", #(lf)     USD_MEDIO_RLZ AS ""Dolar Médio Real"", #(lf)     USD_MEDIO_ORC AS ""Dolar Médio Orçamento"", #(lf)     DIV_COMERCIAL_SEQ_ID AS ""DIV_COMERCIAL_SEQ_ID"", #(lf)     NAVIO_SEQ_ID AS ""NAVIO_SEQ_ID"", #(lf)     TEMPO_ID AS ""TEMPO_ID"", #(lf)     FILIAL_SEQ_ID AS ""FILIAL_SEQ_ID"", #(lf)     DONO_MANOBRA_SEQ_ID AS ""DONO_MANOBRA_SEQ_ID"", #(lf)     PERFIL_CARTEIRA_SEQ_ID AS ""PERFIL_CARTEIRA_SEQ_ID"", #(lf)     TIPO_OPERACAO_SEQ_ID AS ""TIPO_OPERACAO_SEQ_ID"", #(lf)     DONO_OPERACAO_SEQ_ID AS ""DONO_OPERACAO_SEQ_ID"", #(lf)     CLIENTE_SEQ_ID AS ""CLIENTE_SEQ_ID"", #(lf)     OPERADOR_SEQ_ID AS ""OPERADOR_SEQ_ID"", #(lf)     DAT_INCL AS ""DAT_INCL"", #(lf)     USU_INCL AS ""USU_INCL"", #(lf)     FILTRO_PETROBRAS_E_GUAIBA AS ""FILTRO PETROBRAS"", #(lf)     ID_DWTPLNAVEG AS ""ID_DWTPLNAVEG""#(lf)FROM#(lf)    Operacao_Detalhada0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

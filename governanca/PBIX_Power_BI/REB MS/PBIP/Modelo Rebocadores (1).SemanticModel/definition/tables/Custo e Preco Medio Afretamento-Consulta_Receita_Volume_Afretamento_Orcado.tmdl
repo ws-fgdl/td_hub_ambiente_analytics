@@ -1,0 +1,104 @@
+table 'Custo e Preco Medio Afretamento-Consulta_Receita_Volume_Afretamento_Orcado'
+	lineageTag: a1f9eea7-5896-4358-ae1c-5d9024041490
+
+	column FILIAL
+		dataType: string
+		lineageTag: 03a8109b-9116-4ca4-8f1e-07904f37b2f6
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VOLUME
+		dataType: double
+		lineageTag: d995c6b1-e707-4af4-8fee-7a7cae19fce5
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANOMES
+		dataType: int64
+		formatString: 0
+		lineageTag: 308a334f-f584-430d-bdd2-ccce7fff5013
+		summarizeBy: none
+		sourceColumn: ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISPLAY_ANOMES
+		dataType: string
+		lineageTag: 4c1a6570-2a84-4b17-bd6f-8d8fb9dda172
+		summarizeBy: none
+		sourceColumn: DISPLAY_ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: c635367e-407a-4d3e-b48e-34e862a9b82d
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: a2c97270-ca99-4831-a66d-466e618a8aa2
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_RECEITA_ORC
+		dataType: double
+		lineageTag: 9494edae-6142-400c-b73e-11689510651b
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_RECEITA_REAL
+		dataType: double
+		lineageTag: 25169d5f-080c-4013-afe3-dd172778e6ff
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OPERADOR
+		dataType: string
+		lineageTag: 3034fc4f-62a0-438f-b864-fe0f1b9a8f19
+		summarizeBy: none
+		sourceColumn: OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_TUG
+		dataType: string
+		lineageTag: f36e5e2c-3406-4155-99dc-45ff39e8c060
+		summarizeBy: none
+		sourceColumn: CLIENTE_TUG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Custo e Preco Medio Afretamento-Consulta_Receita_Volume_Afretamento_Orcado' = m
+		mode: import
+		queryGroup: 'Custo e Preco Medio Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    CASE #(lf)        WHEN #(lf)            RL_DW_VOLUME_RECEITA_ORC0.FILIAL IN ( #(lf)                'SAO LUIS', #(lf)                'SAO LUIS - CRBSM' )#(lf)            THEN#(lf)                'SAO LUIS'#(lf)        ELSE RL_DW_VOLUME_RECEITA_ORC0.FILIAL#(lf)    END AS FILIAL, #(lf)    SUM(RL_DW_VOLUME_RECEITA_ORC0.QTD_VOLUME_ORCADO) AS VOLUME, #(lf)    RL_DW_VOLUME_RECEITA_ORC0.COMPETENCIA_ANO_MES AS ANOMES, #(lf)    RL_DW_VOLUME_RECEITA_ORC0.COMPETENCIA_LABEL AS DISPLAY_ANOMES, #(lf)    CASE #(lf)        WHEN #(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_VOLUME_RECEITA_ORC0.FILIAL IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'SAO LUIS'#(lf)                ELSE RL_DW_VOLUME_RECEITA_ORC0.FILIAL#(lf)            END IN ( #(lf)                'SAO LUIS', #(lf)                'SAO LUIS - CRBSM' )#(lf)            THEN#(lf)                'CRBSM'#(lf)        ELSE RL_DW_DIM_FILIAL2.COD_REGIONAL#(lf)    END AS COD_REGIONAL, #(lf)    'Orçado' AS TIPO, #(lf)    SUM(RL_DW_VOLUME_RECEITA_ORC0.VAL_RECEITA_ORCADO) AS VAL_RECEITA_ORC, #(lf)    0 AS VAL_RECEITA_REAL, #(lf)    'NA' AS OPERADOR, #(lf)    '' AS CLIENTE_TUG#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_DW_VOLUME_RECEITA_ORC.ORIGEM, #(lf)        RL_DW_VOLUME_RECEITA_ORC.UNDADMGRP_ID, #(lf)        RL_DW_VOLUME_RECEITA_ORC.NM_UNIDADE_ADMNT_GRUPO, #(lf)        RL_DW_VOLUME_RECEITA_ORC.FILIAL, #(lf)        RL_DW_VOLUME_RECEITA_ORC.DSC_UNIDADE_ADMNT_GRUPO, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COD_DIVISAO_SAP, #(lf)        RL_DW_VOLUME_RECEITA_ORC.DSC_DIVISAO_SAP, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO_MES, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO_MES_13, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO_ANT, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_LABEL, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_MES, #(lf)        RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_MESNUM, #(lf)        RL_DW_VOLUME_RECEITA_ORC.DSC_CLASSIF_CLIENTE, #(lf)        RL_DW_VOLUME_RECEITA_ORC.QTD_VOLUME_ORCADO, #(lf)        RL_DW_VOLUME_RECEITA_ORC.VAL_RECEITA_ORCADO#(lf)    FROM#(lf)        ADMBIRB.RL_DW_VOLUME_RECEITA_ORC RL_DW_VOLUME_RECEITA_ORC#(lf)    ) RL_DW_VOLUME_RECEITA_ORC0#(lf)        INNER JOIN #(lf)        (#(lf)        SELECT#(lf)            RL_DW_DIM_FILIAL.FILIAL_ID AS FILIAL_ID, #(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_DIM_FILIAL.FILIAL_ID IN ( #(lf)                        54, #(lf)                        59, #(lf)                        51, #(lf)                        61, #(lf)                        41, #(lf)                        53, #(lf)                        43, #(lf)                        31, #(lf)                        35, #(lf)                        37 )#(lf)                    THEN#(lf)                        'SUL'#(lf)                ELSE 'NORTE'#(lf)            END AS COD_REGIONAL#(lf)        FROM#(lf)            ADMBIRB.RL_DW_DIM_FILIAL RL_DW_DIM_FILIAL#(lf)        ) RL_DW_DIM_FILIAL2#(lf)        ON RL_DW_VOLUME_RECEITA_ORC0.NM_UNIDADE_ADMNT_GRUPO = RL_DW_DIM_FILIAL2.FILIAL_ID #(lf)WHERE #(lf)    RL_DW_VOLUME_RECEITA_ORC0.DSC_CLASSIF_CLIENTE = 'Interfaturamento' AND#(lf)    TO_DATE(RL_DW_VOLUME_RECEITA_ORC0.COMPETENCIA_ANO_MES, 'YYYYMM') < TRUNC(sysdate, 'MM') #(lf)GROUP BY #(lf)    CASE #(lf)        WHEN #(lf)            RL_DW_VOLUME_RECEITA_ORC0.FILIAL IN ( #(lf)                'SAO LUIS', #(lf)                'SAO LUIS - CRBSM' )#(lf)            THEN#(lf)                'SAO LUIS'#(lf)        ELSE RL_DW_VOLUME_RECEITA_ORC0.FILIAL#(lf)    END, #(lf)    RL_DW_VOLUME_RECEITA_ORC0.COMPETENCIA_ANO_MES, #(lf)    RL_DW_VOLUME_RECEITA_ORC0.COMPETENCIA_LABEL, #(lf)    CASE #(lf)        WHEN #(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_VOLUME_RECEITA_ORC0.FILIAL IN ( #(lf)                        'SAO LUIS', #(lf)                        'SAO LUIS - CRBSM' )#(lf)                    THEN#(lf)                        'SAO LUIS'#(lf)                ELSE RL_DW_VOLUME_RECEITA_ORC0.FILIAL#(lf)            END IN ( #(lf)                'SAO LUIS', #(lf)                'SAO LUIS - CRBSM' )#(lf)            THEN#(lf)                'CRBSM'#(lf)        ELSE RL_DW_DIM_FILIAL2.COD_REGIONAL#(lf)    END, #(lf)    'Orçado', #(lf)    0, #(lf)    'NA', #(lf)    ''", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ANOMES", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,107 @@
+table Dim_Filial_Regional
+	lineageTag: 8b84a61a-ccf1-4e64-97b9-1e83b07d7021
+
+	column FILIAL_ID
+		dataType: double
+		lineageTag: ee46d74e-c580-440d-990d-e2f3a0367f20
+		summarizeBy: none
+		sourceColumn: FILIAL_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FILIAL
+		dataType: string
+		lineageTag: 4e58b73c-ffcf-4f96-bd38-ae977bf9787b
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: double
+		lineageTag: 73cc4327-59c3-418e-86a7-d35e012793cf
+		summarizeBy: count
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LATITUDE
+		dataType: double
+		lineageTag: 9c736afb-03b6-41c2-8905-95c1a905e2ae
+		summarizeBy: sum
+		sourceColumn: LATITUDE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LONGITUDE
+		dataType: double
+		lineageTag: a3ffb5b0-784c-4132-9dd5-c5fb17075516
+		summarizeBy: sum
+		sourceColumn: LONGITUDE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MUNICIPIO
+		dataType: string
+		lineageTag: d1a23ebf-a6d4-4136-afb6-b19c03e23a7e
+		summarizeBy: none
+		sourceColumn: MUNICIPIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: 957a5439-1d38-4a64-aeb5-c454e4afe749
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: f9f5a2a9-b8f0-4b2f-80c1-1ff9fbd79b03
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL2
+		dataType: string
+		lineageTag: 55a88681-8829-42fa-a86d-2e19661f5645
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL2
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL2
+		dataType: string
+		lineageTag: 6c474a72-36d0-4de2-a8ed-f55ed7762be9
+		summarizeBy: none
+		sourceColumn: FILIAL2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Filial_Regional = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"e8f7d988-883b-480a-be58-be4b0a42ff50" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="e8f7d988-883b-480a-be58-be4b0a42ff50"]}[Data],
+				    RL_DW_DIM_FILIAL_ = #"e8f7d988-883b-480a-be58-be4b0a42ff50"{[entity="RL_DW_DIM_FILIAL",version=""]}[Data]
+				in
+				    RL_DW_DIM_FILIAL_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

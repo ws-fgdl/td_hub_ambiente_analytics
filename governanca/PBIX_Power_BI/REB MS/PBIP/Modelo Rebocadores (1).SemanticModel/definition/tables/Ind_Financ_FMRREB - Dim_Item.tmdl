@@ -1,0 +1,93 @@
+table 'Ind_Financ_FMRREB - Dim_Item'
+	lineageTag: 77738e8b-3022-44c4-9c3d-91ef6080247d
+
+	column COD_ITEM
+		dataType: int64
+		formatString: 0
+		lineageTag: cc404c43-f56e-4d6f-87d8-463be8b143b9
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = User
+
+	column DESC_CALCULO
+		dataType: string
+		lineageTag: d2d115d8-7387-4ae5-a39c-b643474c341f
+		summarizeBy: none
+		sourceColumn: DESC_CALCULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_ATIVO
+		dataType: string
+		lineageTag: 846dc387-ffe2-4f69-884e-a9ae68d3070e
+		summarizeBy: none
+		sourceColumn: FLAG_ATIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_PAINEL_INCIAL
+		dataType: string
+		lineageTag: ce48bebe-35c2-4e4e-a86c-670e80770fa2
+		summarizeBy: none
+		sourceColumn: FLAG_PAINEL_INCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_REB_TERCEIRO
+		dataType: string
+		lineageTag: b38e2302-7397-4b06-a6b5-391d409a8ac4
+		summarizeBy: none
+		sourceColumn: FLAG_REB_TERCEIRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_TIME_CHARTER
+		dataType: string
+		lineageTag: 952b252b-0f3f-4178-900a-f335e4eca315
+		summarizeBy: none
+		sourceColumn: FLAG_TIME_CHARTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_TOTAL_CALCULADO
+		dataType: string
+		lineageTag: 1bd6a82e-b7c6-4165-80c5-ee857bb0247d
+		summarizeBy: none
+		sourceColumn: FLAG_TOTAL_CALCULADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEM_PARAM_CALCULO
+		dataType: int64
+		formatString: 0
+		lineageTag: 75686efe-e92b-40ef-9ebf-0e5a8a33ad88
+		summarizeBy: none
+		sourceColumn: ORDEM_PARAM_CALCULO
+
+		annotation SummarizationSetBy = User
+
+	column PERCENTUAL_DOLAR
+		dataType: double
+		lineageTag: fa240751-63d3-4036-a019-a51506fdc954
+		summarizeBy: none
+		sourceColumn: PERCENTUAL_DOLAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Ind_Financ_FMRREB - Dim_Item' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_PARAM_CALCULO.NUM_PARAM_CALCULO AS Cod_Item, #(lf)    RL_PARAM_CALCULO.DSC_PARAM_CALCULO AS Desc_Calculo, #(lf)    RL_PARAM_CALCULO.FLAG_ATIVO AS Flag_Ativo, #(lf)    RL_PARAM_CALCULO.FLAG_PAINEL_INICIAL AS Flag_Painel_Incial, #(lf)    RL_PARAM_CALCULO.FLAG_REB_TERCEIRO AS Flag_Reb_Terceiro, #(lf)    RL_PARAM_CALCULO.FLAG_TIME_CHARTER AS Flag_Time_Charter, #(lf)    RL_PARAM_CALCULO.FLAG_TOTAL_CALCULADO AS Flag_Total_Calculado, #(lf)    RL_PARAM_CALCULO.ORDEM_PARAM_CALCULO AS Ordem_Param_Calculo, #(lf)    RL_PARAM_CALCULO.PERCENTUAL_DOLAR AS Percentual_Dolar#(lf)FROM#(lf)    ADMBIRB.RL_PARAM_CALCULO RL_PARAM_CALCULO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_ITEM", Int64.Type}, {"ORDEM_PARAM_CALCULO", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

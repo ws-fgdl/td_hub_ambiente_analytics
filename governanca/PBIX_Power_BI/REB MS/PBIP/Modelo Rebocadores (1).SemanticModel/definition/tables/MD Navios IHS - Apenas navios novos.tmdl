@@ -1,0 +1,169 @@
+table 'MD Navios IHS - Apenas navios novos'
+	lineageTag: 7848d230-24dc-48c2-88a3-c53f307995fe
+
+	column 'Id Impnavihs'
+		dataType: int64
+		formatString: 0
+		lineageTag: 17ff8f4c-3c8a-4925-ae82-fd17d8c192c3
+		summarizeBy: distinctCount
+		sourceColumn: Id Impnavihs
+
+		annotation SummarizationSetBy = User
+
+	column 'Num Imo'
+		dataType: int64
+		formatString: 0
+		lineageTag: e1f9e608-47c9-4d12-8ab3-27d082da271e
+		summarizeBy: sum
+		sourceColumn: Num Imo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Ship Name'
+		dataType: string
+		lineageTag: f7da011d-9e05-4d1b-84f9-36c084904938
+		summarizeBy: none
+		sourceColumn: Dsc Ship Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Country Of Call'
+		dataType: string
+		lineageTag: fe7c9739-3cc6-4742-a72e-d331b66c6e65
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Dsc Country Of Call
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Operator'
+		dataType: string
+		lineageTag: 13bc4134-5e5e-4dd1-933d-19b5bf22f9d5
+		summarizeBy: none
+		sourceColumn: Dsc Operator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Operatorname Url'
+		dataType: string
+		lineageTag: 20b51e8d-0b8f-4cfa-9d87-f6536da7a36c
+		summarizeBy: none
+		sourceColumn: Dsc Operatorname Url
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Operatorname List Url'
+		dataType: string
+		lineageTag: 7b4a2483-6dff-41c7-89c0-975536f1cff0
+		summarizeBy: none
+		sourceColumn: Dsc Operatorname List Url
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Port Of Call'
+		dataType: string
+		lineageTag: 6e1b6c85-614b-48c5-bfe1-529fb842c3a4
+		summarizeBy: none
+		sourceColumn: Dsc Port Of Call
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Port Of Call List Url'
+		dataType: string
+		lineageTag: b0de0731-ce42-4650-8f32-3aef115e4d85
+		summarizeBy: none
+		sourceColumn: Dsc Port Of Call List Url
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Vessel Type'
+		dataType: string
+		lineageTag: cc023332-70e7-4fea-9a9f-543651372220
+		summarizeBy: none
+		sourceColumn: Dsc Vessel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dat Eta'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0f66d7f9-a434-4623-b7bf-13e45065db83
+		summarizeBy: none
+		sourceColumn: Dat Eta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Dsc Mmsi'
+		dataType: string
+		lineageTag: 918dcc03-eea4-4c65-83f2-1f43743aed07
+		summarizeBy: none
+		sourceColumn: Dsc Mmsi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dsc Dwt'
+		dataType: string
+		lineageTag: 10b2f472-59e6-4798-b316-c77f1d24e8a1
+		summarizeBy: none
+		sourceColumn: Dsc Dwt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dat Incl'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c9c5daa0-e2a1-403a-8995-c8920d1883a4
+		summarizeBy: none
+		sourceColumn: Dat Incl
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom Usu Incl'
+		dataType: string
+		lineageTag: 54d69229-7ba9-4d0e-9b82-8549a35ae0b2
+		summarizeBy: none
+		sourceColumn: Nom Usu Incl
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cd Porto'
+		dataType: string
+		lineageTag: 2d7ad1a3-a237-4060-88d5-0554eb905e48
+		summarizeBy: none
+		sourceColumn: Cd Porto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ind Descarte'
+		dataType: string
+		lineageTag: 188593ee-6323-4e09-9e77-3090aac3d28d
+		summarizeBy: none
+		sourceColumn: Ind Descarte
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ind Import Lineup'
+		dataType: string
+		lineageTag: 5dfe7f9c-e286-4ce3-b650-d35dc121d862
+		summarizeBy: none
+		sourceColumn: Ind Import Lineup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MD Navios IHS - Apenas navios novos' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="select * from ADMREBL.RL_IMPORT_NAVIO_IHS", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID_IMPNAVIHS", Int64.Type}, {"NUM_IMO", Int64.Type}, {"DAT_ETA", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"ID_IMPNAVIHS", "Id Impnavihs"}, {"NUM_IMO", "Num Imo"}, {"DSC_SHIP_NAME", "Dsc Ship Name"}, {"DSC_COUNTRY_OF_CALL", "Dsc Country Of Call"}, {"DSC_OPERATOR", "Dsc Operator"}, {"DSC_OPERATORNAME_URL", "Dsc Operatorname Url"}, {"DSC_OPERATORNAME_LIST_URL", "Dsc Operatorname List Url"}, {"DSC_PORT_OF_CALL", "Dsc Port Of Call"}, {"DSC_PORT_OF_CALL_LIST_URL", "Dsc Port Of Call List Url"}, {"DSC_VESSEL_TYPE", "Dsc Vessel Type"}, {"DAT_ETA", "Dat Eta"}, {"DSC_MMSI", "Dsc Mmsi"}, {"DSC_DWT", "Dsc Dwt"}, {"DAT_INCL", "Dat Incl"}, {"NOM_USU_INCL", "Nom Usu Incl"}, {"CD_PORTO", "Cd Porto"}, {"IND_DESCARTE", "Ind Descarte"}, {"IND_IMPORT_LINEUP", "Ind Import Lineup"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

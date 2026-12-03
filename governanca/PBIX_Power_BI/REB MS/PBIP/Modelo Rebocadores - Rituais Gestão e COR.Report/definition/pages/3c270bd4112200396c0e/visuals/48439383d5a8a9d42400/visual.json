@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "48439383d5a8a9d42400",
+  "position": {
+    "x": 723.1532846715329,
+    "y": 419.38686131386862,
+    "z": 4000,
+    "height": 282.74452554744528,
+    "width": 557.08029197080293,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MARKET_SHARE_TIF"
+                    }
+                  },
+                  "Property": "SIGLA_EMPRESA"
+                }
+              },
+              "queryRef": "MARKET_SHARE_TIF.SIGLA_EMPRESA",
+              "nativeQueryRef": "SIGLA_EMPRESA"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MARKET_SHARE_TIF"
+                        }
+                      },
+                      "Property": "Δ Mês"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(MARKET_SHARE_TIF.Δ Mês)",
+              "nativeQueryRef": "Max of Δ Mês"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MARKET_SHARE_TIF"
+                        }
+                      },
+                      "Property": "M12_SF"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(MARKET_SHARE_TIF.M12_SF)",
+              "nativeQueryRef": "Sum of M12_SF"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MARKET_SHARE_TIF"
+                        }
+                      },
+                      "Property": "M12_ST"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(MARKET_SHARE_TIF.M12_ST)",
+              "nativeQueryRef": "Sum of M12_ST"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MARKET_SHARE_TIF"
+                    }
+                  },
+                  "Property": "MESFILTRODEFAULTMM"
+                }
+              },
+              "queryRef": "MARKET_SHARE_TIF.MESFILTRODEFAULTMM",
+              "nativeQueryRef": "MESFILTRODEFAULTMM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MARKET_SHARE_TIF"
+                    }
+                  },
+                  "Property": "Δ Dez"
+                }
+              },
+              "queryRef": "MARKET_SHARE_TIF.Δ Dez",
+              "nativeQueryRef": "Δ Dez"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

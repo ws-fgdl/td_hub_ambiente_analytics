@@ -1,0 +1,24 @@
+table 'Custo e Preco Medio Afretamento-Regional'
+	lineageTag: d112d831-6780-4216-8e22-57e6c36c66ee
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: 80a0e81a-9d68-4bba-8cc5-299ea84ac71f
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Custo e Preco Medio Afretamento-Regional' = m
+		mode: import
+		queryGroup: 'Custo e Preco Medio Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select DISTINCT  CASE WHEN ( FILIAL  in ( 'SAO LUIS' ,'SAO LUIS - CRBSM' )) THEN    'CRBSM' #(lf)                                                            ELSE COD_REGIONAL END COD_REGIONAL#(lf)from (#(lf)   Select F.* #(lf)         ,case when ( FILIAL_ID  IN (54,59,51,61,41,53,43,31,35,37) ) THEN ( 'SUL' )#(lf)               ELSE ( 'NORTE' ) end COD_REGIONAL#(lf)     from  ADMBIRB.RL_DW_DIM_FILIAL F#(lf)) F2", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

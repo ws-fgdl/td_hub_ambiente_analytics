@@ -1,0 +1,51 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_NAVIO'
+	lineageTag: 82ee8666-fd5d-4225-9e22-de14cbf4da81
+
+	column NAVIO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 79348025-7988-4a64-b992-7ed64609cc5e
+		summarizeBy: none
+		sourceColumn: NAVIO_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column NAVIO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e0c6de71-6cfc-4c98-b786-03a40e30b26a
+		summarizeBy: none
+		sourceColumn: NAVIO_ID
+
+		annotation SummarizationSetBy = User
+
+	column NAVIO
+		dataType: string
+		lineageTag: fb84e985-f863-40ca-9158-6a5d9670b2dc
+		summarizeBy: none
+		sourceColumn: NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAVIO_TIPO
+		dataType: string
+		lineageTag: 38fbf50d-e995-42ac-92cf-8b6a15f7a797
+		summarizeBy: none
+		sourceColumn: NAVIO_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_NAVIO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_NAVIO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NAVIO_SEQ_ID", Int64.Type}, {"NAVIO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

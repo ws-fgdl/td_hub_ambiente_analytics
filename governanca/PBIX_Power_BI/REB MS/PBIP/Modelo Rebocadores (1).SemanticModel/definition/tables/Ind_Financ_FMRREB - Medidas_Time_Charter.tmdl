@@ -1,0 +1,152 @@
+table 'Ind_Financ_FMRREB - Medidas_Time_Charter'
+	lineageTag: 40c2f4b3-1483-4f22-9686-8e735b21c1cd
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 80c1b52e-8a92-4bbb-9f16-39eeef633489
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: a1fd843f-8d7c-4349-94d6-de8db56de0cd
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_MOEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 72a1ecc2-0ae2-4c55-9d11-487aa8626f08
+		summarizeBy: none
+		sourceColumn: COD_MOEDA
+
+		annotation SummarizationSetBy = User
+
+	column COD_NEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: a4f09e34-9ccc-42ed-87ec-7c567bbafaea
+		summarizeBy: none
+		sourceColumn: COD_NEGOCIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: deacd3a9-303d-4c71-af61-e7df01c7f87e
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column VALOR_COTAÇAO_DOLAR_ORÇCADO
+		dataType: double
+		lineageTag: 6f719a39-eb51-499c-9392-0c94e35d4959
+		summarizeBy: sum
+		sourceColumn: VALOR_COTAÇAO_DOLAR_ORÇCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_COTAÇAO_DOLAR_REAL
+		dataType: double
+		lineageTag: cc7fff7d-b5df-4445-a686-e04f1cb5b8b3
+		summarizeBy: sum
+		sourceColumn: VALOR_COTAÇAO_DOLAR_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_CUSTO_ORÇADO
+		dataType: double
+		lineageTag: d8af6844-b86b-4767-af4f-2a795bc69280
+		summarizeBy: sum
+		sourceColumn: VALOR_CUSTO_ORÇADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_CUSTO_REAL
+		dataType: double
+		lineageTag: 57058530-2c97-4bea-9147-eb9170e63fbd
+		summarizeBy: sum
+		sourceColumn: VALOR_CUSTO_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_RECEITA_ORÇADO
+		dataType: double
+		lineageTag: d3a53c9d-4059-4e3a-837d-78254b8f0ef4
+		summarizeBy: sum
+		sourceColumn: VALOR_RECEITA_ORÇADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_RECEITA_REAL
+		dataType: double
+		lineageTag: 20b2399e-393c-4a42-83f9-45e14e669eba
+		summarizeBy: sum
+		sourceColumn: VALOR_RECEITA_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_REBOCADORES_ORÇADO
+		dataType: double
+		lineageTag: 95b0741c-0cc5-45e7-958e-53e38f32c7af
+		summarizeBy: sum
+		sourceColumn: QTD_REBOCADORES_ORÇADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_REBOCADORES_REAL
+		dataType: double
+		lineageTag: 1926734e-0bdd-4d95-88d0-549696346230
+		summarizeBy: sum
+		sourceColumn: QTD_REBOCADORES_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: 6b888100-d7f8-45c0-9a8a-624dc3048fda
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Medidas_Time_Charter' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_RESULTADO_TIME_CHARTER0.NUM_RESULT_TIME_CHARTER AS Id, #(lf)    RL_RESULTADO_TIME_CHARTER0.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_RESULTADO_TIME_CHARTER0.INDFNN_ID AS Cod_Moeda, #(lf)    RL_RESULTADO_TIME_CHARTER0.NEGC_ID AS Cod_Negocio, #(lf)    RL_RESULTADO_TIME_CHARTER0.TEMPO_ID AS Cod_Tempo, #(lf)    RL_RESULTADO_TIME_CHARTER0.VAL_COTACAO_DOLAR_ORC AS Valor_Cotaçao_Dolar_Orçcado, #(lf)    RL_RESULTADO_TIME_CHARTER0.VAL_COTACAO_DOLAR_REAL AS Valor_Cotaçao_Dolar_Real, #(lf)    RL_RESULTADO_TIME_CHARTER0.CUSTO_ORC AS Valor_Custo_Orçado, #(lf)    RL_RESULTADO_TIME_CHARTER0.CUSTO_REAL AS Valor_Custo_Real, #(lf)    RL_RESULTADO_TIME_CHARTER0.RECEITA_ORC AS Valor_Receita_Orçado, #(lf)    RL_RESULTADO_TIME_CHARTER0.RECEITA_REAL AS Valor_Receita_Real, #(lf)    RL_RESULTADO_TIME_CHARTER0.QTD_REBOC_ORC AS Qtd_Rebocadores_Orçado, #(lf)    RL_RESULTADO_TIME_CHARTER0.QTD_REBOC_REAL AS Qtd_Rebocadores_Real#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_RESULTADO_TIME_CHARTER.NUM_RESULT_TIME_CHARTER, #(lf)        RL_RESULTADO_TIME_CHARTER.NM_UNIDADE_ADMNT, #(lf)        RL_RESULTADO_TIME_CHARTER.TEMPO_ID, #(lf)        RL_RESULTADO_TIME_CHARTER.NEGC_ID, #(lf)        RL_RESULTADO_TIME_CHARTER.CUSTO_REAL, #(lf)        RL_RESULTADO_TIME_CHARTER.CUSTO_ORC, #(lf)        RL_RESULTADO_TIME_CHARTER.RECEITA_REAL, #(lf)        RL_RESULTADO_TIME_CHARTER.RECEITA_ORC, #(lf)        RL_RESULTADO_TIME_CHARTER.INDFNN_ID, #(lf)        RL_RESULTADO_TIME_CHARTER.DT_INCL_REG, #(lf)        RL_RESULTADO_TIME_CHARTER.DT_COMPET, #(lf)        RL_RESULTADO_TIME_CHARTER.DT_INCL_AJUSTE, #(lf)        RL_RESULTADO_TIME_CHARTER.VAL_COTACAO_DOLAR_REAL, #(lf)        RL_RESULTADO_TIME_CHARTER.VAL_COTACAO_DOLAR_ORC, #(lf)        RL_DW_QTD_REBOCADORES.QTD_REBOC_REAL, #(lf)        RL_DW_QTD_REBOCADORES.QTD_REBOC_ORC#(lf)    FROM#(lf)        ADMBIRB.RL_RESULTADO_TIME_CHARTER RL_RESULTADO_TIME_CHARTER, #(lf)        ADMBIRB.RL_DW_QTD_REBOCADORES RL_DW_QTD_REBOCADORES #(lf)    WHERE #(lf)        RL_DW_QTD_REBOCADORES.NM_UNIDADE_ADMNT = RL_RESULTADO_TIME_CHARTER.NM_UNIDADE_ADMNT AND#(lf)        RL_DW_QTD_REBOCADORES.TEMPO_ID = RL_RESULTADO_TIME_CHARTER.TEMPO_ID#(lf)    ) RL_RESULTADO_TIME_CHARTER0", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"COD_FILIAL", Int64.Type}, {"COD_NEGOCIO", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "ChaveNmNegcSemDuplicados", each Number.ToText([COD_NEGOCIO]) &"#"& "9999999"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"ChaveNmNegcSemDuplicados", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

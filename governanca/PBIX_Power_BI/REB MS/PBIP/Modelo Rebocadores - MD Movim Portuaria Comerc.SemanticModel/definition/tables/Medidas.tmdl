@@ -1,0 +1,179 @@
+table Medidas
+	lineageTag: 3f771245-3a8f-4401-9921-825828c864cd
+
+	measure '% TARGET_TERCEIRO*' =
+			
+			AVERAGEX(
+			    'MD Movim Portuaria Detalhe - Excel 2',
+			     SWITCH(
+			        'MD Movim Portuaria Detalhe - Excel 2'[TUGCO-FILIAL],
+			        "SAAMPARANAGUA", 0.2,
+			        "SAAMRIO DE JANEIRO", 0.2,
+			        "SAAMRIO GRANDE", 0.2,
+			        "SAAMSANTOS", 0.2,
+			        "SAAMVITORIA", 0.2,
+			    SWITCH(
+			        'MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*],
+			        "CAMORIM", 0.5,
+			        "SAAM", 0.5,
+			        "SVITZER", 0.5,
+			        "SULNORTE", 0.6,
+			        0
+			    )
+			))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3ec523a7-ab83-4199-afeb-21277df1a43c
+
+	measure '% WS AFRETADA*' = DIVIDE(CALCULATE(SUM('MD Movim Portuaria Detalhe - Excel 2'[WS_VOLUME])),CALCULATE(SUM('MD Movim Portuaria Detalhe - Excel 2'[AFRETAMENTO_VOLUME])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b62725b5-a3cf-45bc-a51d-2d9b5864f250
+
+	measure '%% WS AFRETADA*' =
+			
+			AVERAGEX(
+			    VALUES('MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]),
+			    CALCULATE(
+			        DIVIDE(
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[WS_VOLUME]),
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[AFRETAMENTO_VOLUME])
+			        )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2c0b52af-d5eb-46ae-99cd-8f9b472bdecd
+
+	measure %ATINGIMENTO = DIVIDE(CALCULATE(SUM('MD Movim Portuaria Detalhe - Excel 2'[WS_VOLUME])), ([TARGET_VOLUME*]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 03a0bee2-c8c4-4e01-a687-eeeb56c27f94
+
+	measure 'DELTA_VALOR USD*' =
+			
+			SUMX(
+			    VALUES('MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]),
+			    CALCULATE(
+			        DIVIDE(
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[VALOR_MOVIMENTACAO_USD]),
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[TOTAL_REBOCADORES])
+			        )
+			    ) * [DELTA_VOLUME]
+			)
+		lineageTag: f8af5348-966b-4059-a2ca-1fb7eb2412ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DELTA_VOLUME = SUM('MD Movim Portuaria Detalhe - Excel 2'[WS_VOLUME])-[TARGET_VOLUME*]
+		formatString: 0.00
+		lineageTag: 52c2d52d-01c6-47a1-b3e3-d9f3580f4775
+
+	measure DSC_DELTA* =
+			
+			IF(
+			    [DELTA_VALOR USD*] > 0, "ACIMA",
+			    IF(
+			        [DELTA_VALOR USD*] < 0, "ABAIXO",
+			        "NA MARCA"
+			    )
+			)
+		lineageTag: d3b04055-7e9e-4066-ad98-11045a14b6db
+
+	measure TARGET_VOLUME* =
+			
+			SUMX(
+			    VALUES('MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]),
+			    [% TARGET_TERCEIRO*] * CALCULATE(SUM('MD Movim Portuaria Detalhe - Excel 2'[AFRETAMENTO_VOLUME]))
+			)
+		formatString: 0.0
+		lineageTag: a5069c20-d1e4-43bb-9cb9-9582d1d296e7
+
+	measure '% TARGET' = IF(ISBLANK([DELTA_VOLUME]),BLANK(),IF([DELTA_VOLUME]>=0,BLANK(),[DELTA_VOLUME]/[TARGET_VOLUME*]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 336a3437-24e0-4529-beff-ee0fd84e4fb3
+
+	measure Peso = SUMX('Peso 2S2025',SUM('Peso 2S2025'[Peso]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b7fe1684-686f-4583-bcbc-bb0c6a3176f3
+
+	measure INEFICIENCIA = ```
+			SUMX(
+			    SUMMARIZE('MD Movim Portuaria Detalhe - Excel 2',
+			    'MD Movim Portuaria Detalhe - Excel 2'[FILIAL],
+			    // Calendario[Trimestre],
+			    'MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]
+			    ),
+			    [Peso]*[% TARGET]
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1799d8fb-a1d0-41f2-852b-f3b9bad14d1b
+
+	measure DELTA_NEGATIVO =
+			SUMX(
+			    SUMMARIZE('MD Movim Portuaria Detalhe - Excel 2',
+			    'MD Movim Portuaria Detalhe - Excel 2'[FILIAL],
+			    'MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]
+			    ),
+			    IF([DELTA_VOLUME]<0,[DELTA_VOLUME],BLANK()
+			    )
+			)
+		lineageTag: 0591434b-c526-4add-a03d-14c7627d187c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DELTA_VALOR_NEGATIVO =
+			SUMX(
+			    SUMMARIZE('MD Movim Portuaria Detalhe - Excel 2',
+			    'MD Movim Portuaria Detalhe - Excel 2'[FILIAL],
+			    'MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]
+			    ),
+			    IF([DELTA_VOLUME]<0,[DELTA_VALOR USD*],BLANK()
+			    ))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9de7ff4f-44f3-4c32-adef-046c9b252c75
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure VALOR_WS_USD = SUM('MD Movim Portuaria Detalhe - Excel 2'[WS_VAL_MOVIM_PORT])
+		lineageTag: 52536076-1032-4d15-bcd5-b9ac46597695
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% VALOR_USD_WS' =
+			DIVIDE([VALOR_WS_USD],SUMX(
+			    VALUES('MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]),
+			    CALCULATE(
+			        DIVIDE(
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[VALOR_MOVIMENTACAO_USD]),
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[TOTAL_REBOCADORES])
+			        )
+			    ) * SUM('MD Movim Portuaria Detalhe - Excel 2'[AFRETAMENTO_VOLUME])
+			))
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: a42026fa-dd87-489d-9e0d-5392fd9a430e
+
+	measure VALOR_AFRETADO_USD =
+			SUMX(
+			    VALUES('MD Movim Portuaria Detalhe - Excel 2'[DONA_MANOBRA*]),
+			    CALCULATE(
+			        DIVIDE(
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[VALOR_MOVIMENTACAO_USD]),
+			            SUM('MD Movim Portuaria Detalhe - Excel 2'[TOTAL_REBOCADORES])
+			        )
+			    ) * SUM('MD Movim Portuaria Detalhe - Excel 2'[AFRETAMENTO_VOLUME])
+			)
+		lineageTag: 329154dd-2640-44aa-a157-828c2d36e1c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,85 @@
+table RL_DW_TUGSYS_NEGOCIO
+	lineageTag: c77da5ec-9368-42f6-8b29-bef5cdf96b56
+
+	column NM_NEGC_IQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 52bbe7df-8b06-426a-9f03-c5f91f7e6e5b
+		summarizeBy: none
+		sourceColumn: NM_NEGC_IQ
+
+		annotation SummarizationSetBy = User
+
+	column DSC_NEGC
+		dataType: string
+		lineageTag: bd597cbe-b1bb-4a92-afc2-b91ae20e66d7
+		summarizeBy: none
+		sourceColumn: DSC_NEGC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_ING_NEGC
+		dataType: string
+		lineageTag: deae8b4f-8555-484e-8421-53b69024d73d
+		summarizeBy: none
+		sourceColumn: DSC_ING_NEGC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NGC_NM_NEGC
+		dataType: int64
+		formatString: 0
+		lineageTag: 60cd103b-413d-400f-9cab-04eb3a48d09e
+		summarizeBy: none
+		sourceColumn: NGC_NM_NEGC
+
+		annotation SummarizationSetBy = User
+
+	column CCUSTO
+		dataType: int64
+		formatString: 0
+		lineageTag: dc1c0dcd-cffc-4933-87b3-cfed162c2b02
+		summarizeBy: none
+		sourceColumn: CCUSTO
+
+		annotation SummarizationSetBy = User
+
+	column Índice
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a23927e-3831-4534-8163-aef389939fd7
+		summarizeBy: none
+		sourceColumn: Índice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column ChaveCCustoSemNull
+		dataType: string
+		lineageTag: 63d3b63d-2ac8-4903-8fa5-c9aa95d44ecf
+		summarizeBy: none
+		sourceColumn: ChaveCCustoSemNull
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RL_DW_TUGSYS_NEGOCIO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DW_TUGSYS_NEGOCIO.NM_NEGC NM_NEGC_IQ,#(lf)#(tab)RL_DW_TUGSYS_NEGOCIO.DSC_NEGC,#(lf)#(tab)RL_DW_TUGSYS_NEGOCIO.DSC_ING_NEGC,#(lf)#(tab)RL_DW_TUGSYS_NEGOCIO.NGC_NM_NEGC,#(lf)#(tab)RL_DW_TUGSYS_NEGOCIO.CCUSTO #(lf)From #(lf)#(tab)ADMBIRB.RL_DW_TUGSYS_NEGOCIO RL_DW_TUGSYS_NEGOCIO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_NEGC_IQ", Int64.Type}, {"NGC_NM_NEGC", Int64.Type}, {"CCUSTO", Int64.Type}}),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Tipo Alterado", "Índice", 1, 1, Int64.Type),
+				    #"Coluna multiplicada" = Table.TransformColumns(#"Índice Adicionado", {{"Índice", each _ * -1, type number}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna multiplicada",{{"Índice", Int64.Type}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado1", "Personalizar", each if [CCUSTO] = null then [Índice] else [CCUSTO]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Condicional Adicionada",{{"Personalizar", "ChaveCCustoSemNull"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

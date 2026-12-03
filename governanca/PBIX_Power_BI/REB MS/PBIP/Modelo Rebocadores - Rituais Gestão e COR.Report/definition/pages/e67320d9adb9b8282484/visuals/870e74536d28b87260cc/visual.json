@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "870e74536d28b87260cc",
+  "position": {
+    "x": 22.5,
+    "y": 2186.25,
+    "z": 5007,
+    "height": 155,
+    "width": 701.25,
+    "tabOrder": 5007
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Cliente"
+                    }
+                  },
+                  "Property": "GRUPO_CLIENTE"
+                }
+              },
+              "queryRef": "Dim Grupo Cliente.GRUPO_CLIENTE",
+              "nativeQueryRef": "GRUPO_CLIENTE"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Rlz Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Rlz Mes)",
+              "nativeQueryRef": "REC RLZ MES",
+              "displayName": "REC RLZ MES"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "205a2c63ce6a40ab307a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Cliente"
+              }
+            },
+            "Property": "GRUPO_CLIENTE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c663626a47be3b0967d5",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Rlz Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

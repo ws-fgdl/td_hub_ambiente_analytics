@@ -1,0 +1,42 @@
+table Dim_cliente_classificacao
+	lineageTag: ee61ee3e-de59-4c20-8682-1864d96fcf6b
+
+	column CLIENTE
+		dataType: string
+		lineageTag: 0d55fe82-7495-4473-b6be-d72d12cd0b40
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE
+		dataType: string
+		lineageTag: fa2f1360-c646-478f-80de-ac7a30917a05
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASSIFICAÇÃO
+		dataType: string
+		lineageTag: 9a17b53a-a605-4963-b79f-3db3bce796b6
+		summarizeBy: none
+		sourceColumn: CLASSIFICAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_cliente_classificacao = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1AQhFfjpde-0_UxzrXXVFqF59D2vzUd20YxL_Fy21Mn4/edit?pli=1&gid=1991985056#gid=1991985056"),
+				    Consolidado_Table = Fonte{[name="Consolidado",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Consolidado_Table, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"CLIENTE", type text}, {"GRUPO_CLIENTE", type text}, {"CLASSIFICAÇÃO", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

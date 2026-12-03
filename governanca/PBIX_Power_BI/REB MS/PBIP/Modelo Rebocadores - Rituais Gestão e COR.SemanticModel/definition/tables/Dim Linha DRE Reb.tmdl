@@ -1,0 +1,50 @@
+table 'Dim Linha DRE Reb'
+	lineageTag: b32fb0f3-dfc2-4074-956e-7158f693f8d8
+
+	column LINHA_DRE
+		dataType: string
+		lineageTag: a8d76845-b044-4ef2-b48b-009703fb4d46
+		summarizeBy: none
+		sourceColumn: LINHA_DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANALISE_LINHA_DRE
+		dataType: string
+		lineageTag: 0f7b7583-7470-4cbd-a3a3-594f73a9d65f
+		summarizeBy: none
+		sourceColumn: ANALISE_LINHA_DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINHA_DRE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b6d05a8-3739-43d3-aa19-f6182a98fbff
+		summarizeBy: none
+		sourceColumn: LINHA_DRE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINHA_DRE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e77f8ddd-6923-4532-a098-d490d860b467
+		summarizeBy: none
+		sourceColumn: LINHA_DRE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Linha DRE Reb' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Linha_DRE_Reb AS #(lf)    (#(lf)    SELECT#(lf)        LINHA_DRE_SEQ_ID, #(lf)        LINHA_DRE_ID, #(lf)        LINHA_DRE, #(lf)        LINHA_DRE_ANALISE AS ANALISE_LINHA_DRE#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_LINHA_DRE_REB R#(lf)    )#(lf)SELECT#(lf)    Dim_Linha_DRE_Reb.LINHA_DRE AS Linha_DRE, #(lf)    Dim_Linha_DRE_Reb.ANALISE_LINHA_DRE AS Analise_Linha_DRE, #(lf)    Dim_Linha_DRE_Reb.LINHA_DRE_SEQ_ID AS LINHA_DRE_SEQ_ID, #(lf)    Dim_Linha_DRE_Reb.LINHA_DRE_ID AS LINHA_DRE_ID#(lf)FROM#(lf)    Dim_Linha_DRE_Reb  ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

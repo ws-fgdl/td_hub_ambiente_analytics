@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "f370397133d52990c01c",
+  "position": {
+    "x": 763.094890510949,
+    "y": 37.839416058394164,
+    "z": 3000,
+    "height": 448.81751824817519,
+    "width": 468.78832116788323,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rl Dw Indicador Qtdmanobroper"
+                    }
+                  },
+                  "Property": "Qtd Eventos 0 1 2 3 +h"
+                }
+              },
+              "queryRef": "Rl Dw Indicador Qtdmanobroper.Qtd Eventos 0 1 2 3 +h",
+              "nativeQueryRef": "Qtd Eventos 0 1 2 3 +h",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Rl Dw Indicador Qtdmanobroper"
+                        }
+                      },
+                      "Property": "Qtd Evento"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Rl Dw Indicador Qtdmanobroper.Qtd Evento)",
+              "nativeQueryRef": "Sum of Qtd Evento"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Rl Dw Indicador Qtdmanobroper"
+                      }
+                    },
+                    "Property": "Qtd Evento"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

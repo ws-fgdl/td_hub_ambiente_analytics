@@ -1,0 +1,86 @@
+table PRECO_MANOBRA
+	lineageTag: 65ab775d-aa61-4d68-aa7c-1dd59ec9c7be
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 22a2d2dd-fd54-4c0f-af46-32f990583ba1
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3c7760eb-98bd-42c7-815d-475c697ede6d
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VALOR_META_DOLAR
+		dataType: double
+		lineageTag: 8b39e5ee-b586-449d-b2fd-75614b30ff9e
+		summarizeBy: none
+		sourceColumn: VALOR_META_DOLAR
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_META_DOLAR_YTD
+		dataType: double
+		lineageTag: de1530c0-e98b-4038-9122-1cd04abdd2f8
+		summarizeBy: none
+		sourceColumn: VALOR_META_DOLAR_YTD
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c0ecab55-49ac-42f9-805f-37274328c6b9
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column VALOR_META_REAL
+		dataType: double
+		lineageTag: d717e232-5227-4350-86c2-94c24b63c392
+		summarizeBy: none
+		sourceColumn: VALOR_META_REAL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_META_REAL_YTD
+		dataType: double
+		lineageTag: 924507f5-fa1e-4668-8865-3e0124913e6a
+		summarizeBy: none
+		sourceColumn: VALOR_META_REAL_YTD
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PRECO_MANOBRA = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)RL_DSH_META_PRECO_MANOBRA.*#(lf),TO_CHAR(RL_DSH_META_PRECO_MANOBRA.MES_ANO ,'YYYYMMDD') TEMPO_ID #(lf),RL_DSH_META_PRECO_MANOBRA.VALOR_META_DOLAR  * BI_DOLAR_MEDIO.VALOR_REAL VALOR_META_REAL#(lf),RL_DSH_META_PRECO_MANOBRA.VALOR_META_DOLAR_YTD  * BI_DOLAR_MEDIO.VALOR_REAL VALOR_META_REAL_YTD #(lf)From #(lf)#(tab)ADMBIRB.RL_DSH_META_PRECO_MANOBRA RL_DSH_META_PRECO_MANOBRA #(lf)#(tab)INNER JOIN admbsin2.BI_DOLAR_MEDIO ON TO_CHAR(RL_DSH_META_PRECO_MANOBRA.MES_ANO ,'YYYYMMDD') = BI_DOLAR_MEDIO.TEMPO_ID ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"MES_ANO", type date}, {"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5a967fd2b25a82bd3ced",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 5,
+    "height": 268.99183978672909,
+    "width": 681.80109886537275,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas Operação Mercadoria"
+                    }
+                  },
+                  "Property": "CLIENTE_SEQ_ID"
+                }
+              },
+              "queryRef": "_Medidas Operação Mercadoria.CLIENTE_SEQ_ID",
+              "nativeQueryRef": "CLIENTE_SEQ_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas Operação Mercadoria"
+                    }
+                  },
+                  "Property": "GRP_COMERC_ID_MOVIM_PORT"
+                }
+              },
+              "queryRef": "_Medidas Operação Mercadoria.GRP_COMERC_ID_MOVIM_PORT",
+              "nativeQueryRef": "GRP_COMERC_ID_MOVIM_PORT"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Rlz Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Rlz Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Rlz Mes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Orc Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Orc Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Orc Mes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "16aebbc704d028c09aa0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas Operação Mercadoria"
+              }
+            },
+            "Property": "CLIENTE_SEQ_ID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b3529b6084b185cd78ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas Operação Mercadoria"
+              }
+            },
+            "Property": "GRP_COMERC_ID_MOVIM_PORT"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "_",
+              "Entity": "_Medidas Operação Mercadoria",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "_"
+                          }
+                        },
+                        "Property": "GRP_COMERC_ID_MOVIM_PORT"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "23D"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "546D"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "8556efce43bcd0880d49",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Rlz Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "29e4de758c0c95d26ba9",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Orc Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

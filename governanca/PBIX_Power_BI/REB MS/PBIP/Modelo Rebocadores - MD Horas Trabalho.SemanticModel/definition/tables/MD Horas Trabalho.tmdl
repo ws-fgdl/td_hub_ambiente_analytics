@@ -1,0 +1,147 @@
+table 'MD Horas Trabalho'
+	lineageTag: 9ac4932b-13d2-4f08-97b6-c45b60042a04
+
+	column 'Dwhrtrb Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: ebb97fb1-0d33-418a-a500-ad4478b6cb7d
+		summarizeBy: none
+		sourceColumn: Dwhrtrb Id
+
+		annotation SummarizationSetBy = User
+
+	column Filial
+		dataType: string
+		lineageTag: ca1b6b2e-a697-47b5-b28a-05cf04f6942a
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rebocador
+		dataType: string
+		lineageTag: 3d54bcde-79f5-4f2e-99b3-058d4fd31fd5
+		summarizeBy: none
+		sourceColumn: Rebocador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tempo Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7fbcd57-5062-4fd8-8b6b-18da3dbb74b8
+		summarizeBy: none
+		sourceColumn: Tempo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: c02b6a22-b53e-40d1-9663-3840b7426398
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horario
+		dataType: string
+		lineageTag: 02ad6e68-206a-4feb-854d-1f7b37a18926
+		summarizeBy: none
+		sourceColumn: Horario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evento
+		dataType: int64
+		formatString: 0
+		lineageTag: af38cc83-03d1-463d-9c19-ce5a06c24418
+		summarizeBy: sum
+		sourceColumn: Evento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Emb Utl Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45db0b89-207d-4369-826f-59a33e6821fa
+		summarizeBy: none
+		sourceColumn: Emb Utl Id
+
+		annotation SummarizationSetBy = User
+
+	column 'Dt Inicio'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab3bb3a6-80ac-4b93-92cd-347946feb17f
+		summarizeBy: none
+		sourceColumn: Dt Inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dt Fim'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 58cc3da7-d55a-4fb3-bfe5-d6db41eed2bb
+		summarizeBy: none
+		sourceColumn: Dt Fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo
+		dataType: double
+		lineageTag: 28b14e3d-023f-4fd3-b8a6-d1b217857d2a
+		summarizeBy: sum
+		sourceColumn: Tempo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Mes Ano'
+		dataType: string
+		lineageTag: 16334f5b-f742-4d96-82f2-65d0f949a897
+		summarizeBy: none
+		sourceColumn: Mes Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Mes'
+		dataType: string
+		lineageTag: 6af3b208-c05d-4c70-bb2b-e2be460d5f7d
+		summarizeBy: none
+		sourceColumn: Dia Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom Usu Incl'
+		dataType: string
+		lineageTag: b9e3c268-fc9b-403d-a915-3bdad702dc0e
+		summarizeBy: none
+		sourceColumn: Nom Usu Incl
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dat Incl'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eaaa21f2-7621-49ee-9e25-1e5b49c27b19
+		summarizeBy: none
+		sourceColumn: Dat Incl
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MD Horas Trabalho' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_HORAS_TRABALHO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DWHRTRB_ID", Int64.Type}, {"TEMPO_ID", Int64.Type}, {"EVENTO", Int64.Type}, {"EMB_UTL_ID", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DWHRTRB_ID", "Dwhrtrb Id"}, {"FILIAL", "Filial"}, {"REBOCADOR", "Rebocador"}, {"TEMPO_ID", "Tempo Id"}, {"TIPO", "Tipo"}, {"HORARIO", "Horario"}, {"EVENTO", "Evento"}, {"EMB_UTL_ID", "Emb Utl Id"}, {"DT_INICIO", "Dt Inicio"}, {"DT_FIM", "Dt Fim"}, {"TEMPO", "Tempo"}, {"MES_ANO", "Mes Ano"}, {"DIA_MES", "Dia Mes"}, {"NOM_USU_INCL", "Nom Usu Incl"}, {"DAT_INCL", "Dat Incl"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

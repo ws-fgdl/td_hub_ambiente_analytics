@@ -1,0 +1,123 @@
+table 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_MANOBCONF'
+	lineageTag: 52a1251a-753c-4dbe-9d5e-0bac2e72125b
+
+	column IND_REALZ_META
+		dataType: string
+		lineageTag: 8acb6f1f-aad0-427a-9057-be56788b414c
+		summarizeBy: none
+		sourceColumn: IND_REALZ_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 16dd2838-e395-4ef2-bdc4-b4dd284e69aa
+		summarizeBy: none
+		sourceColumn: ORIGEM_ID
+
+		annotation SummarizationSetBy = User
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: aa7a3260-dd69-4082-8489-b9c4b87d25b8
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FILIAL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 468cb5af-c409-4c41-8c6a-73208e26e600
+		summarizeBy: count
+		sourceColumn: FILIAL_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: ac83350c-13c5-4442-9095-ab947f2c8376
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column MANOBRA
+		dataType: string
+		lineageTag: ec290fc4-ddac-4abc-a829-e022614bf798
+		summarizeBy: none
+		sourceColumn: MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_OPER_ESPECIAL
+		dataType: string
+		lineageTag: 80972ed5-423e-4347-b16d-b3d4b9901089
+		summarizeBy: none
+		sourceColumn: DSC_OPER_ESPECIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TOTAL_MANOBRA
+		dataType: double
+		lineageTag: b389d5f3-7493-48ca-a59e-d798c2ed930f
+		summarizeBy: sum
+		sourceColumn: QTD_TOTAL_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META
+		dataType: double
+		lineageTag: fbbdd50a-9f85-4b41-87cf-bbb4580a9440
+		summarizeBy: sum
+		sourceColumn: META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IND_CONFORME
+		dataType: string
+		lineageTag: 08ac6c79-3706-4d66-ae78-2131f657d68c
+		summarizeBy: none
+		sourceColumn: IND_CONFORME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_MOTIVO_MANOBRA_CONFORME
+		dataType: string
+		lineageTag: f10d20bf-06c9-4d7b-9d62-a2d91bb31e8b
+		summarizeBy: none
+		sourceColumn: DSC_MOTIVO_MANOBRA_CONFORME
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competencia_Filial
+		dataType: string
+		lineageTag: 7863bdf2-9923-407d-9a3e-5c012e533a4f
+		summarizeBy: none
+		sourceColumn: Competencia_Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_MANOBCONF' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select * #(lf)From #(lf)#(tab)ADMREBL.RL_VW_INDIC_PROCESS_MANOBCONF", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ORIGEM_ID", Int64.Type}, {"COMPETENCIA", type date}, {"FILIAL_ID", Int64.Type}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Tipo Alterado", "Competencia_Filial", each Text.Combine({Text.From([COMPETENCIA], "pt-BR"), [FILIAL]}, "#"), type text)
+				in
+				    #"Inserted Merged Column"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

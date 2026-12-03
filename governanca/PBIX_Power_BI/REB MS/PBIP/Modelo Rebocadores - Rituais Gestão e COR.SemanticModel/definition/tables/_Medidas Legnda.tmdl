@@ -1,0 +1,74 @@
+table '_Medidas Legnda'
+	lineageTag: 45472b39-077c-47ce-8957-cac00aac49d8
+
+	measure Legenda_AnoAnterior_Abreviado = RIGHT([Legenda_AnoAnterior], 2)
+		lineageTag: 163e4bf1-f029-44c2-82f8-59cd23d26dd3
+
+	measure Legenda_AnoAtual_Abreviado = RIGHT([Legenda_AnoAtual], 2)
+		lineageTag: 4983820f-412e-4ed2-834b-0f997ebead0d
+
+	measure Titulo_PainelABC = "Curva ABC - " & MAX('_Tempo Mês'[Ano])
+		lineageTag: 35da5a3a-78b7-40ec-8c32-7ef3a95764e0
+
+	measure Legenda_YTD_Atual = "YTD'" & [Legenda_AnoAtual]
+		lineageTag: 36888b1d-41e5-4db2-8361-8c851de4902e
+
+	measure Legenda_YTD_Anterior = "YTD'" & [Legenda_AnoAnterior]
+		lineageTag: 8c8e4878-a7a8-4419-95f0-27692c9ca40e
+
+	measure Legenda_AnoAtual = FORMAT( YEAR( MAX( '_Tempo Mês'[Data] ) ), "0" )
+		lineageTag: 820268bc-a84d-4a5f-919b-eb5d332fb5ee
+
+	measure Legenda_AnoAnterior = FORMAT( YEAR(MAX('_Tempo Mês'[Data])) - 1, "0" )
+		lineageTag: 63217586-cb98-44e0-8ce4-56f60ce5d1a8
+
+	measure Legenda_Performed = "Performed " & [Legenda_AnoAtual] & " x " & [Legenda_AnoAnterior]
+		lineageTag: 7430f8d2-ff27-4671-b663-874976bdfd9a
+
+	measure Legenda_Commodity_AnoAtual = "Market Tug Volume per Commodity - " & [Legenda_AnoAtual]
+		lineageTag: 154826a6-c933-4824-9049-1635ab2867e5
+
+	measure Legenda_Commodity_AnoAnterior = "Market Tug Volume per Commodity - " & [Legenda_AnoAnterior]
+		lineageTag: 6047897c-c4e8-48df-9dcd-822d6c03a2ef
+
+	measure Legenda_Operacional_AnoAtual = "Operacional - " & [Legenda_AnoAtual]
+		lineageTag: f88639b7-f4f6-4035-9d89-82861e85e8eb
+
+	measure Legenda_Operacional_AnoAnterior = "Operacional - " & [Legenda_AnoAnterior]
+		lineageTag: a36c1d4a-e244-4028-a900-bf4b437b81ce
+
+	measure Legenda_OWNER_AnoAtual = "Owner - " & [Legenda_AnoAtual]
+		lineageTag: 6b71d262-983a-459a-8342-286b905fbc3c
+
+	measure Legenda_OWNER_AnoAnterior = "Owner - " & [Legenda_AnoAnterior]
+		lineageTag: f0fdc4b1-27fc-4474-bd42-dd5966eb88ec
+
+	measure Legenda_VolMes_AnoAtual = "Vol. (Mon'" & [Legenda_AnoAtual_Abreviado] & ")"
+		lineageTag: a6813695-e40d-483c-a6fd-398aa6e4ad2f
+
+	measure Legenda_VolMes_AnoAnterior = "Vol. (Mon'" & [Legenda_AnoAnterior_Abreviado] & ")"
+		lineageTag: 91e4e904-92a5-47c6-bf15-d2e101e56633
+
+	measure Legenda_VolYTD_AnoAtual = "Vol. (YTD'" & [Legenda_AnoAtual_Abreviado] & ")"
+		lineageTag: 785fe7e4-a7aa-4210-ad97-debd23123911
+
+	measure Legenda_VolYTD_AnoAnterior = "Vol. (YTD'" & [Legenda_AnoAnterior_Abreviado] & ")"
+		lineageTag: f745a003-c395-4135-aab0-51a0b9410247
+
+	measure Legenda_VolBranch = "Total Volume per branch (" & '_Medidas Legnda'[Legenda_AnoAtual_Abreviado] & " x " & [Legenda_AnoAnterior_Abreviado] & ")"
+		lineageTag: 21fd7913-584c-4316-902f-25b573caf481
+
+	partition '_Medidas Legnda' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

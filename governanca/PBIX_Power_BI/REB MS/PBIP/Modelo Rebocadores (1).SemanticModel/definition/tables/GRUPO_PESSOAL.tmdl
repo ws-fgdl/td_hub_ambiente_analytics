@@ -1,0 +1,113 @@
+table GRUPO_PESSOAL
+	lineageTag: 40c804d1-63e2-4788-8846-7603f2d48f75
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: cc6c2a2b-a3c9-40ec-8e8c-c44f19073fc9
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c17ce277-b731-4142-9f19-f489889716d0
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HEADCOUNT
+		dataType: double
+		lineageTag: dd6b5e3a-7726-4210-8c82-fb9eb5a74a40
+		summarizeBy: sum
+		sourceColumn: HEADCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column H_EXTRA_VAR
+		dataType: double
+		lineageTag: 0abe2ba8-1a25-4fd3-b365-fb6aadd03593
+		summarizeBy: sum
+		sourceColumn: H_EXTRA_VAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_DEMISSAO
+		dataType: double
+		lineageTag: 48801dd8-4c8b-423a-a3af-0a2cc7551e3d
+		summarizeBy: sum
+		sourceColumn: QTD_DEMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ADMISSAO
+		dataType: double
+		lineageTag: de959dc2-33d0-49ba-95bc-97a8cf9f13f4
+		summarizeBy: sum
+		sourceColumn: QTD_ADMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ESTAGIARIO
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d6bf3ca-b37d-4bfc-965b-60983beabedf
+		summarizeBy: sum
+		sourceColumn: ESTAGIARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES
+		dataType: string
+		lineageTag: b093c762-cd57-4cf3-a25d-c539057aecbb
+		summarizeBy: none
+		sourceColumn: DESC_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 37842937-7e70-48e8-9cb3-f6c2a2c1e62a
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column H_EXTRA_VAR_US$
+		dataType: double
+		lineageTag: 35fcd61d-4a5a-40e3-87a5-2e67a9afcdda
+		summarizeBy: sum
+		sourceColumn: H_EXTRA_VAR_US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition GRUPO_PESSOAL = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DSH_GRUPO_PESSOAL.NM_UNIDADE_ADMNT,#(lf)#(tab)RL_DSH_GRUPO_PESSOAL.MES_ANO,#(lf)#(tab)RL_DSH_GRUPO_PESSOAL.HEADCOUNT,#(lf)#(tab)RL_DSH_GRUPO_PESSOAL.H_EXTRA_VAR,#(lf)#(tab)RL_DSH_GRUPO_PESSOAL.QTD_DEMISSAO,#(lf)#(tab)RL_DSH_GRUPO_PESSOAL.QTD_ADMISSAO,#(lf)#(tab)RL_DSH_GRUPO_PESSOAL.ESTAGIARIO #(lf)#(tab),case substr(TO_CHAR(RL_DSH_GRUPO_PESSOAL.MES_ANO ,'YYYYMM') || '01' ,5,2) #(lf)when '01'  then 'Janeiro'#(lf)when '02'  then 'Fevereiro'#(lf)when '03'  then 'Março'#(lf)when '04'  then 'Abril'#(lf)when '05'  then 'Maio'#(lf)when '06'  then 'Junho'#(lf)when '07'  then 'Julho'#(lf)when '08'  then 'Agosto'#(lf)when '09'  then 'Setembro'#(lf)when '10'  then 'Outubro'#(lf)when '11'  then 'Novembro'#(lf)when '12'  then 'Dezembro'#(lf)else#(lf)('xxxxx')#(lf)end DESC_MES #(lf),TO_CHAR(RL_DSH_GRUPO_PESSOAL.MES_ANO ,'YYYYMM') || '01' TEMPO_ID #(lf),RL_DSH_GRUPO_PESSOAL.H_EXTRA_VAR  / BI_DOLAR_MEDIO.VALOR_REAL H_EXTRA_VAR_US$#(lf)From #(lf)#(tab)ADMBIRB.RL_DSH_GRUPO_PESSOAL RL_DSH_GRUPO_PESSOAL#(lf)#(tab)left outer join admbsin2.BI_DOLAR_MEDIO on BI_DOLAR_MEDIO.TEMPO_ID = TO_CHAR(RL_DSH_GRUPO_PESSOAL.MES_ANO ,'YYYYMM') || '01' ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"MES_ANO", type date}, {"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

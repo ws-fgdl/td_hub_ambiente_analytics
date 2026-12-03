@@ -1,0 +1,196 @@
+table 'Fleet Position'
+	lineageTag: 10a7be30-3faf-4c81-99f0-050f8f9b1d40
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 547ed6a4-f048-47c0-b07d-a5755be46a11
+		summarizeBy: count
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vessel Name'
+		dataType: string
+		lineageTag: 23648f14-a573-4c1d-b613-e8401331a781
+		summarizeBy: none
+		sourceColumn: Vessel Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Port Orig.'
+		dataType: string
+		lineageTag: 49d85ce1-d9ac-40a0-863e-a4b1266b7688
+		summarizeBy: none
+		sourceColumn: Port Orig.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Port Code'
+		dataType: string
+		lineageTag: e267084c-338b-4b64-99f3-5e4b42a32e32
+		summarizeBy: none
+		sourceColumn: Port Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Port Name'
+		dataType: string
+		lineageTag: 92eea1f6-5476-494c-9bdf-c2724744fb2b
+		summarizeBy: none
+		sourceColumn: Port Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: fae91726-82bb-4f64-a304-ed7feda3e208
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operator
+		dataType: string
+		lineageTag: c988893f-0b20-4151-b54f-f12de30c10b4
+		summarizeBy: none
+		sourceColumn: Operator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 0c773534-e926-4571-bafb-6a40640ef678
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tug Code'
+		dataType: string
+		lineageTag: fed43d6d-ae89-42d2-a903-426ff66de64c
+		summarizeBy: none
+		sourceColumn: Tug Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contruction Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 357115d4-6d6c-4f97-b370-85704b6496f0
+		summarizeBy: none
+		sourceColumn: Contruction Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Bollard Pull'
+		dataType: double
+		lineageTag: 0d61b79c-e86a-4b43-8e50-93d3b46b8f83
+		summarizeBy: sum
+		sourceColumn: Bollard Pull
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column KW
+		dataType: double
+		lineageTag: d47efe9b-c779-44b6-8f5f-10a13cc30426
+		summarizeBy: sum
+		sourceColumn: KW
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BHP
+		dataType: double
+		lineageTag: 884190dc-455d-4660-9abb-46e875c1ba3b
+		summarizeBy: sum
+		sourceColumn: BHP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FI-FI
+		dataType: string
+		lineageTag: 7c9d11df-f4ed-4449-b5e5-a77280d86ed0
+		summarizeBy: none
+		sourceColumn: FI-FI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: cd838500-2ed6-42a9-833f-44c39c0d00fd
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Propulsion
+		dataType: string
+		lineageTag: ac64008f-d438-49a2-81ee-4ac555203dd9
+		summarizeBy: none
+		sourceColumn: Propulsion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Equip. Oper.'
+		dataType: string
+		lineageTag: f9185301-abe2-4811-95f4-18e914105091
+		summarizeBy: none
+		sourceColumn: Status Equip. Oper.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Checklist'
+		dataType: string
+		lineageTag: 5b4e8a95-8284-4472-8c5f-dbe41803ab12
+		summarizeBy: none
+		sourceColumn: Status Checklist
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Equip. Manut.'
+		dataType: string
+		lineageTag: 0c8edcba-71e7-48d5-9130-d6b066911907
+		summarizeBy: none
+		sourceColumn: Status Equip. Manut.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Doc. Crítico'
+		dataType: string
+		lineageTag: 8c9c8ff7-989c-42fa-a809-4fdef69d34e7
+		summarizeBy: none
+		sourceColumn: Status Doc. Crítico
+
+		annotation SummarizationSetBy = Automatic
+
+	column WS
+		dataType: string
+		lineageTag: 914128da-75fd-4c5c-8953-4e50b8acd7d5
+		summarizeBy: none
+		sourceColumn: WS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fleet Position' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select#(lf)#(tab)OP_VW_FLEET_POSITION.EMB_ID,#(lf)#(tab)OP_VW_FLEET_POSITION.VESSEL_NAME,#(lf)#(tab)OP_VW_FLEET_POSITION.PORT_ORIG,#(lf)#(tab)OP_VW_FLEET_POSITION.PORT_CODE,#(lf)#(tab)OP_VW_FLEET_POSITION.PORT_NAME,#(lf)#(tab)OP_VW_FLEET_POSITION.STATUS,#(lf)#(tab)OP_VW_FLEET_POSITION.OPERATOR,#(lf)#(tab)OP_VW_FLEET_POSITION.OWNER,#(lf)#(tab)OP_VW_FLEET_POSITION.TUG_CODE,#(lf)#(tab)OP_VW_FLEET_POSITION.CONST_YEAR,#(lf)#(tab)OP_VW_FLEET_POSITION.BP,#(lf)#(tab)OP_VW_FLEET_POSITION.KW,#(lf)#(tab)OP_VW_FLEET_POSITION.BHP,#(lf)#(tab)OP_VW_FLEET_POSITION.FI_FI,#(lf)#(tab)OP_VW_FLEET_POSITION.""CLASS"",#(lf)#(tab)OP_VW_FLEET_POSITION.PROPULSION,#(lf)#(tab)OP_VW_FLEET_POSITION.STATUS_EQPMTO_OPER,#(lf)#(tab)OP_VW_FLEET_POSITION.STATUS_EQPMTO_CHKLST,#(lf)#(tab)OP_VW_FLEET_POSITION.STATUS_EQPMTO_MANUT,#(lf)#(tab)OP_VW_FLEET_POSITION.STATUS_DOC,#(lf)#(tab)OP_VW_FLEET_POSITION.WS#(lf)From #(lf)#(tab)ADMREBL.OP_VW_FLEET_POSITION  OP_VW_FLEET_POSITION", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"CONST_YEAR", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"PORT_ORIG", "Port Orig."}, {"VESSEL_NAME", "Vessel Name"}, {"PORT_CODE", "Port Code"}, {"PORT_NAME", "Port Name"}, {"STATUS", "Status"}, {"OPERATOR", "Operator"}, {"OWNER", "Owner"}, {"TUG_CODE", "Tug Code"}, {"CONST_YEAR", "Contruction Year"}, {"BP", "Bollard Pull"}, {"FI_FI", "FI-FI"}, {"CLASS", "Class"}, {"PROPULSION", "Propulsion"}, {"STATUS_EQPMTO_OPER", "Status Equip. Oper."}, {"STATUS_EQPMTO_CHKLST", "Status Checklist"}, {"STATUS_EQPMTO_MANUT", "Status Equip. Manut."}, {"STATUS_DOC", "Status Doc. Crítico"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

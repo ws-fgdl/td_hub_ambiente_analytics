@@ -1,0 +1,69 @@
+table 'CUBOS_NOVOS - RL_MOVIM_PORTUARIA'
+	lineageTag: 3406a3f2-d7b9-4e95-acb7-0ceda1c45b42
+
+	column MOVIM_PORT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2da1bc9d-6b81-4eef-9f5a-705699e5128f
+		summarizeBy: none
+		sourceColumn: MOVIM_PORT_ID
+
+		annotation SummarizationSetBy = User
+
+	column ORIGEM
+		dataType: string
+		lineageTag: 4d9904e4-3394-4b17-ae97-f2fca5cb9652
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 47533ba6-747e-4129-8304-4688a5d7e281
+		summarizeBy: none
+		sourceColumn: ORIGEM_ID
+
+		annotation SummarizationSetBy = User
+
+	column IND_TIPO_LINHA_NAVEG
+		dataType: string
+		lineageTag: f2cff9f6-e09e-46b3-bdcf-0a60bc3f349a
+		summarizeBy: none
+		sourceColumn: IND_TIPO_LINHA_NAVEG
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_MOVIM
+		dataType: double
+		lineageTag: ad9b35e6-e078-4e91-8838-483b4cdae8d8
+		summarizeBy: sum
+		sourceColumn: VAL_MOVIM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MSG_ERRO
+		dataType: string
+		lineageTag: 20664ffb-7df5-4ef1-b8c4-01c2eada247f
+		summarizeBy: none
+		sourceColumn: MSG_ERRO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_MOVIM_PORTUARIA' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)INTERFACE.RL_MOVIM_PORTUARIA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"MOVIM_PORT_ID", Int64.Type}, {"ORIGEM_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

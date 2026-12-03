@@ -1,0 +1,42 @@
+table 'Ind_Financ_FMRREB - Dim_Grupo_Cliente'
+	lineageTag: 66a4663e-4716-489f-91f0-4d9e8b3b863d
+
+	column COD_GRUPO_CLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 766694e2-b18d-4fa4-b7fb-1f0d9c01b239
+		summarizeBy: none
+		sourceColumn: COD_GRUPO_CLIENTE
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_CLIENTE
+		dataType: string
+		lineageTag: 86c91923-6ad4-4b34-9196-ba95f7a09c40
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_ATIVO
+		dataType: string
+		lineageTag: 533ebbd2-dca5-4282-bebe-3dc8ef2401cc
+		summarizeBy: none
+		sourceColumn: FLAG_ATIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Grupo_Cliente' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_GRUPO_CLIENTE0.NUM_GRUPO_CLIENTE AS Cod_Grupo_Cliente, #(lf)    RL_GRUPO_CLIENTE0.DSC_GRUPO_CLIENTE AS Grupo_Cliente, #(lf)    RL_GRUPO_CLIENTE0.FLAG_ATIVO AS Flag_Ativo#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        NUM_GRUPO_CLIENTE, #(lf)        DSC_GRUPO_CLIENTE, #(lf)        FLAG_ATIVO#(lf)    FROM#(lf)        ADMBIRB.RL_GRUPO_CLIENTE#(lf)    ) RL_GRUPO_CLIENTE0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_GRUPO_CLIENTE", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

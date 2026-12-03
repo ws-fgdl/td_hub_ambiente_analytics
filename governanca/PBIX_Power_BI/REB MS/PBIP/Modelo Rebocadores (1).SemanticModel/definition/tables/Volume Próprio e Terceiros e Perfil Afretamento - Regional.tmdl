@@ -1,0 +1,32 @@
+table 'Volume Próprio e Terceiros e Perfil Afretamento - Regional'
+	lineageTag: a18b538e-982e-445b-9f5c-182713b933eb
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: b46240e5-ca89-42e7-97bd-5b88e0b818f1
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_REGIONAL
+		dataType: string
+		lineageTag: 035a3802-0184-4b8f-a765-81eab686796d
+		summarizeBy: none
+		sourceColumn: DSC_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Volume Próprio e Terceiros e Perfil Afretamento - Regional' = m
+		mode: import
+		queryGroup: 'Volume Próprio e Terceiros e Perfil Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    CASE RL_DW_DIM_FILIAL0.FILIAL_ID#(lf)        WHEN 17 THEN 'CRBSM'#(lf)        ELSE RL_DW_DIM_FILIAL0.COD_REGIONAL#(lf)    END AS COD_REGIONAL, #(lf)    CASE #(lf)        #(lf)        CASE RL_DW_DIM_FILIAL0.FILIAL_ID#(lf)            WHEN 17 THEN 'CRBSM'#(lf)            ELSE RL_DW_DIM_FILIAL0.COD_REGIONAL#(lf)        END#(lf)        WHEN 'CRBSM' THEN 'CONSÓRCIO'#(lf)        ELSE #(lf)            #(lf)            CASE RL_DW_DIM_FILIAL0.FILIAL_ID#(lf)                WHEN 17 THEN 'CRBSM'#(lf)                ELSE RL_DW_DIM_FILIAL0.COD_REGIONAL#(lf)            END#(lf)    END AS DSC_REGIONAL#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_DW_DIM_FILIAL.FILIAL_ID AS FILIAL_ID, #(lf)        CASE #(lf)            WHEN #(lf)                RL_DW_DIM_FILIAL.FILIAL_ID IN ( #(lf)                    54, #(lf)                    59, #(lf)                    51, #(lf)                    61, #(lf)                    41, #(lf)                    53, #(lf)                    43, #(lf)                    31, #(lf)                    35, #(lf)                    37 )#(lf)                THEN#(lf)                    'SUL'#(lf)            ELSE 'NORTE'#(lf)        END AS COD_REGIONAL#(lf)    FROM#(lf)        ADMBIRB.RL_DW_DIM_FILIAL RL_DW_DIM_FILIAL#(lf)    ) RL_DW_DIM_FILIAL0 #(lf)GROUP BY #(lf)    CASE RL_DW_DIM_FILIAL0.FILIAL_ID#(lf)        WHEN 17 THEN 'CRBSM'#(lf)        ELSE RL_DW_DIM_FILIAL0.COD_REGIONAL#(lf)    END, #(lf)    CASE #(lf)        #(lf)        CASE RL_DW_DIM_FILIAL0.FILIAL_ID#(lf)            WHEN 17 THEN 'CRBSM'#(lf)            ELSE RL_DW_DIM_FILIAL0.COD_REGIONAL#(lf)        END#(lf)        WHEN 'CRBSM' THEN 'CONSÓRCIO'#(lf)        ELSE #(lf)            #(lf)            CASE RL_DW_DIM_FILIAL0.FILIAL_ID#(lf)                WHEN 17 THEN 'CRBSM'#(lf)                ELSE RL_DW_DIM_FILIAL0.COD_REGIONAL#(lf)            END#(lf)    END", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_CLIENTE'
+	lineageTag: 2e606489-f547-4fc7-b917-5aa829a84f07
+
+	column CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 89836baa-1c85-4b94-bf7a-4f72067726d7
+		summarizeBy: none
+		sourceColumn: CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column CLIENTE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e060a747-18a3-4808-9582-89e9d7fa471a
+		summarizeBy: none
+		sourceColumn: CLIENTE_ID
+
+		annotation SummarizationSetBy = User
+
+	column CLIENTE
+		dataType: string
+		lineageTag: e62a4eb0-1f76-41a1-b0a9-1d6939705093
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE_ID_SEQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a470b2a-8cd8-4a90-a6ca-5df8e8c08140
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE_ID_SEQ
+
+		annotation SummarizationSetBy = User
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_CLIENTE' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   * from  ADMBIRB.RL_DW_DIM_CLIENTE", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"CLIENTE_SEQ_ID", Int64.Type}, {"CLIENTE_ID", Int64.Type}, {"GRUPO_CLIENTE_ID_SEQ", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

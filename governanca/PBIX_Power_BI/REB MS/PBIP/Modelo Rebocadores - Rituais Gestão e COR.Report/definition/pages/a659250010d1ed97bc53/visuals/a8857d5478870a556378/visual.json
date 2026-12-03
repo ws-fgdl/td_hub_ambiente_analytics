@@ -1,0 +1,437 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "a8857d5478870a556378",
+  "position": {
+    "x": 58.75,
+    "y": 2560,
+    "z": 7001,
+    "height": 141.25,
+    "width": 1382.5,
+    "tabOrder": 7001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Comercial"
+                    }
+                  },
+                  "Property": "GRP_COMERC_ID"
+                }
+              },
+              "queryRef": "Dim Grupo Comercial.GRP_COMERC_ID",
+              "nativeQueryRef": "GRP_COMERC_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Cliente"
+                    }
+                  },
+                  "Property": "CLIENTE_ID"
+                }
+              },
+              "queryRef": "CountNonNull(Dim Cliente.CLIENTE_ID)",
+              "nativeQueryRef": "CLIENTE_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Cliente"
+                    }
+                  },
+                  "Property": "CLIENTE"
+                }
+              },
+              "queryRef": "Dim Cliente.CLIENTE",
+              "nativeQueryRef": "CLIENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Cliente"
+                    }
+                  },
+                  "Property": "TIPO_GRUPO"
+                }
+              },
+              "queryRef": "Dim Grupo Cliente.TIPO_GRUPO",
+              "nativeQueryRef": "TIPO_GRUPO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Cliente"
+                    }
+                  },
+                  "Property": "GRUPO_CLIENTE_ID"
+                }
+              },
+              "queryRef": "Dim Grupo Cliente.GRUPO_CLIENTE_ID",
+              "nativeQueryRef": "GRUPO_CLIENTE_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Cliente"
+                    }
+                  },
+                  "Property": "GRUPO_CLIENTE"
+                }
+              },
+              "queryRef": "Dim Grupo Cliente.GRUPO_CLIENTE",
+              "nativeQueryRef": "GRUPO_CLIENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Cliente"
+                    }
+                  },
+                  "Property": "CLIENTE_SEQ_ID"
+                }
+              },
+              "queryRef": "Dim Cliente.CLIENTE_SEQ_ID",
+              "nativeQueryRef": "CLIENTE_SEQ_ID"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Rlz Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Rlz Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Rlz Mes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Orc Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Orc Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Orc Mes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Cliente"
+                    }
+                  },
+                  "Property": "CHAVE_GRUPO"
+                }
+              },
+              "queryRef": "Dim Cliente.CHAVE_GRUPO",
+              "nativeQueryRef": "CHAVE_GRUPO"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GRUPO COMERCIAL = 1324'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d09bd3bb9519c05854db",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Cliente"
+              }
+            },
+            "Property": "CLIENTE"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim Cliente",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "CLIENTE"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'VALE INTERNACIONAL SA'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'VALE S.A.'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "8195082e87354d85c152",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Cliente"
+              }
+            },
+            "Property": "CLIENTE_ID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5663a20ce12add08900c",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Cliente"
+              }
+            },
+            "Property": "CLIENTE_SEQ_ID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d968f0a526142616b3c",
+        "ordinal": 3,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Orc Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a126095c09b9d3b10000",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Comercial"
+              }
+            },
+            "Property": "GRP_COMERC_ID"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim Grupo Comercial",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "GRP_COMERC_ID"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1324L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "3500ba18a7ca6eb49005",
+        "ordinal": 5,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Rlz Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cd8c633c89205b094ce7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Cliente"
+              }
+            },
+            "Property": "CHAVE_GRUPO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4783e47622833c0080eb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Cliente"
+              }
+            },
+            "Property": "GRUPO_CLIENTE"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "65a82d227b4e0c791002",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Cliente"
+              }
+            },
+            "Property": "TIPO_GRUPO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "afe24c0c1586600d0ce5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Cliente"
+              }
+            },
+            "Property": "GRUPO_CLIENTE_ID"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

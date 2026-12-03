@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "b6b3867cb38a0ae20607",
+  "position": {
+    "x": 640,
+    "y": 292.57142857142856,
+    "z": 4000,
+    "height": 112.82674772036475,
+    "width": 631.24620060790278,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Comercial"
+                    }
+                  },
+                  "Property": "DSC_GRP_COMERC"
+                }
+              },
+              "queryRef": "Dim Grupo Comercial.DSC_GRP_COMERC",
+              "nativeQueryRef": "DSC_GRP_COMERC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Comercial"
+                    }
+                  },
+                  "Property": "GRP_COMERC_ID"
+                }
+              },
+              "queryRef": "Dim Grupo Comercial.GRP_COMERC_ID",
+              "nativeQueryRef": "GRP_COMERC_ID"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Rlz Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Rlz Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Rlz Mes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Orc Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Orc Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Orc Mes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "679cef4c9acb57bdb409",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Comercial"
+              }
+            },
+            "Property": "DSC_GRP_COMERC"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim Grupo Comercial",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "DSC_GRP_COMERC"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'VALE INTERNACIONAL'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'VALE SA'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "85b53ba906b091171aaa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Grupo Comercial"
+              }
+            },
+            "Property": "GRP_COMERC_ID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6eb834fe14885c7d93e0",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Rlz Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b9ae6c3384d6dcd30b2a",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas Operação Mercadoria"
+                  }
+                },
+                "Property": "Vl Receita Orc Mes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

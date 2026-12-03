@@ -1,0 +1,47 @@
+table 'Ordem DRE'
+	lineageTag: a047dd1f-50a7-45b6-a8c7-886a43cf806d
+
+	column DRE
+		lineageTag: be9ca282-d79a-4889-9246-2822a9f6e2ee
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: 62996424-adb4-49e7-86c4-bdd87cb44557
+		summarizeBy: none
+		sourceColumn: [Value2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ordem DRE' = calculated
+		mode: import
+		source =
+				
+				{
+				    ("Receita Bruta (apos descontos)", 1),
+				    ("Impostos Efetivos", 2),
+				    ("Descontos Concedidos", 3),
+				    ("CV Afretamento", 4),
+				    ("CF Afretamento", 5),
+				    ("Combustível", 6),
+				    ("Lubrificante", 7),
+				    ("Manutenção", 8),
+				    ("Material de Operação", 9),
+				    ("Seguro", 10),
+				    ("Sinistro", 11),
+				    ("Custo Pessoal Tripulação", 12),
+				    ("Custo Pessoal Terra", 13),
+				    ("Outros Custos Margem 1", 14),
+				    ("Outras Despesas Margem 1", 15),
+				    ("Outras Despesas Margem 2", 16),
+				    ("Outras Despesas Margem 3", 17),
+				    ("Depreciação e Amortização", 18),
+				    ("Rateio Corporativo Indireto", 19)
+				}
+
+	annotation PBI_Id = 6f06e456da1643819795ab9b6bfcbfaa
+

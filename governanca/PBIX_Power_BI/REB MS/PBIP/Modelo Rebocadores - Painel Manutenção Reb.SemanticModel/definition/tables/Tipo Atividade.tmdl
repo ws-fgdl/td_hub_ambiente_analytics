@@ -1,0 +1,45 @@
+table 'Tipo Atividade'
+	lineageTag: 21acdc05-a012-4265-913d-8b16901e4598
+
+	column TP_ATIV_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fb71158-58de-483d-961c-419eaa837fcf
+		summarizeBy: none
+		sourceColumn: TP_ATIV_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Atividade'
+		dataType: string
+		lineageTag: 268f7b60-9c09-413d-9b9a-18105e6d14eb
+		summarizeBy: none
+		sourceColumn: Tipo Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Atividade SAP'
+		dataType: string
+		lineageTag: b4c8952c-1306-4fc9-85df-472f73e09b0d
+		summarizeBy: none
+		sourceColumn: Tipo Atividade SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo Atividade' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_TP_ATIV", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"TIPO_ATIV", "Tipo Atividade"}, {"TIPO_ATIV_SAP", "Tipo Atividade SAP"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

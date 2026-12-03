@@ -1,0 +1,49 @@
+table 'Ind_Financ_FMRREB - Dim_Porto'
+	lineageTag: ade7527f-675a-45f4-95d0-cbb3f5941125
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5507942b-3c9c-43f3-8b85-8ad0adf78f85
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_PAIS
+		dataType: string
+		lineageTag: cbe37db1-f822-46e3-af3b-fc7768258d61
+		summarizeBy: none
+		sourceColumn: COD_PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PORTO
+		dataType: string
+		lineageTag: c2030f7d-93dc-405e-883f-43a754ba04ec
+		summarizeBy: none
+		sourceColumn: COD_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_PORTO
+		dataType: string
+		lineageTag: a25281de-b121-486f-ab5d-292ba2cfd44f
+		summarizeBy: none
+		sourceColumn: DESC_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Porto' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_PORTO0.PORTO_ID AS Id, #(lf)    BI_PORTO0.PAIS_CD_PAIS AS Cod_Pais, #(lf)    BI_PORTO0.CD_PORTO_CO AS Cod_Porto, #(lf)    BI_PORTO0.DSC_PORTO AS Desc_Porto#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        BI_PORTO.PORTO_ID, #(lf)        BI_PORTO.CD_PORTO_CO, #(lf)        BI_PORTO.DSC_PORTO, #(lf)        BI_PORTO.PAIS_CD_PAIS, #(lf)        BI_PORTO.ARCNN_CD_AREA#(lf)    FROM#(lf)        ADMBSIN2.BI_PORTO BI_PORTO#(lf)    ) BI_PORTO0", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

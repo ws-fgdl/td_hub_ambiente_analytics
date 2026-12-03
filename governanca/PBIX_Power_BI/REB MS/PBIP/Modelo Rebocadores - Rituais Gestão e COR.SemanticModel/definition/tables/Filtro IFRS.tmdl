@@ -1,0 +1,25 @@
+table 'Filtro IFRS'
+	lineageTag: 40436113-00c4-4de7-9c9c-9b1504dc0df6
+
+	column Filtro_IFRS
+		dataType: string
+		lineageTag: ea2cb178-00cd-4197-a5c2-f003ed72c319
+		summarizeBy: none
+		sourceColumn: Filtro_IFRS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Filtro IFRS' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcs7PVfB0CwpWMDRTitWJVgpOReLHAgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Filtro Sinistro" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Filtro Sinistro", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Filtro Sinistro", "Filtro_IFRS"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

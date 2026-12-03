@@ -1,0 +1,92 @@
+table 'Fleet Position - Detalhe Manut'
+	lineageTag: c063badb-6f5a-4a6d-913d-a69a7652fd3b
+
+	column ID_REBOC
+		dataType: int64
+		formatString: 0
+		lineageTag: d2c97b96-4fc4-4462-a798-c605f42a1831
+		summarizeBy: none
+		sourceColumn: ID_REBOC
+
+		annotation SummarizationSetBy = User
+
+	column NOM_EQPMTO
+		dataType: string
+		lineageTag: 937f9d3a-49b4-45ff-bfbc-6959b7888785
+		summarizeBy: none
+		sourceColumn: NOM_EQPMTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRITICIDADE
+		dataType: string
+		lineageTag: e35d8cf2-659f-4e76-b77d-dbe53a308061
+		summarizeBy: none
+		sourceColumn: CRITICIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORIDADE
+		dataType: string
+		lineageTag: a8517a8b-bb59-4c8b-8dfa-fffbed08983d
+		summarizeBy: none
+		sourceColumn: PRIORIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SOLICIT_FLUIG
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b8d1128-eb9c-474b-b51a-23360c3b17f6
+		summarizeBy: none
+		sourceColumn: ID_SOLICIT_FLUIG
+
+		annotation SummarizationSetBy = User
+
+	column DAT_SOLICIT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ef736914-5593-4e10-b037-8a3b7587aeed
+		summarizeBy: none
+		sourceColumn: DAT_SOLICIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_VERMELHO
+		dataType: string
+		lineageTag: f172bf38-d1e5-4e6e-abee-f5bf71ccb040
+		summarizeBy: none
+		sourceColumn: IND_VERMELHO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_AMARELO
+		dataType: string
+		lineageTag: 001a864e-384b-4044-96d1-a9ec99954f43
+		summarizeBy: none
+		sourceColumn: IND_AMARELO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_VERDE
+		dataType: string
+		lineageTag: edbf52ea-5dba-4e72-a124-15213886eb04
+		summarizeBy: none
+		sourceColumn: IND_VERDE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fleet Position - Detalhe Manut' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select #(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.ID_REBOC,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.NOM_EQPMTO,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.CRITICIDADE,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.PRIORIDADE,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.ID_SOLICIT_FLUIG,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.DAT_SOLICIT,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.IND_VERMELHO,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.IND_AMARELO,#(lf)#(tab)OP_VW_FLEET_POSITION_MANUT.IND_VERDE #(lf)From #(lf)#(tab)ADMREBL.OP_VW_FLEET_POSITION_MANUT  OP_VW_FLEET_POSITION_MANUT", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID_REBOC", Int64.Type}, {"ID_SOLICIT_FLUIG", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

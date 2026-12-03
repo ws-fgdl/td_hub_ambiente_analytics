@@ -1,0 +1,51 @@
+expression P_CONEXAO_ORACLE = "PRDDW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d4163043-29aa-4769-bc1e-c15680a62421
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression P_CONEXAO_ORACLE_PRDREBOC = "PRDREBOC" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 019a9bd5-2f8c-4154-ab2b-e331bcf317bf
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression DONA_MANOBRA =
+		let
+		    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1XI_mX9LImXbDjdxt1heoYz-wIlvJu6lrQwYg0nUBf84/edit?usp=sharing"),
+		    #"Tabela Dona Manobra_Table" = Fonte{[name="Tabela Dona Manobra",ItemKind="Table"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tabela Dona Manobra_Table", [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"DONA_MANOBRA", type text}, {"FILIAL", type text}, {"Peso", type number}, {"TUGCO-FILIAL", type text}}),
+		    DONA_MANOBRA1 = #"Tipo Alterado"[DONA_MANOBRA],
+		    #"Duplicatas Removidas" = List.Distinct(DONA_MANOBRA1),
+		    #"Convertido para Tabela" = Table.FromList(#"Duplicatas Removidas", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "DONA MANOBRA"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 5444d8db-5bd7-4ff5-800d-3c728c5fef33
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression FILIAL =
+		let
+		    Fonte = PowerPlatform.Dataflows(null),
+		    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+		    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+		    #"fb3bdb62-a10f-4bfb-bd31-fe9b4bc35f16" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="fb3bdb62-a10f-4bfb-bd31-fe9b4bc35f16"]}[Data],
+		    Consulta_RL_DW_MOVIM_PORTUARIA_EXCEL_ = #"fb3bdb62-a10f-4bfb-bd31-fe9b4bc35f16"{[entity="Consulta_RL_DW_MOVIM_PORTUARIA_EXCEL",version=""]}[Data],
+		    FILIAL1 = Consulta_RL_DW_MOVIM_PORTUARIA_EXCEL_[FILIAL],
+		    #"Duplicatas Removidas" = List.Distinct(FILIAL1),
+		    #"Convertido para Tabela" = Table.FromList(#"Duplicatas Removidas", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "FILIAL"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: fc80ffa7-b808-40a4-9361-1e65dc06d305
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

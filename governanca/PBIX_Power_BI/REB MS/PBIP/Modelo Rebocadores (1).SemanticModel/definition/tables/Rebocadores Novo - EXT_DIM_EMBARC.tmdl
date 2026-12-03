@@ -1,0 +1,71 @@
+table 'Rebocadores Novo - EXT_DIM_EMBARC'
+	lineageTag: 322fc371-2f55-4fca-abff-476822a5b8e7
+
+	column EMBARC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ac93e8ee-19bd-408b-8d94-6b4139edadc2
+		summarizeBy: none
+		sourceColumn: EMBARC_ID
+
+		annotation SummarizationSetBy = User
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c7cc423f-1254-482c-9dff-f3ff96e8cbc0
+		summarizeBy: none
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Embarcacao
+		dataType: string
+		lineageTag: 762e56ab-c08f-4bc3-b211-2aa3a84edef0
+		summarizeBy: none
+		sourceColumn: Embarcacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column POT
+		dataType: double
+		lineageTag: ab19b7ba-a990-4ce0-9a53-64eb15970073
+		summarizeBy: none
+		sourceColumn: POT
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_LITRO_HR_MCA
+		dataType: int64
+		formatString: 0
+		lineageTag: c7a1a03a-0fd0-47ee-80e0-06fca1a885bc
+		summarizeBy: none
+		sourceColumn: QTD_LITRO_HR_MCA
+
+		annotation SummarizationSetBy = User
+
+	column CLSEMB_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f861055-e3c9-45f9-9372-d27f8dbe0252
+		summarizeBy: none
+		sourceColumn: CLSEMB_RB
+
+		annotation SummarizationSetBy = User
+
+	partition 'Rebocadores Novo - EXT_DIM_EMBARC' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_EMBARC.EMBARC_ID,#(lf)#(tab)BI_EMBARC.EMBARC_RB,#(lf)#(tab)BI_EMBARC.DSC,#(lf)#(tab)BI_EMBARC.POT,#(lf)#(tab)BI_EMBARC.QTD_LITRO_HR_MCA,#(lf)#(tab)BI_EMBARC.CLSEMB_RB #(lf)From #(lf)#(tab)ADMBSIN2.BI_EMBARC  BI_EMBARC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0), HierarchicalNavigation=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"EMBARC_RB", "EMB_ID"}, {"DSC", "Embarcacao"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

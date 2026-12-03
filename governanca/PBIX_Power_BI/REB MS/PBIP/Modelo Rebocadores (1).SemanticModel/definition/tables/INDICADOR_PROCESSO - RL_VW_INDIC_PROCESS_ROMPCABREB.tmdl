@@ -1,0 +1,170 @@
+table 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_ROMPCABREB'
+	lineageTag: 93d44bce-1c5f-47e1-b913-ef845baf0f52
+
+	measure 'Medida Meta' = max('INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_ROMPCABREB'[META])
+		lineageTag: 1b494db8-7808-49a5-bb38-ea16d739a178
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Bom = [Medida Meta]
+		lineageTag: 7e0b16a9-8278-4ad1-8c93-c0b3f359b730
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Satisfatório = [Medida Meta] * 0.5
+		lineageTag: 241d7e84-dc55-4951-8604-1b3d46f1492a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IND_REALZ_META
+		dataType: string
+		lineageTag: e1b6ac24-a390-4b42-b75f-b62f2a253ffb
+		summarizeBy: none
+		sourceColumn: IND_REALZ_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 469955b4-edba-4d5c-aedb-0af290558ab3
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_REG
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dd2ed6ab-81f9-47b9-9e5a-0a127938989d
+		summarizeBy: none
+		sourceColumn: DATA_REG
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_PERIODO_SEMESTRE
+		dataType: string
+		lineageTag: 942ef8c4-a8f8-441b-9bae-7ab10fa81df8
+		summarizeBy: none
+		sourceColumn: IND_PERIODO_SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAC
+		dataType: string
+		lineageTag: f1e8c718-5aa0-4d86-a6ba-883e5abb2426
+		summarizeBy: none
+		sourceColumn: SAC
+
+		annotation SummarizationSetBy = Automatic
+
+	column REBOCADOR
+		dataType: string
+		lineageTag: 74ccf572-9515-45ac-b817-a923668c960a
+		summarizeBy: none
+		sourceColumn: REBOCADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMANDANTE
+		dataType: string
+		lineageTag: ae03d8a0-e5ae-4700-8971-9899b8325ea1
+		summarizeBy: none
+		sourceColumn: COMANDANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CABO
+		dataType: string
+		lineageTag: 4d65d226-ea6e-4646-a7fd-bd4e2ef6867e
+		summarizeBy: none
+		sourceColumn: CABO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAVIO
+		dataType: string
+		lineageTag: 715d5629-910d-418a-be2d-c432373e9f5c
+		summarizeBy: none
+		sourceColumn: NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column META
+		dataType: double
+		lineageTag: 7a6f22fc-809c-4b42-8929-aad8f7421865
+		summarizeBy: sum
+		sourceColumn: META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OBSERVACAO
+		dataType: string
+		lineageTag: 1db45726-85b3-478e-bd0c-487a2c4b8ff0
+		summarizeBy: none
+		sourceColumn: OBSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde Cabo Rompido'
+		dataType: int64
+		formatString: 0
+		lineageTag: fa201b17-0374-4517-8623-a67dfa82d76e
+		summarizeBy: sum
+		sourceColumn: Qtde Cabo Rompido
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_COMPET
+		dataType: string
+		lineageTag: 5405eb16-b290-4e63-95a0-88e81d34bc6b
+		summarizeBy: none
+		sourceColumn: MES_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_COMPET
+		dataType: string
+		lineageTag: da564668-9ef8-4964-9fbd-733314d996e4
+		summarizeBy: none
+		sourceColumn: ANO_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: c348fc82-f9fb-4e3c-991d-4423d744ad72
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_REG
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3aad2b54-ba29-4575-9bac-c17a08fc2545
+		summarizeBy: none
+		sourceColumn: DT_REG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_ROMPCABREB' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select R.* #(lf),CASE WHEN IND_REALZ_META = 'R' THEN 1 ELSE 0 END Qtde_Cabo_Rompido#(lf),TO_CHAR(DATA_REG,'MM/YYYY') MES_COMPET#(lf),TO_CHAR(DATA_REG,'YYYY') ANO_COMPET#(lf),CASE WHEN IND_REALZ_META = 'R' THEN 'Realizado' ELSE 'Meta' END Tipo#(lf) From #(lf)#(tab)ADMREBL.RL_VW_INDIC_PROCESS_ROMPCABREB R", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(Fonte, "DATA_REG", "DATA_REG - Copiar"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Duplicada",{{"DATA_REG - Copiar", "DT_REG"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"DT_REG", type date}, {"QTDE_CABO_ROMPIDO", Int64.Type}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado",{{"QTDE_CABO_ROMPIDO", "Qtde Cabo Rompido"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

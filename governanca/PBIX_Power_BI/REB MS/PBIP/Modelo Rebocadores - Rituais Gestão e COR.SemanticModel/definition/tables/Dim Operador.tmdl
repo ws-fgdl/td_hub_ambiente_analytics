@@ -1,0 +1,68 @@
+table 'Dim Operador'
+	lineageTag: 0aafc387-0549-4bef-9273-0584d5854d88
+
+	column OPERADOR
+		dataType: string
+		lineageTag: 9ff3478b-2818-4cf1-b728-648a8a239b97
+		summarizeBy: none
+		sourceColumn: OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_ANALISE_OPERADOR
+		dataType: string
+		lineageTag: 0f086896-bcf1-40ea-b466-3c127fd0f514
+		summarizeBy: none
+		sourceColumn: GRUPO_ANALISE_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column C3
+		dataType: string
+		lineageTag: 3c5daa56-9b61-4ebe-9de4-65ee4cb6b7f5
+		summarizeBy: none
+		sourceColumn: C3
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 70b9087d-d36e-4078-9032-6a10353807e4
+		summarizeBy: none
+		sourceColumn: OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cd79cbcb-7a1e-4f45-b2b5-95770007a9e7
+		summarizeBy: count
+		sourceColumn: OPERADOR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_OPERADOR_ID_SEQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d301bcc-8bf0-4017-b749-7013d068fcf5
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_ID_SEQ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Operador' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Operador0 AS #(lf)    (#(lf)    SELECT#(lf)        Dim_Operador.OPERADOR AS OPERADOR, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    47, #(lf)                    53, #(lf)                    103 )#(lf)                THEN#(lf)                    '1-WS'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    59, #(lf)                    50, #(lf)                    45 )#(lf)                THEN#(lf)                    '2-SVITZER'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    88, #(lf)                    71, #(lf)                    72 )#(lf)                THEN#(lf)                    '3-SAAM'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    87, #(lf)                    48 )#(lf)                THEN#(lf)                    '4-SULNORTE'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    49, #(lf)                    79 )#(lf)                THEN#(lf)                    '5-CAMORIM'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    51, #(lf)                    52 )#(lf)                THEN#(lf)                    '6-VALE'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    57, #(lf)                    85 )#(lf)                THEN#(lf)                    '7-BRASIMAR'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    58 )#(lf)                THEN#(lf)                    '8-SEAPORT'#(lf)            ELSE '9-DEMAIS'#(lf)        END AS ""Grupo Analise Operador"", #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    47, #(lf)                    53, #(lf)                    103 )#(lf)                THEN#(lf)                    '1-WS'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    59, #(lf)                    50, #(lf)                    45, #(lf)                    75 )#(lf)                THEN#(lf)                    '2-SVITZER'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    88, #(lf)                    71, #(lf)                    72 )#(lf)                THEN#(lf)                    '3-SAAM'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    87, #(lf)                    48 )#(lf)                THEN#(lf)                    '4-SULNORTE'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    49, #(lf)                    79 )#(lf)                THEN#(lf)                    '5-CAMORIM'#(lf)            WHEN #(lf)                Dim_Operador.OPERADOR_SEQ_ID IN ( #(lf)                    51, #(lf)                    52 )#(lf)                THEN#(lf)                    '6-VALE'#(lf)            ELSE '7-DEMAIS'#(lf)        END AS C1, #(lf)        Dim_Operador.OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)        Dim_Operador.OPERADOR_ID AS OPERADOR_ID, #(lf)        Dim_Operador.GRUPO_OPERADOR_ID_SEQ AS GRUPO_OPERADOR_ID_SEQ#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_OPERADOR Dim_Operador#(lf)    )#(lf)SELECT#(lf)    Dim_Operador0.OPERADOR AS Operador, #(lf)    Dim_Operador0.""Grupo Analise Operador"" AS Grupo_Analise_Operador, #(lf)    Dim_Operador0.C1 AS C3, #(lf)    Dim_Operador0.OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)    Dim_Operador0.OPERADOR_ID AS OPERADOR_ID, #(lf)    Dim_Operador0.GRUPO_OPERADOR_ID_SEQ AS GRUPO_OPERADOR_ID_SEQ#(lf)FROM#(lf)    Dim_Operador0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"OPERADOR_SEQ_ID", Int64.Type}, {"OPERADOR_ID", Int64.Type}, {"GRUPO_OPERADOR_ID_SEQ", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

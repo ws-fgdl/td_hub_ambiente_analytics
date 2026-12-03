@@ -1,0 +1,66 @@
+table MANOBRAS_ORÇADAS
+	lineageTag: 19b576c8-c0f4-4ee1-af72-cd911495b9cc
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c549d1a-4314-4b11-bcb4-86af41f1ee5c
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 84a4b5e7-cf5a-4f6d-ac40-17c9c921f87a
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ORCADO_PROPRIO
+		dataType: double
+		lineageTag: 31b7e509-560f-4294-bce1-667f797bf4ee
+		summarizeBy: sum
+		sourceColumn: ORCADO_PROPRIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORCADO_TERCEIRO
+		dataType: double
+		lineageTag: d8717e16-1e8a-4fe7-8ba6-be7d216698ab
+		summarizeBy: sum
+		sourceColumn: ORCADO_TERCEIRO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b0de6fb-f39d-467a-9950-e617d2605134
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	partition MANOBRAS_ORÇADAS = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)RL_DSH_MANOBRAS_ORCADAS.*#(lf),TO_CHAR(MES_ANO  ,'YYYYMM') || '01' TEMPO_ID #(lf)From #(lf)#(tab)ADMBIRB.RL_DSH_MANOBRAS_ORCADAS RL_DSH_MANOBRAS_ORCADAS", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"MES_ANO", type date}, {"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,89 @@
+table 'RELATORIOS - RL_VW_PREVIA_FATURAMENTO'
+	lineageTag: cb7a654d-536f-4f4a-9897-37310d14eb96
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5882ff8d-0a50-4d77-82a8-ad8c6811090e
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: a2a13e95-694e-46d5-87c9-bc64b44d2481
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: 80942e36-8aae-4e81-9c40-9938779eeb5d
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 79f5c327-1559-4ed3-8016-c1d038f16b58
+		summarizeBy: none
+		sourceColumn: DATA_EMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_NOTA
+		dataType: int64
+		formatString: 0
+		lineageTag: cc49e8fd-16f8-41a3-8830-0e4705e3d37b
+		summarizeBy: sum
+		sourceColumn: ID_NOTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_RECEITA
+		dataType: double
+		lineageTag: 0bf799a4-a8e7-4e74-9f29-04cf4fa274c4
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_DESCONTO
+		dataType: double
+		lineageTag: ff4e560d-1def-4cf2-9ae6-f2409c7b1136
+		summarizeBy: sum
+		sourceColumn: VAL_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOTAL
+		dataType: double
+		lineageTag: 99a31bdc-3464-4977-97c5-7ed1580ddb43
+		summarizeBy: sum
+		sourceColumn: VAL_TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'RELATORIOS - RL_VW_PREVIA_FATURAMENTO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.COMPETENCIA,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.FILIAL,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.CLIENTE,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.DATA_EMISSAO,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.ID_NOTA,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.VAL_RECEITA,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.VAL_DESCONTO,#(lf)#(tab)RL_VW_PREVIA_FATURAMENTO.VAL_TOTAL #(lf)From #(lf)#(tab)ADMBIRB.RL_VW_PREVIA_FATURAMENTO RL_VW_PREVIA_FATURAMENTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

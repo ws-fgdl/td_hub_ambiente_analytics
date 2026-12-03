@@ -1,0 +1,155 @@
+table DW_TEMPO
+	lineageTag: e926027c-c76d-4fa9-950a-c64dd37e008a
+
+	column ANO
+		dataType: string
+		lineageTag: 4155567a-5176-4192-b984-20d02dcb9b4a
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMESTRE
+		dataType: string
+		lineageTag: c654b321-f534-48b4-8ed8-e71608ec8f22
+		summarizeBy: none
+		sourceColumn: SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE
+		dataType: string
+		lineageTag: 59753c2a-708a-4c01-8d8c-9e0167424092
+		summarizeBy: none
+		sourceColumn: TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIMESTRE
+		dataType: string
+		lineageTag: 2ad7f4fb-2f36-4cd4-a3e3-f2f0bfa5ced4
+		summarizeBy: none
+		sourceColumn: BIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO
+		dataType: string
+		lineageTag: 05bbbede-50b0-4601-832b-33bf7a1ea7d5
+		summarizeBy: none
+		sourceColumn: MESANO
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_US
+		dataType: string
+		lineageTag: f0de4ea6-8742-4f41-b42e-7a02099232e4
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_US
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_BR
+		dataType: string
+		lineageTag: dd0a1a55-14c9-417b-98a4-cfee5b967cb1
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_BR
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_COMP_US
+		dataType: string
+		lineageTag: 787858b4-0b88-4862-81a5-ea502f963ea4
+		summarizeBy: none
+		sourceColumn: MESANO_COMP_US
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_COMP_BR
+		dataType: string
+		lineageTag: 85a99eb4-79ac-4a27-a7f8-a47e686b69aa
+		summarizeBy: none
+		sourceColumn: MESANO_COMP_BR
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_US_YY
+		dataType: string
+		lineageTag: 00c04dce-5e7d-4b2e-8b6d-7190a233bf60
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_US_YY
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_BR_YY
+		dataType: string
+		lineageTag: 0fea62e4-2fd0-4b22-8f8d-7ae1d8cbc9f1
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_BR_YY
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b28414d-3dcb-481e-9936-e165fba219c9
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column DESC_MES
+		dataType: string
+		lineageTag: cd6892f3-307a-427b-aa41-f0c16f3196c6
+		summarizeBy: none
+		sourceColumn: DESC_MES
+		sortByColumn: NUM_MES
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_MES
+		dataType: string
+		lineageTag: 4566fcc6-26ab-4fbf-9377-dcd210a8da51
+		summarizeBy: none
+		sourceColumn: NUM_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DW_TEMPO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)DISTINCT#(lf)#(tab)DW_TEMPO.ANO,#(lf)#(tab)DW_TEMPO.SEMESTRE,#(lf)#(tab)DW_TEMPO.TRIMESTRE,#(lf)#(tab)DW_TEMPO.BIMESTRE,#(lf)#(tab)DW_TEMPO.MESANO,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_US,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_BR,#(lf)#(tab)DW_TEMPO.MESANO_COMP_US,#(lf)#(tab)DW_TEMPO.MESANO_COMP_BR,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_US_YY,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_BR_YY,#(lf)#(tab)TO_CHAR(DW_TEMPO.ANO) || SUBSTR(DW_TEMPO.MESANO,1,2) || '01' AS TEMPO_ID #(lf),case substr(TO_CHAR(DW_TEMPO.ANO) || SUBSTR(DW_TEMPO.MESANO,1,2) || '01' ,5,2) #(lf)when '01'  then 'Janeiro'#(lf)when '02'  then 'Fevereiro'#(lf)when '03'  then 'Março'#(lf)when '04'  then 'Abril'#(lf)when '05'  then 'Maio'#(lf)when '06'  then 'Junho'#(lf)when '07'  then 'Julho'#(lf)when '08'  then 'Agosto'#(lf)when '09'  then 'Setembro'#(lf)when '10'  then 'Outubro'#(lf)when '11'  then 'Novembro'#(lf)when '12'  then 'Dezembro'#(lf)else#(lf)('xxxxx')#(lf)end DESC_MES #(lf),case substr(TO_CHAR(DW_TEMPO.ANO) || SUBSTR(DW_TEMPO.MESANO,1,2) || '01' ,5,2) #(lf)when '01'  then '01'#(lf)when '02'  then '02'#(lf)when '03'  then '03'#(lf)when '04'  then '04'#(lf)when '05'  then '05'#(lf)when '06'  then '06'#(lf)when '07'  then '07'#(lf)when '08'  then '08'#(lf)when '09'  then '09'#(lf)when '10'  then '10'#(lf)when '11'  then '11'#(lf)when '12'  then '12'#(lf)else#(lf)('xxxxx')#(lf)end NUM_MES #(lf)from #(lf)#(tab)ADMBSIN2.DW_TEMPO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TEMPO_ID", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([ANO] <> "2058" and [ANO] <> "2059" and [ANO] <> "2060"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

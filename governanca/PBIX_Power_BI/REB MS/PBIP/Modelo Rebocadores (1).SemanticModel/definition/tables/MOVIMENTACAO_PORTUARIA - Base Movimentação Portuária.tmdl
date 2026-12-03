@@ -1,0 +1,202 @@
+table 'MOVIMENTACAO_PORTUARIA - Base Movimentação Portuária'
+	lineageTag: b5ae09c8-7ae7-4737-9439-bd38e754dcc4
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 563f7598-1917-4c0b-9326-add91d3b8549
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: da819d90-be21-4f32-9a54-1ac7809d1bcf
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Dono da Manobra'
+		dataType: string
+		lineageTag: 337c21e5-8eff-4a8d-9b06-df0c2dd078f7
+		summarizeBy: none
+		sourceColumn: Dono da Manobra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo do Dono da Manobra'
+		dataType: string
+		lineageTag: 5cd657b9-1092-4ed4-bc7c-b66f8bbbad85
+		summarizeBy: none
+		sourceColumn: Grupo do Dono da Manobra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: cf96044f-e117-4e3f-b076-5adf0a3c60b7
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa DWT'
+		dataType: string
+		lineageTag: ea1b436a-3c52-4b8e-988f-f63efb8ca913
+		summarizeBy: none
+		sourceColumn: Faixa DWT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 631a321c-d3f6-4e7a-bbeb-63eb87d518ff
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo do Cliente'
+		dataType: string
+		lineageTag: 35f1775c-cc48-40b6-b9f3-47f5d7b1387b
+		summarizeBy: none
+		sourceColumn: Grupo do Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carga
+		dataType: string
+		lineageTag: a7703463-7faa-4414-89f2-fa976a31e6a5
+		summarizeBy: none
+		sourceColumn: Carga
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoria da Carga'
+		dataType: string
+		lineageTag: 76a480bc-5046-4c88-bf2b-ed362518f84c
+		summarizeBy: none
+		sourceColumn: Categoria da Carga
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manobra
+		dataType: string
+		lineageTag: 97b6ed72-2ff6-4847-b57a-100350e78463
+		summarizeBy: none
+		sourceColumn: Manobra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: string
+		lineageTag: a23c3dbf-6e67-401c-96ba-65bbb403db69
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porto
+		dataType: string
+		lineageTag: 1ca2a66d-7bf7-4295-857c-fcb04f95eb86
+		summarizeBy: none
+		sourceColumn: Porto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local do Porto'
+		dataType: string
+		lineageTag: f49560ac-f563-447c-b83f-5c515ec751b1
+		summarizeBy: none
+		sourceColumn: Local do Porto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Divisão Comercial'
+		dataType: string
+		lineageTag: dedb5345-721d-49a6-9470-68f066f2a6a4
+		summarizeBy: none
+		sourceColumn: Divisão Comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operador
+		dataType: string
+		lineageTag: 1b8bba61-ab77-47d4-bf7e-14d0b19ef161
+		summarizeBy: none
+		sourceColumn: Operador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo do Operador'
+		dataType: string
+		lineageTag: 1e2beee9-ab1d-4ef2-8235-154489f48655
+		summarizeBy: none
+		sourceColumn: Grupo do Operador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo do Navio'
+		dataType: string
+		lineageTag: a8079b8f-a427-4218-b96c-0b5a524b99cf
+		summarizeBy: none
+		sourceColumn: Tipo do Navio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agência
+		dataType: string
+		lineageTag: 10fa26cf-e880-409b-9fc4-8ff6e9dc094c
+		summarizeBy: none
+		sourceColumn: Agência
+
+		annotation SummarizationSetBy = Automatic
+
+	column Navio
+		dataType: string
+		lineageTag: 89801149-69e1-41cc-ada7-a72622eb3a73
+		summarizeBy: none
+		sourceColumn: Navio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor por Operador'
+		dataType: double
+		lineageTag: 77ee9e3c-8db1-453d-8f99-6d0f4d90fa59
+		summarizeBy: sum
+		sourceColumn: Valor por Operador
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total por Operador'
+		dataType: double
+		lineageTag: 1958d672-a62d-4108-93bc-f2f1043badbe
+		summarizeBy: sum
+		sourceColumn: Total por Operador
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'MOVIMENTACAO_PORTUARIA - Base Movimentação Portuária' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)substr(RL_DW_MOVIM_PORT_CUBO.TEMPO_ID,1,6)||'01'   TEMPO_ID,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.""DATA"",#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.DONO_MANOBRA,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.GRUPO_DONO_MANOBRA,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.TIPO,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.FAIXA_DWT,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.CLIENTE,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.GRUPO_CLIENTE,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.CARGA,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.CATEG_CARGA,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.MANOBRA,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.FILIAL,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.PORTO,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.LOCAL_PORTO,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.DIV_COMERCIAL,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.OPERADOR,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.GRUPO_OPERADOR,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.NAVIO_TIPO,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.AGENCIA,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.NAVIO,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.VAL_MOVIM_BY_OPER,#(lf)#(tab)RL_DW_MOVIM_PORT_CUBO.TOT_EMB_BY_OPER#(lf)From #(lf)#(tab)ADMBIRB.RL_DW_MOVIM_PORT_CUBO RL_DW_MOVIM_PORT_CUBO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TEMPO_ID", Int64.Type}, {"DATA", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DATA", "Data"}, {"DONO_MANOBRA", "Dono da Manobra"}, {"GRUPO_DONO_MANOBRA", "Grupo do Dono da Manobra"}, {"TIPO", "Tipo"}, {"FAIXA_DWT", "Faixa DWT"}, {"CLIENTE", "Cliente"}, {"GRUPO_CLIENTE", "Grupo do Cliente"}, {"CARGA", "Carga"}, {"CATEG_CARGA", "Categoria da Carga"}, {"MANOBRA", "Manobra"}, {"FILIAL", "Filial"}, {"PORTO", "Porto"}, {"LOCAL_PORTO", "Local do Porto"}, {"DIV_COMERCIAL", "Divisão Comercial"}, {"OPERADOR", "Operador"}, {"GRUPO_OPERADOR", "Grupo do Operador"}, {"NAVIO_TIPO", "Tipo do Navio"}, {"AGENCIA", "Agência"}, {"NAVIO", "Navio"}, {"VAL_MOVIM_BY_OPER", "Valor por Operador"}, {"TOT_EMB_BY_OPER", "Total por Operador"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

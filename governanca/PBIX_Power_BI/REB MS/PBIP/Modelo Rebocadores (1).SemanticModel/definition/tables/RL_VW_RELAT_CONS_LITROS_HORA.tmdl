@@ -1,0 +1,116 @@
+table RL_VW_RELAT_CONS_LITROS_HORA
+	lineageTag: b6e10905-d35b-423c-8477-563d6c793592
+
+	column REBOCADOR
+		dataType: string
+		lineageTag: b5725d5a-dc9f-4b2b-b53a-7616f60bf884
+		summarizeBy: none
+		sourceColumn: REBOCADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e1fa04e0-a67c-41ec-909a-fab258fc8d1e
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 47e01f98-e9a8-441b-9f0a-5bd9373ce102
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSUMO_OLEO
+		dataType: double
+		lineageTag: 4a17cf0c-d654-40a9-8541-35992c95bb2a
+		summarizeBy: sum
+		sourceColumn: CONSUMO_OLEO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ULT_LANC_OLEO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 827bd2cb-5792-42e0-9722-01dcfdb164ec
+		summarizeBy: none
+		sourceColumn: ULT_LANC_OLEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSUMO_HORAS
+		dataType: double
+		lineageTag: 4884c27e-d8c3-4126-b59d-d62b8d00f975
+		summarizeBy: sum
+		sourceColumn: CONSUMO_HORAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ULT_LANC_HOR
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a80f1313-e6b9-43db-a046-1927dcb93a98
+		summarizeBy: none
+		sourceColumn: ULT_LANC_HOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column LITROS_HORA
+		dataType: double
+		lineageTag: 9129bb7f-5541-4cb5-9861-bcdf794cc108
+		summarizeBy: sum
+		sourceColumn: LITROS_HORA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIAS
+		dataType: double
+		lineageTag: 3b432b3d-1853-4553-8ed1-c590d7f893ca
+		summarizeBy: sum
+		sourceColumn: DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 77ece4ef-1481-4da6-9624-0c05912b4aa3
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column REGIONAL
+		dataType: string
+		lineageTag: ce431f67-bfa9-424f-8914-9df7aef6fd68
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RL_VW_RELAT_CONS_LITROS_HORA = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)  RL_VW_RELAT_CONS_LITROS_HORA.REBOCADOR,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.COMPETENCIA,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.FILIAL,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.CONSUMO_OLEO,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.ULT_LANC_OLEO,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.CONSUMO_HORAS,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.ULT_LANC_HOR,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.LITROS_HORA,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.DIAS ,#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.NM_UNIDADE_ADMNT#(lf),case when ( RL_VW_RELAT_CONS_LITROS_HORA.NM_UNIDADE_ADMNT  IN (54,59,51,61,41,53,43) ) THEN#(lf)( 'SUL' )#(lf)ELSE#(lf)( 'NE' ) end REGIONAL#(lf)From (#(lf)  Select #(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.REBOCADOR,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.COMPETENCIA,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.FILIAL,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.CONSUMO_OLEO,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.ULT_LANC_OLEO,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.CONSUMO_HORAS,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.ULT_LANC_HOR,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.LITROS_HORA,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.DIAS ,#(lf)    RL_VW_RELAT_CONS_LITROS_HORA2.NM_UNIDADE_ADMNT,#(lf)    Dense_Rank() Over (Partition By RL_VW_RELAT_CONS_LITROS_HORA2.REBOCADOR, RL_VW_RELAT_CONS_LITROS_HORA2.COMPETENCIA Order By RL_VW_RELAT_CONS_LITROS_HORA2.DIAS Desc) RANKING#(lf)  From #(lf)    INTERFACE.RL_VW_RELAT_CONS_LITROS_HORA  RL_VW_RELAT_CONS_LITROS_HORA2)  RL_VW_RELAT_CONS_LITROS_HORA#(lf)Where#(lf)  RL_VW_RELAT_CONS_LITROS_HORA.RANKING = 1", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

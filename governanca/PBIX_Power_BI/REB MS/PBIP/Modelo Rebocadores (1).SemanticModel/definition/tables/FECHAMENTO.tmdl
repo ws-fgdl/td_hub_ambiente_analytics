@@ -1,0 +1,92 @@
+table FECHAMENTO
+	lineageTag: c9c3fa06-2e6f-442a-8567-5ebbd5b4a25d
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: cd9222f4-d291-474b-99eb-9195de17b3cc
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 072e5a04-0123-47fa-8bd6-2382c13238fc
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_LOG
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 994f9fa5-9317-4de9-81a8-57204823e4ce
+		summarizeBy: none
+		sourceColumn: DT_LOG
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_FECHAMENTO_IQ
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 873422c9-e2e6-4fe7-b1a4-b4f88d1a01de
+		summarizeBy: none
+		sourceColumn: DT_FECHAMENTO_IQ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MEDIA_QTD_DIAS_PRAZO_FATUR
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e1d4d7e-c08d-4e94-862b-3e8a73e4d8ca
+		summarizeBy: sum
+		sourceColumn: MEDIA_QTD_DIAS_PRAZO_FATUR
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_DIAS_PRAZO_FATUR
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae26c3c-240e-4152-9de1-09121e18e670
+		summarizeBy: sum
+		sourceColumn: QTD_DIAS_PRAZO_FATUR
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_FTR
+		dataType: int64
+		formatString: 0
+		lineageTag: 92838c05-7135-4355-93aa-a99e0eaec961
+		summarizeBy: sum
+		sourceColumn: QTD_FTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES
+		dataType: string
+		lineageTag: 132a496d-4a51-43d1-a1e6-aae157e60d06
+		summarizeBy: none
+		sourceColumn: DESC_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FECHAMENTO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select F.* #(lf),case to_char(MES_ANO ,'MM') #(lf)when '01'  then 'Janeiro'#(lf)when '02'  then 'Fevereiro'#(lf)when '03'  then 'Março'#(lf)when '04'  then 'Abril'#(lf)when '05'  then 'Maio'#(lf)when '06'  then 'Junho'#(lf)when '07'  then 'Julho'#(lf)when '08'  then 'Agosto'#(lf)when '09'  then 'Setembro'#(lf)when '10'  then 'Outubro'#(lf)when '11'  then 'Novembro'#(lf)when '12'  then 'Dezembro'#(lf)else#(lf)('xxxxx')#(lf)end DESC_MES #(lf)from admbirb.RL_DW_TUGSYS_FECHAMENTO F ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"MES_ANO", type date}, {"DT_FECHAMENTO_IQ", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

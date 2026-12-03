@@ -1,0 +1,65 @@
+table 'Ind_Financ_FMRREB - Dim_Negocio'
+	lineageTag: 8d11aba3-9d20-4f6b-9431-43f07fb1806e
+
+	column ID_NEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f098d1d-d592-4cf9-8acf-95bf90c01db0
+		summarizeBy: none
+		sourceColumn: ID_NEGOCIO
+
+		annotation SummarizationSetBy = User
+
+	column DESC_NEGOCIO_INGLES
+		dataType: string
+		lineageTag: 808dec30-8de7-4b37-a3b1-0c10c83785c2
+		summarizeBy: none
+		sourceColumn: DESC_NEGOCIO_INGLES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_NEGOCIO
+		dataType: string
+		lineageTag: 062acab7-4c44-4e73-926a-2f147d72909d
+		summarizeBy: none
+		sourceColumn: DESC_NEGOCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_NEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: 76e6acbc-597e-4c62-a1b0-804d186bead0
+		summarizeBy: none
+		sourceColumn: COD_NEGOCIO
+
+		annotation SummarizationSetBy = User
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: c650abfc-577b-4f48-ae11-f3daceba0eee
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Negocio' = m
+		mode: import
+		queryGroup: Compartilhado
+		source = ```
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_NEGC.NGC_ID AS Id_Negocio, #(lf)    BI_NEGC.DSC_NEGC AS Desc_Negocio_Ingles, #(lf)    BI_NEGC.DSC_NEGC_BR AS Desc_Negocio, #(lf)    BI_NEGC.NM_NEGC_IQ AS Cod_Negocio#(lf)FROM#(lf)    ADMBSIN2.BI_NEGC BI_NEGC ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_NEGOCIO", Int64.Type}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado",{{"COD_NEGOCIO", Order.Ascending}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Classificadas", "ChaveNmNegcSemDuplicados", each if [COD_NEGOCIO] = 91 then Number.ToText([COD_NEGOCIO]) &"#"& Number.ToText([ID_NEGOCIO]) 
+				else if [COD_NEGOCIO] = 95 then Number.ToText([COD_NEGOCIO]) &"#"& Number.ToText([ID_NEGOCIO]) 
+				else Number.ToText([COD_NEGOCIO]) &"#"& "9999999"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"ChaveNmNegcSemDuplicados", type text}})
+				in
+				    #"Tipo Alterado1"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

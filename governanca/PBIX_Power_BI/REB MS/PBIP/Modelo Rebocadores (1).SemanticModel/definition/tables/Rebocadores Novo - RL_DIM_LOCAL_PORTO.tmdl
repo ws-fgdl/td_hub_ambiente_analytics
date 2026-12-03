@@ -1,0 +1,52 @@
+table 'Rebocadores Novo - RL_DIM_LOCAL_PORTO'
+	lineageTag: 411de3a8-800b-4902-a83d-e2cfc9219041
+
+	column LCLPRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b680bea1-c834-4f1d-8c50-b4cb07c0581f
+		summarizeBy: none
+		sourceColumn: LCLPRT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_LOCAL
+		dataType: string
+		lineageTag: ee9f8cab-1ccf-49f4-a5fe-2865a394ad3c
+		summarizeBy: none
+		sourceColumn: DSC_LOCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_PORTO
+		dataType: string
+		lineageTag: e0907e07-d1d9-4301-ac27-ef5d87e25d21
+		summarizeBy: none
+		sourceColumn: DSC_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORTO_LOCAL
+		dataType: string
+		lineageTag: 5e6ed8b6-5771-4b87-b9ee-27535216e02f
+		summarizeBy: none
+		sourceColumn: PORTO_LOCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - RL_DIM_LOCAL_PORTO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DIM_LOCAL_PORTO.LCLPRT_ID,#(lf)#(tab)last_value(RL_DIM_LOCAL_PORTO.DSC_LOCAL) over (partition by LCLPRT_ID ) DSC_LOCAL,#(lf)#(tab)last_value(RL_DIM_LOCAL_PORTO.DSC_PORTO) over (partition by LCLPRT_ID ) DSC_PORTO#(lf)#(tab),last_value(DSC_PORTO || ' - ' || DSC_LOCAL) over (partition by LCLPRT_ID ) Porto_Local#(lf)From #(lf)#(tab)ADMBIRB.RL_DIM_LOCAL_PORTO  RL_DIM_LOCAL_PORTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"LCLPRT_ID", Int64.Type}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado",{{"LCLPRT_ID", Order.Ascending}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"LCLPRT_ID"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

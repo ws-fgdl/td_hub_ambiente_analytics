@@ -1,0 +1,1319 @@
+table MARKET_SHARE_TIF
+	lineageTag: 51321762-8182-40e9-8b7d-dff38a7f257b
+
+	measure '% MS YTD' = ```
+			divide( [MS YTD]  , 
+							(
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M01_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M01_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M02_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M02_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M03_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M03_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M04_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M04_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M05_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M05_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M06_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M06_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M07_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M07_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M08_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M08_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M09_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M09_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M10_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M10_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M11_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M11_ST_TT])) +
+							if( ISBLank(sum('MARKET_SHARE_TIF'[M12_ST_TT])), 0, sum('MARKET_SHARE_TIF'[M12_ST_TT]))
+							))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 02e071aa-92fc-4c1e-9929-497a513d6ecb
+
+	measure '% MS YTD Ideal' = [% MS YTD] + [MS Frota Mês]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a1ad6b4b-8765-4b9b-9f2c-44bbbd2c225b
+
+	measure 'Actual MKT Share' = [% MS YTD Ideal]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 34f24d1e-b08e-48ed-be88-940658d7ba33
+
+	measure 'Frota Mês' = sum('MARKET_SHARE_TIF'[M_FA_MES_CORRENTE])
+		formatString: #,0
+		lineageTag: 606a1933-f522-4025-991e-1e073d8c5009
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'MS Frota Mês' = divide(sum('MARKET_SHARE_TIF'[M_FA_MES_CORRENTE]) , sum('MARKET_SHARE_TIF'[M_FA_TT_MES_CORRENTE]))
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: c79636d2-1685-46b9-a1b5-72f7eb25e196
+
+	measure 'MS YTD' =
+			IF ( ISBLank([Δ Jan]) , 0, [Δ Jan] ) +
+					 IF ( ISBLank([Δ Fev]) , 0, [Δ Fev] )	+
+					 IF ( ISBLank([Δ Mar]) , 0, [Δ Mar] )	+
+					 IF ( ISBLank([Δ Abr]) , 0, [Δ Abr] )	+
+					 IF ( ISBLank([Δ Mai]) , 0, [Δ Mai] )	+
+					 IF ( ISBLank([Δ Jun]) , 0, [Δ Jun] )	+
+					 IF ( ISBLank([Δ Jul]) , 0, [Δ Jul] )	+
+					 IF ( ISBLank([Δ Ago]) , 0, [Δ Ago] )	+
+					 IF ( ISBLank([Δ Set]) , 0, [Δ Set] )	+
+					 IF ( ISBLank([Δ Out]) , 0, [Δ Out] )	+
+					 IF ( ISBLank([Δ Nov]) , 0, [Δ Nov] )	+
+					 IF ( ISBLank([Δ Dez]) , 0, [Δ Dez] )
+		formatString: #,0
+		lineageTag: 2cb9f3a6-ae65-46c9-8478-9f444ffe7f73
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TIF TEÓRICA YTD' = ```
+			
+			sum('MARKET_SHARE_TIF'[M01_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M02_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M03_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M04_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M05_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M06_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M07_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M08_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M09_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M10_ST] )
+			+
+			sum('MARKET_SHARE_TIF'[M11_ST]) 
+			+
+			sum('MARKET_SHARE_TIF'[M12_ST]) 
+			
+			```
+		formatString: #,0
+		lineageTag: 98acd93a-79c6-4b88-89f8-0b4729cb1796
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TIF Total YTD' = ```
+			
+			sum('MARKET_SHARE_TIF'[M01_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M02_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M03_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M04_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M05_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M06_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M07_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M08_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M09_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M10_SF] )
+			+
+			sum('MARKET_SHARE_TIF'[M11_SF]) 
+			+
+			sum('MARKET_SHARE_TIF'[M12_SF]) 
+			
+			```
+		formatString: #,0
+		lineageTag: ef3080a9-a028-4929-8ead-5a76cb29dd61
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Tugs = [Frota Mês]
+		formatString: #,0
+		lineageTag: 05c82485-8598-4bd8-b59f-8329f3826f65
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Abr' = sum('MARKET_SHARE_TIF'[M04_SF]) - sum('MARKET_SHARE_TIF'[M04_ST])
+		formatString: #,0
+		lineageTag: 6dedb879-6f81-40cb-b3ad-366779df623d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Ago' = sum('MARKET_SHARE_TIF'[M08_SF]) - sum('MARKET_SHARE_TIF'[M08_ST])
+		formatString: #,0
+		lineageTag: 9512caf3-b8cf-4d3d-930a-8da692209f9b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Dez' = sum('MARKET_SHARE_TIF'[M12_SF]) - sum('MARKET_SHARE_TIF'[M12_ST])
+		formatString: #,0
+		lineageTag: 3b2d6ebe-2065-4c47-9f49-5717309fb67e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Fev' = sum('MARKET_SHARE_TIF'[M02_SF]) - sum('MARKET_SHARE_TIF'[M02_ST])
+		formatString: #,0
+		lineageTag: 114904ee-44e1-4b49-9717-454a1d6cdeb7
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Jan' = sum('MARKET_SHARE_TIF'[M01_SF]) - sum('MARKET_SHARE_TIF'[M01_ST])
+		formatString: #,0
+		lineageTag: 2d3f553b-94a7-44d6-8acb-a30042d7427a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Jul' = sum('MARKET_SHARE_TIF'[M07_SF]) - sum('MARKET_SHARE_TIF'[M07_ST])
+		formatString: #,0
+		lineageTag: a13d4c21-aec7-4f91-8a28-663497cb3691
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Jun' = sum('MARKET_SHARE_TIF'[M06_SF]) - sum('MARKET_SHARE_TIF'[M06_ST])
+		formatString: #,0
+		lineageTag: 2b64369b-c581-42a3-927d-8cd069c3b6dd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Mai' = sum('MARKET_SHARE_TIF'[M05_SF]) - sum('MARKET_SHARE_TIF'[M05_ST])
+		formatString: #,0
+		lineageTag: 104a37d5-b099-461f-902a-e0cddf1c3ef9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Mar' = sum('MARKET_SHARE_TIF'[M03_SF]) - sum('MARKET_SHARE_TIF'[M03_ST])
+		formatString: #,0
+		lineageTag: 11e59284-5dbb-456f-a599-5ff82f51fa72
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Nov' = sum('MARKET_SHARE_TIF'[M11_SF]) - sum('MARKET_SHARE_TIF'[M11_ST])
+		formatString: #,0
+		lineageTag: 86f6ca81-37c2-4dc3-b4de-72583b195907
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Out' = sum('MARKET_SHARE_TIF'[M10_SF]) - sum('MARKET_SHARE_TIF'[M10_ST])
+		formatString: #,0
+		lineageTag: a4566e96-b25a-448c-b895-8425e96e3765
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ Set' = sum('MARKET_SHARE_TIF'[M09_SF]) - sum('MARKET_SHARE_TIF'[M09_ST])
+		formatString: #,0
+		lineageTag: 6707964b-6843-4f43-a4ac-63e8fde45856
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Δ% Abr' = divide([Δ Abr], sum('MARKET_SHARE_TIF'[M04_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 20b4712b-2c7f-4ac3-b3da-29462b38d859
+
+	measure 'Δ% Ago' = divide([Δ Ago], sum('MARKET_SHARE_TIF'[M08_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bec196e7-6a02-42b3-b8bf-f5e943911f56
+
+	measure 'Δ% Dez' = divide([Δ Dez], sum('MARKET_SHARE_TIF'[M12_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 86e034b4-9c9d-448e-bc33-a3d80da202f4
+
+	measure 'Δ% Fev' = divide([Δ Fev], sum('MARKET_SHARE_TIF'[M02_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7c5f5d16-a936-44ed-8bef-6f8c9fc02330
+
+	measure 'Δ% Jan' = divide([Δ Jan], sum('MARKET_SHARE_TIF'[M01_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 110744b0-cda4-4310-96c5-a09d8e8354e9
+
+	measure 'Δ% Jul' = divide([Δ Jul], sum('MARKET_SHARE_TIF'[M07_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c7793d1b-3c7e-4970-bcf7-4c67be0f8b0b
+
+	measure 'Δ% Jun' = divide([Δ Jun], sum('MARKET_SHARE_TIF'[M06_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a7e8da2f-cceb-4ed4-ad6a-a8f752c28aaa
+
+	measure 'Δ% Mai' = divide([Δ Mai], sum('MARKET_SHARE_TIF'[M05_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 44dd7178-d292-4309-a7c8-2eddba9c3bcc
+
+	measure 'Δ% Mar' = divide([Δ Mar], sum('MARKET_SHARE_TIF'[M03_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c315c6ab-7314-4b81-bb57-126a65f72eee
+
+	measure 'Δ% Nov' = divide([Δ Nov], sum('MARKET_SHARE_TIF'[M11_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0416e81a-f8be-4894-9187-56ba91b547a8
+
+	measure 'Δ% Out' = divide([Δ Out], sum('MARKET_SHARE_TIF'[M10_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8cf304c1-5e0c-47e2-911b-3b2a655368a5
+
+	measure 'Δ% Set' = divide([Δ Set], sum('MARKET_SHARE_TIF'[M09_SF_TT]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 49579f97-a9e5-4182-9f3d-b0a2e072ec65
+
+	column FILIAL
+		dataType: string
+		lineageTag: 0a978d95-561c-47fd-9cc3-8032018f1fce
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: 1151b632-9d2f-4b06-80f3-c8e4af07d4be
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIGLA_EMPRESA
+		dataType: string
+		lineageTag: 621b72fd-2aa2-489d-90c3-006b3fdc8ecc
+		summarizeBy: none
+		sourceColumn: SIGLA_EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: aaef2c07-36c6-44fc-8c7a-001769f7ea6c
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANOCORRENTE
+		dataType: string
+		lineageTag: 0d39abd4-6812-468b-a8e8-141e66dfa369
+		summarizeBy: none
+		sourceColumn: ANOCORRENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column M01_FA
+		dataType: double
+		lineageTag: 39804027-9344-47b7-81c8-d294f35eeb73
+		summarizeBy: sum
+		sourceColumn: M01_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_FA
+		dataType: double
+		lineageTag: f830f7f4-d97e-4058-a624-d19dad40ec77
+		summarizeBy: sum
+		sourceColumn: M02_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_FA
+		dataType: double
+		lineageTag: 441413bf-4a2f-4c5f-af70-558d72d6f9c8
+		summarizeBy: sum
+		sourceColumn: M03_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_FA
+		dataType: double
+		lineageTag: dcd3cf53-998c-4739-8bba-d2dcd132e7eb
+		summarizeBy: sum
+		sourceColumn: M04_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_FA
+		dataType: double
+		lineageTag: a5cbff78-c3c1-4740-b54b-71dea0c63890
+		summarizeBy: sum
+		sourceColumn: M05_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_FA
+		dataType: double
+		lineageTag: cda74f92-cab2-4a03-82a3-0d5f202b6cd5
+		summarizeBy: sum
+		sourceColumn: M06_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_FA
+		dataType: double
+		lineageTag: 1469cbfc-ef38-4793-94ac-8a8f0ae25e95
+		summarizeBy: sum
+		sourceColumn: M07_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_FA
+		dataType: double
+		lineageTag: bc6f4360-3f0a-49b0-b5ac-a529dfbf7a5b
+		summarizeBy: sum
+		sourceColumn: M08_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_FA
+		dataType: double
+		lineageTag: 6b9e07e4-0480-48c0-b786-b0039688276d
+		summarizeBy: sum
+		sourceColumn: M09_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_FA
+		dataType: double
+		lineageTag: bb36129a-d559-4b58-a9fd-6164d3293dcc
+		summarizeBy: sum
+		sourceColumn: M10_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_FA
+		dataType: double
+		lineageTag: 5b0934a4-4015-4d03-a19b-6f1b5827d658
+		summarizeBy: sum
+		sourceColumn: M11_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_FA
+		dataType: double
+		lineageTag: b769c8b1-6ad9-4c21-9dd2-5390c51edc36
+		summarizeBy: sum
+		sourceColumn: M12_FA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_SF
+		dataType: double
+		lineageTag: 5a20d5fe-43b4-46df-93ad-c6e392e2a099
+		summarizeBy: sum
+		sourceColumn: M01_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_SF
+		dataType: double
+		lineageTag: d17c8ffb-1363-49d6-a16a-87d49feef204
+		summarizeBy: sum
+		sourceColumn: M02_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_SF
+		dataType: double
+		lineageTag: cb452773-354c-4352-bd35-bc284cab85a6
+		summarizeBy: sum
+		sourceColumn: M03_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_SF
+		dataType: double
+		lineageTag: 16b6e899-eb71-4af3-ac62-e8075bc45a85
+		summarizeBy: sum
+		sourceColumn: M04_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_SF
+		dataType: double
+		lineageTag: 1c0d7642-c91c-450c-8eb9-7aaddc38b444
+		summarizeBy: sum
+		sourceColumn: M05_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_SF
+		dataType: double
+		lineageTag: 0df4e5b6-01d0-4e8b-afa1-cecb666d1811
+		summarizeBy: sum
+		sourceColumn: M06_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_SF
+		dataType: double
+		lineageTag: aa8926f9-e1d3-4f92-b930-f232bd05c58a
+		summarizeBy: sum
+		sourceColumn: M07_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_SF
+		dataType: double
+		lineageTag: da7a98d6-9a11-47e0-a0c8-1950a742f7eb
+		summarizeBy: sum
+		sourceColumn: M08_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_SF
+		dataType: double
+		lineageTag: a274451c-e1d1-4127-9bfb-5bb8f190a6b6
+		summarizeBy: sum
+		sourceColumn: M09_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_SF
+		dataType: double
+		lineageTag: beabd5d9-7e22-4c42-95f8-8c93067f98c8
+		summarizeBy: sum
+		sourceColumn: M10_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_SF
+		dataType: double
+		lineageTag: 84d5d8ff-a449-4941-8dea-802f5af4d844
+		summarizeBy: sum
+		sourceColumn: M11_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_SF
+		dataType: double
+		lineageTag: 71e57e7f-469e-4554-884e-277da0df9543
+		summarizeBy: sum
+		sourceColumn: M12_SF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_ST
+		dataType: double
+		lineageTag: 98227f5c-c659-4d9d-bbb7-8edc428dc403
+		summarizeBy: sum
+		sourceColumn: M01_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_ST
+		dataType: double
+		lineageTag: f6e28752-cd6d-4437-9395-8f77ba48f874
+		summarizeBy: sum
+		sourceColumn: M02_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_ST
+		dataType: double
+		lineageTag: 1bab2095-e15e-4bfd-873b-9f3972a1bc59
+		summarizeBy: sum
+		sourceColumn: M03_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_ST
+		dataType: double
+		lineageTag: 79635391-2cc6-4245-8353-ebf57b0a9b87
+		summarizeBy: sum
+		sourceColumn: M04_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_ST
+		dataType: double
+		lineageTag: 25b93ddf-883d-42b9-900e-8454ef162ffb
+		summarizeBy: sum
+		sourceColumn: M05_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_ST
+		dataType: double
+		lineageTag: c38dbb3e-022f-48be-9e93-fd339d0dc2e8
+		summarizeBy: sum
+		sourceColumn: M06_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_ST
+		dataType: double
+		lineageTag: 5bb0bf3d-966d-466f-96c1-ba0fb9436a2a
+		summarizeBy: sum
+		sourceColumn: M07_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_ST
+		dataType: double
+		lineageTag: 9e63188e-ab92-4c4b-8638-a278c073ecab
+		summarizeBy: sum
+		sourceColumn: M08_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_ST
+		dataType: double
+		lineageTag: 852f4379-7879-42bf-964c-6e1e70df675e
+		summarizeBy: sum
+		sourceColumn: M09_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_ST
+		dataType: double
+		lineageTag: 5486e7ad-9b17-4e3b-b2c0-a55a9b92c5f7
+		summarizeBy: sum
+		sourceColumn: M10_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_ST
+		dataType: double
+		lineageTag: a563ab7d-2e1c-46cf-ab7c-4c60e9bcb835
+		summarizeBy: sum
+		sourceColumn: M11_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_ST
+		dataType: double
+		lineageTag: 41f9bdf3-fdaa-465c-971b-47cd4e01bb28
+		summarizeBy: sum
+		sourceColumn: M12_ST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_VO
+		dataType: double
+		lineageTag: 68b03391-4297-4fc5-b70f-a6619cf8095d
+		summarizeBy: sum
+		sourceColumn: M01_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_VO
+		dataType: double
+		lineageTag: d2ea5110-a58c-49c3-9f38-e25e1bffb6c4
+		summarizeBy: sum
+		sourceColumn: M02_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_VO
+		dataType: double
+		lineageTag: 0c096b9d-3648-4feb-b8ad-e6b95a0fa7ff
+		summarizeBy: sum
+		sourceColumn: M03_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_VO
+		dataType: double
+		lineageTag: 466ec9da-b180-4abb-ad96-439f964bf404
+		summarizeBy: sum
+		sourceColumn: M04_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_VO
+		dataType: double
+		lineageTag: 82edf82c-5d77-4751-86b4-e20b1ea478d2
+		summarizeBy: sum
+		sourceColumn: M05_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_VO
+		dataType: double
+		lineageTag: c9c733c0-cf29-4d36-a622-f0d2f39699d5
+		summarizeBy: sum
+		sourceColumn: M06_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_VO
+		dataType: double
+		lineageTag: 0ecf9005-0ab4-446b-8df7-ed687fe176e6
+		summarizeBy: sum
+		sourceColumn: M07_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_VO
+		dataType: double
+		lineageTag: 1b9a4ef2-e94a-40fb-963b-cd49f16af801
+		summarizeBy: sum
+		sourceColumn: M08_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_VO
+		dataType: double
+		lineageTag: 96ec8714-6d1c-48b9-9f1b-f24a75e41743
+		summarizeBy: sum
+		sourceColumn: M09_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_VO
+		dataType: double
+		lineageTag: 4afa0d0d-b7a0-46a9-ae0e-02eec88fb205
+		summarizeBy: sum
+		sourceColumn: M10_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_VO
+		dataType: double
+		lineageTag: 88bcdb2d-ff5e-4084-8ec1-c419f1358dc7
+		summarizeBy: sum
+		sourceColumn: M11_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_VO
+		dataType: double
+		lineageTag: 5f9ff5bf-e4ec-4dfc-baaa-658ee5821590
+		summarizeBy: sum
+		sourceColumn: M12_VO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_FA_TT
+		dataType: double
+		lineageTag: e52aefb7-7aa2-4adc-aa7b-bbe6a26775f3
+		summarizeBy: sum
+		sourceColumn: M01_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_FA_TT
+		dataType: double
+		lineageTag: 58b4d7a0-e709-4b22-8b37-5f2c782693d6
+		summarizeBy: sum
+		sourceColumn: M02_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_FA_TT
+		dataType: double
+		lineageTag: cb88a0b2-12f6-4ff4-bf7d-316ec3574a51
+		summarizeBy: sum
+		sourceColumn: M03_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_FA_TT
+		dataType: double
+		lineageTag: 8442f148-e9af-44b3-9e33-4a18a01fb700
+		summarizeBy: sum
+		sourceColumn: M04_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_FA_TT
+		dataType: double
+		lineageTag: 6020891b-f217-4643-bfe4-cf0bd5b9c03c
+		summarizeBy: sum
+		sourceColumn: M05_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_FA_TT
+		dataType: double
+		lineageTag: ac0b1bd3-bf33-4986-aa63-2ebae3983c74
+		summarizeBy: sum
+		sourceColumn: M06_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_FA_TT
+		dataType: double
+		lineageTag: 56ba0c9d-5715-4c0c-8e03-4135092d3887
+		summarizeBy: sum
+		sourceColumn: M07_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_FA_TT
+		dataType: double
+		lineageTag: 3239a313-7110-4702-b1aa-730376bdc258
+		summarizeBy: sum
+		sourceColumn: M08_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_FA_TT
+		dataType: double
+		lineageTag: 7fcde3c5-3d11-4f67-9171-436ccc85fa56
+		summarizeBy: sum
+		sourceColumn: M09_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_FA_TT
+		dataType: double
+		lineageTag: 4547c747-072f-4a9f-a092-edc0ab600cc2
+		summarizeBy: sum
+		sourceColumn: M10_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_FA_TT
+		dataType: double
+		lineageTag: eca38ee0-835c-4452-90b4-cc4eb7175866
+		summarizeBy: sum
+		sourceColumn: M11_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_FA_TT
+		dataType: double
+		lineageTag: ac8b6bf8-c3c5-463b-b26d-653c0636c362
+		summarizeBy: sum
+		sourceColumn: M12_FA_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_SF_TT
+		dataType: double
+		lineageTag: d1c8308c-f74c-4a98-b58e-12078775342b
+		summarizeBy: sum
+		sourceColumn: M01_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_SF_TT
+		dataType: double
+		lineageTag: 31a18119-e9b1-4d4e-9483-9f81e6887f9f
+		summarizeBy: sum
+		sourceColumn: M02_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_SF_TT
+		dataType: double
+		lineageTag: a0ad0d01-d184-42d2-9894-8b8e0087ee83
+		summarizeBy: sum
+		sourceColumn: M03_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_SF_TT
+		dataType: double
+		lineageTag: d847a7c2-4ef8-4038-9a4d-03939a87dbf6
+		summarizeBy: sum
+		sourceColumn: M04_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_SF_TT
+		dataType: double
+		lineageTag: 5e664142-fc91-490c-9bf0-69895dfc8d1d
+		summarizeBy: sum
+		sourceColumn: M05_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_SF_TT
+		dataType: double
+		lineageTag: 89bc8eaf-9dd2-4477-a0ac-8a1b2e05a71e
+		summarizeBy: sum
+		sourceColumn: M06_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_SF_TT
+		dataType: double
+		lineageTag: 9876b368-df27-4eb1-a134-1cdc1afb7239
+		summarizeBy: sum
+		sourceColumn: M07_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_SF_TT
+		dataType: double
+		lineageTag: 0f397085-2df6-41ee-b65b-c5528011db56
+		summarizeBy: sum
+		sourceColumn: M08_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_SF_TT
+		dataType: double
+		lineageTag: 9f3d4997-455f-4c9d-8bf1-7b719fef7791
+		summarizeBy: sum
+		sourceColumn: M09_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_SF_TT
+		dataType: double
+		lineageTag: c65f0e4f-c941-4159-a469-e901be2b8b98
+		summarizeBy: sum
+		sourceColumn: M10_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_SF_TT
+		dataType: double
+		lineageTag: 3879569a-25fd-4ea0-9c6f-4843c58bf775
+		summarizeBy: sum
+		sourceColumn: M11_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_SF_TT
+		dataType: double
+		lineageTag: 1bdf6917-245f-40fa-9c11-31cd5b0d30f1
+		summarizeBy: sum
+		sourceColumn: M12_SF_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_ST_TT
+		dataType: double
+		lineageTag: 0aabccc2-0e32-4346-97e1-24020e7e7c8a
+		summarizeBy: sum
+		sourceColumn: M01_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_ST_TT
+		dataType: double
+		lineageTag: 0ad2f7dc-befc-4173-8c53-d1e85050a693
+		summarizeBy: sum
+		sourceColumn: M02_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_ST_TT
+		dataType: double
+		lineageTag: 9ca3f122-633a-42f6-8870-0bc3f29e3903
+		summarizeBy: sum
+		sourceColumn: M03_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_ST_TT
+		dataType: double
+		lineageTag: bd981435-c7f3-4c0b-8313-7781990c44a3
+		summarizeBy: sum
+		sourceColumn: M04_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_ST_TT
+		dataType: double
+		lineageTag: 32727e65-6b96-45a8-afbf-abde3fcadecf
+		summarizeBy: sum
+		sourceColumn: M05_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_ST_TT
+		dataType: double
+		lineageTag: 4d5bbfd3-fac4-4cfa-afd4-5986b7330a08
+		summarizeBy: sum
+		sourceColumn: M06_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_ST_TT
+		dataType: double
+		lineageTag: 04e11278-27e8-4af5-a8c9-4795d8ec6853
+		summarizeBy: sum
+		sourceColumn: M07_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_ST_TT
+		dataType: double
+		lineageTag: 7e0eb090-f30f-40aa-bd8f-448013ef8958
+		summarizeBy: sum
+		sourceColumn: M08_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_ST_TT
+		dataType: double
+		lineageTag: 5f317c98-61ed-4005-89ac-1d8c6942ce43
+		summarizeBy: sum
+		sourceColumn: M09_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_ST_TT
+		dataType: double
+		lineageTag: 4cca2415-5148-44ad-98f4-727204faeedd
+		summarizeBy: sum
+		sourceColumn: M10_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_ST_TT
+		dataType: double
+		lineageTag: dc2c6fce-66b6-4eaf-9971-3c158812fc92
+		summarizeBy: sum
+		sourceColumn: M11_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_ST_TT
+		dataType: double
+		lineageTag: f5662570-7969-4187-9f74-4b03bf7e8c34
+		summarizeBy: sum
+		sourceColumn: M12_ST_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M01_VO_TT
+		dataType: double
+		lineageTag: 79759f05-2f4d-42b4-a52b-5cc4d6552960
+		summarizeBy: sum
+		sourceColumn: M01_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M02_VO_TT
+		dataType: double
+		lineageTag: 80dd5fc9-e965-4783-8a48-fe93c1633b99
+		summarizeBy: sum
+		sourceColumn: M02_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M03_VO_TT
+		dataType: double
+		lineageTag: 4b528183-136a-4857-8d9f-5e00bf1143b1
+		summarizeBy: sum
+		sourceColumn: M03_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M04_VO_TT
+		dataType: double
+		lineageTag: 675a422c-c494-4ab8-a7f3-b60d3a5f8cf1
+		summarizeBy: sum
+		sourceColumn: M04_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M05_VO_TT
+		dataType: double
+		lineageTag: 76aee063-6516-4735-9884-f06d17b90d1c
+		summarizeBy: sum
+		sourceColumn: M05_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M06_VO_TT
+		dataType: double
+		lineageTag: b0a46644-9cad-42b1-965b-c0738efb306e
+		summarizeBy: sum
+		sourceColumn: M06_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M07_VO_TT
+		dataType: double
+		lineageTag: 64daa745-fb98-42cc-8e79-98868740d73a
+		summarizeBy: sum
+		sourceColumn: M07_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M08_VO_TT
+		dataType: double
+		lineageTag: d021d51e-cae3-450e-9600-57d847b948c5
+		summarizeBy: sum
+		sourceColumn: M08_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M09_VO_TT
+		dataType: double
+		lineageTag: dd9215ba-01c7-4cad-aa84-c07559f4f7de
+		summarizeBy: sum
+		sourceColumn: M09_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M10_VO_TT
+		dataType: double
+		lineageTag: b6a8776c-4372-466a-9837-fcf3489b4656
+		summarizeBy: sum
+		sourceColumn: M10_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M11_VO_TT
+		dataType: double
+		lineageTag: 3be615e1-2c4e-4a73-9004-234667cdd58d
+		summarizeBy: sum
+		sourceColumn: M11_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M12_VO_TT
+		dataType: double
+		lineageTag: 0c15d4ff-d3c8-444f-b73d-ce2bee58feab
+		summarizeBy: sum
+		sourceColumn: M12_VO_TT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MESFILTRODEFAULTMM
+		dataType: string
+		lineageTag: c473ac88-4603-4293-a664-c524edc84295
+		summarizeBy: none
+		sourceColumn: MESFILTRODEFAULTMM
+
+		annotation SummarizationSetBy = Automatic
+
+	column M_FA_MES_CORRENTE
+		dataType: double
+		lineageTag: 6ebb1b14-ae6e-46bb-ab6a-009e28fd02bc
+		summarizeBy: sum
+		sourceColumn: M_FA_MES_CORRENTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M_FA_TT_MES_CORRENTE
+		dataType: double
+		lineageTag: 189b495e-65ce-4c6f-976f-9724b7d69bc8
+		summarizeBy: sum
+		sourceColumn: M_FA_TT_MES_CORRENTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TIF TEÓRICA Mês'
+		dataType: double
+		lineageTag: d0f4dada-fbe1-4212-be9f-412d86b64d20
+		summarizeBy: sum
+		sourceColumn: TIF TEÓRICA Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TIF Total Mês'
+		dataType: double
+		lineageTag: 2dac5e35-d542-444b-8816-c426b6741c2a
+		summarizeBy: sum
+		sourceColumn: TIF Total Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Delta Mês'
+		dataType: double
+		lineageTag: 95cb6314-a35a-4417-9b49-02532d6554cf
+		summarizeBy: sum
+		sourceColumn: Delta Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MARKET_SHARE_TIF = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"8eb75015-905c-47ad-bbe8-b6f06a6be7e5" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="8eb75015-905c-47ad-bbe8-b6f06a6be7e5"]}[Data],
+				    MARKET_SHARE_TIF_ = #"8eb75015-905c-47ad-bbe8-b6f06a6be7e5"{[entity="MARKET_SHARE_TIF",version=""]}[Data]
+				in
+				    MARKET_SHARE_TIF_
+

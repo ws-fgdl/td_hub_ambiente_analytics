@@ -1,0 +1,856 @@
+table '_Medidas Ordem'
+	lineageTag: fa11b14d-3fa5-4d24-9a41-fa47dcb4fb76
+
+	measure Ordens = sum('_Medidas Ordem'[QTD_ORDENS_MES])
+		formatString: 0
+		lineageTag: 1ee55098-5427-4e34-b2f3-e696570c5f68
+
+	measure Encerradas = sum('_Medidas Ordem'[QTD_ENCERRADAS_MES])
+		formatString: 0
+		lineageTag: 3761e3e5-f18c-4052-ae93-cc58941b2667
+
+	measure Abertas = sum('_Medidas Ordem'[QTD_ABERTAS_MES])
+		formatString: 0
+		lineageTag: 78ed2cd5-9eca-42a8-9c8c-3e97bb0be753
+
+	measure Corretivas = sum('_Medidas Ordem'[QTD_CORRETIVAS_MES])
+		formatString: 0
+		lineageTag: 58324f7b-a2c4-40f1-bc4a-d3a89d4e7901
+
+	measure Preventivas = sum('_Medidas Ordem'[QTD_PREVENTIVAS_MES])
+		formatString: 0
+		lineageTag: 133d4cad-213b-4f4b-a25a-65b6204a9370
+
+	measure 'Corr.Emerg.' = sum('_Medidas Ordem'[QTD_CORRETIVAS_EMERGEN_MES])
+		formatString: 0
+		lineageTag: 954ed792-ed2c-49f7-b61f-684eec63187b
+
+	measure 'Corr.Prog.' = sum('_Medidas Ordem'[QTD_CORRETIVAS_PROGRAM_MES])
+		formatString: 0
+		lineageTag: cb8364a8-4271-43a7-89f3-dffbdec03478
+
+	measure '% Proporção Corretiva e Preventiva' = DIVIDE([Corretivas] , ( [Corretivas] + [Preventivas] ))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: efcf32b4-2d12-46d8-b834-0d1447b55c70
+
+	measure '% Proporção Corretiva e Preventiva PY' = DIVIDE([Corretivas PY] , ( [Corretivas PY] + [Preventivas PY] ))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 63a64be6-2e8f-4603-b356-0deae0515e85
+
+	measure '% Cumprimento' = DIVIDE([Encerradas], [Ordens])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 37719302-efeb-4fb1-b0e8-3e097b0b8631
+
+	measure '%Corr.Emerg.' = DIVIDE([Corr.Emerg.], [Corretivas])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a584a4a4-b300-4669-a84b-4086c60dd350
+
+	measure '% Cresc.Corretivas' = DIVIDE(([Corretivas] - [Corretivas PY]) , [Corretivas PY])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8d360007-a0a0-413c-8dba-9f3b13467a10
+
+	measure '%Cresc.Preventivas' = DIVIDE(([Preventivas] - [Preventivas PY]) , [Preventivas PY])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 60261512-507a-4ffb-9d2c-1197e009c7e3
+
+	measure '% Cresc.Corr.Emerg.' = DIVIDE(( [Corr.Emerg.] - [Corr.Emerg. PY]) , [Corr.Emerg. PY])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 82137c33-70e4-412e-9a8f-134f1b3830d0
+
+	measure '%Cresc.Corr.Prog.' = DIVIDE(( [Corr.Prog.] - [Corr.Prog. PY]) , [Corr.Prog. PY])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 78a39a50-178c-499a-9118-da066d2fa8df
+
+	measure 'Custo Plan' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_PLAN_MES])
+		formatString: 0.00
+		lineageTag: b187b216-5121-4817-aad3-77a94aefe408
+
+	measure 'Custo Real' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_REAL_MES])
+		formatString: 0.00
+		lineageTag: e5650b58-44c0-4eeb-abd8-9d7c3edad9dc
+
+	measure 'Ordens YTD' = sum('_Medidas Ordem'[QTD_ORDENS_YTD])
+		formatString: 0
+		lineageTag: 23f2be49-3084-49c7-8eb8-b4761af075e9
+
+	measure 'Encerradas YTD' = sum('_Medidas Ordem'[QTD_ENCERRADAS_YTD])
+		formatString: 0
+		lineageTag: 2c076330-491f-4171-94df-fe2c08461965
+
+	measure 'Abertas YTD' = sum('_Medidas Ordem'[QTD_ABERTAS_YTD])
+		formatString: 0
+		lineageTag: 53bb91c1-9e36-49ac-ae0c-4adc62669c09
+
+	measure 'Corretivas YTD' = sum('_Medidas Ordem'[QTD_CORRETIVAS_YTD])
+		formatString: 0
+		lineageTag: 41eb7c15-9d59-4829-a4b3-d4cbb72fa4a0
+
+	measure 'Preventivas YTD' = sum('_Medidas Ordem'[QTD_PREVENTIVAS_YTD])
+		formatString: 0
+		lineageTag: 69b227b8-ec3a-4db0-8bab-305921764d99
+
+	measure 'Corr.Emerg. YTD' = sum('_Medidas Ordem'[QTD_CORRETIVAS_EMERGEN_YTD])
+		formatString: 0
+		lineageTag: b833c22e-5d0e-4c65-b16c-dd5936f4943a
+
+	measure 'Corr.Prog. YTD' = sum('_Medidas Ordem'[QTD_CORRETIVAS_PROGRAM_YTD])
+		formatString: 0
+		lineageTag: 0c2ebdb2-458c-4fd4-bce6-e5b518067831
+
+	measure 'Custo Plan YTD' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_PLAN_YTD])
+		formatString: 0.00
+		lineageTag: 5b9daabb-2886-440b-8aa9-38834a7d79ee
+
+	measure 'Custo Real YTD' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_REAL_YTD])
+		formatString: 0.00
+		lineageTag: 27d7f5ec-d733-45cb-8623-18fad59a4fb0
+
+	measure 'Ordens PY' = sum('_Medidas Ordem'[QTD_ORDENS_PY])
+		formatString: 0
+		lineageTag: 12b2826f-82ed-4728-8e62-f59ef74d64c6
+
+	measure 'Encerradas PY' = sum('_Medidas Ordem'[QTD_ENCERRADAS_PY])
+		formatString: 0
+		lineageTag: 8ed55ec0-95ad-4bb4-9997-2767ef36c90f
+
+	measure 'Abertas PY' = sum('_Medidas Ordem'[QTD_ABERTAS_PY])
+		formatString: 0
+		lineageTag: 4620b705-6aed-4007-a728-24988933a52d
+
+	measure 'Corretivas PY' = sum('_Medidas Ordem'[QTD_CORRETIVAS_PY])
+		formatString: #,0
+		lineageTag: c9342a39-d11b-4daa-8365-eab7bb362cc6
+
+	measure 'Preventivas PY' = sum('_Medidas Ordem'[QTD_PREVENTIVAS_PY])
+		lineageTag: 06769ba2-b9b0-4fc7-ad72-ebc59dc53894
+
+		formatStringDefinition = ```
+				SWITCH(
+				    TRUE(),
+				    [Preventivas PY] >= 1000, "#,##0.000",
+				    "#,##0.000"
+				)
+				
+				```
+
+	measure 'Corr.Emerg. PY' = sum('_Medidas Ordem'[QTD_CORRETIVAS_EMERGEN_PY])
+		formatString: #,0
+		lineageTag: d95e747e-0242-4b7d-ba0f-a0e7bc7fcffc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Corr.Prog. PY' = sum('_Medidas Ordem'[QTD_CORRETIVAS_PROGRAM_PY])
+		formatString: #,0
+		lineageTag: aa1c39f8-8714-4aca-bbe9-ece60418d0fd
+
+	measure 'Custo Plan PY' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_PLAN_PY])
+		formatString: 0.00
+		lineageTag: f0c81c60-b94f-437a-a5fb-cb9df9c093bf
+
+	measure 'Custo Real PY' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_REAL_PY])
+		formatString: 0.00
+		lineageTag: a2166632-dfb3-43d0-8bcc-b000269ae9b1
+
+	measure 'Ordens PYTD' = sum('_Medidas Ordem'[QTD_ORDENS_PYTD])
+		formatString: 0
+		lineageTag: 4577c9de-57d8-4931-91de-1a07d36d61bc
+
+	measure 'Encerradas PYTD' = sum('_Medidas Ordem'[QTD_ENCERRADAS_PYTD])
+		formatString: 0
+		lineageTag: 9b84fc89-bac4-4926-868a-d733b3002827
+
+	measure 'Abertas PYTD' = sum('_Medidas Ordem'[QTD_ABERTAS_PYTD])
+		formatString: 0
+		lineageTag: 5bc14465-b609-4a7c-8d9e-626c48dfd696
+
+	measure 'Corretivas PYTD' = sum('_Medidas Ordem'[QTD_CORRETIVAS_PYTD])
+		formatString: 0
+		lineageTag: 456574ca-0721-45f6-98d9-510805a7b474
+
+	measure 'Preventivas PYTD' = sum('_Medidas Ordem'[QTD_PREVENTIVAS_PYTD])
+		formatString: 0
+		lineageTag: ef62967a-0fec-434a-b9f6-47d4f687922e
+
+	measure 'Corr.Emerg. PYTD' = sum('_Medidas Ordem'[QTD_CORRETIVAS_EMERGEN_PYTD])
+		formatString: 0
+		lineageTag: 19899c1a-2fa3-4c4d-83ff-c8f4a97dd2ef
+
+	measure 'Corr.Prog. PYTD' = sum('_Medidas Ordem'[QTD_CORRETIVAS_PROGRAM_PYTD])
+		formatString: 0
+		lineageTag: 8feaee39-5616-47ed-b557-4bd190e92e2c
+
+	measure 'Custo Plan PYTD' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_PLAN_PYTD])
+		formatString: 0.00
+		lineageTag: 5a69f283-262e-42a8-9929-6a577f5ddf17
+
+	measure 'Custo Real PYTD' = sum('_Medidas Ordem'[VAL_TOT_CUSTO_REAL_PYTD])
+		formatString: 0.00
+		lineageTag: 85ee8ba5-70d5-4830-8014-21037fa5a019
+
+	measure 'Meta Cumprimento Prev.' = max('_Medidas Ordem'[META_CUMPRIMENTO_PREVENTIVAS])
+		formatString: 0%;-0%;0%
+		lineageTag: ed3ed898-54da-486e-a932-dee9974d883d
+
+	measure 'Data Atual' = "Data: " && TODAY()
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e6ec52ed-22ff-4c80-b151-abdec9092b21
+
+	measure 'Data Inicial' = Min('_Tempo Mês'[Data])
+		formatString: General Date
+		lineageTag: be4ea55b-6cd4-434d-bd17-76e1eba8ffc7
+
+	measure 'Data Final' = Max('_Tempo Mês'[Data])
+		formatString: General Date
+		lineageTag: 43d38df9-b9a8-4b20-a6bc-51bb75c7ab04
+
+	measure '% Meta Corretiva Emergencial %' = 0.10
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f8c1d229-07e5-469e-82c4-9ca6ee85d7de
+
+	column TEMPO_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5e96274-b288-41ad-98c0-9c83b6799a3f
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ORDEM_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e2f03a7-0fd2-4ef0-af89-0a064fd09131
+		summarizeBy: none
+		sourceColumn: TP_ORDEM_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ATIV_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03c3d394-7a3e-4971-ba90-c7f6dfa7810a
+		summarizeBy: none
+		sourceColumn: TP_ATIV_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 82c5dd3a-4cd4-420b-b794-bde33dac0ca3
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPERVISOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e668c4b-da83-47ef-ad8c-a938a15681c2
+		summarizeBy: none
+		sourceColumn: SUPERVISOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COORDENADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d740af7-15d7-4d1d-8115-a0c1e56b704e
+		summarizeBy: none
+		sourceColumn: COORDENADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EQUIPAMENTO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81898925-cfd9-4e2e-bc8f-0a5fba0d956a
+		summarizeBy: none
+		sourceColumn: EQUIPAMENTO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cod ABC'
+		dataType: string
+		lineageTag: 92bba688-ae55-47f5-a37c-5bfa31bcd680
+		summarizeBy: none
+		sourceColumn: Cod ABC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro Trabalho'
+		dataType: string
+		lineageTag: deca156f-5dd7-4648-8fa5-955f695c9370
+		summarizeBy: none
+		sourceColumn: Centro Trabalho
+
+		annotation SummarizationSetBy = Automatic
+
+	column Divisão
+		dataType: string
+		lineageTag: 0058ae5a-cd9a-4b44-aac5-103c5087dc8e
+		summarizeBy: none
+		sourceColumn: Divisão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Carga BI'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 487e9007-162b-4b46-83b6-7d3e5592ca26
+		summarizeBy: none
+		sourceColumn: Data Carga BI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		isHidden
+		lineageTag: fee11c33-e6c2-409d-8287-e75b9e3877c4
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_ORDENS_MES
+		dataType: double
+		isHidden
+		lineageTag: 1082bb4a-a0d9-4d65-be97-d43c41f2592f
+		summarizeBy: sum
+		sourceColumn: QTD_ORDENS_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ENCERRADAS_MES
+		dataType: double
+		isHidden
+		lineageTag: 2fea91b4-9693-4d20-ad1d-897e9743144b
+		summarizeBy: sum
+		sourceColumn: QTD_ENCERRADAS_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ABERTAS_MES
+		dataType: double
+		isHidden
+		lineageTag: 53c96f85-5ac3-4b2a-8552-b462db51572a
+		summarizeBy: sum
+		sourceColumn: QTD_ABERTAS_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_PLAN_MES
+		dataType: double
+		isHidden
+		lineageTag: 0744a422-59a2-434e-9342-6e022ef5d922
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_PLAN_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_REAL_MES
+		dataType: double
+		isHidden
+		lineageTag: 4861c91d-018d-4787-be81-4644cbc3f5bc
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_REAL_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ORDENS_YTD
+		dataType: double
+		isHidden
+		lineageTag: 0cb376d4-a619-4598-8b6f-e2ae3945538b
+		summarizeBy: sum
+		sourceColumn: QTD_ORDENS_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ENCERRADAS_YTD
+		dataType: double
+		isHidden
+		lineageTag: 4df612a0-5a99-4192-9375-ea003a53f202
+		summarizeBy: sum
+		sourceColumn: QTD_ENCERRADAS_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ABERTAS_YTD
+		dataType: double
+		isHidden
+		lineageTag: 14b0bb1c-bc44-4209-bbc6-9300e1cfa8a3
+		summarizeBy: sum
+		sourceColumn: QTD_ABERTAS_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_PLAN_YTD
+		dataType: double
+		isHidden
+		lineageTag: fdbd9892-a7e3-44ba-97c4-c66a49ad81e0
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_PLAN_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_REAL_YTD
+		dataType: double
+		isHidden
+		lineageTag: e4ad85aa-1fda-40cd-add7-a9b7f091d059
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_REAL_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ORDENS_PY
+		dataType: double
+		isHidden
+		lineageTag: feee4bb3-ce84-4bc0-a0ef-b23fcf1a75fb
+		summarizeBy: sum
+		sourceColumn: QTD_ORDENS_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ENCERRADAS_PY
+		dataType: double
+		isHidden
+		lineageTag: fcc5c2a9-2e2d-425c-a2dd-8431cb193f4f
+		summarizeBy: sum
+		sourceColumn: QTD_ENCERRADAS_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ABERTAS_PY
+		dataType: double
+		isHidden
+		lineageTag: 7d06b72b-ef77-4114-b68b-3a81dcad3d62
+		summarizeBy: sum
+		sourceColumn: QTD_ABERTAS_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_PLAN_PY
+		dataType: double
+		isHidden
+		lineageTag: 659d4f7c-321a-4195-bd93-2235d8521bc4
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_PLAN_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_REAL_PY
+		dataType: double
+		isHidden
+		lineageTag: ccaa448f-3778-405a-98e0-40562baf6fb3
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_REAL_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ORDENS_PYTD
+		dataType: double
+		isHidden
+		lineageTag: dcf366bc-c882-444a-92f4-286c2a4b1a81
+		summarizeBy: sum
+		sourceColumn: QTD_ORDENS_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ENCERRADAS_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 794ac4b2-a856-448a-900a-96b1dd07f39c
+		summarizeBy: sum
+		sourceColumn: QTD_ENCERRADAS_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_ABERTAS_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 59bd919f-875f-4b01-a340-2ca03110d1d9
+		summarizeBy: sum
+		sourceColumn: QTD_ABERTAS_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_PLAN_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 2bd55428-b56e-4bc8-984a-776412646ad6
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_PLAN_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_TOT_CUSTO_REAL_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 1cb15f39-267b-4de5-90b0-97ea6ea20055
+		summarizeBy: sum
+		sourceColumn: VAL_TOT_CUSTO_REAL_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_MES
+		dataType: double
+		isHidden
+		lineageTag: f1ed0bcb-f19f-4a40-96b7-5e720569ee34
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_YTD
+		dataType: double
+		isHidden
+		lineageTag: 64087334-4bc0-457c-a79c-b1df1ace7fea
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_PY
+		dataType: double
+		isHidden
+		lineageTag: 85a05965-e95f-47d0-9cab-f0e792d64f9c
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 6b5d689d-93ed-49b3-b30b-ed36a3e0005b
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_PREVENTIVAS_MES
+		dataType: double
+		isHidden
+		lineageTag: 7833106c-abba-4c64-b0b6-fbeac28153cd
+		summarizeBy: sum
+		sourceColumn: QTD_PREVENTIVAS_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_PREVENTIVAS_YTD
+		dataType: double
+		isHidden
+		lineageTag: 9d380d2b-7a6f-4652-8032-ee48c80810f1
+		summarizeBy: sum
+		sourceColumn: QTD_PREVENTIVAS_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_PREVENTIVAS_PY
+		dataType: double
+		isHidden
+		lineageTag: 3b5613e8-8678-4cc8-bd86-147c00de736e
+		summarizeBy: sum
+		sourceColumn: QTD_PREVENTIVAS_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_PREVENTIVAS_PYTD
+		dataType: double
+		isHidden
+		lineageTag: c5379e03-b681-4c9c-ab69-2929f868b778
+		summarizeBy: sum
+		sourceColumn: QTD_PREVENTIVAS_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_EMERGEN_MES
+		dataType: double
+		isHidden
+		lineageTag: f8cf2aed-316f-4b8e-8e3f-c569caf85479
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_EMERGEN_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_EMERGEN_YTD
+		dataType: double
+		isHidden
+		lineageTag: 631f8863-e839-47df-a9e9-a88353f7067d
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_EMERGEN_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_EMERGEN_PY
+		dataType: double
+		isHidden
+		lineageTag: 95132725-fb33-4420-b73c-1dfe86391b74
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_EMERGEN_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_EMERGEN_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 5af4e14b-0cab-4dc5-8a3e-1ef2b6b67986
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_EMERGEN_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_PROGRAM_MES
+		dataType: double
+		isHidden
+		lineageTag: 30efa534-7e88-4c6a-8f90-6edce0681fc2
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_PROGRAM_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_PROGRAM_YTD
+		dataType: double
+		isHidden
+		lineageTag: 9140ff77-dca0-4f9a-8b2e-807e243a6aff
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_PROGRAM_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_PROGRAM_PY
+		dataType: double
+		isHidden
+		lineageTag: b82946c4-167a-4f1c-a549-0a3188a8c3e9
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_PROGRAM_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_CORRETIVAS_PROGRAM_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 9cea9a2f-3253-4951-bb23-4dad085bae73
+		summarizeBy: sum
+		sourceColumn: QTD_CORRETIVAS_PROGRAM_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_CUMPRIMENTO_PREVENTIVAS
+		dataType: double
+		isHidden
+		lineageTag: b72882ef-8af6-4bdb-a999-569496c552aa
+		summarizeBy: sum
+		sourceColumn: META_CUMPRIMENTO_PREVENTIVAS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Meta Corr.Emerg.'
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 4bbe6138-e547-4745-84ef-12494fcc96e0
+		summarizeBy: none
+		sourceColumn: Meta Corr.Emerg.
+
+		annotation SummarizationSetBy = User
+
+	column REBOCADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5fc855e4-31bd-4a0a-befe-e6dbc9e2e064
+		summarizeBy: none
+		sourceColumn: REBOCADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas Ordem' = m
+		mode: import
+		queryGroup: Ordem
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_PM_FATO_ORDEM", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"QTD_ORDENS_MES", "QTD_ORDENS_MES"}, {"QTD_ENCERRADAS_MES", "QTD_ENCERRADAS_MES"}, {"QTD_ABERTAS_MES", "QTD_ABERTAS_MES"}, {"QTD_CORRETIVAS_MES", "QTD_CORRETIVAS_MES"}, {"QTD_PREVENTIVAS_MES", "QTD_PREVENTIVAS_MES"}, {"QTD_CORRETIVAS_EMERGEN_MES", "QTD_CORRETIVAS_EMERGEN_MES"}, {"QTD_CORRETIVAS_PROGRAM_MES", "QTD_CORRETIVAS_PROGRAM_MES"}, {"COD_ABC_EQUI", "Cod ABC"}, {"CENTRO_TRABALHO", "Centro Trabalho"}, {"DIVISAO", "Divisão"}, {"DAT_INCL", "Data Carga BI"}, {"META_CORRETIVAS_EMERGENCIAIS", "Meta Corr.Emerg."}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

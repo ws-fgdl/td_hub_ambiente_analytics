@@ -1,0 +1,159 @@
+table RL_DW_TUGSYS_OLEO_ABASTEC
+	lineageTag: ec25c70a-937c-4a6c-bbf6-a0de79142644
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 3949f505-6788-440b-88b0-37cef64af5b8
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: 14de2ffc-3368-4b60-9bbe-0738d98436c4
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ce1bd5c6-e9b7-492a-952b-1be2170d9dac
+		summarizeBy: none
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = User
+
+	column REBOCADOR
+		dataType: string
+		lineageTag: 3c6a8f14-7c28-47df-ae95-0d5e56266436
+		summarizeBy: none
+		sourceColumn: REBOCADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_INIC
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3da03f10-8fee-4825-8d74-2d93021a6e8b
+		summarizeBy: none
+		sourceColumn: DATA_INIC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6377a077-3990-4bda-893a-cd4320a8f91c
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_INCL
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 76c69f11-2b2e-419d-953a-437d1663de50
+		summarizeBy: none
+		sourceColumn: DATA_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PRECO_UNIT_OLEO
+		dataType: double
+		lineageTag: dc19e87e-a30d-4657-9b67-cfb1ec6f09de
+		summarizeBy: sum
+		sourceColumn: PRECO_UNIT_OLEO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RAZAO_SOCIAL_FORNECEDOR
+		dataType: string
+		lineageTag: 3f5fd153-5328-42fa-908c-4852036858cd
+		summarizeBy: none
+		sourceColumn: RAZAO_SOCIAL_FORNECEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_ABAST
+		dataType: int64
+		formatString: 0
+		lineageTag: 59fd62af-f167-4f20-8aeb-fb34dc9fcf6a
+		summarizeBy: sum
+		sourceColumn: QTD_ABAST
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_OLEO
+		dataType: int64
+		formatString: 0
+		lineageTag: 12dea210-2a0f-473c-abba-cb568ac8963d
+		summarizeBy: sum
+		sourceColumn: QTD_OLEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_OLEO
+		dataType: double
+		lineageTag: 44c84cde-944c-4789-a02b-58454bbe7397
+		summarizeBy: sum
+		sourceColumn: VALOR_OLEO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c20e616a-22c5-4a8a-9627-0479b5a0dffa
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column 'PRC_MEDIO_ABAST US$'
+		dataType: double
+		lineageTag: 7eb0efaa-c01f-40d8-8406-6808b04526a6
+		summarizeBy: sum
+		sourceColumn: PRC_MEDIO_ABAST US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'VLR_ABAST US$'
+		dataType: double
+		lineageTag: f5def272-27d8-4a4b-9de8-69bbf3d1d4c0
+		summarizeBy: sum
+		sourceColumn: VLR_ABAST US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition RL_DW_TUGSYS_OLEO_ABASTEC = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.NM_UNIDADE_ADMNT,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.FILIAL,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.EMB_ID,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.REBOCADOR,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.DATA_INIC,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.MES_ANO,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.DATA_INCL,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.PRECO_UNIT_OLEO,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.RAZAO_SOCIAL_FORNECEDOR,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.QTD_ABAST,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.QTD_OLEO,#(lf)#(tab)RL_DW_TUGSYS_OLEO_ABASTEC.VALOR_OLEO#(lf),to_char(RL_DW_TUGSYS_OLEO_ABASTEC.MES_ANO ,'YYYYMM')|| '01' TEMPO_ID #(tab)#(lf),RL_DW_TUGSYS_OLEO_ABASTEC.PRECO_UNIT_OLEO / BI_DOLAR_MEDIO.VALOR_REAL ""PRC_MEDIO_ABAST US$""#(lf),RL_DW_TUGSYS_OLEO_ABASTEC.VALOR_OLEO      / BI_DOLAR_MEDIO.VALOR_REAL ""VLR_ABAST US$""#(lf)From #(lf)#(tab)ADMBIRB.RL_DW_TUGSYS_OLEO_ABASTEC  RL_DW_TUGSYS_OLEO_ABASTEC#(lf) inner join ADMBSIN2.BI_DOLAR_MEDIO on to_char(RL_DW_TUGSYS_OLEO_ABASTEC.MES_ANO ,'YYYYMM')|| '01' = BI_DOLAR_MEDIO.TEMPO_ID", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"DATA_INIC", type date}, {"MES_ANO", type date}, {"DATA_INCL", type date}, {"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

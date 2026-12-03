@@ -1,0 +1,341 @@
+table '_Medidas CAPEX'
+	lineageTag: 70a81f88-6b18-4a7f-a2d0-77329bfe316d
+
+	measure Slicer_Possui_CAPEX_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas CAPEX' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: 92176afb-10c9-4298-8e57-1019a5d4e343
+
+	measure Var_Movto_Result_USD_Mes = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas CAPEX'[Vl Movto Result USD Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas CAPEX'[Vl Movto Result USD Rlz MES]) > SUM('_Medidas CAPEX'[Vl Movto Result USD Orc MES]) 
+			                    , ABS(DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result USD Rlz MES]) , SUM('_Medidas CAPEX'[Vl Movto Result USD Orc MES])) - 1)
+			                    , DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result USD Rlz MES]) , SUM('_Medidas CAPEX'[Vl Movto Result USD Orc MES])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 17d54252-14ec-4261-a3ee-9819e91cb074
+
+	measure Var_Movto_Result_USD_YTD = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas CAPEX'[Vl Movto Result USD Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas CAPEX'[Vl Movto Result USD Rlz YTD]) > SUM('_Medidas CAPEX'[Vl Movto Result USD Orc YTD]) 
+			                    , ABS(DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result USD Rlz YTD]) , SUM('_Medidas CAPEX'[Vl Movto Result USD Orc YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result USD Rlz YTD]) , SUM('_Medidas CAPEX'[Vl Movto Result USD Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1bbdee51-ec78-4f90-9371-161ec83292e1
+
+	measure Var_Movto_Result_BRL_Mes = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas CAPEX'[Vl Movto Result BRL Rlz MES]) > SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc MES]) 
+			                    , ABS(DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result BRL Rlz MES]) , SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc MES])) - 1)
+			                    , DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result BRL Rlz MES]) , SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc MES])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e12d01a7-47ca-4fcd-b1c9-f0bf139526b6
+
+	measure Var_Movto_Result_BRL_YTD = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas CAPEX'[Vl Movto Result BRL Rlz YTD]) > SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc YTD]) 
+			                    , ABS(DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result BRL Rlz YTD]) , SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas CAPEX'[Vl Movto Result BRL Rlz YTD]) , SUM('_Medidas CAPEX'[Vl Movto Result BRL Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: de2fd799-f913-49a6-86be-988ed1915361
+
+	column 'Vl Movto Result USD Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8172c45d-00f2-40da-b199-766412b0e239
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d9713b6e-2ec7-44ac-900a-ed832d672a7e
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc ex.VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 07b7c228-21cf-4234-a8f6-8f75a9e0eb1e
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc ex.VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 21aebb0e-715d-4e43-9dfa-d3f535a7f32f
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 54c3ee2d-bff7-4576-ab2c-5a0d8053101a
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: daa7b12f-4c4c-4747-ab87-bfde822e0a07
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6bff1683-bb35-4855-b01f-dcc82fb53150
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc ex.VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09b82be1-ab2d-40bf-96e4-f3b9ea55dbc3
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc ex.VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 61c65135-8907-458d-8845-964efe33f649
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8ffe7e75-a8b6-4025-8f14-1f54d5849945
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5656f152-1d80-48b2-866f-5ba10c274b11
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9cd2caae-bc5d-48d8-bee4-29bb818f76ed
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc ex.VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 49b04e5e-6969-47d4-bc84-6b7c08a8edd8
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc ex.VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5f52bed2-fa80-4d2d-87ee-720334e5263b
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 239cf5b5-a074-4d58-acd1-1d305bdd2bbd
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Rlz PYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fce4be3e-61ed-4b9a-905c-febf575b3da3
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Rlz PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc PYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ba2afaba-d3bb-4bff-b407-0cbe9ecdca44
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result USD Orc ex.VC PYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 796af5cc-f478-4507-b565-9c9e1c9da15e
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result USD Orc ex.VC PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Rlz PYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 75070c13-b79c-4164-9a77-cb7383393f5e
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Rlz PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Movto Result BRL Orc PYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e16af448-da89-411f-a61d-98e862cbc33d
+		summarizeBy: sum
+		sourceColumn: Vl Movto Result BRL Orc PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2fb0b463-37fa-4251-96e6-f45364e20830
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 263ee91f-4d86-42ef-8d8d-922da69cd3d2
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a1c27a82-40fa-4dec-aad7-7fe84017253c
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 57a524cc-4b71-4468-8c5e-0f9109bb60e0
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_DWCOGRCTACPEX
+		dataType: int64
+		formatString: 0
+		lineageTag: e8484802-b099-4128-b394-3daf313746a5
+		summarizeBy: none
+		sourceColumn: ID_DWCOGRCTACPEX
+
+		annotation SummarizationSetBy = User
+
+	column COD_CTA
+		dataType: string
+		lineageTag: ea427e43-5da4-4a48-b33d-aa99dc734689
+		summarizeBy: none
+		sourceColumn: COD_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CTA
+		dataType: string
+		lineageTag: e0098db6-66dc-4a6d-b954-a210d8ca7e09
+		summarizeBy: none
+		sourceColumn: DSC_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: be88753b-c663-4018-bf07-45114279cf30
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: 743d500d-e918-4486-a797-9f17c407638f
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas CAPEX' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)     VL_MOVTO_RESULT_REAL_USD_MES AS ""Vl Movto Result USD Rlz Mes"", #(lf)     VL_MOVTO_RESULT_ORC_USD_MES AS ""Vl Movto Result USD Orc Mes"", #(lf)     VL_MOVTO_RES_ORC_USD_EXVC_MES AS ""Vl Movto Result USD Orc ex.VC Mes"", #(lf)     VL_MOVTO_RESULT_REAL_BRL_MES AS ""Vl Movto Result BRL Rlz Mes"", #(lf)     VL_MOVTO_RESULT_ORC_BRL_MES AS ""Vl Movto Result BRL Orc Mes"", #(lf)     VL_MOVTO_RESULT_REAL_USD_YTD AS ""Vl Movto Result USD Rlz YTD"", #(lf)     VL_MOVTO_RESULT_ORC_USD_YTD AS ""Vl Movto Result USD Orc YTD"", #(lf)     VL_MOVTO_RES_ORC_USD_EXVC_YTD AS ""Vl Movto Result USD Orc ex.VC YTD"", #(lf)     VL_MOVTO_RESULT_REAL_BRL_YTD AS ""Vl Movto Result BRL Rlz YTD"", #(lf)     VL_MOVTO_RESULT_ORC_BRL_YTD AS ""Vl Movto Result BRL Orc YTD"", #(lf)     VL_MOVTO_RESULT_REAL_USD_PY AS ""Vl Movto Result USD Rlz PY"", #(lf)     VL_MOVTO_RESULT_ORC_USD_PY AS ""Vl Movto Result USD Orc PY"", #(lf)     VL_MOVTO_RES_ORC_USD_EXVC_PY AS ""Vl Movto Result USD Orc ex.VC PY"", #(lf)     VL_MOVTO_RESULT_REAL_BRL_PY AS ""Vl Movto Result BRL Rlz PY"", #(lf)     VL_MOVTO_RESULT_ORC_BRL_PY AS ""Vl Movto Result BRL Orc PY"", #(lf)     VL_MOVTO_RESULT_REAL_USD_PYTD AS ""Vl Movto Result USD Rlz PYTD"", #(lf)     VL_MOVTO_RESULT_ORC_USD_PYTD AS ""Vl Movto Result USD Orc PYTD"", #(lf)     VL_MOVTO_RES_ORC_USD_EXVC_PYTD AS ""Vl Movto Result USD Orc ex.VC PYTD"", #(lf)     VL_MOVTO_RESULT_REAL_BRL_PYTD AS ""Vl Movto Result BRL Rlz PYTD"", #(lf)     VL_MOVTO_RESULT_ORC_BRL_PYTD AS ""Vl Movto Result BRL Orc PYTD"", #(lf)     USD_MEDIO_RLZ AS ""Dolar Médio Real"", #(lf)     USD_MEDIO_ORC AS ""Dolar Médio Orçamento"", #(lf)     TEMPO_ID AS TEMPO_ID, #(lf)     FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)     ID_DWCOGRCTACPEX AS ID_DWCOGRCTACPEX, #(lf)     COD_CTA AS COD_CTA, #(lf)     DSC_CTA AS DSC_CTA, #(lf)     DAT_INCL AS DAT_INCL, #(lf)     USU_INCL AS USU_INCL#(lf)FROM#(lf)    ADMBIRB.RL_DW_FATO_CAPEX_REB CAPEX_Reb", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

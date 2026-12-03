@@ -1,0 +1,53 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_EMBARC'
+	lineageTag: e2b8a0f1-9424-47ec-a1bd-e001f18542bc
+
+	column EMB_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e82fced-8333-4163-af94-d64aea2b6bdf
+		summarizeBy: none
+		sourceColumn: EMB_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fbc968f0-083d-4af8-8755-382e6c8d7c4d
+		summarizeBy: none
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = User
+
+	column EMB
+		dataType: string
+		lineageTag: b656569b-10ee-40bc-b640-a12041d83790
+		summarizeBy: none
+		sourceColumn: EMB
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOLLARD_PULL
+		dataType: double
+		lineageTag: 10e90fee-302f-4de8-a05f-a55d9b3e1c14
+		summarizeBy: sum
+		sourceColumn: BOLLARD_PULL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_EMBARC' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)DE.EMB_SEQ_ID,#(lf)#(tab)DE.EMB_ID,#(lf)#(tab)DE.EMB,#(lf)#(tab)E.BOLLARD_PULL#(lf)From #(lf)#(tab)ADMBIRB.RL_DW_DIM_EMBARC DE#(lf)Left Outer Join #(lf)#(tab)INTERFACES.RB_EMBARC E#(lf)On #(lf)#(tab)DE.EMB_ID = E.EMB_ID", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"EMB_SEQ_ID", Int64.Type}, {"EMB_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

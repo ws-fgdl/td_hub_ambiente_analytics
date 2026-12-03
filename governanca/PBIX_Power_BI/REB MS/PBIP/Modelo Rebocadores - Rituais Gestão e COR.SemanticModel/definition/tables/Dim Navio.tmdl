@@ -1,0 +1,51 @@
+table 'Dim Navio'
+	lineageTag: f3d37e7c-460d-497c-9eaf-e535f77331cc
+
+	column NAVIO
+		dataType: string
+		lineageTag: c850059a-b77c-4361-b294-950168866250
+		summarizeBy: none
+		sourceColumn: NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_NAVIO
+		dataType: string
+		lineageTag: 92b762cf-ee57-4d84-9732-24e0605e7684
+		summarizeBy: none
+		sourceColumn: TIPO_NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAVIO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 93a53a36-45bf-4ac4-bea9-7b9e1753b50e
+		summarizeBy: none
+		sourceColumn: NAVIO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAVIO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ff956969-60c5-47c6-ab6f-ca31c13c61fa
+		summarizeBy: none
+		sourceColumn: NAVIO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Navio' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Navio.NAVIO AS Navio, #(lf)    Dim_Navio.NAVIO_TIPO AS Tipo_Navio, #(lf)    Dim_Navio.NAVIO_SEQ_ID AS NAVIO_SEQ_ID, #(lf)    Dim_Navio.NAVIO_ID AS NAVIO_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_NAVIOS Dim_Navio", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NAVIO_SEQ_ID", Int64.Type}, {"NAVIO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

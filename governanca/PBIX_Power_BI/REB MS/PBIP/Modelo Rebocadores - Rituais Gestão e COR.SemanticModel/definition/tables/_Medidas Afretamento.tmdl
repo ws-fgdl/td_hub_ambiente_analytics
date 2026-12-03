@@ -1,0 +1,1137 @@
+table '_Medidas Afretamento'
+	lineageTag: 7d12b8b2-b7e4-4efd-b458-3f6b24ba521f
+
+	measure Slicer_Possui_Afretamento_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas Afretamento' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: 88031c31-bf23-4692-a7e2-bcf590aaadc8
+
+	measure 'Var Receita Afre Mes' = ```
+			if(SUM('_Medidas Afretamento'[Vl Receita Afre Orc Mes]) <> 0
+			            ,
+			                if( SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) > SUM('_Medidas Afretamento'[Vl Receita Afre Orc Mes]) 
+			                   ,ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl Receita Afre Orc Mes])) - 1)
+			                   ,DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl Receita Afre Orc Mes])) - 1
+			                )
+			            , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d235f047-8034-469d-aef9-545cd7cb6181
+
+	measure 'Var Receita Afre YTD' = ```
+			    if( SUM('_Medidas Afretamento'[Vl Receita Afre Orc YTD]) <> 0
+			            ,
+			                if( SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) > SUM('_Medidas Afretamento'[Vl Receita Afre Orc YTD]) 
+			                   , ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Receita Afre Orc YTD])) - 1)
+			                   , DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Receita Afre Orc YTD])) - 1
+			                )
+			            , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ab1d89c8-22ae-4620-aae6-a68dc00ffc97
+
+	measure 'Var Custo Afre Mes' = ```
+			    if( SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes]) <> 0
+			            ,
+			                if( SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) > SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes]) 
+			                   , ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) - 1)
+			                   , DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) - 1
+			                )
+			            , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 68ceaaa6-e890-42cc-ad62-7b660417f245
+
+	measure 'Var Custo Afre YTD' = ```
+			    if( SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD]) <> 0
+			            ,
+			                if( SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) > SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD]) 
+			                , ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) - 1)
+			                , DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) - 1
+			                )
+			            , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 24fade39-0e42-43a5-8e39-513ab1187055
+
+	measure 'Var Volume Afre Mes' = ```
+			    if( SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Mes]) <> 0
+			            ,
+			                if( SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Mes]) > SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Mes]) 
+			                , ABS(DIVIDE(SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Mes])) - 1)
+			                 , DIVIDE(SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Mes])) - 1
+			                )
+			        ,0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 50b302bb-62b8-403e-b9c9-bb2a9d895ce0
+
+	measure 'Var Volume Afre YTD' = ```
+			if( SUM('_Medidas Afretamento'[Qtd Volume Afre Orc YTD]) <> 0
+			            ,
+			                if( SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz YTD]) > SUM('_Medidas Afretamento'[Qtd Volume Afre Orc YTD]) 
+			                , ABS(DIVIDE(SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc YTD])) - 1)
+			                , DIVIDE(SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc YTD])) - 1
+			                )
+			        ,0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8ec861c4-965b-478c-8441-878bb2a43ddf
+
+	measure 'Custo Médio Afre Orc Mes' = ```
+			IF( 
+			        SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 7592b4c8-e9cb-49bd-8c65-931e92941b77
+
+	measure 'Custo Médio Afre Rlz Mes' = ```
+			IF( 
+			        SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: bc769529-4f87-4237-8874-64cfcae7bd36
+
+	measure 'Var Custo Médio Afre Mes' = ```
+			    IF( 
+			            IF( 
+			                SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                , 0
+			            ) <> 0
+			            
+			,
+			                IF( 
+			                        IF( 
+			                            SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			                            , 0
+			                        ) > IF( 
+			                            SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                            , 0
+			                        )
+			                        
+			,
+			                            ABS(DIVIDE(IF( 
+			                                 SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			                                , 0
+			                            ) , 
+			                                IF( 
+			                                    SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                                    , 0
+			                                )) - 1)
+			                    , DIVIDE(IF( 
+			                        SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			                        , 0
+			                    ) , 
+			                        IF( 
+			                            SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                            , 0
+			                        )) - 1
+			                )
+			        , 0
+			    )  
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 87a71fec-12c3-4767-81ac-392d8e3ceed9
+
+	measure 'Custo Médio Afre Orc YTD' = ```
+			IF( 
+			         SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: f4389250-6897-45c8-b977-22280fe11188
+
+	measure 'Custo Médio Afre Rlz YTD' = ```
+			IF( 
+			         SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 1f628c71-6918-4def-8ab2-6dd6199c92e9
+
+	measure 'Var Custo Médio Afre YTD' = ```
+			IF( 
+			         
+			            IF( 
+			                 SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                , 0
+			            ) <> 0
+			            
+			,
+			                IF( 
+			                     
+			                        IF( 
+			                             SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			                            , 0
+			                        ) > IF( 
+			                             SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                            , 0
+			                        )
+			                        
+			,
+			                            ABS(DIVIDE(IF( 
+			                                 SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			                                , 0
+			                            ) , 
+			                                IF( 
+			                                     SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                                    , 0
+			                                )) - 1)
+			                    , DIVIDE(IF( 
+			                         SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			                        , 0
+			                    ) , 
+			                        IF( 
+			                             SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                            , 0
+			                        )) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bdbb1b69-7866-4353-90ac-e243b20cd0e6
+
+	measure 'Vl Custo Afre Orc Mes (Positivo)' = ```
+			   SUM('_Medidas Afretamento'[Vl Custo Afre Orc Mes]) * -1
+			```
+		formatString: #,0.00
+		lineageTag: 1261b38a-e25b-443a-951b-f66d510df632
+
+	measure 'Vl Custo Afre Rlz Mes (Positivo)' = ```
+			    SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) * -1
+			```
+		formatString: #,0.00
+		lineageTag: 93750dd4-97c8-44f8-8e70-1b6cb381a9be
+
+	measure 'Var Receita Custo Afre Mes' = ```
+			    IF( 
+			         SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) * -1 <> 0
+			            
+			,
+			                IF( 
+			                     SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) > SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) * -1 
+			, ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) * -1) - 1)
+			                    , DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) * -1) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 379a4d5b-013d-4b35-b9f7-461946895fb1
+
+	measure 'Vl Custo Afre Orc YTD (Positivo)' = ```
+			   SUM('_Medidas Afretamento'[Vl Custo Afre Orc YTD]) * -1
+			```
+		formatString: #,0.00
+		lineageTag: 9a543652-4b84-406b-917c-69d8ef90f2f0
+
+	measure 'Vl Custo Afre Rlz YTD (Positivo)' = ```
+			   SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) * -1
+			```
+		formatString: #,0.00
+		lineageTag: d35a0c45-7a48-4117-917f-472bdcbb0020
+
+	measure 'Var Receita Custo Afre YTD' = ```
+			    IF( 
+			         SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) * -1 <> 0
+			            
+			,
+			                IF( 
+			                     SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) > SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) * -1 
+			, ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) * -1) - 1)
+			                    , DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) * -1) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2816b8f0-b32a-4fee-bb67-fdcea27d35bf
+
+	measure 'Var Receita Afre exc VC Mes' = ```
+			    IF( 
+			         SUM('_Medidas Afretamento'[Vl_Receita_Afre_Orc_exc_VC_Mes]) <> 0
+			            
+			,
+			                IF( 
+			                     SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) > SUM('_Medidas Afretamento'[Vl_Receita_Afre_Orc_exc_VC_Mes]) 
+			, ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl_Receita_Afre_Orc_exc_VC_Mes])) - 1)
+			                    , DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl_Receita_Afre_Orc_exc_VC_Mes])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 42cfbaf5-d74a-437b-9ad4-5fa0330a7618
+
+	measure 'Var Receita Afre exc VC YTD' = ```
+			    IF( 
+			         SUM('_Medidas Afretamento'[Vl Receita Afre Orc exc VC_YTD]) <> 0
+			            
+			,
+			                IF( 
+			                     SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) > SUM('_Medidas Afretamento'[Vl Receita Afre Orc exc VC_YTD]) 
+			, ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Receita Afre Orc exc VC_YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Receita Afre Orc exc VC_YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 35a155b1-282a-4f5f-b6b9-f8e90217fb10
+
+	measure 'Var Custo Afre exc VC Mes' = ```
+			IF( 
+			         SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes]) <> 0
+			            
+			,
+			                IF( 
+			                     SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) > SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes]) 
+			, ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) - 1)
+			                    , DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes]) , SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 34f5bbfa-6a05-41ca-a2fb-19aca540ce37
+
+	measure 'Var Custo Afre exc VC YTD' = ```
+			    IF( 
+			         SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD]) <> 0
+			            
+			,
+			                IF( 
+			                     SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) > SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD]) 
+			, ABS(DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD]) , SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 516c317c-dfb0-43c7-b755-53dc2c1e68f7
+
+	measure 'Custo Médio Afre Orc exc.VC Mes' = ```
+			IF( 
+			         SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 255c689d-024e-46ab-98da-144b73b9b776
+
+	measure 'Var Custo Médio Afre exc.VC Mes' = ```
+			    IF( 
+			            IF( 
+			                SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			                    ,DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                    ,0
+			              ) <> 0
+			        ,
+			                IF( 
+			                        IF( 
+			                            SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			                            ,DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			                            ,0
+			                          ) > IF(SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			                               , DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                               , 0
+			                               )
+			                        ,
+			                            ABS(DIVIDE(if( SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			                                   , DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			                                   , 0
+			                                   ) , 
+			                                   if( SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			                                          ,DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                                          , 0
+			                                     )) - 1
+			                                )
+			                    , DIVIDE(if( SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]) <> 0 
+			                         , DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc Mes]))
+			                         , 0
+			                         ) , 
+			                        IF( SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]) <> 0 
+			                           , DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Orc Terc Mes]))
+			                           , 0
+			                          )) - 1
+			                )
+			        ,0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cda98934-1499-468a-a500-7890e49b049a
+
+	measure 'Custo Médio Afre Orc exc.VC YTD' = ```
+			IF( 
+			         SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: fe8f30c6-feb9-4c3d-a359-6d9428593a11
+
+	measure 'Var Custo Médio Afre exc.VC YTD' = ```
+			IF( 
+			         
+			            IF( 
+			                 SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                , 0
+			            ) <> 0
+			            
+			,
+			                IF( 
+			                     
+			                        IF( 
+			                             SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			                            , 0
+			                        ) > IF( 
+			                             SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                            , 0
+			                        )
+			                        
+			,
+			                            ABS(DIVIDE(IF( 
+			                                 SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			                                , 0
+			                            ) , 
+			                                IF( 
+			                                     SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                                    , 0
+			                                )) - 1)
+			                    , DIVIDE(IF( 
+			                         SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Rlz YTD])) , SUM('_Medidas Afretamento'[Qtd Volume Afre Rlz Terc YTD]))
+			                        , 0
+			                        ) , 
+			                        IF( 
+			                             SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]) <> 0 
+			, DIVIDE(ABS(SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD])) , SUM('_Medidas Afretamento'[Qtd_Volume_Afre_Orc_terc_YTD]))
+			                            , 0
+			                        )) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 01674510-24c9-4bb0-b84d-88aa166ffe4c
+
+	measure 'Vl Custo Afre Orc exc.VC Mes (Positivo)' = ```
+			    SUM('_Medidas Afretamento'[Vl_Custo_Afre_Orc_exc_VC_Mes]) * -1
+			```
+		formatString: #,0.00
+		lineageTag: e0272105-8134-40d5-abef-c1a68928802f
+
+	measure 'Vl Custo Afre Orc exc.VC YTD (Positivo)' = ```
+			    SUM('_Medidas Afretamento'[Vl Custo Afre Orc exc VC YTD]) * -1
+			```
+		formatString: #,0.00
+		lineageTag: 5029a5b1-a02d-468c-aea1-1c47fa78936d
+
+	measure 'Volume Terc WS' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "1-WS", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] <> "1-WS")
+		lineageTag: 13c4d62d-f38e-40dc-8507-be8d465ce5ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc SST' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "3-SAAM", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] <> "3-SAAM")
+		lineageTag: 1dc154a1-2eab-46ef-8b79-35ffac10bf02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc CA' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "5-CAMORIM", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] <> "5-CAMORIM")
+		lineageTag: aab72ad5-0095-4460-b5a9-7724a6d1e332
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc SN' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "4-SULNORTE", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] <> "4-SULNORTE")
+		lineageTag: fdd3ae90-4f03-473c-a6e1-b52c651b2bdf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc SV' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "2-SVITZER", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] <> "2-SVITZER")
+		lineageTag: 11fdc1f8-0973-4ab5-97e0-37e3cdaf119c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total WS' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "1-WS")
+		lineageTag: c4bea5d9-fb7e-452f-ad6e-2c46591b7359
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total SV' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "2-SVITZER")
+		lineageTag: 910dede0-fb38-46c9-99f1-f70708ade530
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total SST' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "3-SAAM")
+		lineageTag: 73d359db-b8ff-421a-8d5e-8296f7ebe8ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total SN' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "4-SULNORTE")
+		lineageTag: 929fe048-853e-429b-a012-16dd0529826e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total CA' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] = "5-CAMORIM")
+		lineageTag: d6afa750-521c-4316-a8c4-662f1efaee20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Perfil Afretamento % WS' = DIVIDE([Volume Terc WS],[Volume Total WS])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9e397408-3d18-47dd-9b3b-0af222f41cc3
+
+	measure 'Perfil Afretamento % SV' = DIVIDE([Volume Terc SV],[Volume Total SV])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d5a3c539-e571-433d-80e3-b36df802e914
+
+	measure 'Perfil Afretamento % SN' = DIVIDE([Volume Terc SN],[Volume Total SN])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c5d2cfe8-3c7c-45a1-8008-1d46ac282dfe
+
+	measure 'Perfil Afretamento % CA' = DIVIDE([Volume Terc CA],[Volume Total CA])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3a5535d9-8597-4620-8d47-a186ab06d56f
+
+	measure 'Perfil Afretamento % SST' = DIVIDE([Volume Terc SST],[Volume Total SST])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 62a6ff69-514d-442a-a31f-ebede6679ab6
+
+	measure 'Volume Terc WS Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "1-WS", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] = "1-WS")
+		lineageTag: 846b6292-752e-4f7a-8ce3-31119cfe6d03
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc SN Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "4-SULNORTE", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] = "4-SULNORTE")
+		lineageTag: c0b94db2-f5c0-4a3a-a180-a10896a95914
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc SV Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "2-SVITZER", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] = "2-SVITZER")
+		lineageTag: 8dc6c6f4-3252-4432-9691-67494e746037
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc SST Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "3-SAAM", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] = "3-SAAM")
+		lineageTag: 7d7332bc-3a93-4bdb-b77c-40237ef2e648
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Terc CA Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "5-CAMORIM", 'Dim Operador'[GRUPO_ANALISE_OPERADOR] = "5-CAMORIM")
+		lineageTag: b4f8afaa-34b4-4c65-b441-728f1ba14df6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total WS Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "1-WS")
+		lineageTag: d65f316b-09e9-49e0-988c-b0e577c3d1d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total SV Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "2-SVITZER")
+		lineageTag: 45cab560-a1f8-4cb9-bd20-55fffb1a1b44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total SN Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "4-SULNORTE")
+		lineageTag: 5e526822-5683-463b-bff4-3783be4ed56d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total CA Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "5-CAMORIM")
+		lineageTag: 64556ad4-c198-490a-8d96-79fabd6bfbb7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Total SST Int' = CALCULATE(SUM('_Medidas Operação Mercadoria'[Qtd Volume Total Rlz Mes]),'Dim Dono Manobra'[GRUPO_ANÁLISE_DONO_MANOBRA] <> "3-SAAM")
+		lineageTag: cbea2813-d43d-47c5-b2d8-ef4cce839607
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Perfil Interfaturamento % WS' = [Volume Terc WS Int] / [Volume Total WS Int]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6b61dc9-05c6-4b8f-8a4a-5c9509805369
+
+	measure 'Perfil Interfaturamento % SN' = [Volume Terc SN Int] / [Volume Total SN Int]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 713a1316-5d4c-4dde-bd82-82b97e333d75
+
+	measure 'Perfil Interfaturamento % SV' = [Volume Terc SV Int] / [Volume Total SV Int]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ce5ec73d-b6f9-41a7-b127-5a0792b19572
+
+	measure 'Perfil Interfaturamento % SST' = [Volume Terc SST Int] / [Volume Total SST Int]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7565c86a-5249-4e2b-81b9-11a57660e12d
+
+	measure 'Perfil Interfaturamento % CA' = [Volume Terc CA Int] / [Volume Total CA Int]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 46b286cb-368d-4d32-9cb6-a222ce940e71
+
+	measure 'Valor Formatado Rec YTD' = ```
+			
+			VAR v = SUM('_Medidas Afretamento'[Vl Receita Afre Rlz YTD]) 
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        v >= 1000000, FORMAT(v / 1000000, "#,0.##") & " mi",
+			        v >= 1000, FORMAT(v / 1000, "#,0") & " mil",
+			        FORMAT(v, "#,0"))
+			```
+		lineageTag: 8308e65e-94d3-4c19-bdab-bace55ac0d50
+
+	measure 'Valor Formatado Rec PYYTD' =
+			
+			VAR v = SUM('_Medidas Afretamento'[Vl Receita Afre Rlz PYYTD])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        v >= 1000000, FORMAT(v / 1000000, "#,0.##") & " mi",
+			        v >= 1000, FORMAT(v / 1000, "#,0") & " mil",
+			        FORMAT(v, "#,0"))
+		lineageTag: 0f777b3c-7954-4ee5-8fca-f3e3168f2772
+
+	measure 'Valor Formatado Rec Mês' =
+			
+			VAR v = SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        v >= 1000000, FORMAT(v / 1000000, "#,0.##") & " mi",
+			        v >= 1000, FORMAT(v / 1000, "#,0.#") & " mil",
+			        FORMAT(v, "#,0"))
+		lineageTag: 92b67845-2d6d-4f7b-9dc3-907fd1413492
+
+	measure 'Receita media interfaturamento' =
+			
+			DIVIDE(
+				SUM('_Medidas Afretamento'[Vl Receita Afre Rlz Mes]),
+				[Volume Terc WS Int]
+			)
+		formatString: #,0.00
+		lineageTag: 51fe5855-b593-42a6-b2e2-ef63d666bb6b
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure Custo_medio_afretamento =
+			
+			DIVIDE(
+				SUM('_Medidas DRE Aberto'[Afretamento - CV Rlz Mes]),
+				SUM('_Medidas Operação Detalhada'[Qtd Volume Terceiro Saveiros Rlz Mes])
+			)
+		formatString: #,0.00
+		lineageTag: ea815bde-cdd8-4ca5-980a-ac4d4017a56f
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	column 'Vl Receita Afre Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f983dad7-a955-4a19-9a67-1d8912a3a57b
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 502dea5f-3e5f-4931-b522-163bb9b87859
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d10a5ce4-0efb-4ebb-b494-3f04f80e9323
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8bbaebec-c1e3-4b8e-bcd4-1d23c80b0a01
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f495dba2-c5bb-40ef-8775-ca257901844d
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3389aa1d-d980-4539-86b9-3b59893ad5f0
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc Terc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d049e246-ff8d-425b-9274-2ac59297e6f7
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc Terc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc Prop Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6161f662-80be-4af7-be7f-22551b819b57
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc Prop Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Rlz Terc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6ba3e47-f987-44ff-8d5d-434c7bb6adfb
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Rlz Terc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Rlz Prop Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 72358c89-6ea1-4b78-9332-cae986fa4a86
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Rlz Prop Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19ac01a9-7568-4c54-a234-478b5aa9c405
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40cd3961-e320-43a4-855f-67cf5ffddfd4
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 161223b4-4ebc-43a3-be04-d1ff07424af5
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eaad81d2-287a-4c25-93d2-cdb46526e1f7
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bf26be06-37f2-4089-a381-7f6f92b659e4
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtd_Volume_Afre_Orc_terc_YTD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 41fac584-c2dd-46a8-ab05-1d3187117790
+		summarizeBy: sum
+		sourceColumn: Qtd_Volume_Afre_Orc_terc_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc Prop YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bf5c4bd4-1df8-40c1-bc05-27d8f2ea269b
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc Prop YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Rlz Terc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b4ebd385-b833-432f-8a5c-9a54a9bf508b
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Rlz Terc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Rlz Prop YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1e82ce24-d3e7-42a1-be2a-abaa1de8fd63
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Rlz Prop YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6c7faa54-d04c-4ac1-a446-180543d547e1
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 42ad8ed9-2d45-4834-a37b-e7327c62721c
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ef664650-9770-4330-aecf-3c9fd126e0a3
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 272048c6-89a7-4700-8166-239739cf4a58
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6af49904-87da-4170-b50d-f4d0c49f47bf
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b906eb8e-82cc-4c1f-aeea-86febc6e7fc7
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aecff6fa-ebc9-4fc6-9c55-6b8f02e0a222
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 537c0943-e722-4b05-bbbc-d1490dcface4
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 692580a0-c485-4b17-9b55-630887768da8
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5a8487c2-b4db-44f0-adff-dd1d3bc2a429
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Afre Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 927334fd-3f16-455d-bf31-6a8b904ebb93
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Afre Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 42c797ed-243b-472d-a85e-fbb1bf780708
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c3968686-eba2-43b1-b20b-c0d15f524b69
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column Vl_Receita_Afre_Orc_exc_VC_Mes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 583fa617-e0bf-4c7f-9180-c75d5dd5ccea
+		summarizeBy: sum
+		sourceColumn: Vl_Receita_Afre_Orc_exc_VC_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Orc exc VC_YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d7748f6c-989d-4867-b025-99782e136dc6
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc exc VC_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5d7e4351-ce5b-417a-9420-afeb4b7559ee
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Afre Orc exc.VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09eb9a55-7489-4f4b-9a20-28d286a975a0
+		summarizeBy: sum
+		sourceColumn: Vl Receita Afre Orc exc.VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vl_Custo_Afre_Orc_exc_VC_Mes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 99d8ac6d-8877-46ff-8808-687cdf3948b9
+		summarizeBy: sum
+		sourceColumn: Vl_Custo_Afre_Orc_exc_VC_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc exc VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9dd7a29d-f49b-43d8-9265-e57a308f7e4f
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc exc VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f8510d51-0fef-460d-9f16-8c17258c3b2c
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Custo Afre Orc exc VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bef14853-921c-45c1-a1e1-0bbeff286ca5
+		summarizeBy: sum
+		sourceColumn: Vl Custo Afre Orc exc VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 17573c7d-3e80-49d7-8c91-45ccfc64108e
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b6ee953-701f-4b8c-894b-defa8fa97edd
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1aca3f94-b21a-4ea9-a3b5-24b4a95df404
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_OPERACAO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eef74f3-f1cc-4638-a33f-308e66d29441
+		summarizeBy: none
+		sourceColumn: DONO_OPERACAO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1219d974-9a26-47b3-87b9-272bfdc4afd1
+		summarizeBy: none
+		sourceColumn: OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c64bf81d-c833-445d-87b9-3047930c992d
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: 3d846430-0c88-4cb7-9f8d-92c095905652
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Qtd Volume Afre Rlz YTD'
+		dataType: double
+		lineageTag: 5c4c40b6-f63f-414d-bf25-ac3c96fc5ba7
+		summarizeBy: sum
+		sourceColumn: Vl Qtd Volume Afre Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Vl Qtd Volume Afre Rlz PYYTD'
+		dataType: double
+		lineageTag: df395f21-0ebf-45d2-9504-c3cc8c152717
+		summarizeBy: sum
+		sourceColumn: Vl Qtd Volume Afre Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '_Medidas Afretamento' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"591026ab-843a-4d53-a259-cf17fadc292b" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="591026ab-843a-4d53-a259-cf17fadc292b"]}[Data],
+				    Consulta_RL_DW_FATO_AFRETAMENTO_REB2_ = #"591026ab-843a-4d53-a259-cf17fadc292b"{[entity="Consulta_RL_DW_FATO_AFRETAMENTO_REB2",version=""]}[Data]
+				in
+				    Consulta_RL_DW_FATO_AFRETAMENTO_REB2_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

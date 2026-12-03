@@ -1,0 +1,356 @@
+table '_Medidas Operações Especiais'
+	lineageTag: 25b7ea7b-fc4e-4a53-95d0-9514876f1b21
+
+	measure Slicer_Possui_Operações_Especiais_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas Operações Especiais' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: 473a832c-b2ad-4d5d-8b42-2ba511ea19dd
+
+	measure Var_Receita_Mes = ```
+			Switch(TRUE  
+			        , SUM('_Medidas Operações Especiais'[Vl Receita Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operações Especiais'[Vl Receita Rlz MES]) > SUM('_Medidas Operações Especiais'[Vl Receita Orc MES]) 
+			                    , ABS(DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz MES]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc MES])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz MES]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc MES])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 083f5e24-6726-43b3-a1ba-0aaef772b086
+
+	measure Var_Receita_YTD = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operações Especiais'[Vl Receita Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operações Especiais'[Vl Receita Rlz YTD]) > SUM('_Medidas Operações Especiais'[Vl Receita Orc YTD]) 
+			                    , ABS(DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz YTD]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz YTD]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 38be0424-939c-43fa-8fa3-5b8d4f0aea9e
+
+	measure Var_Receita_exc_VC_Mes = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operações Especiais'[Vl Receita Rlz MES]) > SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC MES]) 
+			                    , ABS(DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz MES]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC MES])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz MES]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC MES])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1c598706-6646-4dcd-a349-15cc9ede8198
+
+	measure Var_Receita_exc_VC_YTD = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas Operações Especiais'[Vl Receita Rlz YTD]) > SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC YTD]) 
+			                    , ABS(DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz YTD]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas Operações Especiais'[Vl Receita Rlz YTD]) , SUM('_Medidas Operações Especiais'[Vl Receita Orc exc VC YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c2da68e6-a334-4e21-a828-3cd1753fbcb0
+
+	column 'Tipo Especial Nivel1'
+		dataType: string
+		lineageTag: f8dac7e4-362e-45d8-8fef-356ba2ad9b13
+		summarizeBy: none
+		sourceColumn: Tipo Especial Nivel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4a9e0022-58f0-4f15-b94a-78de34c3f793
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3df29f7b-feb0-4d9f-8cd8-c6f92c008549
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 79b5d586-5d11-4eda-94bb-3ff2e000c36b
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 563306f5-a942-4a4a-871a-e6a4ce14642b
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed6861c1-673c-4d13-a5c5-a6f674a79983
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 966b9450-397b-4fa0-9b8b-0e86298506ab
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a629daf-e3eb-4d0a-9c16-b2e8897bea9b
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ef948bb2-73cb-417c-9f1d-ce9be1244d94
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 086f75ad-9de3-41c2-9e05-3bbbf0be30c2
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5af68c89-7788-4a04-acdb-a257fc0e12d0
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9784de1b-f4cd-4a29-9030-fb3416457136
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 070cd96b-07fa-466e-991f-f785428ecb61
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: dfacfa73-73de-4425-a95d-18ffbecf96bc
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 211fee65-123e-4e03-9936-746263728064
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5b31a048-2fd1-4426-a9d4-e491f59a5e1d
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column 'Filtro Volume Saveiros'
+		dataType: string
+		lineageTag: 324f4c2c-0159-4a09-9d33-0675c3308e7a
+		summarizeBy: none
+		sourceColumn: Filtro Volume Saveiros
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro Volume Saveiros com BSM'
+		dataType: string
+		lineageTag: 23b221eb-8d6b-4188-bb19-b73544ad86fa
+		summarizeBy: none
+		sourceColumn: Filtro Volume Saveiros com BSM
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPER_ESPECIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ae783f8-b2cd-4364-a901-9369592a576d
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1966f50a-4216-408b-a512-d34b4e9f1877
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c818c7b-9d88-4966-a0f3-b5f5f770b28f
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cfde6f21-d932-4385-a8b2-3cc93e174da5
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_CARTEIRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: eb115dfe-14db-4ccf-bce4-75601b4b113f
+		summarizeBy: none
+		sourceColumn: PERFIL_CARTEIRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_OPERACAO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1447cb49-669d-4453-a03f-c819f1e1f279
+		summarizeBy: none
+		sourceColumn: TIPO_OPERACAO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_OPERACAO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eafc727-c4d4-4aa4-a9af-65279ab81200
+		summarizeBy: none
+		sourceColumn: DONO_OPERACAO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 39fda44d-8cb9-4e0e-9f11-dcbb283b53a4
+		summarizeBy: none
+		sourceColumn: CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e7eb110c-9f98-4919-99a0-d3f3697ff18b
+		summarizeBy: none
+		sourceColumn: OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d38f83de-410e-41fd-80ca-eafd2a827241
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: 3b45ccc4-d0a8-4f87-b1e8-9dba56ae5731
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILTRO_PETROBRAS
+		dataType: string
+		lineageTag: 5834b6c9-9ef8-454a-ad1c-48e22779cfde
+		summarizeBy: none
+		sourceColumn: FILTRO_PETROBRAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_DWTPLNAVEG
+		dataType: int64
+		formatString: 0
+		lineageTag: 4327d339-5f8b-4768-8998-88319cdee783
+		summarizeBy: none
+		sourceColumn: ID_DWTPLNAVEG
+
+		annotation SummarizationSetBy = User
+
+	partition '_Medidas Operações Especiais' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Operacoes_Especiais0 AS #(lf)    (#(lf)    SELECT#(lf)        IND_TIPO_NIVEL1 AS IND_TIPO_NIVEL1, #(lf)        VALOR_RECEITA_ORCADO_MES AS VALOR_RECEITA_ORCADO_MES, #(lf)        VALOR_RECEITA_REALIZADO_MES AS VALOR_RECEITA_REALIZADO_MES, #(lf)        VALOR_RECEITA_ORCADO_YTD AS VALOR_RECEITA_ORCADO_YTD, #(lf)        VALOR_RECEITA_REALIZADO_YTD AS VALOR_RECEITA_REALIZADO_YTD, #(lf)        VALOR_RECEITA_ORCADO_PY AS VALOR_RECEITA_ORCADO_PY, #(lf)        VALOR_RECEITA_REALIZADO_PY AS VALOR_RECEITA_REALIZADO_PY, #(lf)        VALOR_RECEITA_ORCADO_PYYTD AS VALOR_RECEITA_ORCADO_PYYTD, #(lf)        VALOR_RECEITA_REALIZADO_PYYTD AS VALOR_RECEITA_REALIZADO_PYYTD, #(lf)        VALOR_RECEITA_ORCADO_EXVC_MES AS VALOR_RECEITA_ORCADO_EXVC_MES, #(lf)        VALOR_RECEITA_ORCADO_EXVC_YTD AS VALOR_RECEITA_ORCADO_EXVC_YTD, #(lf)        VALOR_RECEITA_ORCADO_EXVC_PY AS VALOR_RECEITA_ORCADO_EXVC_PY, #(lf)        VALOR_RECEITA_ORCADO_EXVC_PYTD AS VALOR_RECEITA_ORCADO_EXVC_PYTD, #(lf)        ORIGEM AS ORIGEM, #(lf)        USD_MEDIO_RLZ AS USD_MEDIO_RLZ, #(lf)        USD_MEDIO_ORC AS USD_MEDIO_ORC, #(lf)        CASE #(lf)            WHEN #(lf)                OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    103 ) OR#(lf)                DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    131 )#(lf)                THEN#(lf)                    'Sim'#(lf)            ELSE 'Não'#(lf)        END AS ""Filtro Volume Saveiros"", #(lf)        CASE #(lf)            WHEN #(lf)                OPERADOR_SEQ_ID IN ( #(lf)                    60, #(lf)                    47, #(lf)                    86, #(lf)                    53, #(lf)                    103 ) OR#(lf)                DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    45, #(lf)                    96, #(lf)                    49, #(lf)                    131 )#(lf)                THEN#(lf)                    'Sim'#(lf)            ELSE 'Não'#(lf)        END AS ""Filtro Volume Saveiros com BSM"", #(lf)        OPER_ESPECIAL_SEQ_ID AS OPER_ESPECIAL_SEQ_ID, #(lf)        TEMPO_ID AS TEMPO_ID, #(lf)        FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)        DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)        PERFIL_CARTEIRA_SEQ_ID AS PERFIL_CARTEIRA_SEQ_ID, #(lf)        TIPO_OPERACAO_SEQ_ID AS TIPO_OPERACAO_SEQ_ID, #(lf)        DONO_OPERACAO_SEQ_ID AS DONO_OPERACAO_SEQ_ID, #(lf)        CLIENTE_SEQ_ID AS CLIENTE_SEQ_ID, #(lf)        OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)        DAT_INCL AS DAT_INCL, #(lf)        USU_INCL AS USU_INCL, #(lf)        FILTRO_PETROBRAS_E_GUAIBA AS FILTRO_PETROBRAS_E_GUAIBA, #(lf)        ID_DWTPLNAVEG AS ID_DWTPLNAVEG#(lf)    FROM#(lf)        ADMBIRB.RL_DW_FATO_OPERACAO_ESP_REB #(lf)    )#(lf)SELECT#(lf)    IND_TIPO_NIVEL1 AS ""Tipo Especial Nivel1"", #(lf)    VALOR_RECEITA_ORCADO_MES AS ""Vl Receita Orc Mes"", #(lf)    VALOR_RECEITA_REALIZADO_MES AS ""Vl Receita Rlz Mes"", #(lf)    VALOR_RECEITA_ORCADO_YTD AS ""Vl Receita Orc YTD"", #(lf)    VALOR_RECEITA_REALIZADO_YTD AS ""Vl Receita Rlz YTD"", #(lf)    VALOR_RECEITA_ORCADO_PY AS ""Vl Receita Orc PY"", #(lf)    VALOR_RECEITA_REALIZADO_PY AS ""Vl Receita Rlz PY"", #(lf)    VALOR_RECEITA_ORCADO_PYYTD AS ""Vl Receita Orc PYYTD"", #(lf)    VALOR_RECEITA_REALIZADO_PYYTD AS ""Vl Receita Rlz PYYTD"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_MES AS ""Vl Receita Orc exc VC Mes"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_YTD AS ""Vl Receita Orc exc VC YTD"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_PY AS ""Vl Receita Orc exc VC PY"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_PYTD AS ""Vl Receita Orc exc VC PYYTD"", #(lf)    ORIGEM AS ""Origem"", #(lf)    USD_MEDIO_RLZ AS ""Dolar Médio Real"", #(lf)    USD_MEDIO_ORC AS ""Dolar Médio Orçamento"", #(lf)    ""Filtro Volume Saveiros"" AS ""Filtro Volume Saveiros"", #(lf)    ""Filtro Volume Saveiros com BSM"" AS ""Filtro Volume Saveiros com BSM"", #(lf)    OPER_ESPECIAL_SEQ_ID AS OPER_ESPECIAL_SEQ_ID, #(lf)    TEMPO_ID AS TEMPO_ID, #(lf)    FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)    DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)    PERFIL_CARTEIRA_SEQ_ID AS PERFIL_CARTEIRA_SEQ_ID, #(lf)    TIPO_OPERACAO_SEQ_ID AS TIPO_OPERACAO_SEQ_ID, #(lf)    DONO_OPERACAO_SEQ_ID AS DONO_OPERACAO_SEQ_ID, #(lf)    CLIENTE_SEQ_ID AS CLIENTE_SEQ_ID, #(lf)    OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)    DAT_INCL AS DAT_INCL, #(lf)    USU_INCL AS USU_INCL, #(lf)    FILTRO_PETROBRAS_E_GUAIBA AS FILTRO_PETROBRAS, #(lf)    ID_DWTPLNAVEG AS ID_DWTPLNAVEG#(lf)FROM#(lf)    Operacoes_Especiais0", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

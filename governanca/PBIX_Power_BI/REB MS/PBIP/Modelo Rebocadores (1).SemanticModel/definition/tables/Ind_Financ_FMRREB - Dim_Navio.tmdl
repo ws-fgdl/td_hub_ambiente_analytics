@@ -1,0 +1,52 @@
+table 'Ind_Financ_FMRREB - Dim_Navio'
+	lineageTag: 16d5adc4-5615-4391-ab17-976029611d21
+
+	column COD_NAVIO
+		dataType: int64
+		formatString: 0
+		lineageTag: b25fdc1d-0f52-414b-831e-0cf13bbf9060
+		summarizeBy: none
+		sourceColumn: COD_NAVIO
+
+		annotation SummarizationSetBy = User
+
+	column DESC_NAVIO
+		dataType: string
+		lineageTag: 2a06e381-2b4d-4b20-b793-a96b962e3254
+		summarizeBy: none
+		sourceColumn: DESC_NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DWT
+		dataType: double
+		lineageTag: 482881c8-42cf-492d-b257-513a65309129
+		summarizeBy: sum
+		sourceColumn: DWT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESC_FILIAL_NAVIO
+		dataType: string
+		lineageTag: 0f7383b6-bfd6-4800-92b9-b25c3dc0b99f
+		summarizeBy: none
+		sourceColumn: DESC_FILIAL_NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Navio' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_DIM_NAVIO0.COD_NAVIO AS Cod_Navio, #(lf)    RL_DIM_NAVIO0.DSC AS Desc_Navio, #(lf)    RL_DIM_NAVIO0.DWT AS DWT, #(lf)    RL_DIM_NAVIO0.DSC_FILIAL AS Desc_Filial_Navio#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_DIM_NAVIO.COD_NAVIO, #(lf)        RL_DIM_NAVIO.DSC, #(lf)        RL_DIM_NAVIO.DWT, #(lf)        RL_DIM_NAVIO.DSC_FILIAL#(lf)    FROM#(lf)        ADMBIRB.RL_DIM_NAVIO RL_DIM_NAVIO#(lf)    ) RL_DIM_NAVIO0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_NAVIO", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

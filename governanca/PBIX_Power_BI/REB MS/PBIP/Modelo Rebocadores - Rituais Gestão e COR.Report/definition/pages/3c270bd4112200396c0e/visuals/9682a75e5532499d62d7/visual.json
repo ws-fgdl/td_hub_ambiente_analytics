@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "9682a75e5532499d62d7",
+  "position": {
+    "x": 579.08847184986587,
+    "y": 110.02680965147452,
+    "z": 3000,
+    "height": 308.84718498659515,
+    "width": 700.69705093833772,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MARKET_SHARE_TIF"
+                    }
+                  },
+                  "Property": "SIGLA_EMPRESA"
+                }
+              },
+              "queryRef": "MARKET_SHARE_TIF.SIGLA_EMPRESA",
+              "nativeQueryRef": "SIGLA_EMPRESA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MARKET_SHARE_TIF"
+                    }
+                  },
+                  "Property": "MS Frota Mês"
+                }
+              },
+              "queryRef": "MARKET_SHARE_TIF.MS Frota Mês",
+              "nativeQueryRef": "MS Frota Mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MARKET_SHARE_TIF"
+                    }
+                  },
+                  "Property": "Frota Mês"
+                }
+              },
+              "queryRef": "MARKET_SHARE_TIF.Frota Mês",
+              "nativeQueryRef": "Frota Mês"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MARKET_SHARE_TIF"
+                        }
+                      },
+                      "Property": "M_FA_MES_CORRENTE"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(MARKET_SHARE_TIF.M_FA_MES_CORRENTE)",
+              "nativeQueryRef": "Soma de M_FA_MES_CORRENTE"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MARKET_SHARE_TIF"
+                        }
+                      },
+                      "Property": "M_FA_TT_MES_CORRENTE"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(MARKET_SHARE_TIF.M_FA_TT_MES_CORRENTE)",
+              "nativeQueryRef": "Soma de M_FA_TT_MES_CORRENTE"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

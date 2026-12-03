@@ -1,0 +1,289 @@
+table '_Medidas Estoque'
+	lineageTag: c0de442e-2c6b-4781-a989-e3310cfd0eee
+
+	measure '% Utilizado' = divide(sum('_Medidas Estoque'[Vl Utilizado]), sum('_Medidas Estoque'[Vl Estoque Total]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e3ced464-13e5-43ce-b480-8f92a30b230a
+
+	measure '% Não Utilizado' = 1 - [% Utilizado]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0bc55c99-aa83-40c9-9496-26c6253c9442
+
+	measure '% Utilizado PY' = divide(sum('_Medidas Estoque'[Vl Utilizado PY]), sum('_Medidas Estoque'[Vl Não Utilizado PY]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 27abc2c3-b3b3-440b-b17a-db00dc0b02e9
+
+	measure '% Não Utilizado PY' = 1 - [% Utilizado PY]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ef06cd13-5573-4262-b8eb-d991dd8b0b2e
+
+	column TEMPO_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c6cff3c-ea62-44ad-be9d-bbcd55ca1fff
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COORDENADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79fb5080-9cc4-4770-9142-75f26744372c
+		summarizeBy: none
+		sourceColumn: COORDENADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column SUPERVISOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14a65d36-ef60-443f-928d-5088cd6cc097
+		summarizeBy: none
+		sourceColumn: SUPERVISOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15c5d182-faa1-4ab5-8cd7-6d79ec70549d
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column TP_REQUISICAO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d0e4c4aa-f2ce-4f54-b9a0-353f197e6356
+		summarizeBy: none
+		sourceColumn: TP_REQUISICAO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column NUM_MATERIAL
+		dataType: string
+		isHidden
+		lineageTag: 78cdb706-9d35-42ba-8d84-6bc2a70bcdec
+		summarizeBy: none
+		sourceColumn: NUM_MATERIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATERIAL
+		dataType: string
+		isHidden
+		lineageTag: d1854555-cf03-466e-9620-83cca3fea748
+		summarizeBy: none
+		sourceColumn: MATERIAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt Requisicao'
+		dataType: double
+		formatString: 0
+		lineageTag: 75a29f84-b3f7-4f24-bfad-045da82990bc
+		summarizeBy: sum
+		sourceColumn: Qt Requisicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt Requisicao PY'
+		dataType: double
+		formatString: 0
+		lineageTag: 54b6a28b-333d-4607-9e45-e0769adc7f1f
+		summarizeBy: sum
+		sourceColumn: Qt Requisicao PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt Requisicao YTD'
+		dataType: double
+		formatString: 0
+		lineageTag: 00fca100-bb91-4253-9bb9-8b021c75b9a2
+		summarizeBy: sum
+		sourceColumn: Qt Requisicao YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qt Requisicao PYTD'
+		dataType: double
+		formatString: 0
+		lineageTag: 5f4e984d-7166-4fd9-92ba-fe78bac07f90
+		summarizeBy: sum
+		sourceColumn: Qt Requisicao PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Estoque Total'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2715f874-fc54-485f-80c0-6690532782a3
+		summarizeBy: sum
+		sourceColumn: Vl Estoque Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Estoque Total PY'
+		dataType: double
+		formatString: 0.00
+		lineageTag: fa2338ea-e75b-4880-83b8-af078066e812
+		summarizeBy: sum
+		sourceColumn: Vl Estoque Total PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Nao Utilizado Total YTD'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 370e94c2-f498-4e39-a1ca-0f5d59f9722b
+		summarizeBy: sum
+		sourceColumn: Vl Nao Utilizado Total YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Nao Utilizado Total PYTD'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8dd9aec0-3772-41c7-b406-82830ece43ef
+		summarizeBy: sum
+		sourceColumn: Vl Nao Utilizado Total PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Utilizado'
+		dataType: double
+		formatString: 0.00
+		lineageTag: e9706cad-050d-41c7-bb94-8c9b86a27b57
+		summarizeBy: sum
+		sourceColumn: Vl Utilizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Utilizado PY'
+		dataType: double
+		formatString: 0.00
+		lineageTag: f150b105-2e8e-454a-a41c-783137d153a7
+		summarizeBy: sum
+		sourceColumn: Vl Utilizado PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Utilizado YTD'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6205eb1f-847f-43da-ae46-1803865f8476
+		summarizeBy: sum
+		sourceColumn: Vl Utilizado YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Utilizado PYTD'
+		dataType: double
+		formatString: 0.00
+		lineageTag: a2571a36-72be-47e8-90e1-e54d56e15e23
+		summarizeBy: sum
+		sourceColumn: Vl Utilizado PYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Carga BI'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 37221058-6fa7-4fdc-8a22-3c6aa066a103
+		summarizeBy: none
+		sourceColumn: Data Carga BI
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		isHidden
+		lineageTag: 31a0c04b-69ed-403f-9064-330f75d10e89
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requisição Reposição'
+		dataType: double
+		formatString: 0
+		lineageTag: b29a6c61-c85f-40ad-bfff-fc370a220c42
+		summarizeBy: sum
+		sourceColumn: Requisição Reposição
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requisição por Demanda'
+		dataType: double
+		formatString: 0
+		lineageTag: 76989db2-b92c-4ab9-b23d-62548ff95a85
+		summarizeBy: sum
+		sourceColumn: Requisição por Demanda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Não Utilizado'
+		dataType: double
+		formatString: 0.00
+		lineageTag: af79607b-bde1-462a-8565-c6190b67bc75
+		summarizeBy: sum
+		sourceColumn: Vl Não Utilizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Não Utilizado PY'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0382490c-8505-40fd-adbe-fdcc6da7e8fa
+		summarizeBy: sum
+		sourceColumn: Vl Não Utilizado PY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas Estoque' = m
+		mode: import
+		queryGroup: Estoque
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_PM_FATO_ESTOQUE", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"QT_REQUISICAO_MES", "Qt Requisicao"}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "Requisição Reposição", each if [TP_REQUISICAO_SEQ_ID] = 3 then [Qt Requisicao] else 0),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Requisição Reposição", type number}}),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Tipo Alterado", "Requisição por Demanda", each if [TP_REQUISICAO_SEQ_ID] = 2 then [Qt Requisicao] else 0),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada1",{{"Requisição por Demanda", type number}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado1",{{"QT_REQUISICAO_PY", "Qt Requisicao PY"}, {"QT_REQUISICAO_YTD", "Qt Requisicao YTD"}, {"QT_REQUISICAO_PYYTD", "Qt Requisicao PYYTD"}, {"VL_NAO_UTILIZADO_MES", "Vl Estoque Total"}, {"VL_UTILIZADO_MES", "Vl Utilizado"}}),
+				    #"Subtração Inserida" = Table.AddColumn(#"Colunas Renomeadas1", "Subtração", each [Vl Estoque Total] - [Vl Utilizado], type number),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Subtração Inserida",{{"Subtração", "Vl Não Utilizado"}, {"VL_NAO_UTILIZADO_PY", "Vl Estoque Total PY"}, {"Qt Requisicao PYYTD", "Qt Requisicao PYTD"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas2", "Vl Não Utilizado PY", each [Vl Estoque Total PY] - [VL_UTILIZADO_PY]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Vl Não Utilizado PY", type number}}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Tipo Alterado2",{{"VL_NAO_UTILIZADO_YTD", "Vl Nao Utilizado Total YTD"}, {"VL_NAO_UTILIZADO_PYYTD", "Vl Nao Utilizado Total PYTD"}, {"VL_UTILIZADO_PY", "Vl Utilizado PY"}, {"VL_UTILIZADO_YTD", "Vl Utilizado YTD"}, {"VL_UTILIZADO_PYYTD", "Vl Utilizado PYTD"}, {"DAT_INCL", "Data Carga BI"}})
+				in
+				    #"Colunas Renomeadas3"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

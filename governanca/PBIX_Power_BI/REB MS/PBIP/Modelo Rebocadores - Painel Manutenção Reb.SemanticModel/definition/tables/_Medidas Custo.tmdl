@@ -1,0 +1,939 @@
+table '_Medidas Custo'
+	lineageTag: 59e452d4-2133-4972-bb4d-42a58ccfa9c3
+
+	measure 'Total geral' = SUM('_Medidas Custo'[VL_RLZ_REAL_MES])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a88179c6-3dda-4191-a8eb-f7dbed0dbe78
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Sinal Variação USD C/VC' = if(sum('_Medidas Custo'[Variação USD C/Var.Cambial OLD]) < 0 , -999999, if(sum('_Medidas Custo'[Variação USD C/Var.Cambial OLD]) = 0, 0, 999999 ))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: bad703ca-6a81-4fc5-b381-80cb87bfb62a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sinal Variação_USD_CVC' = if(sum('_Medidas Custo'[Variação USD C/Var.Cambial OLD]) > 0 , sum('_Medidas Custo'[Variação USD C/Var.Cambial OLD]) - 1000 , sum('_Medidas Custo'[Variação USD C/Var.Cambial OLD]) + 1000 )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e6617c97-46c2-4977-929e-51d369de58a9
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sinal Variação BRL' = if( sum('_Medidas Custo'[Variação BRL]) > 0 , sum('_Medidas Custo'[Variação BRL]) - 1000 , sum('_Medidas Custo'[Variação BRL]) + 1000 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 64b9a0e1-bae2-4ff2-a0a2-7695814e3875
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Realizado BRL' = sum('_Medidas Custo'[VL_RLZ_REAL_MES])
+		formatString: #,0.00
+		lineageTag: 9c47697f-bacb-4ada-ba80-ffb480c4a28f
+
+	measure 'Realizado BRL PY' = ```
+			 sum('_Medidas Custo'[VL_RLZ_REAL_PY])
+			```
+		formatString: #,0.00
+		lineageTag: 35569314-d383-4406-bcee-8ce031c6d2ed
+
+	measure 'Realizado BRL YTD' = ```
+			 sum('_Medidas Custo'[VL_RLZ_REAL_YTD])
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 19856c2b-b24a-4903-b1d9-8ed1ee26375b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Realizado BRL PYTD' = ```
+			 sum('_Medidas Custo'[VL_RLZ_REAL_PYTD])
+			```
+		formatString: #,0.00
+		lineageTag: 3bd8a5c3-0ba2-4f73-98f8-62b7521d88a7
+
+	measure 'Realizado USD' = ```
+			 sum('_Medidas Custo'[VL_RLZ_USD_MES])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 39cd2e4a-6375-4f8a-974b-eac2655d5357
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Realizado USD PY' = ```
+			 sum('_Medidas Custo'[VL_RLZ_USD_PY])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 27f7a982-1910-4597-8499-dd41db8f5a38
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Realizado USD YTD' = ```
+			 sum('_Medidas Custo'[VL_RLZ_USD_YTD])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6bcd9f3d-a126-472d-bd4d-16aacd5bef12
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Realizado USD PYTD' = ```
+			 sum('_Medidas Custo'[VL_RLZ_USD_PYTD])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 60036df5-0fdf-4bc9-baf8-1985af04b213
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Orçado BRL' = ```
+			 sum('_Medidas Custo'[VL_ORC_REAL_MES])
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c960451f-0c54-4fc7-8618-30bcc453986e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orçado BRL PY' = ```
+			 sum('_Medidas Custo'[VL_ORC_REAL_PY])
+			```
+		formatString: #,0.00
+		lineageTag: 364921a6-532a-4353-bd30-9b3747bb4ca8
+
+	measure 'Orçado BRL YTD' = ```
+			 sum('_Medidas Custo'[VL_ORC_REAL_YTD])
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6d4ead2b-4328-4065-84cd-b7e2e25f9862
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orçado BRL PYTD' = ```
+			 sum('_Medidas Custo'[VL_ORC_REAL_PYTD])
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 9cd42f10-438f-4c33-8ce8-d0fdc6f67ed4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orçado USD' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_MES])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: be29794c-0cc1-4f6a-9025-56206f96e056
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Orçado USD PY' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_PY])
+			```
+		formatString: #,0
+		lineageTag: 98e92fb6-b947-49c6-b0c5-2c4d051214e4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Orçado USD YTD' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_YTD])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 55b25d66-07a3-42bd-ae5c-bbcbda1f5102
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Orçado USD PYTD' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_PYTD])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 70132936-bbcc-4fb9-8335-15e433555368
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Orçado USD C/Var.Cambial' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_EXVC_MES])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4b1ee966-3394-4c9c-9956-14a834fa9802
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Orçado USD PY C/Var.Cambial' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_EXVC_PY])
+			```
+		formatString: #,0
+		lineageTag: 1fecadee-57cf-4c07-b118-74df897a4378
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Orçado USD YTD C/Var.Cambial' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_EXVC_YTD])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 222891ce-4e7c-4f56-9e32-e14641c1db1a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Orçado USD PYTD C/Var.Cambial' = ```
+			 sum('_Medidas Custo'[VL_ORC_USD_EXVC_PYTD])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4467e3a8-f6fa-438a-8c14-db68da758e3a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variação USD C/Var.Cambial 2' = ```
+			 Sum('_Medidas Custo'[VAR_ORC_RLZ_USD_EXVC_MES])
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 764ed568-3203-43e2-a36e-23c5e78958cb
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variação BRL 2' = ```
+			 Sum('_Medidas Custo'[VAR_ORC_RLZ_BRL_MES])
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: f0f8ca96-1ded-463e-95b8-2585ffee5b05
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '%Crescimento Orçado BRL PY' = ```
+			DIVIDE([Orçado BRL]-[Orçado BRL PY],[Orçado BRL PY])  
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d665a512-2edd-4feb-8cba-1289797283e8
+
+	measure '%Crescimento USD PY C/Variação Cambial' = DIVIDE([Orçado USD YTD C/Var.Cambial]-[Orçado USD PY C/Var.Cambial],[Orçado USD PY C/Var.Cambial])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4a7e6842-c5a6-4b26-beda-7646ceb4e7f1
+
+	measure '%Crescimento Realizado BRL PY' = ```
+			DIVIDE([Realizado BRL]-[Realizado BRL PY],[Realizado BRL PY])  
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5b94de69-0dd6-4294-b935-b4eba5a48413
+
+	measure '% Crescimento Orçado BRL PY' = DIVIDE([Orçado BRL]-[Orçado BRL PY],[Orçado BRL PY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8475580b-9f39-4979-875f-6377b2b0086d
+
+	column TEMPO_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 149a75e2-ca0c-4314-b2e7-cc27db3970a1
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ORDEM_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91775f24-d2b7-4260-b0e5-af9a1d12b37b
+		summarizeBy: none
+		sourceColumn: TP_ORDEM_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96bbab4a-72fd-4a5a-944c-02a46c8cf05b
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPERVISOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63e0aa1d-37de-4e97-a21f-e9fea2a3e71d
+		summarizeBy: none
+		sourceColumn: SUPERVISOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COORDENADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8f70f276-7053-4ef9-ab10-c968ab7f7363
+		summarizeBy: none
+		sourceColumn: COORDENADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EQUIPAMENTO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24414d48-b30e-47a3-a60c-5c2c190b1cf3
+		summarizeBy: none
+		sourceColumn: EQUIPAMENTO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REBOCADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20c5b6a5-0430-438d-879e-9d5cc4d9f388
+		summarizeBy: none
+		sourceColumn: REBOCADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_CUSTO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 34e604f6-513a-4d24-ae4a-a29b7f113904
+		summarizeBy: none
+		sourceColumn: TP_CUSTO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Divisão
+		dataType: string
+		lineageTag: f3bec9f7-cc96-4b24-8772-52834126e3fc
+		summarizeBy: none
+		sourceColumn: Divisão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VL_RLZ_REAL_MES
+		dataType: double
+		isHidden
+		lineageTag: 5f8363f4-6ce8-4e55-a3bf-8e1b04b2a9e7
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_REAL_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_REAL_PY
+		dataType: double
+		isHidden
+		lineageTag: 09d96ba5-611b-4316-b7e7-35d53f9e65a3
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_REAL_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_REAL_YTD
+		dataType: double
+		isHidden
+		lineageTag: e7a14dab-3308-4c77-8d30-422c919f1f5a
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_REAL_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_REAL_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 564522ac-d184-44a2-b756-82435d04dac6
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_REAL_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_USD_MES
+		dataType: double
+		isHidden
+		lineageTag: c63f4348-1a12-4309-9612-c07201911b49
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_USD_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_USD_PY
+		dataType: double
+		isHidden
+		lineageTag: 604344f4-b4bb-42d0-986f-160798392b15
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_USD_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_USD_YTD
+		dataType: double
+		isHidden
+		lineageTag: 42a21b9b-b473-4c2f-8ab8-109d5fb86f7d
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_USD_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_RLZ_USD_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 4ef88c20-0179-4340-b306-36d29ea4b3ad
+		summarizeBy: sum
+		sourceColumn: VL_RLZ_USD_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_REAL_MES
+		dataType: double
+		isHidden
+		lineageTag: e0ec0346-8bf8-4a8a-9963-623ce088cb21
+		summarizeBy: sum
+		sourceColumn: VL_ORC_REAL_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_REAL_PY
+		dataType: double
+		isHidden
+		lineageTag: 75dcbdc0-f5c8-4056-949a-0382ecce6bd4
+		summarizeBy: sum
+		sourceColumn: VL_ORC_REAL_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_REAL_YTD
+		dataType: double
+		isHidden
+		lineageTag: 2c82ce6c-2dd7-4433-b20c-5c51c0ddb0f3
+		summarizeBy: sum
+		sourceColumn: VL_ORC_REAL_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_REAL_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 8280d47c-202c-4401-9b97-d230b91e3c5c
+		summarizeBy: sum
+		sourceColumn: VL_ORC_REAL_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_MES
+		dataType: double
+		isHidden
+		lineageTag: 85131165-74b6-43ce-b2fd-85c793768e61
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_PY
+		dataType: double
+		isHidden
+		lineageTag: 0b36001b-4f2e-4356-83a4-ffdd591c1636
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_YTD
+		dataType: double
+		isHidden
+		lineageTag: 12d345b7-ce15-4968-bed6-55eb495e5a95
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_PYTD
+		dataType: double
+		isHidden
+		lineageTag: a66674a1-8264-41e9-9803-1809693eb79b
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_EXVC_MES
+		dataType: double
+		isHidden
+		lineageTag: 1c6b8577-90c8-498e-9611-4a875873a146
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_EXVC_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_EXVC_PY
+		dataType: double
+		isHidden
+		lineageTag: d35d7424-f63b-4311-8312-2c80e6dcdd44
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_EXVC_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_EXVC_YTD
+		dataType: double
+		isHidden
+		lineageTag: c5f8ac83-afaa-469c-b5aa-c433622a67a2
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_EXVC_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORC_USD_EXVC_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 89c1e5fa-2643-4596-ac1d-ad6703e1dd0c
+		summarizeBy: sum
+		sourceColumn: VL_ORC_USD_EXVC_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Carga BI'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e6340c57-99bf-437d-b2a9-5333eee21374
+		summarizeBy: none
+		sourceColumn: Data Carga BI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		isHidden
+		lineageTag: f25be5b1-08fa-4451-b6c1-18017d19f157
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'USD Mês'
+		dataType: double
+		formatString: 0.00
+		lineageTag: e464b74a-29c8-425d-be2d-2599d63cc349
+		summarizeBy: none
+		sourceColumn: USD Mês
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'USD Orçado'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 008653d6-5a08-491a-9e69-b338da12267e
+		summarizeBy: none
+		sourceColumn: USD Orçado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column PERCENTUAL_PACOTE_USD
+		dataType: double
+		isHidden
+		lineageTag: 2d73b6fd-4eca-4465-8259-5e521c8f5aca
+		summarizeBy: sum
+		sourceColumn: PERCENTUAL_PACOTE_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAR_ORC_RLZ_USD_EXVC_MES
+		dataType: double
+		isHidden
+		lineageTag: a16522e6-b0bf-4661-9f62-414ef92ed1e9
+		summarizeBy: sum
+		sourceColumn: VAR_ORC_RLZ_USD_EXVC_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAR_ORC_RLZ_BRL_MES
+		dataType: double
+		isHidden
+		lineageTag: cb517a10-95ee-4b69-9d9c-5e0c8ac27d09
+		summarizeBy: sum
+		sourceColumn: VAR_ORC_RLZ_BRL_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Corretiva = if ('_Medidas Custo'[TP_ORDEM_SEQ_ID] = 1 /* ZM01 */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 848add51-a2cc-4f74-be3a-b819d6ac9e5d
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Preventiva = if ('_Medidas Custo'[TP_ORDEM_SEQ_ID] = 2 /* ZM02 */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ba98746d-ec23-479c-95ce-51dfaaaad45f
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Classificadora = if ('_Medidas Custo'[TP_ORDEM_SEQ_ID] = 24 /* ZM15 */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: f539b0ed-09e7-4a1d-a7ba-c29a48312b01
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column IWS = if ('_Medidas Custo'[TP_ORDEM_SEQ_ID] = 25 /* ZM16 */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: d111c718-8c95-4bbb-812e-9c78510cb9da
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Conservação = if ('_Medidas Custo'[TP_ORDEM_SEQ_ID] = 26 /* ZM18 */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3c89c493-4a60-44bf-8999-799d2b478a5d
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Calibração = if ('_Medidas Custo'[TP_ORDEM_SEQ_ID] = 23 /* ZM13 */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1905fff7-9eed-40db-9ad4-ffd6d5b5d263
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Manutenção = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 1 /* Manutencao */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5d21a3ed-b1bc-4939-80d4-6f042930d1df
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Lubrificante = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 3 /* Lubrificante */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1a4381db-011c-47b8-89f3-0905564db203
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Classificadora2 = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 2 /* Classificadora */ , '_Medidas Custo'[VL_RLZ_REAL_MES] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 82c68da1-2d67-4010-b3d9-704a3b1b07bd
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Variação BRL' = '_Medidas Custo'[VL_ORC_REAL_MES] - '_Medidas Custo'[VL_RLZ_REAL_MES]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a98e3e02-470b-46cd-8142-c4fca938f3a1
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Var Manutenção BRL' = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 1 /* Manutencao */ , '_Medidas Custo'[Variação BRL] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 16016e3e-ef2e-467f-bc36-392f673ed299
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Var Lubrificante BRL' = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 3 /* Lubrificante */ , '_Medidas Custo'[Variação BRL] , 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1e94585b-a3ad-48e4-b91b-ffdcc654dabb
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Rlz Manutenção USD' = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 1 /* Manutencao */ , '_Medidas Custo'[VL_RLZ_USD_MES] , 0 )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7cbe953e-9b1d-4391-a726-9e0eefbb1a68
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Variação USD C/Var.Cambial OLD' = '_Medidas Custo'[VL_ORC_USD_EXVC_MES] - '_Medidas Custo'[VL_RLZ_USD_MES]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d1795dfa-f35d-47a5-ae6c-4a33a9089d91
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Var Manutenção USD C/VC' = if('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 1 /* Manutencao */ , '_Medidas Custo'[Variação USD C/Var.Cambial OLD] , 0 )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 48f4a386-424a-4bb7-a096-83187c8f7216
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Rlz Lubrificante USD' = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 3 /* Lubrificante */ , '_Medidas Custo'[VL_RLZ_USD_MES] , 0 )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cf17ebad-b5b8-411f-94c5-96904ed3bf0a
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Var Lubrificante USD C/VC' = if ('_Medidas Custo'[TP_CUSTO_SEQ_ID] = 3 /* Lubrificante */ , '_Medidas Custo'[Variação USD C/Var.Cambial OLD] , 0 )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 87ef4f33-1b03-4eab-8b9b-ba1d9c5cc521
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Variação BRL PY' = '_Medidas Custo'[VL_ORC_REAL_PY] - '_Medidas Custo'[VL_RLZ_REAL_PY]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6de86eba-a9b0-450f-a1e6-e3da79d1b16b
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Variação BRL YTD' = '_Medidas Custo'[VL_ORC_REAL_YTD] - '_Medidas Custo'[VL_RLZ_REAL_YTD]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 01d422d5-c35c-4cfd-80b3-577675ec08f9
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Variação BRL PYTD' = '_Medidas Custo'[VL_ORC_REAL_PYTD] - '_Medidas Custo'[VL_RLZ_REAL_PYTD]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c069bb0a-96d0-46f7-a910-4c5fd869f620
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Variação USD PY C/Var.Cambial' = '_Medidas Custo'[VL_ORC_USD_EXVC_PY] - '_Medidas Custo'[VL_RLZ_USD_PY]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a23e4664-4513-4bb1-afdc-b86c2f9bf906
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Variação USD YTD C/Var.Cambial' = '_Medidas Custo'[VL_ORC_USD_EXVC_YTD] - '_Medidas Custo'[VL_RLZ_USD_YTD]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 119ecc20-09c0-4859-b0ad-db69969cd57e
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Variação USD PYTD C/Var.Cambial' = '_Medidas Custo'[VL_ORC_USD_EXVC_PYTD] - '_Medidas Custo'[VL_RLZ_USD_PYTD]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c04bfed5-8482-459a-b5c8-a2414af5039c
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition '_Medidas Custo' = m
+		mode: import
+		queryGroup: Custo
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_PM_FATO_CUSTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DIVISAO", "Divisão"}, {"DAT_INCL", "Data Carga BI"}, {"USD_MEDIO_RLZ", "USD Mês"}, {"USD_MEDIO_ORC", "USD Orçado"}})
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

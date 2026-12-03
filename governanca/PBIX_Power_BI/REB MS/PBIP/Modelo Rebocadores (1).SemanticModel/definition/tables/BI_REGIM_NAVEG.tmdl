@@ -1,0 +1,43 @@
+table BI_REGIM_NAVEG
+	lineageTag: ab986e71-f2fc-4c45-b7ac-dd482a7455ad
+
+	column RGMNVG_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cbf13e51-00df-4c19-8daf-cd9898ec42d2
+		summarizeBy: none
+		sourceColumn: RGMNVG_ID
+
+		annotation SummarizationSetBy = User
+
+	column RGMNVG_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 495e4301-9b0a-42c1-b856-749fa9bef34b
+		summarizeBy: none
+		sourceColumn: RGMNVG_RB
+
+		annotation SummarizationSetBy = User
+
+	column DSC
+		dataType: string
+		lineageTag: 323e4242-ec71-4198-9cb9-fb903ed840f9
+		summarizeBy: none
+		sourceColumn: DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_REGIM_NAVEG = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select  * #(lf) from  ADMBSIN2.BI_REGIM_NAVEG", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"RGMNVG_ID", Int64.Type}, {"RGMNVG_RB", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+table 'Dim Manobra'
+	lineageTag: f96d4b0a-930d-4aa3-a54a-afab1edb16e0
+
+	column MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f9cc4421-7472-427d-ac3f-1c222af9093c
+		summarizeBy: none
+		sourceColumn: MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MANOBRA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4634128a-aa41-4f03-bebd-a5e28bafed4e
+		summarizeBy: none
+		sourceColumn: MANOBRA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MANOBRA
+		dataType: string
+		lineageTag: 07fa3577-2685-4633-8452-57d4e3a8300c
+		summarizeBy: none
+		sourceColumn: MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Manobra' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Manobra AS #(lf)    (#(lf)    SELECT#(lf)        RL_DW_DIM_MANOBRA.MANOBRA_SEQ_ID, #(lf)        RL_DW_DIM_MANOBRA.MANOBRA_ID, #(lf)        RL_DW_DIM_MANOBRA.MANOBRA#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_MANOBRA RL_DW_DIM_MANOBRA#(lf)    )#(lf)SELECT#(lf)    Dim_Manobra.MANOBRA_SEQ_ID AS MANOBRA_SEQ_ID, #(lf)    Dim_Manobra.MANOBRA_ID AS MANOBRA_ID, #(lf)    Dim_Manobra.MANOBRA AS MANOBRA#(lf)FROM#(lf)    Dim_Manobra ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"MANOBRA_SEQ_ID", Int64.Type}, {"MANOBRA_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,196 @@
+table RL_DW_TUGSYS_OPERAC
+	lineageTag: f5607b74-1d43-47ca-baf0-9c117f738e7e
+
+	column NM_UNIDADE_ADMNT_GRUPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 54a0b165-0440-4394-a6bd-1deef55ff502
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = User
+
+	column COD_EMPPRCCMR_CO
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a6f608a-0927-4e24-be5a-eef4e51755c7
+		summarizeBy: none
+		sourceColumn: COD_EMPPRCCMR_CO
+
+		annotation SummarizationSetBy = User
+
+	column EMBARC_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f7a0ad0-e4ea-420a-85f2-6abf3406c4f1
+		summarizeBy: none
+		sourceColumn: EMBARC_RB
+
+		annotation SummarizationSetBy = User
+
+	column SUBATV_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 47c6e582-a5a9-427a-bdb8-6acbd89365f7
+		summarizeBy: none
+		sourceColumn: SUBATV_RB
+
+		annotation SummarizationSetBy = User
+
+	column RLNVO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a68f3834-e2a2-4f30-b50c-b7ed0c32d28a
+		summarizeBy: none
+		sourceColumn: RLNVO_ID
+
+		annotation SummarizationSetBy = User
+
+	column RGMNVG_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 9effde87-797d-4bf6-bf72-14e2d5eaabb2
+		summarizeBy: none
+		sourceColumn: RGMNVG_RB
+
+		annotation SummarizationSetBy = User
+
+	column CD_PORTO_CO
+		dataType: string
+		lineageTag: f5d5f6e0-211b-4ad5-bc41-537203b4520f
+		summarizeBy: none
+		sourceColumn: CD_PORTO_CO
+
+		annotation SummarizationSetBy = Automatic
+
+	column BERCO_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: e77fa2b1-ddcc-4fd5-805d-ba08ebc4466f
+		summarizeBy: none
+		sourceColumn: BERCO_RB
+
+		annotation SummarizationSetBy = User
+
+	column TPOSRV_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b4c95ba-1221-4e4b-9dc7-6a840d966b85
+		summarizeBy: none
+		sourceColumn: TPOSRV_RB
+
+		annotation SummarizationSetBy = User
+
+	column NM_NEGC_IQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eb1dcc0-ce6f-44a6-98d0-693a4f40d323
+		summarizeBy: none
+		sourceColumn: NM_NEGC_IQ
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fcc26a44-8901-4772-8d42-3eb3f9d6937d
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VALOR
+		dataType: double
+		lineageTag: 95ea78c8-a112-4651-8cb3-4b4bb68b74ba
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FLAG_TPO_LINHA
+		dataType: string
+		lineageTag: 41a6cffa-e7c9-43ed-ba1c-1d5266926e61
+		summarizeBy: none
+		sourceColumn: FLAG_TPO_LINHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tposrv_manob
+		dataType: string
+		lineageTag: 44b206de-9a22-4117-aa8e-56ad12205017
+		summarizeBy: none
+		sourceColumn: Tposrv_manob
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porto_local
+		dataType: string
+		lineageTag: 7d64a8f8-4dd1-4503-9f20-a6bb372299ff
+		summarizeBy: none
+		sourceColumn: Porto_local
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial_porto
+		dataType: string
+		lineageTag: cd4a9a74-ceef-44b3-bc54-ddd382341a69
+		summarizeBy: none
+		sourceColumn: Filial_porto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Negc_tposr
+		dataType: string
+		lineageTag: 2480a088-10ea-4e66-b41b-31806dbfeed3
+		summarizeBy: none
+		sourceColumn: Negc_tposr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: 8e724590-b50e-4b2a-a97a-1654032fa413
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RL_DW_TUGSYS_OPERAC = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   RL_DW_TUGSYS_OPERAC.* #(lf) from  ADMBIRB.RL_DW_TUGSYS_OPERAC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"SUBATV_ID", Int64.Type}, {"RLNVO_ID", Int64.Type}, {"RGMNVG_ID", Int64.Type}, {"LCLPRT_ID", Int64.Type}, {"TPOSRV_ID", Int64.Type}, {"NEGC_ID", Int64.Type}, {"MES_ANO", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"NM_UNIDADE_ADMNT", "NM_UNIDADE_ADMNT_GRUPO"}, {"EMB_ID", "EMBARC_RB"}, {"SUBATV_ID", "SUBATV_RB"}, {"RGMNVG_ID", "RGMNVG_RB"}, {"CD_PORTO", "CD_PORTO_CO"}, {"LCLPRT_ID", "BERCO_RB"}, {"TPOSRV_ID", "TPOSRV_RB"}, {"NEGC_ID", "NM_NEGC_IQ"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Renomeadas", {"NM_UNIDADE_ADMNT_GRUPO"}, BI_UNIDADE_ADMNT_GRUPO, {"NM_UNIDADE_ADMNT_GRUPO"}, "BI_UNIDADE_ADMNT_GRUPO", JoinKind.Inner),
+				    #"BI_UNIDADE_ADMNT_GRUPO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "BI_UNIDADE_ADMNT_GRUPO", {"DSC_UNIDADE_ADMNT_GRUPO"}, {"DSC_UNIDADE_ADMNT_GRUPO"}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"BI_UNIDADE_ADMNT_GRUPO Expandido", {"TPOSRV_RB"}, BI_TIPO_SERVICO, {"TPOSRV_RB"}, "BI_TIPO_SERVICO", JoinKind.Inner),
+				    #"BI_TIPO_SERVICO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "BI_TIPO_SERVICO", {"DSC_TPOSRV"}, {"DSC_TPOSRV"}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"BI_TIPO_SERVICO Expandido", {"SUBATV_RB"}, BI_SUBATV, {"SUBATV_RB"}, "BI_SUBATV", JoinKind.Inner),
+				    #"BI_SUBATV Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "BI_SUBATV", {"DSC_SUBATV"}, {"DSC_SUBATV"}),
+				    #"Consultas Mescladas3" = Table.NestedJoin(#"BI_SUBATV Expandido", {"NM_NEGC_IQ"}, BI_NEGC, {"NM_NEGC_IQ"}, "BI_NEGC", JoinKind.Inner),
+				    #"BI_NEGC Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas3", "BI_NEGC", {"DSC_NEGC"}, {"DSC_NEGC"}),
+				    #"Consultas Mescladas4" = Table.NestedJoin(#"BI_NEGC Expandido", {"BERCO_RB"}, BI_BERCO, {"BERCO_RB"}, "BI_BERCO", JoinKind.Inner),
+				    #"BI_BERCO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas4", "BI_BERCO", {"PORTO_ID", "DSC_BERCO"}, {"PORTO_ID", "DSC_BERCO"}),
+				    #"Consultas Mescladas5" = Table.NestedJoin(#"BI_BERCO Expandido", {"PORTO_ID"}, BI_PORTO, {"PORTO_ID"}, "BI_PORTO", JoinKind.Inner),
+				    #"BI_PORTO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas5", "BI_PORTO", {"DSC_PORTO"}, {"DSC_PORTO"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"BI_PORTO Expandido", "Tposrv_manob", each [DSC_TPOSRV] & " - " & [DSC_SUBATV]),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Porto_local", each [DSC_PORTO] & " - " & [DSC_BERCO]),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "Filial_porto", each [DSC_UNIDADE_ADMNT_GRUPO] & " - " & [DSC_PORTO]),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Personalização Adicionada2", "Negc_tposr", each [DSC_NEGC] & " - " & [DSC_TPOSRV]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Negc_tposr", type text}, {"Filial_porto", type text}, {"Porto_local", type text}, {"Tposrv_manob", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"DSC_UNIDADE_ADMNT_GRUPO", "DSC_TPOSRV", "DSC_SUBATV", "DSC_NEGC", "PORTO_ID", "DSC_BERCO", "DSC_PORTO"}),
+				    #"Add ChaveNmNegcSemDuplicadosLigaMarketShare" = Table.AddColumn(#"Colunas Removidas", "ChaveNmNegcSemDuplicados", each Number.ToText([NM_NEGC_IQ]) &"#"& "9999999"),
+				    #"Tipo Alterado9" = Table.TransformColumnTypes(#"Add ChaveNmNegcSemDuplicadosLigaMarketShare",{{"ChaveNmNegcSemDuplicados", type text}})
+				in
+				    #"Tipo Alterado9"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

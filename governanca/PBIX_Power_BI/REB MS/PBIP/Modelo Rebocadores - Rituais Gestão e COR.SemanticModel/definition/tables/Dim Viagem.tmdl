@@ -1,0 +1,34 @@
+table 'Dim Viagem'
+	lineageTag: 8814cff6-994d-477a-9ccc-1105024cb5c4
+
+	column VIAGEM
+		dataType: string
+		lineageTag: 6f210eed-e70f-498c-b26d-ee0f144ac8ae
+		summarizeBy: none
+		sourceColumn: VIAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIAGEM_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 45270de6-a95e-4282-8910-fa69f9fa2d58
+		summarizeBy: none
+		sourceColumn: VIAGEM_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Viagem' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Viagem0 AS #(lf)    (#(lf)    SELECT#(lf)        Dim_Viagem.VIAGEM AS VIAGEM, #(lf)        Dim_Viagem.VIAGEM_SEQ_ID AS VIAGEM_SEQ_ID#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_VIAGEM Dim_Viagem #(lf)    WHERE #(lf)        NOT ( Dim_Viagem.VIAGEM IN ( #(lf)            'NA' ) )#(lf)    )#(lf)SELECT#(lf)    Dim_Viagem0.VIAGEM AS Viagem, #(lf)    Dim_Viagem0.VIAGEM_SEQ_ID AS VIAGEM_SEQ_ID#(lf)FROM#(lf)    Dim_Viagem0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"VIAGEM_SEQ_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,61 @@
+table 'Dim Mercadoria'
+	lineageTag: c65c5283-9bba-4098-be1d-3bbae07c64da
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 340bf721-41cf-4d5d-b523-ffb722f093fe
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCADORIA
+		dataType: string
+		lineageTag: 3d0652b0-ac78-4928-a16f-3cf53700e404
+		summarizeBy: none
+		sourceColumn: MERCADORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_EN
+		dataType: string
+		lineageTag: 2223459f-857f-44df-970a-83f43a00e1f1
+		summarizeBy: none
+		sourceColumn: CATEGORIA_EN
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCADORIA_EN
+		dataType: string
+		lineageTag: 8197a93c-8019-444a-918b-210c9ad754d9
+		summarizeBy: none
+		sourceColumn: MERCADORIA_EN
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINEUP_MERC_ID
+		dataType: double
+		formatString: 0
+		lineageTag: b48b5226-67c9-4930-a29b-e35c5b5e39b4
+		summarizeBy: none
+		sourceColumn: LINEUP_MERC_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Mercadoria' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"c87b0859-c762-4d5c-9d22-4cf13e8ff016" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="c87b0859-c762-4d5c-9d22-4cf13e8ff016"]}[Data],
+				    Consulta_RL_DW_DIM_LINEUP_MERCADORIA_ = #"c87b0859-c762-4d5c-9d22-4cf13e8ff016"{[entity="Consulta_RL_DW_DIM_LINEUP_MERCADORIA",version=""]}[Data]
+				in
+				    Consulta_RL_DW_DIM_LINEUP_MERCADORIA_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

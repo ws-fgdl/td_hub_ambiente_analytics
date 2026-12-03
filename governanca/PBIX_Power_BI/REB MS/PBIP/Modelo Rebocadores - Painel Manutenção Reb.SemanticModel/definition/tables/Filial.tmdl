@@ -1,0 +1,37 @@
+table Filial
+	lineageTag: ba0b0c2d-ad6d-42d1-8d99-1c842ec26910
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f22e28f3-a145-4cd5-b207-7777a8007c45
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: string
+		lineageTag: df3a3475-70d8-452b-95e5-70875b989868
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Filial = m
+		mode: import
+		queryGroup: Ordem
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_FILIAL", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"FILIAL", "Filial"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

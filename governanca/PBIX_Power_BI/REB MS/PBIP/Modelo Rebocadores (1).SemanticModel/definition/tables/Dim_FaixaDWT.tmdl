@@ -1,0 +1,60 @@
+table Dim_FaixaDWT
+	lineageTag: 0941e3cb-2b56-49e7-8cae-37e992d6ef47
+
+	column FAIXA_DWT
+		lineageTag: 7819d8c6-5a78-4511-a484-d942f1f81332
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC[FAIXA_DWT]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAIXA_DWT_ABREV
+		lineageTag: d1a463bb-14e6-44f2-9e00-81e9eac5704f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FAIXA_DWT_ABREV]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAIXA_DWT_ABREV_ORDENAR
+		lineageTag: 01111ee4-3084-48c6-9963-c323ccbd3aaa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [FAIXA_DWT_ABREV_ORDENAR]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_FaixaDWT = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS (
+				    DISTINCT('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[FAIXA_DWT]),
+				    
+				    "FAIXA_DWT_ABREV", 
+				        VAR TextoOriginal = 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[FAIXA_DWT]
+				    
+				        RETURN IFERROR(
+				            VAR StringSubst = SUBSTITUTE(TextoOriginal, "-", "|")
+				            VAR LimiteInferiorNum = VALUE(TRIM(PATHITEM(StringSubst, 1)))
+				            VAR LimiteSuperiorNum = VALUE(TRIM(PATHITEM(StringSubst, 2)))
+				            VAR LabelInferior = FORMAT(LimiteInferiorNum / 1000, "0") & "k"
+				            VAR LabelSuperior = FORMAT(LimiteSuperiorNum / 1000, "0") & "k"
+				            RETURN LabelInferior & " - " & LabelSuperior,
+				            TextoOriginal 
+				        ),
+				        
+				    "FAIXA_DWT_ABREV_ORDENAR",
+				        VAR TextoOriginal = 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[FAIXA_DWT]
+				        RETURN IFERROR(
+				            VALUE(TRIM(PATHITEM(SUBSTITUTE(TextoOriginal, "-", "|"), 1))),
+				            0
+				        )
+				)
+				```
+
+	annotation PBI_Id = d7198e442dad45ba909886d29aa0687e
+

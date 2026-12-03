@@ -1,0 +1,62 @@
+table DW_INDICADORES_DASHBOARD
+	lineageTag: 81fca38e-d969-4c7d-bcff-937b7b300ed3
+
+	column NGC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1975b11e-2a08-4087-acc0-8043f436deb0
+		summarizeBy: none
+		sourceColumn: NGC_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_INDICADOR
+		dataType: string
+		lineageTag: 5499c89e-baac-448d-8ad7-f130317d5ea4
+		summarizeBy: none
+		sourceColumn: NM_INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column VL_MINIMO
+		dataType: double
+		lineageTag: 161eb37f-fe6e-408b-b480-ae60d3f0d2ed
+		summarizeBy: none
+		sourceColumn: VL_MINIMO
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_MAXIMO
+		dataType: double
+		lineageTag: 662c472b-792c-431a-997d-fa388b7c12b7
+		summarizeBy: none
+		sourceColumn: VL_MAXIMO
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IND_INVERTE
+		dataType: string
+		lineageTag: 7c5209ed-0882-4f15-8d32-db2d00d34afc
+		summarizeBy: none
+		sourceColumn: IND_INVERTE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DW_INDICADORES_DASHBOARD = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)DW_INDICADORES_DASHBOARD.NGC_ID,#(lf)#(tab)DW_INDICADORES_DASHBOARD.NM_INDICADOR,#(lf)#(tab)DW_INDICADORES_DASHBOARD.VL_MINIMO,#(lf)#(tab)DW_INDICADORES_DASHBOARD.VL_MAXIMO,#(lf)#(tab)DW_INDICADORES_DASHBOARD.IND_INVERTE #(lf)From #(lf)#(tab)ADMBSIN2.DW_INDICADORES_DASHBOARD  DW_INDICADORES_DASHBOARD", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NGC_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

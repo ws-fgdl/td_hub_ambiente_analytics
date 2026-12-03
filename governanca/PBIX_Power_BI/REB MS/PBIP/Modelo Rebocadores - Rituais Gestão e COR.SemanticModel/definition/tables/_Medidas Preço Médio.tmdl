@@ -1,0 +1,549 @@
+table '_Medidas Preço Médio'
+	lineageTag: e838a085-643a-4e8b-ba61-898470bf861b
+
+	measure Slicer_Possui_Preço_Médio_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas Preço Médio' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: 10a2cfef-9fc1-4870-80ae-d1c557e3560c
+
+	measure 'Preço Médio Orc Mes' = ```
+			Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 0f2bf373-8c40-42ae-accc-dc98b2ee68d2
+
+	measure 'Preço Médio Rlz Mes' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 4811e878-7cd4-47da-a85d-ec2d4e8cf414
+
+	measure 'Var Preço Médio Mes' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES])) > 
+			                      DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES])) 
+			                , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]))) ,    
+			                       DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]))) , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4c2e6e2a-e27f-4863-af1b-576b3b2bbb37
+
+	measure 'Preço Médio Orc YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 917d4c09-db94-4c36-a4ee-e3247d5ffead
+
+	measure 'Preço Médio Rlz YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 4328887f-4b99-4e4e-af39-fb90b6f9e582
+
+	measure 'Var Preço Médio YTD' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD])) > 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]))) , 
+								    DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]))) , 
+								DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6b831b05-9ab3-4230-97bc-5512c417a211
+
+	measure 'Preço Médio Orc PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 6dee4d97-c3d2-4867-b580-a38d1508766d
+
+	measure 'Preço Médio Rlz PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 6a82b722-24e6-4f47-a92d-f90e57f4e3f0
+
+	measure 'Var Preço Médio PY' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY])) > 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]))) , 
+								    DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]))) , 
+								   DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 59489db9-0a29-43ce-b59b-06fe80e593df
+
+	measure 'Preço Médio Orc PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: d782b295-3b75-4de1-93aa-902a3cab5516
+
+	measure 'Preço Médio Rlz PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: a29e2ce4-4b89-45d8-a4cd-ede22814f36a
+
+	measure 'Var Preço Médio PYYTD' = ```
+			
+			  Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD])) > 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]))) ,
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]))) , 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 093b092e-cdd9-4b56-b79c-ed3327efb77e
+
+	measure 'Preço Médio Orc exc VC Mes' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 831c5eef-d057-4c8e-90f8-02f7bb76316b
+
+	measure 'Var Preço Médio exc VC Mes' = ```
+			
+			   Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES])) > 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]))) , 
+								    DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz MES]))) , 
+								   DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC MES]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc MES]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c1602278-e3a5-4ed2-b134-6ba95b91d29c
+
+	measure 'Preço Médio Orc exc VC YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: c0fb07fd-c5cd-4acd-bc70-5dd2dbef5655
+
+	measure 'Var Preço Médio exc VC YTD' = ```
+			
+			 Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD])) > 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]))) , 
+								    DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz YTD]))) , 
+								   DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC YTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc YTD]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6409ff9-928f-4247-a301-39f4d3dbf02e
+
+	measure 'Preço Médio Orc exc VC PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: fdee17f0-0653-4052-9971-677e868e15a3
+
+	measure 'Var Preço Médio exc VC PY' = ```
+			
+			   Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY])) > 
+								  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]))) , 
+								    DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PY]))) , 
+								   DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PY]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PY]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4cc4fe1d-97d1-4b01-8ba9-e1d386058d5b
+
+	measure 'Preço Médio Orc exc VC PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]) <> 0 , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: e5d656c8-1174-465e-848c-063278bc8838
+
+	measure 'Var Preço Médio exc VC PYYTD' = ```
+			
+			   Switch(TRUE  
+			        , 
+			            SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]) <> 0 &&
+			            SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD])) > 
+			  					  DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD])) 
+								  , ABS(DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]))) , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Rlz PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Rlz PYYTD]))) , DIVIDE(SUM('_Medidas Preço Médio'[Vl Receita Orc exc VC PYYTD]) , SUM('_Medidas Preço Médio'[Qtd Volume Orc PYYTD]))) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6b28c643-f04b-4f01-89a3-74fb3043dffc
+
+	column 'Vl Receita Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0a9552c6-822b-4334-86d9-ec8f1c07830d
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9e88dfd1-e19b-437a-967b-b2f991b05ef4
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 23fc084d-b172-477b-ace5-a24118db1b82
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1b4a3d23-06e4-4c4d-b819-a8b0eb03366d
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 18906d79-46ae-4f7e-a049-9c769652d27c
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b4ee7d0-d63f-4d55-97a0-41d688f5e383
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5097aec5-86ee-43e7-b813-05ee1e56c777
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 361a4638-62b5-4af9-98d7-ddd3ada423ad
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ffda032f-8f63-4d77-8d51-912453c3fcc1
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6241947-6cc7-4838-8c7b-7f8ae86058e3
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 098c1647-b94d-4099-abd2-d6cb8221659c
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 89438933-caa2-4761-8caa-7d0a7dba4459
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 16880a07-d4a5-401e-88da-10cd28c17c1e
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ffb03f6d-a4e1-42f0-b02a-90c651c15521
+		summarizeBy: sum
+		sourceColumn: Vl Receita Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09f4d151-a320-4f0a-ab9b-dcb5cabe4919
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Volume Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 436ce635-f690-4b13-baf0-2ecbcc9c84c7
+		summarizeBy: sum
+		sourceColumn: Qtd Volume Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 848664ea-e6b7-4d33-aa62-0fedb21163b0
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5411dd2-4f39-403d-97c4-3764c3beade0
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column 'Vl Receita Orc exc VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 013ee826-73d3-4351-8d6b-738c3e384c66
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 885ceeff-25c6-466e-81b6-3cfd18794948
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af3229a8-1619-419a-8dfd-1fddf325b0e3
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl Receita Orc exc VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af30bbf1-a69b-40a3-a2f3-6778bf45f90c
+		summarizeBy: sum
+		sourceColumn: Vl Receita Orc exc VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bf6f493-e79a-4cf8-bb6f-d4e8bd03a69e
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 050ef1b7-9ecb-440b-8f62-3706d6a78a1a
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_CARTEIRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 483ec220-3590-4ab5-a333-5ac6e991f7d3
+		summarizeBy: none
+		sourceColumn: PERFIL_CARTEIRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c149a918-d7d3-41ec-a43b-cdb9b129b104
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: 9059eba4-23dc-4c3b-9328-b56ad72b19d9
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas Preço Médio' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    VALOR_RECEITA_ORCADO_MES AS ""Vl Receita Orc Mes"", #(lf)    VALOR_RECEITA_REALIZADO_MES AS ""Vl Receita Rlz Mes"", #(lf)    QTD_VOLUME_ORCADO_MES AS ""Qtd Volume Orc Mes"", #(lf)    QTD_VOLUME_REALIZADO_MES AS ""Qtd Volume Rlz Mes"", #(lf)    VALOR_RECEITA_ORCADO_YTD AS ""Vl Receita Orc YTD"", #(lf)    VALOR_RECEITA_REALIZADO_YTD AS ""Vl Receita Rlz YTD"", #(lf)    QTD_VOLUME_ORCADO_YTD AS ""Qtd Volume Orc YTD"", #(lf)    QTD_VOLUME_REALIZADO_YTD AS ""Qtd Volume Rlz YTD"", #(lf)    VALOR_RECEITA_ORCADO_PY AS ""Vl Receita Orc PY"", #(lf)    VALOR_RECEITA_REALIZADO_PY AS ""Vl Receita Rlz PY"", #(lf)    QTD_VOLUME_ORCADO_PY AS ""Qtd Volume Orc PY"", #(lf)    QTD_VOLUME_REALIZADO_PY AS ""Qtd Volume Rlz PY"", #(lf)    VALOR_RECEITA_ORCADO_PYYTD AS ""Vl Receita Orc PYYTD"", #(lf)    VALOR_RECEITA_REALIZADO_PYYTD AS ""Vl Receita Rlz PYYTD"", #(lf)    QTD_VOLUME_ORCADO_PYYTD AS ""Qtd Volume Orc PYYTD"", #(lf)    QTD_VOLUME_REALIZADO_PYYTD AS ""Qtd Volume Rlz PYYTD"", #(lf)    USD_MEDIO_RLZ AS ""Dolar Médio Real"", #(lf)    USD_MEDIO_ORC AS ""Dolar Médio Orçamento"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_MES AS ""Vl Receita Orc exc VC Mes"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_YTD AS ""Vl Receita Orc exc VC YTD"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_PY AS ""Vl Receita Orc exc VC PY"", #(lf)    VALOR_RECEITA_ORCADO_EXVC_PYTD AS ""Vl Receita Orc exc VC PYYTD"", #(lf)    TEMPO_ID AS ""TEMPO_ID"", #(lf)    FILIAL_SEQ_ID AS ""FILIAL_SEQ_ID"", #(lf)    PERFIL_CARTEIRA_SEQ_ID AS ""PERFIL_CARTEIRA_SEQ_ID"", #(lf)    DAT_INCL AS ""DAT_INCL"", #(lf)    USU_INCL AS ""USU_INCL""#(lf)FROM#(lf)    ADMBIRB.RL_DW_FATO_PRECO_MEDIO2", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

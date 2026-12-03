@@ -1,0 +1,242 @@
+table '_Medidas Afretamentos'
+	lineageTag: 8139d732-edac-4e65-850a-7a98279e573b
+
+	measure 'Volume Manobra/10' = sum('_Medidas Afretamentos'[Volume Manobra]) / 10
+		formatString: 0.0
+		lineageTag: 1bd6092e-34db-43b2-ab74-3a69a00f3507
+
+	measure '% Volume Afretamento' = divide(sum('_Medidas Afretamentos'[Volume Afretamento]), sum('_Medidas Afretamentos'[Volume Manobra]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 20488a30-48cd-45bc-ac38-1579510a5414
+
+	measure 'Medida Volume Afretamento' = SUM('_Medidas Afretamentos'[Volume Afretamento])
+		formatString: #,0.00
+		lineageTag: 3d1e809d-f896-4865-aed1-1801fe6324e1
+
+	measure 'Medida Volume Afretamento PY' = ```
+			
+			CALCULATE(
+			    SUM('_Medidas Afretamentos'[Volume Afretamento]),
+			    SAMEPERIODLASTYEAR('_Tempo Mês'[Data])
+			)
+			
+			```
+		formatString: #,0.00
+		lineageTag: 45a52741-82a1-45d6-8efe-5615a32fb32b
+
+	measure 'Medida Valor Afretamento USD' = sum('_Medidas Afretamentos'[Valor Afretamento USD])
+		formatString: #,0.00
+		lineageTag: 9bf73bc4-cf1e-4b69-8bd0-42f575263fbf
+
+	measure 'Medida Valor Afretamento USD PY' = CALCULATE(sum('_Medidas Afretamentos'[Valor Afretamento USD]),SAMEPERIODLASTYEAR('_Tempo Mês'[Data]))
+		formatString: #,0.00
+		lineageTag: ddf5342d-7b6f-4204-9613-4216c0dfd0b8
+
+	measure '%Crescimento Valor Afretamento' = DIVIDE([Medida Valor Afretamento USD]-[Medida Valor Afretamento USD PY],[Medida Valor Afretamento USD PY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 66306039-6776-4481-9e27-400711972e8a
+
+	measure '%Crescimento Volume Afretamento' = DIVIDE([Medida Volume Afretamento]-[Medida Volume Afretamento PY],[Medida Volume Afretamento PY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9881c938-84fe-4ba4-b4f9-1dd7de13a2d0
+
+	column TEMPO_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e7ac288e-0ecd-40b5-b173-20ec18baaa09
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column COORDENADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f82f4e31-1e85-486d-884a-6165dc81097b
+		summarizeBy: none
+		sourceColumn: COORDENADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column SUPERVISOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0463e8a1-cdc6-4f67-99dd-186a9d95bf4a
+		summarizeBy: none
+		sourceColumn: SUPERVISOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e98d8022-2338-4400-8ff3-5e237cb4f07d
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Volume Afretamento'
+		dataType: double
+		formatString: 0
+		lineageTag: a73239c1-373f-4716-aad0-c1d557b8f4bd
+		summarizeBy: sum
+		sourceColumn: Volume Afretamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Afretamento PY'
+		dataType: double
+		formatString: 0
+		lineageTag: 0bbf0549-d84c-4a93-864d-b0efa51155b5
+		summarizeBy: sum
+		sourceColumn: Volume Afretamento PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Afretamento YTD'
+		dataType: double
+		formatString: 0
+		lineageTag: bc4d2eff-4399-4624-a6d0-38d5581dfcf5
+		summarizeBy: sum
+		sourceColumn: Volume Afretamento YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Afretamento PYYTD'
+		dataType: double
+		formatString: 0
+		lineageTag: 87d78881-42e2-4b4d-baa4-54ab0d67bfdf
+		summarizeBy: sum
+		sourceColumn: Volume Afretamento PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Afretamento USD'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 67b8ff64-1032-428e-86bf-d97e6401c0d0
+		summarizeBy: sum
+		sourceColumn: Valor Afretamento USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Valor Afretamento USD PY'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 387ca6ab-beeb-40a7-9bf6-f561c17b9474
+		summarizeBy: sum
+		sourceColumn: Valor Afretamento USD PY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Valor Afretamento USD YTD'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 70feedc5-6d85-4597-9ada-75cc47fbb25f
+		summarizeBy: sum
+		sourceColumn: Valor Afretamento USD YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Valor Afretamento USD PYYTD'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: bbc9f627-6634-4a64-908d-5ac36420a5e2
+		summarizeBy: sum
+		sourceColumn: Valor Afretamento USD PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Volume Manobra'
+		dataType: double
+		formatString: 0
+		lineageTag: accba0eb-55d2-4d2e-92fd-4c5c7d33b7af
+		summarizeBy: sum
+		sourceColumn: Volume Manobra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Manobra PY'
+		dataType: double
+		formatString: 0
+		lineageTag: 01542fad-b705-430a-b944-4575b397074e
+		summarizeBy: sum
+		sourceColumn: Volume Manobra PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Manobra YTD'
+		dataType: double
+		formatString: 0
+		lineageTag: 3750d17e-feed-4970-88f1-6322a2aab342
+		summarizeBy: sum
+		sourceColumn: Volume Manobra YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Manobra PYYTD'
+		dataType: double
+		formatString: 0
+		lineageTag: 28fb763c-be99-4721-96ce-d2acaeb768d0
+		summarizeBy: sum
+		sourceColumn: Volume Manobra PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data carga BI'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 88ccae2f-38fc-48b3-9698-60784a7316bf
+		summarizeBy: none
+		sourceColumn: Data carga BI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		isHidden
+		lineageTag: d624f153-bd1b-4040-ab71-f5cbd7553956
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas Afretamentos' = m
+		mode: import
+		queryGroup: Afretamento
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_PM_FATO_AFRETAMENTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"VOLUME_AFRETAMENTO_MES", "Volume Afretamento"}, {"VOLUME_AFRETAMENTO_PY", "Volume Afretamento PY"}, {"VOLUME_AFRETAMENTO_YTD", "Volume Afretamento YTD"}, {"VOLUME_AFRETAMENTO_PYYTD", "Volume Afretamento PYYTD"}, {"VALOR_AFRETAMENTO_MES", "Valor Afretamento USD"}, {"VALOR_AFRETAMENTO_PY", "Valor Afretamento USD PY"}, {"VALOR_AFRETAMENTO_YTD", "Valor Afretamento USD YTD"}, {"VALOR_AFRETAMENTO_PYYTD", "Valor Afretamento USD PYYTD"}, {"VOLUME_MANOBRA_MES", "Volume Manobra"}, {"VOLUME_MANOBRA_PY", "Volume Manobra PY"}, {"VOLUME_MANOBRA_YTD", "Volume Manobra YTD"}, {"VOLUME_MANOBRA_PYYTD", "Volume Manobra PYYTD"}, {"DAT_INCL", "Data carga BI"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

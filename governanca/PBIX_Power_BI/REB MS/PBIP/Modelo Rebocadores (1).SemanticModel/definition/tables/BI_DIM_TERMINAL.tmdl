@@ -1,0 +1,93 @@
+table BI_DIM_TERMINAL
+	lineageTag: 417a4ceb-264d-4509-afea-ea927c24b6be
+
+	column LCLPRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 72fc2707-aa1a-4bab-9109-0659212c3ce9
+		summarizeBy: none
+		sourceColumn: LCLPRT_ID
+
+		annotation SummarizationSetBy = User
+
+	column CD_PORTO
+		dataType: string
+		lineageTag: 0911f4ff-478d-4190-8d86-63121f394031
+		summarizeBy: none
+		sourceColumn: CD_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TPOLCL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d82f56f8-58d2-4a1f-b2f3-0264fa797be9
+		summarizeBy: none
+		sourceColumn: TPOLCL_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_LCLPRT
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e02d61-d0e6-40c8-a3b5-661c79cfe0a0
+		summarizeBy: none
+		sourceColumn: NM_LCLPRT
+
+		annotation SummarizationSetBy = User
+
+	column DSC
+		dataType: string
+		lineageTag: 5ebbc619-39f1-4e2f-8860-1bc7c581aa02
+		summarizeBy: none
+		sourceColumn: DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_FANT
+		dataType: string
+		lineageTag: e6c7ae6d-3ce9-4145-ab34-5735aa5565d7
+		summarizeBy: none
+		sourceColumn: DSC_FANT
+
+		annotation SummarizationSetBy = Automatic
+
+	column MNC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e55154b-0941-48af-8d07-72f8e0727e32
+		summarizeBy: none
+		sourceColumn: MNC_ID
+
+		annotation SummarizationSetBy = User
+
+	column DVSCMRPRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e6b79b1-19ee-4eef-98d6-5d6046e489c2
+		summarizeBy: none
+		sourceColumn: DVSCMRPRT_ID
+
+		annotation SummarizationSetBy = User
+
+	column BERCO_PORTO
+		dataType: string
+		lineageTag: 54da5478-9b79-49c9-8546-10262b558696
+		summarizeBy: none
+		sourceColumn: BERCO_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_DIM_TERMINAL = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = #"Rebocadores Novo - DIM_TERMINAL"
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,76 @@
+table 'Fleet Position - Detalhe Oper'
+	lineageTag: 1a6b4d12-8459-4f96-9250-e0fd5bc672b7
+
+	column ID_REBOC
+		dataType: int64
+		formatString: 0
+		lineageTag: d8554818-7a7a-42be-9726-4b09c6fa1ed9
+		summarizeBy: none
+		sourceColumn: ID_REBOC
+
+		annotation SummarizationSetBy = User
+
+	column NOM_EQPMTO
+		dataType: string
+		lineageTag: 18fefde8-ae09-4a64-b2b1-44873c5183bd
+		summarizeBy: none
+		sourceColumn: NOM_EQPMTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_ITEM
+		dataType: string
+		lineageTag: deb83d1c-980d-4132-92df-5eb0448b8e03
+		summarizeBy: none
+		sourceColumn: DSC_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SOLICIT_FLUIG
+		dataType: int64
+		formatString: 0
+		lineageTag: b8fda86b-936a-4ad4-9f25-279640b62898
+		summarizeBy: none
+		sourceColumn: ID_SOLICIT_FLUIG
+
+		annotation SummarizationSetBy = User
+
+	column DAT_SOLICIT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4286df0d-6890-40e3-98d0-2f3fcbd26506
+		summarizeBy: none
+		sourceColumn: DAT_SOLICIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 23caba33-5704-4b25-ae90-9208c653e752
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_CRITICO
+		dataType: string
+		lineageTag: 7722ba46-6cd4-483b-8b0d-12486cee9b2d
+		summarizeBy: none
+		sourceColumn: IND_CRITICO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fleet Position - Detalhe Oper' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select #(lf)#(tab)OP_VW_FLEET_POSITION_OPER.ID_REBOC,#(lf)#(tab)OP_VW_FLEET_POSITION_OPER.NOM_EQPMTO,#(lf)#(tab)OP_VW_FLEET_POSITION_OPER.DSC_ITEM,#(lf)#(tab)OP_VW_FLEET_POSITION_OPER.ID_SOLICIT_FLUIG,#(lf)#(tab)OP_VW_FLEET_POSITION_OPER.DAT_SOLICIT,#(lf)#(tab)OP_VW_FLEET_POSITION_OPER.STATUS,#(lf)#(tab)OP_VW_FLEET_POSITION_OPER.IND_CRITICO #(lf)From #(lf)#(tab)ADMREBL.OP_VW_FLEET_POSITION_OPER  OP_VW_FLEET_POSITION_OPER", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID_REBOC", Int64.Type}, {"ID_SOLICIT_FLUIG", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

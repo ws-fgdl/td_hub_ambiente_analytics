@@ -1,0 +1,138 @@
+table 'MD Simulador Necessidade Frota'
+	lineageTag: f61d69de-a56e-4c48-bc8b-41ad89b79b51
+
+	column 'Dat Compet'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fd21d855-ca2b-401b-800d-01405126fc6b
+		summarizeBy: none
+		sourceColumn: Dat Compet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ind Tipo Analise'
+		dataType: string
+		lineageTag: 349938c6-c1aa-430d-9765-50ada466afab
+		summarizeBy: none
+		sourceColumn: Ind Tipo Analise
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nm Unidade Admnt'
+		dataType: int64
+		formatString: 0
+		lineageTag: c2fe291a-05e6-4546-850c-daa520d994f5
+		summarizeBy: none
+		sourceColumn: Nm Unidade Admnt
+
+		annotation SummarizationSetBy = User
+
+	column Filial
+		dataType: string
+		lineageTag: 783e377a-6bad-445c-a889-3405db8bc371
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frota_Atual
+		dataType: int64
+		formatString: 0
+		lineageTag: 935ad2cd-7a04-463d-87ac-8cbba6f263b2
+		summarizeBy: sum
+		sourceColumn: Frota_Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume
+		dataType: double
+		lineageTag: 0fefe44b-8915-4b4d-b24e-a64e97f24157
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor
+		dataType: double
+		lineageTag: e972858e-ac79-4cfc-9a53-e31f1a297259
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Frota Ws Atual'
+		dataType: double
+		lineageTag: 218995aa-1874-4904-b5eb-66c8af1a4065
+		summarizeBy: sum
+		sourceColumn: Frota Ws Atual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dat Compet Mes'
+		dataType: string
+		lineageTag: 6d9823b0-39e7-4da5-aef6-dd404b6f3707
+		summarizeBy: none
+		sourceColumn: Dat Compet Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dat Compet Ano'
+		dataType: string
+		lineageTag: 8f1ded16-89ff-4293-8db6-29fd5181c672
+		summarizeBy: none
+		sourceColumn: Dat Compet Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Frota +1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 61717980-236e-4c23-b263-e12eb2355a67
+		summarizeBy: sum
+		sourceColumn: Frota +1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume +1'
+		dataType: double
+		lineageTag: eaf93d7a-9b81-41cd-8f59-9b8e0f4175b1
+		summarizeBy: sum
+		sourceColumn: Volume +1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor +1'
+		dataType: double
+		lineageTag: 0c581fcd-7273-481a-9e8d-3eecb3ae7bb0
+		summarizeBy: sum
+		sourceColumn: Valor +1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'MD Simulador Necessidade Frota' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from interface.RL_VW_RELAT_SIMUL_NECESS_FROTA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DAT_COMPET", type date}, {"NM_UNIDADE_ADMNT", Int64.Type}, {"NUM_CLASSIF_REBOC_DECISOTIMA", Int64.Type}, {"NUM_CLASSIF_REBOC_MAIS_UM", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DAT_COMPET", "Dat Compet"}, {"DAT_COMPET_MES", "Dat Compet Mes"}, {"DAT_COMPET_ANO", "Dat Compet Ano"}, {"IND_TIPO_ANALISE", "Ind Tipo Analise"}, {"NM_UNIDADE_ADMNT", "Nm Unidade Admnt"}, {"FILIAL", "Filial"}, {"NUM_CLASSIF_REBOC_DECISOTIMA", "Frota_Atual"}, {"VOLUME", "Volume"}, {"VAL_MOVIM", "Valor"}, {"FROTA_WS_ATUAL", "Frota Ws Atual"}, {"NUM_CLASSIF_REBOC_MAIS_UM", "Frota +1"}, {"VOLUME_MAIS_UM", "Volume +1"}, {"VAL_MOVIM_MAIS_UM", "Valor +1"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

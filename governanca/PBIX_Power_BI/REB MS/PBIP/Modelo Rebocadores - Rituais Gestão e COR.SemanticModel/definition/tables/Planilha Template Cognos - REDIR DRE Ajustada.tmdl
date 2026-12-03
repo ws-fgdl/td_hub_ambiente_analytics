@@ -1,0 +1,324 @@
+table 'Planilha Template Cognos - REDIR DRE Ajustada'
+	lineageTag: 831f3f01-aa5b-41ff-98ed-d3fada24cb2c
+
+	measure '∆% exVC' =
+			
+			DIVIDE(
+			    [Realizado US$],
+			    [Orçado US$ ex VC]
+			) -1
+		lineageTag: 1ae372a1-28a1-44a8-8093-473a7bf19cff
+
+	measure '∆US$ exVC' = [Realizado US$] - [Orçado US$ ex VC]
+		lineageTag: 3847018a-6bf3-4f7f-bab5-2e13f4625cce
+
+	measure △% =
+			DIVIDE(
+			    [Realizado US$],
+			    [Orçado US$]
+			)-1
+		lineageTag: e9282a63-4284-4366-ae96-60632f026064
+
+	measure '△% YTD Planilha Redir DRE' = ```
+			
+			DIVIDE(
+			    [Realizado YTD Planilha Redir DRE], 
+			    [Orçado YTD Planilha Redir DRE]
+			    ) - 1 
+			```
+		lineageTag: bb25ff18-155f-450e-a560-d212868a816d
+
+	measure '△% YTD Planilha Redir DRE ex VC' = ```
+			
+			DIVIDE(
+			    [Realizado YTD Planilha Redir DRE], 
+			    [Orçado YTD Planilha Redir DRE ex VC]
+			    ) - 1 
+			```
+		lineageTag: a3039066-e550-41fc-976b-d2d6ed2ebe7a
+
+	measure △US$ = [Realizado US$] - [Orçado US$]
+		lineageTag: c0d9dd76-690a-43e9-b2a6-6c8cc21cda47
+
+	measure '△US$ YTD Planilha Redir DRE' = [Realizado YTD Planilha Redir DRE] - [Orçado YTD Planilha Redir DRE]
+		lineageTag: 8f5370ac-61d7-42cb-94ac-5bc6c93f3b1a
+
+	measure '△US$ YTD Planilha Redir DRE ex VC' = [Realizado YTD Planilha Redir DRE] - [Orçado YTD Planilha Redir DRE ex VC]
+		lineageTag: 175b8001-c988-4215-ad56-84cbc8624872
+
+	measure 'Orçado US$' = ```
+			
+			CALCULATE(
+			    SUM('Planilha Template Cognos - REDIR DRE Ajustada'[US$]), 
+			    'Planilha Template Cognos - REDIR DRE Ajustada'[Classificação] = "Orçado"
+			)
+			```
+		lineageTag: 77fd0219-13e8-4a5a-ae73-2920a359d219
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orçado US$ ex VC' = ```
+			
+			CALCULATE(
+			    SUM('Planilha Template Cognos - REDIR DRE Ajustada'[US$ Ex Var Cambial]), 
+			    'Planilha Template Cognos - REDIR DRE Ajustada'[Classificação] = "Orçado"
+			)
+			```
+		lineageTag: 6f1f472f-cdae-42e3-bd3e-5c4de2be3c3d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orçado YTD Planilha Redir DRE' =
+			
+			CALCULATE(
+			    [Orçado US$],
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+		lineageTag: e320bb37-b0f9-43cb-b192-125fb66cbcff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orçado YTD Planilha Redir DRE ex VC' = ```
+			
+			CALCULATE(
+			    [Orçado US$ ex VC],  
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+			```
+		lineageTag: afccdaee-229f-465a-ab03-8516f4df93c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realizado US$' = ```
+			
+			CALCULATE(
+			    SUM('Planilha Template Cognos - REDIR DRE Ajustada'[US$]), 
+			    'Planilha Template Cognos - REDIR DRE Ajustada'[Classificação] = "Realizado"
+			)
+			```
+		lineageTag: 1c11321d-f526-4146-ae06-cae2286584c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realizado US$ ex VC' = ```
+			
+			CALCULATE(
+			    SUM('Planilha Template Cognos - REDIR DRE Ajustada'[US$ Ex Var Cambial]), 
+			    'Planilha Template Cognos - REDIR DRE Ajustada'[Classificação] = "Realizado"
+			)
+			```
+		lineageTag: 3289a3a3-3306-42aa-99da-a102d6de70af
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realizado YTD Planilha Redir DRE' =
+			
+			CALCULATE(
+			    [Realizado US$],
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+		lineageTag: aea8db4d-4e60-4f54-bbf7-9d4c45c906df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realizado YTD Planilha Redir DRE ex VC' = ```
+			
+			CALCULATE(
+			    [Realizado US$ ex VC],  
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+			```
+		lineageTag: c44955a9-ef90-4461-9629-68fe3772ce46
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Realizado US$ Positivo' = ABS([Realizado US$])
+		lineageTag: abec72e7-d908-4a48-ad28-b87be49fd44e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orçado US$ Positivo' = ABS([Orçado US$])
+		lineageTag: 809b7a03-f8a3-4af5-9a33-6cb060dadbf0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Condição
+		dataType: string
+		lineageTag: 89186380-c83c-4a92-bf43-201cbfefb766
+		summarizeBy: none
+		sourceColumn: Condição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: string
+		lineageTag: 13502696-de08-4e9c-ab49-3d68f152a339
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 170cf9d1-8590-4b52-bd66-3243b773a470
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Período
+		dataType: string
+		lineageTag: 7d223f12-1b4b-4a61-9416-990298c37af8
+		summarizeBy: none
+		sourceColumn: Período
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 154f14bd-71d9-430c-b045-ef9b5606cfac
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column DRE
+		dataType: string
+		lineageTag: 8c4c3f24-a37f-4d3d-85ab-8aa53fd107d8
+		summarizeBy: none
+		sourceColumn: DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBZ
+		dataType: string
+		lineageTag: 0e4fc4b7-9f80-4f63-8a7b-99e0495fd12e
+		summarizeBy: none
+		sourceColumn: OBZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subpacote
+		dataType: string
+		lineageTag: 0f4e7184-54d2-4298-9eb4-2baf04213ad1
+		summarizeBy: none
+		sourceColumn: Subpacote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filial Ajustada'
+		dataType: string
+		lineageTag: c0d71a3a-c0ec-46da-b341-78896ac80ec9
+		summarizeBy: none
+		sourceColumn: Filial Ajustada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Conta Ajuste'
+		dataType: string
+		lineageTag: 3feebc16-7cab-4fd1-8c04-beb489239642
+		summarizeBy: none
+		sourceColumn: Conta Ajuste
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fornecedor
+		dataType: string
+		lineageTag: 8688a9ee-91f5-457e-a9da-aaf56f8cbeef
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 14afb2a2-8d34-4bc3-9d5f-996b454d095f
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: e9007b41-9646-4a49-81d2-0ecb4c68d0c2
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visão DRE'
+		dataType: string
+		lineageTag: 3e6eb69c-a7e4-4b74-afa3-eaa94fcce3fb
+		summarizeBy: none
+		sourceColumn: Visão DRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column R$
+		dataType: double
+		lineageTag: 1ffaa3b5-b3f4-4df7-a485-afe3039cdccf
+		summarizeBy: sum
+		sourceColumn: R$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column US$
+		dataType: double
+		lineageTag: 82baf19c-b20b-4a96-ba1a-a6a83ec703e0
+		summarizeBy: sum
+		sourceColumn: US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'US$ Ex Var Cambial'
+		dataType: double
+		lineageTag: aed1ea07-e4cb-4b7a-a655-cea14851a1d8
+		summarizeBy: sum
+		sourceColumn: US$ Ex Var Cambial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Planilha Template Cognos - REDIR DRE Ajustada' = m
+		mode: import
+		source = ```
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"e42f728b-57ed-4f3c-9ec2-1fb9a1ae608c" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="e42f728b-57ed-4f3c-9ec2-1fb9a1ae608c"]}[Data],
+				    #"BASE SEM CONTA_" = #"e42f728b-57ed-4f3c-9ec2-1fb9a1ae608c"{[entity="BASE SEM CONTA",version=""]}[Data],
+				
+				    // --- 1. CORREÇÃO DOS TRAÇOS (ZEROS) E SINAIS NEGATIVOS ---
+				    #"Colunas como Texto" = Table.TransformColumnTypes(#"BASE SEM CONTA_", {{"R$", type text}, {"US$", type text}, {"US$ Ex Var Cambial", type text}}),
+				    #"Substituir Tracos" = Table.ReplaceValue(#"Colunas como Texto", "-", "0", Replacer.ReplaceValue, {"R$", "US$", "US$ Ex Var Cambial"}),
+				    #"Arrumar Sinal Negativo" = Table.TransformColumns(#"Substituir Tracos", {
+				        {"R$", each if _ <> null and Text.EndsWith(Text.Trim(_), "-") then "-" & Text.Trim(Text.Remove(_, "-")) else _, type text},
+				        {"US$", each if _ <> null and Text.EndsWith(Text.Trim(_), "-") then "-" & Text.Trim(Text.Remove(_, "-")) else _, type text},
+				        {"US$ Ex Var Cambial", each if _ <> null and Text.EndsWith(Text.Trim(_), "-") then "-" & Text.Trim(Text.Remove(_, "-")) else _, type text}
+				    }),
+				
+				    // --- 2. CONVERSÃO PARA NÚMERO ---
+				    #"Tipo Numérico" = Table.TransformColumnTypes(#"Arrumar Sinal Negativo",{
+				        {"R$", type number}, 
+				        {"US$", type number}, 
+				        {"US$ Ex Var Cambial", type number}
+				    })
+				in
+				    #"Tipo Numérico"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,63 @@
+table 'Custo e Preco Medio Afretamento-Competencia'
+	lineageTag: 2322bebd-28bf-4425-91ab-3faec8dca071
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 098ad41f-39a7-4f8a-83fe-256a6bf0cda8
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column COMPETENCIA_ANO_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: da5ae267-8044-423f-884f-fcb7a4077739
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO_MES_13
+		dataType: int64
+		formatString: 0
+		lineageTag: f6846718-4bfb-43cd-99f1-53fa67a42678
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_MES_13
+
+		annotation SummarizationSetBy = User
+
+	column COMPETENCIA_LABEL
+		dataType: string
+		lineageTag: a9483c79-c6b2-463c-9e93-aade7eec5a10
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 35f601af-baf1-426e-b9c2-ab8d7308fdd1
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Custo e Preco Medio Afretamento-Competencia' = m
+		mode: import
+		queryGroup: 'Custo e Preco Medio Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select  DISTINCT #(lf)#(tab)BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID,#(lf)        TO_CHAR(SUBSTR(TO_CHAR(BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID),1,6)) COMPETENCIA_ANO_MES,#(lf)        to_char(add_months(to_date(BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID,'yyyymmdd'),-12),'YYYYMM') COMPETENCIA_ANO_MES_13,#(lf)        TO_CHAR(TO_DATE(BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID,'YYYYMMDD'),'yyyy/mm') COMPETENCIA_LABEL,#(lf)        TO_DATE(TO_CHAR(BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID),'YYYYMMDD') COMPETENCIA #(lf)From #(lf)#(tab)ADMBSIN2.BI_WSR_CONSOL_SALDO_CTA BI_WSR_CONSOL_SALDO_CTA ,#(lf)#(tab)ADMBSIN2.BI_UNIDADE_ADMNT_GRUPO BI_UNIDADE_ADMNT_GRUPO ,#(lf)#(tab)ADMBIRB.RL_DW_DIM_FILIAL RL_DW_DIM_FILIAL #(lf)WHERE #(lf)#(tab)BI_WSR_CONSOL_SALDO_CTA.UNDADMGRP_ID = BI_UNIDADE_ADMNT_GRUPO.UNDADMGRP_ID #(lf)#(tab)AND decode(BI_UNIDADE_ADMNT_GRUPO.NM_UNIDADE_ADMNT_GRUPO,44,41,33,37,34,31,BI_UNIDADE_ADMNT_GRUPO.NM_UNIDADE_ADMNT_GRUPO) = decode(RL_DW_DIM_FILIAL.FILIAL_ID,35,86 -- SEPETIBA#(lf)                                    /*,17,14 -- SÃO LUIS*/#(lf)                  ,RL_DW_DIM_FILIAL.FILIAL_ID)#(lf)#(tab)AND BI_WSR_CONSOL_SALDO_CTA.NGC_ID = 2 #(lf)#(tab)AND BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID >= 20170101#(lf)AND BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID >= 20180101#(lf)AND TO_NUMBER(SUBSTR(TO_CHAR(BI_WSR_CONSOL_SALDO_CTA.TEMPO_ID),1,6)) <= (TO_NUMBER(TO_CHAR( SYSDATE  ,'YYYYMM')) -1)#(lf)order by 2", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TEMPO_ID", Int64.Type}, {"COMPETENCIA", type date}, {"COMPETENCIA_ANO_MES", Int64.Type}, {"COMPETENCIA_ANO_MES_13", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

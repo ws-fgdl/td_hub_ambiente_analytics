@@ -1,0 +1,56 @@
+table 'Ind_Financ_FMRREB - Dim_Departamento'
+	lineageTag: c3473d73-bd95-4e20-9ca2-bf10903900ab
+
+	column COD_DEPARTAMENTO
+		dataType: string
+		lineageTag: 77574591-61ce-4c51-9581-d993e2896276
+		summarizeBy: none
+		sourceColumn: COD_DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_DEPARTAMENTO_PAI
+		dataType: string
+		lineageTag: 174232c9-a9d5-4490-8b13-50329810cd8a
+		summarizeBy: none
+		sourceColumn: COD_DEPARTAMENTO_PAI
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_DEPARTAMENTO
+		dataType: string
+		lineageTag: 354ce537-fe42-49f8-b3ef-d3d9bc76080b
+		summarizeBy: none
+		sourceColumn: DSC_DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_DEPARTAMENTO_INGLÊS
+		dataType: string
+		lineageTag: 6ee5a181-2964-4337-afbf-f7b55bd771fc
+		summarizeBy: none
+		sourceColumn: DSC_DEPARTAMENTO_INGLÊS
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_DEPARTAMENTO
+		dataType: string
+		lineageTag: f13dbf66-ebf3-4f87-8ec7-ab7504d34f49
+		summarizeBy: none
+		sourceColumn: TIPO_DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Departamento' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_DEPTO0.COD_DEPTO AS Cod_Departamento, #(lf)    BI_DEPTO0.COD_DEPTO_PAI AS Cod_Departamento_Pai, #(lf)    BI_DEPTO0.DSC_DEPTO AS Dsc_Departamento, #(lf)    BI_DEPTO0.DSC_DEPTO_INGLES AS Dsc_Departamento_Inglês, #(lf)    BI_DEPTO0.TIPO_DEPTO AS Tipo_Departamento#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        BI_DEPTO.COD_DEPTO, #(lf)        BI_DEPTO.DSC_DEPTO, #(lf)        BI_DEPTO.TIPO_DEPTO, #(lf)        BI_DEPTO.TIPO_MONTAGEM, #(lf)        BI_DEPTO.COD_DEPTO_PAI, #(lf)        BI_DEPTO.DSC_DEPTO_INGLES#(lf)    FROM#(lf)        ADMBSIN2.BI_DEPTO BI_DEPTO#(lf)    ) BI_DEPTO0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

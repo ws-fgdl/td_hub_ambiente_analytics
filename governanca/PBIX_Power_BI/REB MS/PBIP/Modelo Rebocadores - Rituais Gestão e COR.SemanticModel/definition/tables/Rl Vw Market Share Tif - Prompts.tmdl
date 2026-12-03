@@ -1,0 +1,43 @@
+table 'Rl Vw Market Share Tif - Prompts'
+	lineageTag: 47c0c96e-354b-45f0-baea-69e4e0b5e4a1
+
+	column ANO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 02a2cf5a-3985-4088-a226-3f5bf6d7cc20
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: dbe614ea-d58e-4bc2-b9a8-38bab2d29e34
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANOMES
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 32952c2f-8158-41ae-9ae9-f4e5cb6e6a4f
+		summarizeBy: none
+		sourceColumn: ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rl Vw Market Share Tif - Prompts' = m
+		mode: directQuery
+		queryGroup: 'MARKET SHARE TIF - Direct Query'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_PRDDW_DIRECTQUERY, [Query="select distinct #(lf)to_char(dat_compet, 'YYYY') ano, #(lf)to_char(dat_compet, 'MM') || ' ' || to_char(dat_compet, 'mon', 'NLS_DATE_LANGUAGE=''PORTUGUESE''' ) mes, #(lf)to_char(dat_compet, 'YYYY') || '.' || to_char(dat_compet, 'MM') || ' ' || to_char(dat_compet, 'mon', 'NLS_DATE_LANGUAGE=''PORTUGUESE''' ) anomes #(lf)from interface.RL_VW_MARKET_SHARE_TIF tt  #(lf)                  where to_number(to_char(dat_compet, 'YYYY')) > 2019 #(lf)union all #(lf)select #(lf) 'Ano Corrente' ano, #(lf) 'Mês Corrente' mes, #(lf) 'Ano/Mês Corrente' anomes #(lf)from dual   #(lf)order by 1 desc,2 desc,3#(lf)", CreateNavigationProperties=false])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

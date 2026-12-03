@@ -1,0 +1,43 @@
+table 'Dim Grupo Dono Manobra'
+	lineageTag: 80b75a1a-07df-4b8f-a64a-2b4f09788d72
+
+	column GRUPO_DONO_MANOBRA
+		dataType: string
+		lineageTag: 40c29116-ed9f-4ee7-b17c-c60577888a12
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 53f3df0c-04d5-434b-a558-b0f11a01634f
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eb0d60d-b999-4003-a73a-568bb7972958
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Grupo Dono Manobra' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Grupo_Dono_Manobra.GRUPO_DONO_MANOBRA AS Grupo_Dono_Manobra, #(lf)    Dim_Grupo_Dono_Manobra.GRUPO_DONO_MANOBRA_SEQ_ID AS GRUPO_DONO_MANOBRA_SEQ_ID, #(lf)    Dim_Grupo_Dono_Manobra.GRUPO_DONO_MANOBRA_ID AS GRUPO_DONO_MANOBRA_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_GRUPO_DONO_MANOBRA Dim_Grupo_Dono_Manobra", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"GRUPO_DONO_MANOBRA_SEQ_ID", Int64.Type}, {"GRUPO_DONO_MANOBRA_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

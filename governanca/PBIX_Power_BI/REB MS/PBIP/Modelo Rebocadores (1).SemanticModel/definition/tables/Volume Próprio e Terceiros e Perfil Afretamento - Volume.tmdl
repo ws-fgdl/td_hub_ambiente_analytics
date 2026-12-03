@@ -1,0 +1,122 @@
+table 'Volume Próprio e Terceiros e Perfil Afretamento - Volume'
+	lineageTag: 2d7f0bbf-aaf8-4384-b4fb-b161533b7764
+
+	measure 'Var Volume' = ```
+			
+			divide(
+			    calculate(
+			        sum ( 'Volume Próprio e Terceiros e Perfil Afretamento - Volume'[VOLUME]  ), 
+			        'Volume Próprio e Terceiros e Perfil Afretamento - Volume'[DSC_TIPO] = "REALIZADO"
+			    ),
+			    calculate(
+			        sum ( 'Volume Próprio e Terceiros e Perfil Afretamento - Volume'[VOLUME]  ), 
+			        'Volume Próprio e Terceiros e Perfil Afretamento - Volume'[DSC_TIPO] <> "REALIZADO"
+			    ) 
+			) - 1
+			```
+		lineageTag: 5be1bb04-4bea-4784-89a2-fdcf729e9a8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TIPO
+		dataType: string
+		lineageTag: 553d6ff7-70a9-4801-9961-c52bad6bfd65
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: 23f506c9-4022-4f14-8a62-9a72acb82935
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 39272a56-2193-4984-a574-6b9e47c79957
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VOLUME
+		dataType: double
+		lineageTag: 23a4915e-345a-41d9-87e0-a5bbd6329338
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANOMES
+		dataType: string
+		lineageTag: b6dd4e1e-88e7-4d82-bc7b-c61b9545c8f7
+		summarizeBy: none
+		sourceColumn: ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: 161da1bd-6569-4e5a-9acb-5fb3b8d2c6e4
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_TIPO
+		dataType: string
+		lineageTag: 12359a2e-0388-496c-b1c4-59097c63e473
+		summarizeBy: none
+		sourceColumn: DSC_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_PROP_TERC
+		dataType: string
+		lineageTag: 2a07e523-2299-496a-8d9a-1cbb0e3a3b08
+		summarizeBy: none
+		sourceColumn: DSC_PROP_TERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_PROP_TERC
+		dataType: string
+		lineageTag: 2603db35-7a93-4fcc-a260-21eed8de4e9b
+		summarizeBy: none
+		sourceColumn: TIPO_PROP_TERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 336bb822-339f-452d-bcfd-5a03863bcc57
+		summarizeBy: none
+		sourceColumn: FILIAL_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Volume Próprio e Terceiros e Perfil Afretamento - Volume' = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"cb105851-8098-48af-bb4c-8a95bda5e482" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="cb105851-8098-48af-bb4c-8a95bda5e482"]}[Data],
+				    Consulta_RL_DW_VSPO_IF_REB_TOTAL_VOLUME_ = #"cb105851-8098-48af-bb4c-8a95bda5e482"{[entity="Consulta_RL_DW_VSPO_IF_REB_TOTAL_VOLUME",version=""]}[Data]
+				in
+				    Consulta_RL_DW_VSPO_IF_REB_TOTAL_VOLUME_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

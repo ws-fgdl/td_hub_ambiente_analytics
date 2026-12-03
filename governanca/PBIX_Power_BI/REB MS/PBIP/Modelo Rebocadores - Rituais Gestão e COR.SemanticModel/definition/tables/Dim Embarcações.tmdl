@@ -1,0 +1,43 @@
+table 'Dim Embarcações'
+	lineageTag: f4e442dc-6787-4165-8d74-47abe68277db
+
+	column EMBARCAÇÃO
+		dataType: string
+		lineageTag: 4bafe046-29f9-4d10-8401-8a2d19e95504
+		summarizeBy: none
+		sourceColumn: EMBARCAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMB_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 39d5ad2d-02f0-4529-b51b-80d892408755
+		summarizeBy: none
+		sourceColumn: EMB_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 954e218a-95ec-4551-982c-b41dcde29500
+		summarizeBy: count
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Embarcações' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Embarcações.EMB AS Embarcação, #(lf)    Dim_Embarcações.EMB_SEQ_ID AS EMB_SEQ_ID, #(lf)    Dim_Embarcações.EMB_ID AS EMB_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_EMBARC Dim_Embarcações", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"EMB_SEQ_ID", Int64.Type}, {"EMB_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

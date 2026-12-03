@@ -1,0 +1,94 @@
+table 'Rebocadores Novo - DIM_TERMINAL'
+	lineageTag: 312419f2-9c3a-4cff-9eeb-8ca52972e9fe
+
+	column LCLPRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c6cca93-9b4b-4b14-9cae-b2932e7bdb7c
+		summarizeBy: none
+		sourceColumn: LCLPRT_ID
+
+		annotation SummarizationSetBy = User
+
+	column CD_PORTO
+		dataType: string
+		lineageTag: 82d2588c-0349-43dc-a5fe-246715a9609c
+		summarizeBy: none
+		sourceColumn: CD_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TPOLCL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f0cb71ad-6042-4e65-a2ea-79528c7327a8
+		summarizeBy: none
+		sourceColumn: TPOLCL_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_LCLPRT
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a72c7db-bfcc-4e26-9277-55e30e749d95
+		summarizeBy: none
+		sourceColumn: NM_LCLPRT
+
+		annotation SummarizationSetBy = User
+
+	column DSC
+		dataType: string
+		lineageTag: ab736848-c788-422f-9e5c-f385dbed8a0a
+		summarizeBy: none
+		sourceColumn: DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_FANT
+		dataType: string
+		lineageTag: bf148002-ad23-46ee-a447-3fa86dccd9c2
+		summarizeBy: none
+		sourceColumn: DSC_FANT
+
+		annotation SummarizationSetBy = Automatic
+
+	column MNC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f7027a45-e09c-4640-b763-3b74bce2461d
+		summarizeBy: none
+		sourceColumn: MNC_ID
+
+		annotation SummarizationSetBy = User
+
+	column DVSCMRPRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e1aaa86-0cbc-402a-8244-a58fd7edff1b
+		summarizeBy: none
+		sourceColumn: DVSCMRPRT_ID
+
+		annotation SummarizationSetBy = User
+
+	column BERCO_PORTO
+		dataType: string
+		lineageTag: c515f79b-9cb3-4dbb-9216-9df91d0fb274
+		summarizeBy: none
+		sourceColumn: BERCO_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - DIM_TERMINAL' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_DIM_TERMINAL.LCLPRT_ID,#(lf)#(tab)BI_DIM_TERMINAL.CD_PORTO,#(lf)#(tab)BI_DIM_TERMINAL.TPOLCL_ID,#(lf)#(tab)BI_DIM_TERMINAL.NM_LCLPRT,#(lf)#(tab)BI_DIM_TERMINAL.DSC,#(lf)#(tab)BI_DIM_TERMINAL.DSC_FANT,#(lf)#(tab)BI_DIM_TERMINAL.MNC_ID,#(lf)#(tab)BI_DIM_TERMINAL.DVSCMRPRT_ID #(lf)       ,LCLPRT_ID || '#' || CD_PORTO BERCO_PORTO#(lf)From #(lf)#(tab)ADMBIRB.BI_DIM_TERMINAL  BI_DIM_TERMINAL", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TPOLCL_ID", Int64.Type}, {"LCLPRT_ID", Int64.Type}, {"DVSCMRPRT_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,57 @@
+table 'Dim Perfil Carteira Reb'
+	lineageTag: fdcdcc79-7eb0-4bf5-9086-6fd5fc231910
+
+	column PETROBRAS
+		dataType: string
+		lineageTag: f4930843-229b-4f4e-9f9b-dbbd09920761
+		summarizeBy: none
+		sourceColumn: PETROBRAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_CARTEIRA
+		dataType: string
+		lineageTag: 3031244e-d2e0-4cb2-a2c5-3508b89d29e4
+		summarizeBy: none
+		sourceColumn: PERFIL_CARTEIRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_CARTEIRA_ANALISE
+		dataType: string
+		lineageTag: c91c3043-8736-49f0-b430-b412e2608993
+		summarizeBy: none
+		sourceColumn: PERFIL_CARTEIRA_ANALISE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_ACORDO
+		dataType: string
+		lineageTag: cdf88c4a-a20d-484d-8c02-dd4a4710d62d
+		summarizeBy: none
+		sourceColumn: TIPO_ACORDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_CARTEIRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: dc2a0980-2aa1-479d-945c-cf5345992cb5
+		summarizeBy: none
+		sourceColumn: PERFIL_CARTEIRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Perfil Carteira Reb' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Perfil_Carteira_Reb0 AS #(lf)    (#(lf)    SELECT#(lf)        CASE #(lf)            WHEN #(lf)                Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID IN ( #(lf)                    4, #(lf)                    6, #(lf)                    7 )#(lf)                THEN#(lf)                    'Petrobras'#(lf)            ELSE 'Outros'#(lf)        END AS Petrobras, #(lf)        Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA AS PERFIL_CARTEIRA, #(lf)        CASE #(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = 3 THEN '1-Consórcio'#(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = 4 THEN '2-Interfaturamento'#(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = 5 THEN '3-Liner'#(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = 6 THEN '4-Petrobras'#(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = 7 THEN '5-Petrobras TCP'#(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = 264 THEN '6-Tramp e Agência'#(lf)            WHEN Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID = -1 THEN '7-NA'#(lf)        END AS ""Perfil Carteira Analise"", #(lf)        Dim_Perfil_Carteira_Reb.TIPO_ACORDO AS TIPO_ACORDO, #(lf)        Dim_Perfil_Carteira_Reb.PERFIL_CARTEIRA_SEQ_ID AS PERFIL_CARTEIRA_SEQ_ID#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_PERFIL_CARTEIRA_REB Dim_Perfil_Carteira_Reb#(lf)    )#(lf)SELECT#(lf)    Dim_Perfil_Carteira_Reb0.Petrobras AS Petrobras, #(lf)    Dim_Perfil_Carteira_Reb0.PERFIL_CARTEIRA AS Perfil_Carteira, #(lf)    Dim_Perfil_Carteira_Reb0.""Perfil Carteira Analise"" AS Perfil_Carteira_Analise, #(lf)    Dim_Perfil_Carteira_Reb0.TIPO_ACORDO AS Tipo_Acordo, #(lf)    Dim_Perfil_Carteira_Reb0.PERFIL_CARTEIRA_SEQ_ID AS PERFIL_CARTEIRA_SEQ_ID#(lf)FROM#(lf)    Dim_Perfil_Carteira_Reb0  ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

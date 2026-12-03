@@ -1,0 +1,94 @@
+table 'Ind_Financ_FMRREB - Medidas_Painel_Fat_Vencidas'
+	lineageTag: 00b000e5-1730-41e6-b5a7-68f880eb824e
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: a084db1a-e28b-4df6-95c7-a2312da1df7d
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_MOEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 346d297f-6916-436d-a694-88d45f43e606
+		summarizeBy: none
+		sourceColumn: COD_MOEDA
+
+		annotation SummarizationSetBy = User
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 587723a8-4e7a-4f9c-a084-8e43d7bbd6fe
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column VALOR_FAT_VENCIDAS_5_DIAS
+		dataType: double
+		lineageTag: 0f0a4bec-d4bc-479c-9c92-b3506f46c42f
+		summarizeBy: sum
+		sourceColumn: VALOR_FAT_VENCIDAS_5_DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_FAT_VENCIDAS_15_DIAS
+		dataType: double
+		lineageTag: 00d89249-748c-4344-ad2b-4734dba64af1
+		summarizeBy: sum
+		sourceColumn: VALOR_FAT_VENCIDAS_15_DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_FAT_VENCIDAS_30_DIAS
+		dataType: double
+		lineageTag: 21d6883b-dff7-42e5-b5ff-4743e974d796
+		summarizeBy: sum
+		sourceColumn: VALOR_FAT_VENCIDAS_30_DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column C7
+		dataType: double
+		lineageTag: 60dcc941-39e4-473a-a738-c3101c5cbc55
+		summarizeBy: sum
+		sourceColumn: C7
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column C8
+		dataType: double
+		lineageTag: 73634e76-adde-4cca-9fce-268dab6231fe
+		summarizeBy: sum
+		sourceColumn: C8
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Ind_Financ_FMRREB - Medidas_Painel_Fat_Vencidas' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_PAINEL_FAT_VENCIDAS.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_PAINEL_FAT_VENCIDAS.CD_INDC_FINANC AS Cod_Moeda, #(lf)    RL_PAINEL_FAT_VENCIDAS.TEMPO_ID AS Cod_Tempo, #(lf)    RL_PAINEL_FAT_VENCIDAS.VAL_5_DIAS AS Valor_Fat_Vencidas_5_Dias, #(lf)    RL_PAINEL_FAT_VENCIDAS.VAL_15_DIAS AS Valor_Fat_Vencidas_15_Dias, #(lf)    RL_PAINEL_FAT_VENCIDAS.VAL_30_DIAS AS Valor_Fat_Vencidas_30_Dias, #(lf)    RL_PAINEL_FAT_VENCIDAS.VAL_MAIS_30_DIAS AS C7, #(lf)    RL_PAINEL_FAT_VENCIDAS.VAL_DEMAIS_VALORES AS C8#(lf)FROM#(lf)    ADMBIRB.RL_PAINEL_FAT_VENCIDAS RL_PAINEL_FAT_VENCIDAS ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_FILIAL", Int64.Type}, {"COD_MOEDA", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

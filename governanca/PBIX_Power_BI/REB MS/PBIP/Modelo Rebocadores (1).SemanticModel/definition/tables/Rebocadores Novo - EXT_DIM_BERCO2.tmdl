@@ -1,0 +1,36 @@
+table 'Rebocadores Novo - EXT_DIM_BERCO2'
+	lineageTag: 1927bc2d-31b6-4cad-a577-b6935ae6fdfb
+
+	column BERCO_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 547ae4c2-b87b-4f17-a969-df3babb7f784
+		summarizeBy: none
+		sourceColumn: BERCO_RB
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC
+		dataType: string
+		lineageTag: 947b16ff-0a13-4b78-9535-28ceef1ac03e
+		summarizeBy: none
+		sourceColumn: DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_BERCO2' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_BERCO.BERCO_ID,#(lf)#(tab)BI_BERCO.PORTO_ID,#(lf)#(tab)BI_BERCO.BERCO_RB,#(lf)#(tab)BI_BERCO.DSC #(lf)From #(lf)#(tab)ADMBSIN2.BI_BERCO BI_BERCO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"BERCO_RB", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"BERCO_ID", "PORTO_ID"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

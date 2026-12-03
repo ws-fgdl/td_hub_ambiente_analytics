@@ -1,0 +1,180 @@
+table 'Rebocadores Novo - RL_DW_OPERAC_NAVIO'
+	lineageTag: c62c6770-782a-4fc8-bedb-e51c682dfb6f
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: e81624ca-7a7e-4894-a3d9-78c838bfd01b
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column COD_EMPPRCCMR_CO
+		dataType: int64
+		formatString: 0
+		lineageTag: 228422ac-8080-45cb-906d-a3badd49ef0e
+		summarizeBy: none
+		sourceColumn: COD_EMPPRCCMR_CO
+
+		annotation SummarizationSetBy = User
+
+	column SUBATV_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ad9ca6c-3afd-498f-8415-298ecd2e21c6
+		summarizeBy: none
+		sourceColumn: SUBATV_ID
+
+		annotation SummarizationSetBy = User
+
+	column RLNVO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 16e898fe-453f-4912-85a8-e49c0fb83a25
+		summarizeBy: none
+		sourceColumn: RLNVO_ID
+
+		annotation SummarizationSetBy = User
+
+	column RGMNVG_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ec3c3c7-e4be-4eb7-8676-9b9b851b0a64
+		summarizeBy: none
+		sourceColumn: RGMNVG_ID
+
+		annotation SummarizationSetBy = User
+
+	column CD_PORTO
+		dataType: string
+		lineageTag: 4b6ce63a-aad9-4825-9a1f-4ded6572736d
+		summarizeBy: none
+		sourceColumn: CD_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column LCLPRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7881e522-f5d5-44d9-98d6-4dbd788c0607
+		summarizeBy: none
+		sourceColumn: LCLPRT_ID
+
+		annotation SummarizationSetBy = User
+
+	column TPOSRV_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 81dd06f6-8f65-4748-8304-34d0fa80ed53
+		summarizeBy: none
+		sourceColumn: TPOSRV_ID
+
+		annotation SummarizationSetBy = User
+
+	column NEGC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ef916b6-88da-4996-9c87-952bcb8d374e
+		summarizeBy: none
+		sourceColumn: NEGC_ID
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 02c0d41b-580a-46cf-811b-e2a6ca3f13b1
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VALOR
+		dataType: double
+		lineageTag: 169a1b0f-4c43-40c9-8ffc-6c81392a1f35
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_EMBUTL
+		dataType: int64
+		formatString: 0
+		lineageTag: b2f98ee6-22b5-470d-b65d-addb348b5be2
+		summarizeBy: sum
+		sourceColumn: QTD_EMBUTL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SBTOS
+		dataType: int64
+		formatString: 0
+		lineageTag: b732e23e-24e6-4d18-9bd7-3c2c03a0a762
+		summarizeBy: none
+		sourceColumn: SBTOS
+
+		annotation SummarizationSetBy = User
+
+	column QTD_EMBUTL_TRC
+		dataType: int64
+		formatString: 0
+		lineageTag: 47273ab3-2f05-4830-8d99-dcb1ed657bb2
+		summarizeBy: sum
+		sourceColumn: QTD_EMBUTL_TRC
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ESTPRCCMR_CO
+		dataType: int64
+		formatString: 0
+		lineageTag: e25f1668-9a6c-46a6-855b-5ca48bb0d368
+		summarizeBy: none
+		sourceColumn: COD_ESTPRCCMR_CO
+
+		annotation SummarizationSetBy = User
+
+	column FLAG_TPO_LINHA
+		dataType: string
+		lineageTag: a46204c2-fb48-4908-85d1-b637859ec72c
+		summarizeBy: none
+		sourceColumn: FLAG_TPO_LINHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DWT
+		dataType: int64
+		formatString: 0
+		lineageTag: b507dcac-eb94-4eb5-907d-040aaa83c4de
+		summarizeBy: none
+		sourceColumn: DWT
+
+		annotation SummarizationSetBy = User
+
+	column DT_INCL_REG
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c80969e5-a64f-40da-9807-96d560dc7c4a
+		summarizeBy: none
+		sourceColumn: DT_INCL_REG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - RL_DW_OPERAC_NAVIO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DW_OPERAC_NAVIO.NM_UNIDADE_ADMNT,#(lf)#(tab)RL_DW_OPERAC_NAVIO.COD_EMPPRCCMR_CO,#(lf)#(tab)RL_DW_OPERAC_NAVIO.SUBATV_ID,#(lf)#(tab)RL_DW_OPERAC_NAVIO.RLNVO_ID,#(lf)#(tab)RL_DW_OPERAC_NAVIO.RGMNVG_ID,#(lf)#(tab)RL_DW_OPERAC_NAVIO.CD_PORTO,#(lf)#(tab)RL_DW_OPERAC_NAVIO.LCLPRT_ID,#(lf)#(tab)RL_DW_OPERAC_NAVIO.TPOSRV_ID,#(lf)#(tab)RL_DW_OPERAC_NAVIO.NEGC_ID,#(lf)#(tab)RL_DW_OPERAC_NAVIO.MES_ANO,#(lf)#(tab)RL_DW_OPERAC_NAVIO.VALOR,#(lf)#(tab)RL_DW_OPERAC_NAVIO.QTD_EMBUTL,#(lf)#(tab)RL_DW_OPERAC_NAVIO.SBTOS,#(lf)#(tab)RL_DW_OPERAC_NAVIO.QTD_EMBUTL_TRC,#(lf)#(tab)RL_DW_OPERAC_NAVIO.COD_ESTPRCCMR_CO,#(lf)#(tab)RL_DW_OPERAC_NAVIO.FLAG_TPO_LINHA,#(lf)#(tab)RL_DW_OPERAC_NAVIO.DWT,#(lf)#(tab)RL_DW_OPERAC_NAVIO.DT_INCL_REG #(lf)From #(lf)#(tab)ADMBIRB.RL_DW_OPERAC_NAVIO  RL_DW_OPERAC_NAVIO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"SUBATV_ID", Int64.Type}, {"RLNVO_ID", Int64.Type}, {"RGMNVG_ID", Int64.Type}, {"LCLPRT_ID", Int64.Type}, {"TPOSRV_ID", Int64.Type}, {"NEGC_ID", Int64.Type}, {"MES_ANO", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

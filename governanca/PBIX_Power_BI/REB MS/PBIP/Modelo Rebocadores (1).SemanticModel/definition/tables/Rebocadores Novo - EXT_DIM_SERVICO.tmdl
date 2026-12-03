@@ -1,0 +1,35 @@
+table 'Rebocadores Novo - EXT_DIM_SERVICO'
+	lineageTag: b82b25b4-a009-4872-963b-7c2c03cc0afa
+
+	column TPOSRV_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f3713e2a-e5a4-4cd5-b468-d1a7c9a139ba
+		summarizeBy: none
+		sourceColumn: TPOSRV_ID
+
+		annotation SummarizationSetBy = User
+
+	column Serviço
+		dataType: string
+		lineageTag: c4950bc9-2f60-4888-9997-7eee81501c0d
+		summarizeBy: none
+		sourceColumn: Serviço
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_SERVICO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_TIPO_SERVICO.TPOSRV_RB,#(lf)#(tab)BI_TIPO_SERVICO.DSC #(lf)From #(lf)#(tab)ADMBSIN2.BI_TIPO_SERVICO BI_TIPO_SERVICO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TPOSRV_RB", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DSC", "Serviço"}, {"TPOSRV_RB", "TPOSRV_ID"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

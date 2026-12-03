@@ -1,0 +1,41 @@
+table 'Fleet Position - Detalhe Doc'
+	lineageTag: 434fc6da-b656-4151-b8bd-8d8597749d3c
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 23c78702-a954-4a91-b7b4-3f14bd3329b0
+		summarizeBy: count
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOC_DSC
+		dataType: string
+		lineageTag: f1caaada-f10a-4d9a-b9d8-51d361fb9ff7
+		summarizeBy: none
+		sourceColumn: DOC_DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO_DSC
+		dataType: string
+		lineageTag: b7fb4761-a1b8-42c8-b58a-dcf604aa9aca
+		summarizeBy: none
+		sourceColumn: SITUACAO_DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fleet Position - Detalhe Doc' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select #(lf)#(tab)OP_VW_FLEET_POSITION_DOC.EMB_ID,#(lf)#(tab)OP_VW_FLEET_POSITION_DOC.DOC_DSC,#(lf)#(tab)OP_VW_FLEET_POSITION_DOC.SITUACAO_DSC #(lf)From #(lf)#(tab)ADMREBL.OP_VW_FLEET_POSITION_DOC  OP_VW_FLEET_POSITION_DOC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

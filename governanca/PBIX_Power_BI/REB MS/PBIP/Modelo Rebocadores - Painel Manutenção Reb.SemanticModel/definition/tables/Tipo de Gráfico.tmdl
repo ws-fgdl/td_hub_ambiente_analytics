@@ -1,0 +1,62 @@
+table 'Tipo de Gráfico'
+	lineageTag: 90450b53-f0ec-4a4c-9e58-8c640eb70cfa
+
+	column 'Tipo de Gráfico'
+		dataType: string
+		lineageTag: 5702601a-2295-43e6-8143-7b98f63b3c69
+		summarizeBy: none
+		sourceColumn: Tipo de Gráfico
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ORDEM_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d850a8c-2457-4e74-8c04-61bb8b23063b
+		summarizeBy: none
+		sourceColumn: TP_ORDEM_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column TP_ATIV_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8b62d6f-a44c-44e2-913a-c6dd224b67ca
+		summarizeBy: none
+		sourceColumn: TP_ATIV_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Chave Tipo Gráfico'
+		dataType: string
+		isHidden
+		lineageTag: 0eb9cd07-c064-4a3d-8b45-c236a42ac170
+		summarizeBy: none
+		sourceColumn: Chave Tipo Gráfico
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo de Gráfico' = m
+		mode: import
+		queryGroup: MTBF
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_TP_GRAF_MTBF", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(Fonte, "Chave Tipo Gráfico", each Text.Combine({Text.From([TP_ORDEM_SEQ_ID], "pt-BR"), Text.From([TP_ATIV_SEQ_ID], "pt-BR")}, "#"), type text),
+				    #"Linhas Classificadas" = Table.Sort(#"Coluna Mesclada Inserida",{{"Chave Tipo Gráfico", Order.Ascending}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Classificadas",{{"TIPO_DE_GRAFICO", "Tipo de Gráfico"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,201 @@
+table RL_DW_FLEET_POSITION
+	lineageTag: 4698a972-d743-408e-91b2-8b4853ef1f81
+
+	column TIPO
+		dataType: string
+		lineageTag: 88970f1f-f896-467c-8b76-fe3fe34d2d7e
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORT_NAME
+		dataType: string
+		lineageTag: bb8189d5-8c49-4574-8da1-fc8a6bb625e3
+		summarizeBy: none
+		sourceColumn: PORT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 66dfd119-3306-4850-82d2-5cd8908d3842
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERATOR
+		dataType: string
+		lineageTag: 496bc00e-575c-43cf-987f-42e5ab412a2a
+		summarizeBy: none
+		sourceColumn: OPERATOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column VESSEL_NAME
+		dataType: string
+		lineageTag: b58a712d-dc06-4895-965c-55c272bf9ba0
+		summarizeBy: none
+		sourceColumn: VESSEL_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column OWNER
+		dataType: string
+		lineageTag: 7db4ef2a-eeea-46f9-aa78-9f5f1dd7665e
+		summarizeBy: none
+		sourceColumn: OWNER
+
+		annotation SummarizationSetBy = Automatic
+
+	column TUG_CODE
+		dataType: string
+		lineageTag: 250fd19d-ff33-4f72-b0d5-cfadb0943e75
+		summarizeBy: none
+		sourceColumn: TUG_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONST_YEAR
+		dataType: string
+		lineageTag: 5f6e2a20-71fc-4624-b5e8-ce798c14c6b4
+		summarizeBy: none
+		sourceColumn: CONST_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column BP
+		dataType: string
+		lineageTag: 21a0ba34-7387-4b3e-afde-96b5f8871e53
+		summarizeBy: none
+		sourceColumn: BP
+
+		annotation SummarizationSetBy = Automatic
+
+	column KW
+		dataType: string
+		lineageTag: 0077d3ce-d15c-4938-ba5a-abd120e5220e
+		summarizeBy: none
+		sourceColumn: KW
+
+		annotation SummarizationSetBy = Automatic
+
+	column BHP
+		dataType: string
+		lineageTag: 2e60261e-dfa3-4d5a-9926-a1ff8308c947
+		summarizeBy: none
+		sourceColumn: BHP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FI_FI
+		dataType: string
+		lineageTag: 7af2c20a-6f7d-49c6-a28f-9216490e3420
+		summarizeBy: none
+		sourceColumn: FI_FI
+
+		annotation SummarizationSetBy = Automatic
+
+	column WINCH
+		dataType: string
+		lineageTag: 1f0bf4c6-6603-4772-b760-91bd7a6e487e
+		summarizeBy: none
+		sourceColumn: WINCH
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS
+		dataType: string
+		lineageTag: e5e478ef-b2a9-4e1b-a389-a923e349b4a9
+		summarizeBy: none
+		sourceColumn: CLASS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROPULSION
+		dataType: string
+		lineageTag: 5108d84c-9f01-4633-93ef-da36a70c768a
+		summarizeBy: none
+		sourceColumn: PROPULSION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_SOLD
+		dataType: string
+		lineageTag: b42fd6b0-b1d9-4ef2-97a7-35e7d5f4a9f9
+		summarizeBy: none
+		sourceColumn: DATE_SOLD
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORT_REG
+		dataType: string
+		lineageTag: 17a68d6f-ba94-4c30-90ab-c44aa6e026c3
+		summarizeBy: none
+		sourceColumn: PORT_REG
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMBER_INSC
+		dataType: string
+		lineageTag: 08e981c8-cc15-4ef8-9211-b00f466edfe0
+		summarizeBy: none
+		sourceColumn: NUMBER_INSC
+
+		annotation SummarizationSetBy = Automatic
+
+	column JURISD_EMB
+		dataType: string
+		lineageTag: 41fdfcbf-f46d-437d-b877-c969d7ddc1a9
+		summarizeBy: none
+		sourceColumn: JURISD_EMB
+
+		annotation SummarizationSetBy = Automatic
+
+	column OWNER_OLD
+		dataType: string
+		lineageTag: 31f8267f-bb8c-48c2-89a2-7335ac353b2e
+		summarizeBy: none
+		sourceColumn: OWNER_OLD
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBS
+		dataType: string
+		lineageTag: 1dd5dba4-87d6-4281-84e5-1dab5e7ddc75
+		summarizeBy: none
+		sourceColumn: OBS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6cb6d182-56bf-4622-bfd4-a4c770b47d3d
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: 0d824568-0af9-479f-b527-946ec0ead479
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RL_DW_FLEET_POSITION = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DW_FLEET_POSITION.TIPO,#(lf)#(tab)RL_DW_FLEET_POSITION.PORT_NAME,#(lf)#(tab)RL_DW_FLEET_POSITION.STATUS,#(lf)#(tab)RL_DW_FLEET_POSITION.OPERATOR,#(lf)#(tab)RL_DW_FLEET_POSITION.VESSEL_NAME,#(lf)#(tab)RL_DW_FLEET_POSITION.OWNER,#(lf)#(tab)RL_DW_FLEET_POSITION.TUG_CODE,#(lf)#(tab)RL_DW_FLEET_POSITION.CONST_YEAR,#(lf)#(tab)RL_DW_FLEET_POSITION.BP,#(lf)#(tab)RL_DW_FLEET_POSITION.KW,#(lf)#(tab)RL_DW_FLEET_POSITION.BHP,#(lf)#(tab)RL_DW_FLEET_POSITION.FI_FI,#(lf)#(tab)RL_DW_FLEET_POSITION.WINCH,#(lf)#(tab)RL_DW_FLEET_POSITION.""CLASS"",#(lf)#(tab)RL_DW_FLEET_POSITION.PROPULSION,#(lf)#(tab)RL_DW_FLEET_POSITION.DATE_SOLD,#(lf)#(tab)RL_DW_FLEET_POSITION.PORT_REG,#(lf)#(tab)RL_DW_FLEET_POSITION.NUMBER_INSC,#(lf)#(tab)RL_DW_FLEET_POSITION.JURISD_EMB,#(lf)#(tab)RL_DW_FLEET_POSITION.OWNER_OLD,#(lf)#(tab)RL_DW_FLEET_POSITION.OBS,#(lf)#(tab)RL_DW_FLEET_POSITION.DAT_INCL,#(lf)#(tab)RL_DW_FLEET_POSITION.USU_INCL #(lf)From #(lf)#(tab)ADMBIRB.RL_DW_FLEET_POSITION  RL_DW_FLEET_POSITION", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

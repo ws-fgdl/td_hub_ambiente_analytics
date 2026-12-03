@@ -1,0 +1,37 @@
+table 'Tipo Custo'
+	lineageTag: ae84566b-c725-408f-93c7-e1e2d5d4a21a
+
+	column TP_CUSTO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1762030f-d210-4cef-911b-10da7c2e1089
+		summarizeBy: none
+		sourceColumn: TP_CUSTO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Custo'
+		dataType: string
+		lineageTag: 74c45188-e8d2-4053-99bd-9bd3bd7f0b20
+		summarizeBy: none
+		sourceColumn: Tipo Custo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo Custo' = m
+		mode: import
+		queryGroup: Custo
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_TP_CUSTO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"TIPO_CUSTO", "Tipo Custo"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

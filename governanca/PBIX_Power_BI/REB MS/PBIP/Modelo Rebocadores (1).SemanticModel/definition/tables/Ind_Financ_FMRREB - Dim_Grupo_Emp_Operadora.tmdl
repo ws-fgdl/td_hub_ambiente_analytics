@@ -1,0 +1,51 @@
+table 'Ind_Financ_FMRREB - Dim_Grupo_Emp_Operadora'
+	lineageTag: 7a361539-9873-479d-8869-60bf9de5fff8
+
+	column COD_GRUPO_EMP_OPERADORA
+		dataType: int64
+		formatString: 0
+		lineageTag: 765d3b98-a7c8-4453-9928-619b1f55e0db
+		summarizeBy: none
+		sourceColumn: COD_GRUPO_EMP_OPERADORA
+
+		annotation SummarizationSetBy = User
+
+	column FLAG_ATIVO
+		dataType: string
+		lineageTag: 287fa95b-9077-42ce-9414-727288676506
+		summarizeBy: none
+		sourceColumn: FLAG_ATIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_EMP_OPERADORA
+		dataType: string
+		lineageTag: 939d96a6-650b-4c04-bf19-012c58ec7f0c
+		summarizeBy: none
+		sourceColumn: GRUPO_EMP_OPERADORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEM_GRUPO_EMP_OPERADORA
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fa2dab3-4719-4588-a53b-b211381057fd
+		summarizeBy: none
+		sourceColumn: ORDEM_GRUPO_EMP_OPERADORA
+
+		annotation SummarizationSetBy = User
+
+	partition 'Ind_Financ_FMRREB - Dim_Grupo_Emp_Operadora' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_GRUPO_EMP_OPER0.NUM_GRUPO_EMP_OPER AS Cod_Grupo_Emp_Operadora, #(lf)    RL_GRUPO_EMP_OPER0.FLAG_ATIVO AS Flag_Ativo, #(lf)    RL_GRUPO_EMP_OPER0.DSC_GRUPO_EMP_OPER AS Grupo_Emp_Operadora, #(lf)    RL_GRUPO_EMP_OPER0.ORDEM_GRUPO_EMP_OPER AS Ordem_Grupo_Emp_Operadora#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        NUM_GRUPO_EMP_OPER, #(lf)        DSC_GRUPO_EMP_OPER, #(lf)        ORDEM_GRUPO_EMP_OPER, #(lf)        FLAG_ATIVO#(lf)    FROM#(lf)        ADMBIRB.RL_GRUPO_EMP_OPER#(lf)    ) RL_GRUPO_EMP_OPER0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_GRUPO_EMP_OPERADORA", Int64.Type}, {"ORDEM_GRUPO_EMP_OPERADORA", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

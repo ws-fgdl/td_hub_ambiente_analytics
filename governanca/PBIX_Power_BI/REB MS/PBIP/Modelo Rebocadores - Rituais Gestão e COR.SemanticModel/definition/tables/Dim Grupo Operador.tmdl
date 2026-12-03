@@ -1,0 +1,43 @@
+table 'Dim Grupo Operador'
+	lineageTag: feef799e-0f9a-4eba-8187-3fb47fbd04db
+
+	column GRUPO_OPERADOR
+		dataType: string
+		lineageTag: 70c38b6d-b36d-4538-a2da-c485e5533faa
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4be6ab31-5879-421e-990f-82a1ce5eedd8
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_OPERADOR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ad6178c-242f-4af6-89fc-a492417b345d
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Grupo Operador' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Grupo_Operador.GRUPO_OPERADOR AS Grupo_Operador, #(lf)    Dim_Grupo_Operador.GRUPO_OPERADOR_SEQ_ID AS GRUPO_OPERADOR_SEQ_ID, #(lf)    Dim_Grupo_Operador.GRUPO_OPERADOR_ID AS GRUPO_OPERADOR_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_GRUPO_OPERADOR Dim_Grupo_Operador  ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"GRUPO_OPERADOR_SEQ_ID", Int64.Type}, {"GRUPO_OPERADOR_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table 'Dolar Médio'
+	lineageTag: 92f71f13-8cce-4e94-83e5-f490ab1eadea
+
+	column DATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fff0efd1-d33a-43d9-9d6b-d13bfc2093a3
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VALOR_REAL
+		dataType: double
+		lineageTag: b61ba2de-8d13-45e3-8734-497eb6b9071b
+		summarizeBy: none
+		sourceColumn: VALOR_REAL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_ORÇAMENTO
+		dataType: double
+		lineageTag: 7df31361-e02b-4269-b146-d01d099d678c
+		summarizeBy: none
+		sourceColumn: VALOR_ORÇAMENTO
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: dff724a9-68a1-4f2f-a06b-288e15f0605c
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dolar Médio' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dolar_Médio AS #(lf)    (#(lf)    SELECT#(lf)        *#(lf)    FROM#(lf)         ADMBIRB.BI_DOLAR_MEDIO BI_DOLAR_MEDIO #(lf)    WHERE #(lf)        DT_REFER >= to_date('20180101', 'YYYYMMDD')#(lf)    )#(lf)SELECT#(lf)    Dolar_Médio.DT_REFER AS Data0, #(lf)    Dolar_Médio.VALOR_REAL AS Valor_Real, #(lf)    Dolar_Médio.VALOR_ORCAM AS Valor_Orçamento, #(lf)    Dolar_Médio.TEMPO_ID AS TEMPO_ID#(lf)FROM#(lf)    Dolar_Médio  ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"DATA0", "DATA"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"DATA", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

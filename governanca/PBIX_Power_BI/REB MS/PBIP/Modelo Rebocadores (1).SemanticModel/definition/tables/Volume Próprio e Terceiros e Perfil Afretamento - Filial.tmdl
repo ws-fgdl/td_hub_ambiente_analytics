@@ -1,0 +1,25 @@
+table 'Volume Próprio e Terceiros e Perfil Afretamento - Filial'
+	lineageTag: 75d751cf-83e4-43f0-a737-f938ac78e127
+
+	column FILIAL
+		dataType: string
+		lineageTag: 66817610-7db8-4ea0-b76d-8bbb10588ef0
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Volume Próprio e Terceiros e Perfil Afretamento - Filial' = m
+		mode: import
+		queryGroup: 'Volume Próprio e Terceiros e Perfil Afretamento'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_DW_DIM_FILIAL.FILIAL AS FILIAL#(lf)FROM#(lf)    ADMBIRB.RL_DW_DIM_FILIAL RL_DW_DIM_FILIAL #(lf)WHERE #(lf)    RL_DW_DIM_FILIAL.FILIAL_ID <> 1 AND#(lf)    RL_DW_DIM_FILIAL.FILIAL_ID <> 33 #(lf)GROUP BY #(lf)    RL_DW_DIM_FILIAL.FILIAL", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Linhas Classificadas" = Table.Sort(Fonte,{{"FILIAL", Order.Ascending}})
+				in
+				    #"Linhas Classificadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

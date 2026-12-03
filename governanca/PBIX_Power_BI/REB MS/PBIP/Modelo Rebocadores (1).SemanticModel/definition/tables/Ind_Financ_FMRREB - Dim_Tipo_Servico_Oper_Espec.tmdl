@@ -1,0 +1,43 @@
+table 'Ind_Financ_FMRREB - Dim_Tipo_Servico_Oper_Espec'
+	lineageTag: b5325d6d-300a-4901-9e35-2d3c0ff3abe4
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fec0d12-701f-4e76-b9a5-5b9c3fa3f3d2
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column DESC_SERVICO_OPER_ESPEC
+		dataType: string
+		lineageTag: a86e649b-634b-4530-8ce6-87bdc7480594
+		summarizeBy: none
+		sourceColumn: DESC_SERVICO_OPER_ESPEC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEM_TIPO_SERVICO_OPER_ESPEC
+		dataType: int64
+		formatString: 0
+		lineageTag: 943c3f87-0c9a-41e8-8fda-59c2d2ab4e38
+		summarizeBy: none
+		sourceColumn: ORDEM_TIPO_SERVICO_OPER_ESPEC
+
+		annotation SummarizationSetBy = User
+
+	partition 'Ind_Financ_FMRREB - Dim_Tipo_Servico_Oper_Espec' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_PARAM_TPSRV_OPER_ESPEC.TPSRV_ID AS Id, #(lf)    RL_PARAM_TPSRV_OPER_ESPEC.DSC AS Desc_Servico_Oper_Espec, #(lf)    RL_PARAM_TPSRV_OPER_ESPEC.ORDEM_TPSRV AS Ordem_Tipo_Servico_Oper_Espec#(lf)FROM#(lf)    ADMBIRB.RL_PARAM_TPSRV_OPER_ESPEC RL_PARAM_TPSRV_OPER_ESPEC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"ORDEM_TIPO_SERVICO_OPER_ESPEC", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

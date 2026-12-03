@@ -1,0 +1,45 @@
+table 'Tipo Ordem'
+	lineageTag: e435179c-d9c3-4ede-8909-4e808f0d882f
+
+	column TP_ORDEM_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: babde93d-e486-47a3-b7c7-92dd8b6a0523
+		summarizeBy: none
+		sourceColumn: TP_ORDEM_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Ordem'
+		dataType: string
+		lineageTag: c9dc30e4-75fe-42ef-9680-b34de72427f5
+		summarizeBy: none
+		sourceColumn: Tipo Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Ordem SAP'
+		dataType: string
+		lineageTag: 06f0ea77-1545-44e5-9443-839afce5f04d
+		summarizeBy: none
+		sourceColumn: Tipo Ordem SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo Ordem' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_TP_ORDEM", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"TIPO_ORDEM", "Tipo Ordem"}, {"TIPO_ORDEM_SAP", "Tipo Ordem SAP"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

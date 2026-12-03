@@ -1,0 +1,129 @@
+table 'Alertas - RL_VW_ALERTA'
+	lineageTag: 4027fd0c-ebe1-4a9c-a08f-4bcaf8c38ca2
+
+	column TIPO_REG
+		dataType: string
+		lineageTag: 5e34aa6f-942e-4d5b-8a97-9ccfb4a365f5
+		summarizeBy: none
+		sourceColumn: TIPO_REG
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_COMPETENCIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59e913c3-177f-470e-b8e0-0dfed4d203e8
+		summarizeBy: none
+		sourceColumn: DATA_COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_INCLUSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ebc17adf-79c4-431a-b642-244e6cb68e5a
+		summarizeBy: none
+		sourceColumn: DATA_INCLUSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 6685b502-f074-4fce-a66b-3b49e548f08b
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: 1555494e-4d65-45cc-995c-05e9f83e171e
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f0b4579-20a2-4059-858b-8a186173fadd
+		summarizeBy: none
+		sourceColumn: EMB_ID
+
+		annotation SummarizationSetBy = User
+
+	column EMBARCACAO
+		dataType: string
+		lineageTag: d1b401fe-129c-4d0c-9322-507a85899b45
+		summarizeBy: none
+		sourceColumn: EMBARCACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_ALARME
+		dataType: string
+		lineageTag: 98f21fff-bebf-4f43-b9b7-f19730b126bf
+		summarizeBy: none
+		sourceColumn: TIPO_ALARME
+
+		annotation SummarizationSetBy = Automatic
+
+	column JUSTIFICATIVA
+		dataType: string
+		lineageTag: c697d557-b67e-4f11-b950-31f41186ae85
+		summarizeBy: none
+		sourceColumn: JUSTIFICATIVA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMANDANTE
+		dataType: string
+		lineageTag: 1e7134ce-0b9e-4187-b24f-6c0ed4c3162a
+		summarizeBy: none
+		sourceColumn: COMANDANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD
+		dataType: double
+		lineageTag: 3632f601-1a5e-43a4-9119-e441477fbc58
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPET_ANOMES
+		dataType: string
+		lineageTag: eaa99180-c8ca-4a7e-8196-0af86675ad4f
+		summarizeBy: none
+		sourceColumn: COMPET_ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPET_LABEL
+		dataType: string
+		lineageTag: 34a2f326-a452-4eaf-a716-9e0fb1da9c44
+		summarizeBy: none
+		sourceColumn: COMPET_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Alertas - RL_VW_ALERTA' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select #(lf)#(tab)RL_VW_ALERTA.TIPO_REG ,#(lf)#(tab)RL_VW_ALERTA.DATA_COMPETENCIA ,#(lf)#(tab)RL_VW_ALERTA.DATA_INCLUSAO ,#(lf)#(tab)RL_VW_ALERTA.NM_UNIDADE_ADMNT ,#(lf)#(tab)RL_VW_ALERTA.FILIAL ,#(lf)#(tab)RL_VW_ALERTA.EMB_ID ,#(lf)#(tab)RL_VW_ALERTA.EMBARCACAO ,#(lf)#(tab)RL_VW_ALERTA.TIPO_ALARME ,#(lf)#(tab)RL_VW_ALERTA.JUSTIFICATIVA ,#(lf)#(tab)RL_VW_ALERTA.COMANDANTE,#(lf)1 QTD  ,#(lf)TO_CHAR(DATA_COMPETENCIA  ,'YYYYMM' ) COMPET_ANOMES,#(lf)TO_CHAR(DATA_COMPETENCIA  , 'MON/YY' ) COMPET_LABEL #(lf)From #(lf)#(tab)ADMREBL.RL_VW_ALERTA RL_VW_ALERTA  #(lf)where TO_NUMBER(TO_CHAR(DATA_COMPETENCIA ,'YYYY')) >= 2017", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DATA_COMPETENCIA", type date}, {"NM_UNIDADE_ADMNT", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

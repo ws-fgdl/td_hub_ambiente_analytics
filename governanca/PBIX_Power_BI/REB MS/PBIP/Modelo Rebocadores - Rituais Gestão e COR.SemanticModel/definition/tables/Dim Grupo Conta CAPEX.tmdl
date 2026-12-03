@@ -1,0 +1,42 @@
+table 'Dim Grupo Conta CAPEX'
+	lineageTag: bec99e8e-4d02-4bc7-8993-8d63c7a942b4
+
+	column GRUPO_CONTA
+		dataType: string
+		lineageTag: c1a4e529-4860-475c-b05f-b986361bd01b
+		summarizeBy: none
+		sourceColumn: GRUPO_CONTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_DWCOGRCTACPEX
+		dataType: int64
+		formatString: 0
+		lineageTag: 76cce4fd-2f32-4576-b57e-a49c5a38bdc7
+		summarizeBy: none
+		sourceColumn: ID_DWCOGRCTACPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CONTA_DE
+		dataType: string
+		lineageTag: 23aa2338-c968-4686-a8d7-12dd865a600e
+		summarizeBy: none
+		sourceColumn: COD_CONTA_DE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Grupo Conta CAPEX' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Grupo_Conta_CAPEX.DSC_GRUPO_CONTA_PARA AS Grupo_Conta, #(lf)    Dim_Grupo_Conta_CAPEX.ID_DWCOGRCTACPEX AS ID_DWCOGRCTACPEX, #(lf)    Dim_Grupo_Conta_CAPEX.COD_CONTA_DE AS COD_CONTA_DE#(lf)FROM#(lf)     ADMBIRB.RL_DW_TRAD_GRPCONTA_CAPEX Dim_Grupo_Conta_CAPEX", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID_DWCOGRCTACPEX", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

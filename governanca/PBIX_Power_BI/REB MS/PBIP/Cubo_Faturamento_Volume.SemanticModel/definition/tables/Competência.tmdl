@@ -1,0 +1,115 @@
+table Competência
+	lineageTag: 9405c428-c552-4568-9f3e-d3b02f8f79fd
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e85ce9ea-dfbd-42ab-9737-baa77d163e71
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variação
+			isDefault
+			relationship: 135ae7dd-d326-404d-aa89-41d33a6a116a
+			defaultHierarchy: LocalDateTable_e8aaf453-3074-4125-824f-f35434a072a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: double
+		lineageTag: 632f2451-f0d2-40a9-bea7-5220eaeffbc5
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mês
+		dataType: double
+		lineageTag: b7004871-247a-436f-9a0e-eb0dc0ad18ac
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Nome do mês'
+		dataType: string
+		lineageTag: 18e513eb-fadc-4a6b-8fff-03a454841a44
+		summarizeBy: none
+		sourceColumn: Nome do mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 42435bdb-5fc8-44ab-8b35-0cabaacfdbad
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anomes_
+		dataType: int64
+		formatString: 0
+		lineageTag: 815ea2ae-769a-4b30-98d5-cc3ea975e4ea
+		summarizeBy: sum
+		sourceColumn: Anomes_
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do mês'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8d26803b-661b-4824-951c-1fc5beeaa85b
+		summarizeBy: none
+		sourceColumn: Início do mês
+
+		variation Variação
+			isDefault
+			relationship: c2a31a61-d4f1-404b-8fae-4a6806566dd1
+			defaultHierarchy: LocalDateTable_1a3f6b48-87f9-459a-b992-b3a430ea13c7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Competência = m
+		mode: import
+		source = ```
+				let
+				    // 1. Pega a data de hoje e o ano atual
+				    DataHoje = Date.From(DateTime.LocalNow()),
+				    ano_inicial = 2017,
+				    
+				    // 2. Define o início como 01/01 do ano atual
+				    DataInicio = #date(ano_inicial, 1, 1),
+				    
+				    // 3. Calcula a duração em dias do dia 1 até hoje
+				    // Somamos 1 para garantir que o dia de hoje seja incluído na contagem
+				    DiferencaDias = Duration.Days(DataHoje - DataInicio),
+				    
+				    // 4. Gera a lista começando em 01/01 do ano atual até hoje
+				    CalendarioYTD = List.Dates(DataInicio, DiferencaDias, #duration(1, 0, 0, 0)),
+				  #"Convertido em tabela" = Table.FromList(CalendarioYTD, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Convertido em tabela", {{"Column1", type date}}),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Tipo de coluna alterado", {{"Column1", "Data"}}),
+				  #"Ano inserido" = Table.AddColumn(#"Colunas renomeadas", "Ano", each Date.Year([Data]), type nullable number),
+				  #"Mês inserido" = Table.AddColumn(#"Ano inserido", "Mês", each Date.Month([Data]), type nullable number),
+				  #"Nome do mês inserido" = Table.AddColumn(#"Mês inserido", "Nome do mês", each Date.MonthName([Data]), type nullable text),
+				  #"Coluna mesclada inserida" = Table.AddColumn(#"Nome do mês inserido", "AnoMes", each Text.Combine({[Nome do mês], Text.From([Ano])}, "/ "), type text),
+				  #"Personalização adicionada" = Table.AddColumn(#"Coluna mesclada inserida", "Anomes_", each Date.Year([Data])*100 + Date.Month([Data])),
+				  #"Tipo de coluna alterado 1" = Table.TransformColumnTypes(#"Personalização adicionada", {{"Anomes_", Int64.Type}}),
+				  #"Linhas classificadas" = Table.Sort(#"Tipo de coluna alterado 1", {{"Data", Order.Ascending}}),
+				  #"Início do mês inserido" = Table.AddColumn(#"Linhas classificadas", "Início do mês", each Date.StartOfMonth([Data]), type nullable date)
+				
+				in
+				  #"Início do mês inserido"
+				```
+
+	annotation PBI_ResultType = Table
+

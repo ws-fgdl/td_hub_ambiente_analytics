@@ -1,0 +1,36 @@
+table 'Tipo Custo 2'
+	lineageTag: d4ac4883-c58c-42bd-9f8f-956c6ab790c7
+
+	column 'Tipo Custo'
+		dataType: string
+		lineageTag: e7431fe1-e0bd-41f6-8b0f-be77e11e95e6
+		summarizeBy: none
+		sourceColumn: Tipo Custo
+		sortByColumn: 'Ordem Tipo Custo'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem Tipo Custo'
+		dataType: int64
+		formatString: 0
+		lineageTag: c8f13949-03e2-4b0f-8004-5b3199f03c1e
+		summarizeBy: sum
+		sourceColumn: Ordem Tipo Custo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo Custo 2' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8k3MKy1JzTu8/PDifCUdJUOlWJ1oJZ/SpKLMtMzkxLySVKCgEVjQOSexuBgsmpJflKgAFDdWio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Tipo Custo" = _t, #"Ordem Tipo Custo" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Tipo Custo", type text}, {"Ordem Tipo Custo", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

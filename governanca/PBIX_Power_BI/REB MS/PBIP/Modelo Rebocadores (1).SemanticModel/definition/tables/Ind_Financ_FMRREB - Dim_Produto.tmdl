@@ -1,0 +1,40 @@
+table 'Ind_Financ_FMRREB - Dim_Produto'
+	lineageTag: 15beecb3-f4f5-4c54-b11f-a5a908597af3
+
+	column COD_PRODUTO
+		dataType: string
+		lineageTag: 00e2e952-16d8-4e2c-80b5-583a0327d374
+		summarizeBy: none
+		sourceColumn: COD_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_PRODUTO
+		dataType: string
+		lineageTag: 93980f06-8981-48cb-bb0c-97c42fd3b264
+		summarizeBy: none
+		sourceColumn: DESC_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_PRODUTO_INGLES
+		dataType: string
+		lineageTag: 0580499d-acc1-4b77-9828-6f322bdadf7f
+		summarizeBy: none
+		sourceColumn: DESC_PRODUTO_INGLES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Produto' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_DEPTO0.COD_DEPTO AS Cod_Produto, #(lf)    BI_DEPTO0.DSC_DEPTO AS Desc_Produto, #(lf)    BI_DEPTO0.DSC_DEPTO_INGLES AS Desc_Produto_Ingles#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        BI_DEPTO.COD_DEPTO, #(lf)        BI_DEPTO.DSC_DEPTO, #(lf)        BI_DEPTO.TIPO_DEPTO, #(lf)        BI_DEPTO.TIPO_MONTAGEM, #(lf)        BI_DEPTO.COD_DEPTO_PAI, #(lf)        BI_DEPTO.DSC_DEPTO_INGLES#(lf)    FROM#(lf)        ADMBSIN2.BI_DEPTO BI_DEPTO#(lf)    ) BI_DEPTO0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,169 @@
+table 'Ind_Financ_FMRREB - Medidas'
+	lineageTag: 13b0deb5-286a-485d-b633-af970036d047
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 469ede95-158c-48be-bcac-a63a4bf0701a
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: f27d1e12-0857-4e58-8161-ed7e98a4f6de
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_ITEM
+		dataType: int64
+		formatString: 0
+		lineageTag: d563b29b-8878-40d5-9a6c-c7d1a16a9341
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = User
+
+	column COD_MOEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: e64cae8a-6127-4ce7-9b11-00edd0de61b0
+		summarizeBy: none
+		sourceColumn: COD_MOEDA
+
+		annotation SummarizationSetBy = User
+
+	column COD_NEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: bcdb0015-6676-47af-8100-ba0a65a1e9f7
+		summarizeBy: none
+		sourceColumn: COD_NEGOCIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_PRODUTO
+		dataType: string
+		lineageTag: d9133970-047d-4781-ba54-2f347ffc92cc
+		summarizeBy: none
+		sourceColumn: COD_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 93a43598-779a-47bf-9414-11fc3a8ffed3
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column VALOR_COTACAO_DOLAR_ORCADO
+		dataType: double
+		lineageTag: fccdc859-60c1-471d-9b7b-9b22433ca8db
+		summarizeBy: sum
+		sourceColumn: VALOR_COTACAO_DOLAR_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_COTACAO_DOLAR_REAL
+		dataType: double
+		lineageTag: 1771d859-9343-453f-96dd-c45db709fca1
+		summarizeBy: sum
+		sourceColumn: VALOR_COTACAO_DOLAR_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_ORCADO
+		dataType: double
+		lineageTag: 8422936f-28d0-4bc6-9566-3b9f0b8b05c8
+		summarizeBy: sum
+		sourceColumn: VALOR_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_REAL
+		dataType: double
+		lineageTag: 00bc2982-031e-4a92-80b0-626458dd0cd2
+		summarizeBy: sum
+		sourceColumn: VALOR_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_YTD_ORCADO
+		dataType: double
+		lineageTag: 523c2e31-25f2-421e-9352-89f576e22544
+		summarizeBy: sum
+		sourceColumn: VALOR_YTD_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_YTD_REAL
+		dataType: double
+		lineageTag: 44e0ee30-6447-45b7-9638-fab159c8c085
+		summarizeBy: sum
+		sourceColumn: VALOR_YTD_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_YTD_ORC_ANO_ANT
+		dataType: double
+		lineageTag: f20fa775-bd8f-4aec-9dc3-b36c005b4452
+		summarizeBy: sum
+		sourceColumn: VALOR_YTD_ORC_ANO_ANT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_YTD_REAL_ANO_ANT
+		dataType: double
+		lineageTag: 3491a6b1-3e2f-44c6-9292-c05db9adfa0b
+		summarizeBy: sum
+		sourceColumn: VALOR_YTD_REAL_ANO_ANT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: 797e11fe-1202-4798-a219-ef22376b05cd
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Medidas' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_RESULTADO_FMRREB.NUM_RESULTADO_FMRREB AS Id, #(lf)    RL_RESULTADO_FMRREB.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_RESULTADO_FMRREB.NUM_PARAM_CALCULO AS Cod_Item, #(lf)    RL_RESULTADO_FMRREB.INDFNN_ID AS Cod_Moeda, #(lf)    RL_RESULTADO_FMRREB.NEGC_ID AS Cod_Negocio, #(lf)    RL_RESULTADO_FMRREB.PRD_ID AS Cod_Produto, #(lf)    RL_RESULTADO_FMRREB.TEMPO_ID AS Cod_Tempo, #(lf)    RL_RESULTADO_FMRREB.VAL_COTACAO_DOLAR_ORC AS Valor_Cotacao_Dolar_Orcado, #(lf)    RL_RESULTADO_FMRREB.VAL_COTACAO_DOLAR_REAL AS Valor_Cotacao_Dolar_Real, #(lf)    RL_RESULTADO_FMRREB.VAL_ORC AS Valor_Orcado, #(lf)    RL_RESULTADO_FMRREB.VAL_REAL AS Valor_Real, #(lf)    RL_RESULTADO_FMRREB.VAL_YTD_ORC AS Valor_YTD_Orcado, #(lf)    RL_RESULTADO_FMRREB.VAL_YTD_REAL AS Valor_YTD_Real, #(lf)    RL_RESULTADO_FMRREB.VAL_YTD_ORC_ANO_ANT AS Valor_YTD_Orc_Ano_Ant, #(lf)    RL_RESULTADO_FMRREB.VAL_YTD_REAL_ANO_ANT AS Valor_YTD_Real_Ano_Ant#(lf)FROM#(lf)    ADMBIRB.RL_RESULTADO_FMRREB RL_RESULTADO_FMRREB", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"COD_FILIAL", Int64.Type}, {"COD_ITEM", Int64.Type}, {"COD_NEGOCIO", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "ChaveNmNegcSemDuplicados", each Number.ToText([COD_NEGOCIO]) &"#"& "9999999"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"ChaveNmNegcSemDuplicados", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

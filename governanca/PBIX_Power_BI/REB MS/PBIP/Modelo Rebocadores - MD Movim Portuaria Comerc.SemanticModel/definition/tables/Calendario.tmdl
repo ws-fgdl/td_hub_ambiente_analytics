@@ -1,0 +1,177 @@
+table Calendario
+	lineageTag: 08f93a70-1546-4d72-822d-a386161813d4
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 972757af-9a2c-452a-8fee-04ce1a90326d
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 90d59a97-0616-4550-99bd-b1c3583eddee
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 753b53fb-718a-4e5a-b097-1aba54102495
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 5f7dfaa4-a04d-4af8-b2b2-733d37249034
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 214ff85b-763e-44bc-8175-08dd399d1a6a
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: string
+		lineageTag: cd237598-7db0-4d90-9486-8741dd019d83
+		summarizeBy: none
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 772f9643-41bf-4757-8c85-c2ab9b92bbaa
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês-Ano
+		dataType: string
+		lineageTag: cf1bff48-dd36-480e-bc51-b247f2ee9342
+		summarizeBy: none
+		sourceColumn: Mês-Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAnoClassificacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dd511fd-43fb-4d43-b883-5c5f44021374
+		summarizeBy: none
+		sourceColumn: MesAnoClassificacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = m
+		mode: import
+		source = ```
+				let
+				 
+				//Para iniciar a tabela Calendário, vamos obter algumas informações, como Data mínima e máxima, duração entre estas datas (nada mais é que a diferença entre Data Máxima e Mínima)
+				  //Criaremos nossas variáveis
+				   //Devemos descobrir a Data Mínima, para isto utilizaremos a função List.Min
+				    //Informamos na List.Min a tabela e Coluna de Datas 
+				DataMinima = List.Min(#"MD Movim Portuaria Detalhe - Excel 2"[DATA_MANOBRA_FIM]),
+				 
+				//Com a DataMínima, iremos extrair o Ano desta data
+				AnoMinimo = Date.Year (DataMinima),
+				 
+				//Agora, iremos descobrir qual é a data máxima (caso tenha uma tabela que terá sempre a maior data utilize ela)
+				  //caso contrário, utilize as mesmas tabelas utilizadas para buscar a DataMinima
+				DataMaxima = List.Max(#"MD Movim Portuaria Detalhe - Excel 2"[DATA_MANOBRA_FIM]),
+				    
+				//Com a DataMaxima, iremos extrair apenas o Ano desta data
+				AnoMaximo = Date.Year(DataMaxima),
+				 
+				//Agora devemos descobrir a duração de dias entre DataMaxima e DataMínima
+				   //Utilizaremos a função Duration.Days: ela pede DataMáxima, DataMínima
+				      //devemos utilizar a expressão #date(ano,mes,dia)
+				         //note que para data máxima, informaremos a variável AnoMaximo, seguida o nº 12 e nº 31 (12 referente a dezembro e 31 ao último dia do mês de dezembro)
+				           //note que para data mínima, informaremos a variável AnoMinimo, seguida o nº 1 e nº 1 (1 referente a janeiro e 1 ao primeiro dia do mês de janeiro)
+				            //por fim adicionaremos 1 dia, para realizar a correção da subtração e retornar o intervalo correto
+				 Duracao= Duration.Days(#date(AnoMaximo,12,31) - #date(AnoMinimo,1,1))+1,
+				 
+				//Criar a Tabela Calendario, para isto inserimos a função List.Dates, que nos pede: Data Inicial; Qtd de dias a partir da data inicial; qual o intervalo entre cada data (INFORMAMOS VIA EXPRESSÃO #duration(dias,horas,minutos,segundos).
+				Fonte = List.Dates(#date(AnoMinimo, 1, 1), Duracao, #duration(1, 0, 0, 0)),
+				 
+				//Após criar a Calendario, devemos converter para Tabela
+				ConverterParaTabela = Table.FromList(Fonte, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				 
+				//Iremos agora tipar a Column1 como DATA    
+				 TransformarEmData = Table.TransformColumnTypes(ConverterParaTabela,{{"Column1", type date}}),
+				 
+				//Agora iremos renomear nossa Column1, para Data
+				NomeAlterado = Table.RenameColumns(TransformarEmData,{{"Column1", "Data"}}),
+				 
+				//Com a coluna Data selecionada, vá em Adicionar Coluna -> Data -> Ano
+				ColAno = Table.AddColumn(NomeAlterado, "Ano", each Date.Year([Data]), Int64.Type),
+				    
+				//Com a coluna Data selecionada, vá em Adicionar Coluna -> Mês -> Mês
+				ColMes = Table.AddColumn(ColAno, "Mês", each Date.Month([Data]), Int64.Type),
+				    
+				//Com a coluna Data selecionada, vá em Adicionar Coluna -> Data -> Nome do Mês
+				NomeMes = Table.AddColumn(ColMes, "Nome do Mês", each Date.MonthName([Data]), type text),
+				 
+				//Com a coluna NomeMes selecionada, vá em Transformar -> Formato -> Colocar Cada Palavra em Maiúscula
+				NomeMesMaiusculo = Table.TransformColumns(NomeMes,{{"Nome do Mês", Text.Proper, type text}}),
+				    
+				//Iremos abreviar o Nome do Mês para 3 caracteres, selecione a coluna Nome do Mês -> Transformar -> Extrair -> Primeiros Caracteres -> 3
+				MesAbrev = Table.TransformColumns(NomeMesMaiusculo, {{"Nome do Mês", each Text.Start(_, 3), type text}}),
+				 
+				//Com a coluna Data selecionada, vá em Adicionar Coluna -> Data -> Dia
+				ColDia = Table.AddColumn(MesAbrev, "Dia", each Date.Day([Data]), Int64.Type),
+				 
+				//Iremos adiconar uma coluna condicional, vá em Adicionar Coluna -> Coluna Personalizada:
+				  //nas clausulas faça os testes lógicos:
+				    //Mês <=6 Sem1
+				      //caso contrário Sem2
+				ColSemestre = Table.AddColumn(ColDia, "Semestre", each if [Mês] <= 6 then "Sem1" else "Sem2"),
+				 
+				//Iremos adicionar uma coluna para trimestre, vá em Adicionar Coluna -> Coluna Personalizada: 
+				  //nas clausulas faça os testes lógicos: 
+				    //mês <= 3 Tri1
+				      //mês <= 6 Tri2
+				       //mês <=9 Tri3 caso contrário Tri4
+				ColTrimestre = Table.AddColumn(ColSemestre, "Trimestre", each if [Mês] <= 3 then "1º Trimestre" else if [Mês] <= 6 then "2º Trimestre" else if [Mês] <= 9 then "3º Trimestre" else "4º Trimestre"),
+				    
+				//Iremos adicionar a coluna MesAno com uma coluna condicional
+				  //Selecione as colunas Mês e Ano (nesta ordem), vá em Adicionar Coluna -> Coluna de exemplo
+				    //Na coluna que irá surgir indique o formato que deseja criar Ex: Jan-2018
+				      //logo surgirá para demais linhas os exemplos preenchidos, confira, estando tudo certo clique em OK
+				ColMesAno = Table.AddColumn(ColTrimestre, "Mês-Ano", each Text.Combine({[Nome do Mês], "-", Text.From([Ano], "pt-BR")}), type text),
+				    
+				//Iremos adicionar uma coluna para ordenar a coluna MesAno criada na etapa anterior
+				  //Vá em Adicionar Coluna -> Coluna Personalizada. Nomeie como IDMesAno ou MesAnoClassificacao
+				    //Insira o seguinte cálculo = Ano * 100 + Mês
+				ColMesAnoClassificacao = Table.AddColumn(ColMesAno, "MesAnoClassificacao", each [Ano]*100+[Mês]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(ColMesAnoClassificacao,{{"Semestre", type text}, {"Trimestre", type text}, {"MesAnoClassificacao", Int64.Type}})
+				 
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

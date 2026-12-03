@@ -1,0 +1,107 @@
+table 'Dim Filial'
+	lineageTag: 5d92ffa4-551a-4f7f-b962-4b73d46486ae
+
+	column FILIAL
+		dataType: string
+		lineageTag: 224ea501-a4cd-4179-811e-f3c501a2eff2
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_ANALISE
+		dataType: string
+		lineageTag: 72217f07-4fe7-4ace-a126-fe84cff91cb5
+		summarizeBy: none
+		sourceColumn: FILIAL_ANALISE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 4ffdd790-e3a0-4e2f-9b3c-ae49a0ec5239
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GERÊNCIA
+		dataType: string
+		lineageTag: 0bdcc56e-2b02-40b3-abac-0201f31c2c24
+		summarizeBy: none
+		sourceColumn: GERÊNCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column LATITUDE
+		dataType: double
+		lineageTag: 191dced5-3e7e-4091-ba02-9e8964eff1d0
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: LATITUDE
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LONGITUDE
+		dataType: double
+		lineageTag: 8eb5828d-5dad-447e-9902-285863621840
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: LONGITUDE
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MUNICIPIO
+		dataType: string
+		lineageTag: 79da4a03-cd1e-412c-931d-9b4bf9fd29d6
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: MUNICIPIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: 39fd6c1e-adb5-4000-87e9-dfdb8aa70250
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a17ab376-49cb-43b3-8689-95ff18393f13
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c761480b-3726-4792-9572-2885da58a49a
+		summarizeBy: count
+		sourceColumn: FILIAL_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Filial' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Filial0 AS #(lf)    (#(lf)    SELECT#(lf)        Dim_Filial.FILIAL AS FILIAL, #(lf)        CASE #(lf)            WHEN Dim_Filial.FILIAL = 'ANGRA DOS REIS' THEN 'PORTO DO ACU'#(lf)            WHEN Dim_Filial.FILIAL = 'SAO LUIS - CRBSM' THEN 'SAO LUIS'#(lf)            ELSE Dim_Filial.FILIAL#(lf)        END AS ""Filial Analise"", #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Filial.FILIAL_ID IN ( #(lf)                    54, #(lf)                    59, #(lf)                    51, #(lf)                    61, #(lf)                    53, #(lf)                    35, #(lf)                    31, #(lf)                    37 )#(lf)                THEN#(lf)                    'SUL'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL_ID IN ( #(lf)                    41, #(lf)                    43 )#(lf)                THEN#(lf)                    'SANTOS E SSB'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL_ID IN ( #(lf)                    1 )#(lf)                THEN#(lf)                    'MATRIZ'#(lf)            ELSE 'NORTE'#(lf)        END AS Regional, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'BELEM', #(lf)                    'TROMBETAS', #(lf)                    'VILA DO CONDE' )#(lf)                THEN#(lf)                    'Pará'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'FORTALEZA', #(lf)                    'PECEM' )#(lf)                THEN#(lf)                    'Fortaleza'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'CABEDELO', #(lf)                    'MACEIO', #(lf)                    'RECIFE', #(lf)                    'IPOJUCA', #(lf)                    'ARACAJU' )#(lf)                THEN#(lf)                    'Grande Recife'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'SALVADOR', #(lf)                    'ILHEUS', #(lf)                    'VITORIA' )#(lf)                THEN#(lf)                    'Grande Salvador'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'AÇU', #(lf)                    'RIO DE JANEIRO', #(lf)                    'SEPETIBA', #(lf)                    'PORTO DO ACU', #(lf)                    'ANGRA DOS REIS' )#(lf)                THEN#(lf)                    'Grande Rio'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'SANTOS', #(lf)                    'SAO SEBASTIAO' )#(lf)                THEN#(lf)                    'Grande Santos'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'PARANAGUA' )#(lf)                THEN#(lf)                    'Paranaguá'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'IMBITUBA', #(lf)                    'ITAJAI', #(lf)                    'SAO FRANCISCO DO SUL' )#(lf)                THEN#(lf)                    'Santa Catarina'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'RIO GRANDE' )#(lf)                THEN#(lf)                    'Rio Grande'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'SAO LUIS', #(lf)                    'SAO LUIS - CRBSM' )#(lf)                THEN#(lf)                    'Consórcio'#(lf)            WHEN #(lf)                Dim_Filial.FILIAL IN ( #(lf)                    'MATRIZ' )#(lf)                THEN#(lf)                    'Matriz'#(lf)        END AS Gerência, #(lf)        Dim_Filial.LATITUDE AS LATITUDE, #(lf)        Dim_Filial.LONGITUDE AS LONGITUDE, #(lf)        Dim_Filial.MUNICIPIO AS MUNICIPIO, #(lf)        Dim_Filial.ESTADO AS ESTADO, #(lf)        Dim_Filial.FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)        Dim_Filial.FILIAL_ID AS FILIAL_ID#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_FILIAL Dim_Filial#(lf)    )#(lf)SELECT#(lf)    Dim_Filial0.FILIAL AS Filial, #(lf)    Dim_Filial0.""Filial Analise"" AS Filial_Analise, #(lf)    Dim_Filial0.Regional AS Regional, #(lf)    Dim_Filial0.Gerência AS Gerência, #(lf)    Dim_Filial0.LATITUDE AS Latitude, #(lf)    Dim_Filial0.LONGITUDE AS Longitude, #(lf)    Dim_Filial0.MUNICIPIO AS Municipio, #(lf)    Dim_Filial0.ESTADO AS Estado, #(lf)    Dim_Filial0.FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)    Dim_Filial0.FILIAL_ID AS FILIAL_ID#(lf)FROM#(lf)    Dim_Filial0  ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"FILIAL_SEQ_ID", Int64.Type}, {"FILIAL_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

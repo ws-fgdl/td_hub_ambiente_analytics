@@ -1,0 +1,43 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_OPER_ESPECIAL'
+	lineageTag: 10d3edcd-838c-4ea0-9abc-8721c153b125
+
+	column OPER_ESPECIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a769347-10cf-49b1-bfed-4e96156f5a80
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column OPER_ESPECIAL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fce7959e-b53c-44ba-99e5-224a417ae196
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL_ID
+
+		annotation SummarizationSetBy = User
+
+	column OPER_ESPECIAL
+		dataType: string
+		lineageTag: 6a147720-3ee4-4fb9-a50a-27d01dbd5551
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_OPER_ESPECIAL' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_OPER_ESPECIAL", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"OPER_ESPECIAL_SEQ_ID", Int64.Type}, {"OPER_ESPECIAL_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

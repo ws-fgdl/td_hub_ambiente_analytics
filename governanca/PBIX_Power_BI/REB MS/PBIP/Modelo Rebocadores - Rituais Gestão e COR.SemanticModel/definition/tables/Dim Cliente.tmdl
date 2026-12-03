@@ -1,0 +1,51 @@
+table 'Dim Cliente'
+	lineageTag: d0c68cd2-5953-49ed-9dde-c2b0cccce7b0
+
+	column CLIENTE
+		dataType: string
+		lineageTag: 079ff01a-2d23-44a2-98d3-24109cad5cf3
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 02d0e465-9003-44ea-be4f-b6696b1da81d
+		summarizeBy: none
+		sourceColumn: CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b8c4399-b7f9-4e69-9a47-66e368ae7fc7
+		summarizeBy: count
+		sourceColumn: CLIENTE_ID
+
+		annotation SummarizationSetBy = User
+
+	column CHAVE_GRUPO
+		dataType: string
+		lineageTag: 49879791-d188-4f6f-8fd3-f4c8d295fb07
+		summarizeBy: none
+		sourceColumn: CHAVE_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Cliente' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Cliente AS #(lf)    (#(lf)    SELECT#(lf)        CLIENTE, #(lf)        CLIENTE_SEQ_ID, #(lf)        CLIENTE_ID, #(lf)        CASE WHEN cliente_seq_id = -1 THEN 'G-1'#(lf)                  ELSE Nvl(CASE#(lf)                             WHEN To_char(grupo_cliente_id_seq) IS NULL THEN#(lf)                             NULL#(lf)                             ELSE 'G'#(lf)                                  || To_char(grupo_cliente_id_seq)#(lf)                           END, CASE#(lf)                                  WHEN To_char(cliente_seq_id) IS NULL THEN#(lf)                                  NULL#(lf)                                  ELSE 'C'#(lf)                                       || To_char(cliente_seq_id)#(lf)                                END)#(lf)                END AS CHAVE_GRUPO#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_CLIENTE#(lf)    )#(lf)SELECT#(lf)    Dim_Cliente.CLIENTE AS Cliente, #(lf)    Dim_Cliente.CLIENTE_SEQ_ID AS CLIENTE_SEQ_ID, #(lf)    Dim_Cliente.CLIENTE_ID AS CLIENTE_ID, #(lf)    Dim_Cliente.CHAVE_GRUPO AS CHAVE_GRUPO#(lf)FROM#(lf)    Dim_Cliente #(lf)", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"CLIENTE_SEQ_ID", Int64.Type}, {"CLIENTE_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,442 @@
+table '_Medidas MTBF'
+	lineageTag: 1ddd7539-d6b5-4c12-8cd9-d327a5f9a529
+
+	measure Horas/Ordem = DIVIDE([Horas Trabalhadas] , [Volume Ordem])
+		formatString: #,0
+		lineageTag: a5bc8b2b-1b60-4754-98ca-cff011b4d7af
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Horas/Ordem PY' = DIVIDE([Horas Trabalhadas PY] , [Volume Ordem PY])
+		formatString: 0
+		lineageTag: 1d75f8e3-14f4-4a57-ad7d-cf5f85c389d0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Manobra/Ordem = DIVIDE([Volume Manobra] , [Volume Ordem])
+		formatString: #,0
+		lineageTag: bf37df7c-c930-4deb-a711-867cd1b32c0d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Manobra/Ordem PY' = DIVIDE([Volume Manobra PY] , [Volume Ordem PY])
+		formatString: #,0
+		lineageTag: c3dd13f1-38d2-4b05-bb9a-3bd5b8882565
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Horas Trabalhadas' = sum('_Medidas MTBF'[HORAS_TRABALHADAS_MES])
+		formatString: #,0
+		lineageTag: 628fbb70-67d9-4907-bd3d-89aab36ab0e8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Horas Trabalhadas PY' = sum('_Medidas MTBF'[HORAS_TRABALHADAS_PY])
+		formatString: #,0
+		lineageTag: 1abdf56c-a9ca-4f76-9d16-f0a4776e0f4f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Horas Trabalhadas YTD' = sum('_Medidas MTBF'[HORAS_TRABALHADAS_YTD])
+		formatString: 0
+		lineageTag: f4b41653-77b2-4966-b46a-6115f303d103
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Horas Trabalhadas PYTD' = sum('_Medidas MTBF'[HORAS_TRABALHADAS_PYTD])
+		formatString: 0
+		lineageTag: 52a7f737-5c47-457d-a236-ab86fa060a68
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Ordem' = sum('_Medidas MTBF'[QTDE_ORDEM_PARADA_MES])
+		formatString: #,0
+		lineageTag: 623c5ec8-afc6-4fec-91c5-6cdc2e582dbe
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Ordem PY' = sum('_Medidas MTBF'[QTDE_ORDEM_PARADA_PY])
+		formatString: #,0
+		lineageTag: cdd290cb-531a-446b-bc7e-468aece4d449
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Ordem YTD' = sum('_Medidas MTBF'[QTDE_ORDEM_PARADA_YTD])
+		formatString: #,0
+		lineageTag: 52bdf16b-b74c-4d24-81eb-31ff2cdd74f8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Ordem PYTD' = sum('_Medidas MTBF'[QTDE_ORDEM_PARADA_PYTD])
+		formatString: #,0
+		lineageTag: e1a04712-57a2-4542-936c-6f6499d91cfd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Manobra' = sum('_Medidas MTBF'[VOLUME_MANOBRA_MES])
+		formatString: #,0
+		lineageTag: 53e005c2-2293-42d7-b46e-706fbfa7c8a6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Manobra PY' = sum('_Medidas MTBF'[VOLUME_MANOBRA_PY])
+		formatString: #,0
+		lineageTag: 7d57d2e4-640a-4848-bebe-6190d7ffb2a3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Manobra YTD' = sum('_Medidas MTBF'[VOLUME_MANOBRA_YTD])
+		formatString: 0
+		lineageTag: fa7bc691-26a1-4d81-abb0-60db54e20cd0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Volume Manobra PYTD' = sum('_Medidas MTBF'[VOLUME_MANOBRA_PYTD])
+		formatString: #,0
+		lineageTag: b1b978cb-e77e-451b-b969-d4996a33fccc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'QTD Dias' = sum('_Medidas MTBF'[QTD_DIAS])
+		formatString: 0
+		lineageTag: ffc8a095-4a21-4876-9960-373fa37b0fff
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Dias entre Ordem' = DIVIDE([QTD Dias] , [Volume Ordem])
+		formatString: 0
+		lineageTag: 63fccfb8-229e-438f-b60e-ef52a4b758e8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Dias entre Ordem PY' = DIVIDE([QTD Dias] , [Volume Ordem PY])
+		formatString: 0
+		lineageTag: 11874ca9-535f-4a99-b5f1-b7fead7cb3b8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '%Crescimento Horas Trabalhadas PY' = DIVIDE([Horas Trabalhadas]-[Horas Trabalhadas PY],[Horas Trabalhadas])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0cd4aaea-3e61-4725-96bd-398ea2bedc44
+
+	measure '%Crescimento Horas/Ordem  PY' = ```
+			DIVIDE([Horas/Ordem]-[Horas/Ordem PY],[Horas/Ordem PY]) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a84ef80b-7d01-4b69-82b3-818695a56a41
+
+	measure '%Crescimento Volume Manobra PY' = ```
+			DIVIDE([Volume Manobra]-[Volume Manobra PY],[Volume Manobra PY])  
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 85060e9f-e075-4f86-a185-183a06a86c22
+
+	measure '%Crescimento Manobra/Ordem' = DIVIDE([Manobra/Ordem]-[Manobra/Ordem PY],[Manobra/Ordem PY])
+		lineageTag: cd6b573d-63ad-46d8-b166-6994ea247c18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '%crescimento dias entre ordem' = ```
+			DIVIDE([Dias entre Ordem]-[Dias entre Ordem PY],[Dias entre Ordem PY]) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 37b8e036-f8b2-40c8-b083-0e4461b9da60
+
+	measure '%Crescimento volume ordem' = ```
+			DIVIDE([Volume Ordem]-[Volume Ordem PY],[Volume Ordem PY])  
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 157bae58-d95c-4a4d-aece-534d1d16985a
+
+	column TEMPO_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2c13326-4c99-46cf-8170-3240b1a5fae0
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EQUIPAMENTO_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae590778-4d30-4752-960b-dbf5955ef090
+		summarizeBy: none
+		sourceColumn: EQUIPAMENTO_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REBOCADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: abe75dcd-5526-4886-a692-dc41bba5026d
+		summarizeBy: none
+		sourceColumn: REBOCADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ORDEM_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: af6aebd7-b616-49b6-9e9c-b6d5711ba12e
+		summarizeBy: none
+		sourceColumn: TP_ORDEM_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ATIV_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 321f8020-80ab-4f4d-aef8-6eaf666f17d5
+		summarizeBy: none
+		sourceColumn: TP_ATIV_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAS_TRABALHADAS_MES
+		dataType: double
+		isHidden
+		lineageTag: f6def8e6-a35b-44f7-8643-6149996a70ff
+		summarizeBy: sum
+		sourceColumn: HORAS_TRABALHADAS_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HORAS_TRABALHADAS_PY
+		dataType: double
+		isHidden
+		lineageTag: 1c50816d-5759-43ad-a894-2347882ef89a
+		summarizeBy: sum
+		sourceColumn: HORAS_TRABALHADAS_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HORAS_TRABALHADAS_YTD
+		dataType: double
+		isHidden
+		lineageTag: 97d9553e-f323-4c93-b84f-f0a5d3c307b6
+		summarizeBy: sum
+		sourceColumn: HORAS_TRABALHADAS_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HORAS_TRABALHADAS_PYTD
+		dataType: double
+		isHidden
+		lineageTag: b2a5dc97-128d-4d3b-8dbf-ea03de6a6dfd
+		summarizeBy: sum
+		sourceColumn: HORAS_TRABALHADAS_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDE_ORDEM_PARADA_MES
+		dataType: double
+		isHidden
+		lineageTag: 1c6b7327-a003-43c1-bef5-96f46539c044
+		summarizeBy: sum
+		sourceColumn: QTDE_ORDEM_PARADA_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDE_ORDEM_PARADA_PY
+		dataType: double
+		isHidden
+		lineageTag: 55b5e284-06c9-4fa8-a8f3-0d394d1de70b
+		summarizeBy: sum
+		sourceColumn: QTDE_ORDEM_PARADA_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDE_ORDEM_PARADA_YTD
+		dataType: double
+		isHidden
+		lineageTag: ef4f91e5-1fd4-497d-84df-2267b4a6f7b4
+		summarizeBy: sum
+		sourceColumn: QTDE_ORDEM_PARADA_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDE_ORDEM_PARADA_PYTD
+		dataType: double
+		isHidden
+		lineageTag: c211d100-fe5b-4570-b684-63a2239fc074
+		summarizeBy: sum
+		sourceColumn: QTDE_ORDEM_PARADA_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME_MANOBRA_MES
+		dataType: double
+		isHidden
+		lineageTag: 22312e6c-0275-43ec-ae29-022e08cfd30e
+		summarizeBy: sum
+		sourceColumn: VOLUME_MANOBRA_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME_MANOBRA_PY
+		dataType: double
+		isHidden
+		lineageTag: cbe1c80e-ab74-4ff8-bcb4-dfe042e6aab1
+		summarizeBy: sum
+		sourceColumn: VOLUME_MANOBRA_PY
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME_MANOBRA_YTD
+		dataType: double
+		isHidden
+		lineageTag: ff9450b2-6570-45bf-b1dc-086339a97303
+		summarizeBy: sum
+		sourceColumn: VOLUME_MANOBRA_YTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME_MANOBRA_PYTD
+		dataType: double
+		isHidden
+		lineageTag: 78936732-c62b-4a8e-9d06-2de3d148f290
+		summarizeBy: sum
+		sourceColumn: VOLUME_MANOBRA_PYTD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Carga BI'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: be607262-1d19-4f5b-8a0c-d3f9f2b9c65f
+		summarizeBy: none
+		sourceColumn: Data Carga BI
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		isHidden
+		lineageTag: edc4cc33-05a6-4b8c-8b24-41d7289d5095
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_DIAS
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 753d56de-4d1f-4fb5-a897-0f53848231b7
+		summarizeBy: sum
+		sourceColumn: QTD_DIAS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Tipo Gráfico'
+		dataType: string
+		isHidden
+		lineageTag: 203c5486-f74f-456f-a146-36ae345a681c
+		summarizeBy: none
+		sourceColumn: Chave Tipo Gráfico
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Horas Trabalhadas/10' = '_Medidas MTBF'[HORAS_TRABALHADAS_MES] / 10
+		formatString: 0
+		lineageTag: de63333a-fb31-4f02-800d-c4d6933b26cf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Volume Manobra/10' = '_Medidas MTBF'[VOLUME_MANOBRA_MES] / 10
+		formatString: 0
+		lineageTag: 5c75388d-6975-4815-9625-ff7d2aae7548
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition '_Medidas MTBF' = m
+		mode: import
+		queryGroup: MTBF
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_PM_FATO_MTBF", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(Fonte, "Chave Tipo Gráfico", each Text.Combine({Text.From([TP_ORDEM_SEQ_ID], "pt-BR"), Text.From([TP_ATIV_SEQ_ID], "pt-BR")}, "#"), type text),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Mesclada Inserida",{{"DAT_INCL", "Data Carga BI"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

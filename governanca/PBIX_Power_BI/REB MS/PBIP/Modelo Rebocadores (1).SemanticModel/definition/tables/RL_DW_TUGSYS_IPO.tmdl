@@ -1,0 +1,110 @@
+table RL_DW_TUGSYS_IPO
+	lineageTag: a9df1b31-f222-4bd5-9f31-5f854de7c5fb
+
+	column NM_UNIDADE_ADMNT_GRUPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a133d1f-b253-44e1-8985-a2a743ed2e38
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c41a27a4-281a-4ff3-a942-95dc9158cb95
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EMBARC_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f051b59-f329-4ff5-921e-ba0e00a0bcfe
+		summarizeBy: none
+		sourceColumn: EMBARC_RB
+
+		annotation SummarizationSetBy = User
+
+	column QTD_HD
+		dataType: int64
+		formatString: 0
+		lineageTag: a7cfbbd7-0ba4-4a8f-b402-277f87ea434e
+		summarizeBy: sum
+		sourceColumn: QTD_HD
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_HP
+		dataType: int64
+		formatString: 0
+		lineageTag: f8aac65f-c359-43ec-90aa-e6ffb6a99e80
+		summarizeBy: sum
+		sourceColumn: QTD_HP
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_HOH
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a4ed191-cb68-42c0-b4eb-5499f39ef3ec
+		summarizeBy: sum
+		sourceColumn: QTD_HOH
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERC_CALC_IPO
+		dataType: double
+		lineageTag: 2911b7c3-bf4c-41b9-91b1-63ac16d6cb60
+		summarizeBy: sum
+		sourceColumn: PERC_CALC_IPO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PERC_CALC_IOH
+		dataType: double
+		lineageTag: 27229b92-8257-4fc3-8df3-343d072725b1
+		summarizeBy: sum
+		sourceColumn: PERC_CALC_IOH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NAT_PAR
+		dataType: string
+		lineageTag: 8742525c-1f99-4337-a5b6-430987833ed4
+		summarizeBy: none
+		sourceColumn: NAT_PAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_EMBARC
+		dataType: string
+		lineageTag: 67354937-f737-4de6-9421-a770dfc6c383
+		summarizeBy: none
+		sourceColumn: FILIAL_EMBARC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RL_DW_TUGSYS_IPO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   RL_DW_TUGSYS_IPO.* #(lf),BI_UNIDADE_ADMNT_GRUPO.DSC_UNIDADE_ADMNT_GRUPO ||' - '|| BI_EMBARC.DSC Filial_embarc  #(lf) from  ADMBIRB.RL_DW_TUGSYS_IPO#(lf) inner join ADMBSIN2.BI_UNIDADE_ADMNT_GRUPO ON RL_DW_TUGSYS_IPO.NM_UNIDADE_ADMNT = BI_UNIDADE_ADMNT_GRUPO.NM_UNIDADE_ADMNT_GRUPO #(lf) inner join admbsin2.BI_EMBARC ON RL_DW_TUGSYS_IPO.EMB_ID  = BI_EMBARC.EMBARC_RB ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"MES_ANO", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"NM_UNIDADE_ADMNT", "NM_UNIDADE_ADMNT_GRUPO"}, {"EMB_ID", "EMBARC_RB"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

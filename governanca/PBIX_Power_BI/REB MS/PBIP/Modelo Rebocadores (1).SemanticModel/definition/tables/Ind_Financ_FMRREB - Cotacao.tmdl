@@ -1,0 +1,46 @@
+table 'Ind_Financ_FMRREB - Cotacao'
+	lineageTag: 58325e5d-ad8f-4466-9b07-227331340560
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4090b5e8-5dfa-4b4d-ad60-b25e6c817846
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column VALOR_ORCADO
+		dataType: double
+		lineageTag: a31d63da-9cb3-436c-be1d-f09b00d057f2
+		summarizeBy: none
+		sourceColumn: VALOR_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_REAL
+		dataType: double
+		lineageTag: c7d7b0d1-6514-4c74-a193-ac18febc5c88
+		summarizeBy: none
+		sourceColumn: VALOR_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Ind_Financ_FMRREB - Cotacao' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_DOLAR_MEDIO0.TEMPO_ID AS Tempo_Id, #(lf)    BI_DOLAR_MEDIO0.VALOR_ORCAM AS Valor_Orcado, #(lf)    BI_DOLAR_MEDIO0.VALOR_REAL AS Valor_Real#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        BI_DOLAR_MEDIO.DT_REFER AS DT_REFER, #(lf)        TO_NUMBER(TO_CHAR(BI_DOLAR_MEDIO.DT_REFER, 'YYYYMMDD')) AS TEMPO_ID, #(lf)        BI_DOLAR_MEDIO.VALOR_ORCAM AS VALOR_ORCAM, #(lf)        BI_DOLAR_MEDIO.VALOR_REAL AS VALOR_REAL#(lf)    FROM#(lf)        (#(lf)        SELECT#(lf)            BI_DOLAR_MEDIO.DT_REFER, #(lf)            BI_DOLAR_MEDIO.VALOR_REAL, #(lf)            BI_DOLAR_MEDIO.VALOR_ORCAM#(lf)        FROM#(lf)            ADMBSIN2.BI_DOLAR_MEDIO BI_DOLAR_MEDIO#(lf)        ) BI_DOLAR_MEDIO#(lf)    ) BI_DOLAR_MEDIO0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,75 @@
+table RB_CLASSE_EMBARC
+	lineageTag: befc8746-c717-4272-80dd-fd1e7a55d80e
+
+	column CLSEMB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c0a5b54d-f2c2-433e-bf4c-3553c697067d
+		summarizeBy: none
+		sourceColumn: CLSEMB_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC
+		dataType: string
+		lineageTag: 558157a0-a58a-4936-a39b-f818d30136fb
+		summarizeBy: none
+		sourceColumn: DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATH_IMAGEM
+		dataType: string
+		lineageTag: ef90c506-e84b-474e-9581-d5b442f165f0
+		summarizeBy: none
+		sourceColumn: PATH_IMAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATH_PLANTA
+		dataType: string
+		lineageTag: b5b14426-07ce-477a-8467-1aa72c955d50
+		summarizeBy: none
+		sourceColumn: PATH_PLANTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_OFFSHORE
+		dataType: string
+		lineageTag: 55e4466c-8280-44b5-9218-75fe1868d824
+		summarizeBy: none
+		sourceColumn: IND_OFFSHORE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 80afb2a8-f0bc-432c-a489-11a05d0fbbbe
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: a1bd5438-e998-470b-ace9-ac7a901f246b
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RB_CLASSE_EMBARC = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="select * from ADMREBC.RB_CLASSE_EMBARC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"CLSEMB_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

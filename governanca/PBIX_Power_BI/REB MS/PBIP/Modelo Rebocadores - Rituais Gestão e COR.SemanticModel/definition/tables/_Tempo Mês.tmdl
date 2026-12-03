@@ -1,0 +1,443 @@
+table '_Tempo Mês'
+	lineageTag: f06ea0a0-0ffc-4542-9112-0c8acff81c2d
+
+	measure 'Horas Sum' = sum('_Tempo Mês'[Horas])
+		formatString: 0
+		lineageTag: 6a472a39-7556-41ff-a75e-4d6f536e9005
+
+	measure 'Horas Mês (Média)' = averagex(values( '_Tempo Mês'[#Ano/Mês] ), [Horas Sum])
+		lineageTag: 0d3b73bb-37b2-44d7-874a-8d045f3fd31f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c4c1b824-3025-4f3b-b25b-bb3243cf72b1
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column '#Semana Ano Seg Dom'
+		dataType: string
+		lineageTag: 48939984-831d-4c66-a972-c092e79c0f93
+		summarizeBy: none
+		sourceColumn: #Semana Ano Seg Dom
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes BR'
+		dataType: string
+		lineageTag: e38971da-90e9-460a-a829-3da7d2b2c6fb
+		summarizeBy: none
+		sourceColumn: Mes BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESKEY
+		dataType: string
+		lineageTag: d912503c-970f-4d48-be56-43317d65b784
+		summarizeBy: none
+		sourceColumn: MESKEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIOR_MONTH
+		dataType: int64
+		formatString: 0
+		lineageTag: f081c0f8-23a0-4e3b-b6ab-ed6c2d82ef01
+		summarizeBy: sum
+		sourceColumn: PRIOR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIOR_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 6763aeed-a5d4-4e82-835a-3f95617d4372
+		summarizeBy: sum
+		sourceColumn: PRIOR_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column YTD_START
+		dataType: int64
+		formatString: 0
+		lineageTag: b447fe20-4926-43b1-a430-5630e5aa44a4
+		summarizeBy: sum
+		sourceColumn: YTD_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column PYTD_START
+		dataType: int64
+		formatString: 0
+		lineageTag: 300693e1-3d28-4ba5-a66c-3020a4c77886
+		summarizeBy: sum
+		sourceColumn: PYTD_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5cdf2a3-a69e-4901-bcdc-4b8db3dd39e7
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: string
+		lineageTag: a9287c25-d67f-4b4c-94a5-a777391b273b
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: ac8d87ed-eec6-4500-8d7f-36c6c7e71712
+		summarizeBy: sum
+		sourceColumn: #Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: string
+		lineageTag: 19dd71ec-80f6-4022-b749-e4b71bc3b8f8
+		summarizeBy: none
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 9966d010-2889-4a8b-a7a3-c5802d99aaf8
+		summarizeBy: sum
+		sourceColumn: #Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 535e25c6-6e84-4e65-9296-23c241c5cce5
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bimestre
+		dataType: string
+		lineageTag: 87ec3e53-3ba5-4c24-a905-ad451df01565
+		summarizeBy: none
+		sourceColumn: Bimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 24cac0ef-149b-4855-81e1-554b4673c019
+		summarizeBy: sum
+		sourceColumn: #Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Ano/Mês
+		dataType: string
+		lineageTag: ef0f79cb-8255-4c71-abba-41f936e3c6b2
+		summarizeBy: none
+		sourceColumn: #Ano/Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês US'
+		dataType: string
+		lineageTag: 3909da87-ac26-4184-8e95-12edc1dda0ec
+		summarizeBy: none
+		sourceColumn: Mês US
+		sortByColumn: #Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 4aa204c7-4a21-4a66-90e4-bb386648c9ac
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: #Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano'
+		dataType: string
+		lineageTag: 685cff49-a4d3-4e25-b97a-052168fb56c7
+		summarizeBy: none
+		sourceColumn: Mês Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev US'
+		dataType: string
+		lineageTag: 877040e1-2251-4932-9098-86145eb32d98
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev BR'
+		dataType: string
+		lineageTag: 370d0dc9-d967-46e3-b22b-055b94a76341
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano US'
+		dataType: string
+		lineageTag: 9622f10e-fe61-48b8-8d78-ebbf0955cd1b
+		summarizeBy: none
+		sourceColumn: Mês Ano US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano BR'
+		dataType: string
+		lineageTag: 557c874d-e252-472c-abdb-292cb482c110
+		summarizeBy: none
+		sourceColumn: Mês Ano BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev US YY'
+		dataType: string
+		lineageTag: f3e00dad-6b62-4a19-9030-be8d5656e325
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev US YY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano Abrev BR YY'
+		dataType: string
+		lineageTag: 1825a97c-6eb0-45ed-a1e6-21a07e67e430
+		summarizeBy: none
+		sourceColumn: Mês Ano Abrev BR YY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Mês'
+		dataType: string
+		lineageTag: 26929a79-e36a-41fb-9734-8b84db5a6aab
+		summarizeBy: none
+		sourceColumn: Semana Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column '#Semana Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fdcb29a-3fb2-4b98-8d8e-c801422d1e8f
+		summarizeBy: sum
+		sourceColumn: #Semana Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Ano'
+		dataType: string
+		lineageTag: d298d9d4-0134-4788-bde8-080cdbfb94f7
+		summarizeBy: none
+		sourceColumn: Semana Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Ano Seg Dom'
+		dataType: string
+		lineageTag: d871d7e8-b299-48f0-8b25-d83d366b71f4
+		summarizeBy: none
+		sourceColumn: Semana Ano Seg Dom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: string
+		lineageTag: 84ae3cb9-c828-4a1f-b64a-4a3f607b5c52
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana US'
+		dataType: string
+		lineageTag: 9e84f2da-43f2-411c-bdd0-a722f452d4ab
+		summarizeBy: none
+		sourceColumn: Dia Semana US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana BR'
+		dataType: string
+		lineageTag: 6af751ac-3aaf-449e-8f6b-211d63ba8cd7
+		summarizeBy: none
+		sourceColumn: Dia Semana BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Extenso US'
+		dataType: string
+		lineageTag: 5df5a860-caa4-4394-9958-d11c137d3642
+		summarizeBy: none
+		sourceColumn: Dia Extenso US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dezena Mês'
+		dataType: string
+		lineageTag: 117342b3-981d-4a34-81e2-f7307cc14960
+		summarizeBy: none
+		sourceColumn: Dezena Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quinzena Mês'
+		dataType: string
+		lineageTag: b6cc8798-0ace-4d75-81de-3d5ab729998d
+		summarizeBy: none
+		sourceColumn: Quinzena Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Atual'
+		dataType: string
+		lineageTag: 5f1e1b60-7747-4026-9bdb-553a79093056
+		summarizeBy: none
+		sourceColumn: Ano Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês atual'
+		dataType: string
+		lineageTag: d4257c88-79f8-4a23-acfe-2fc0d8516e42
+		summarizeBy: none
+		sourceColumn: Mês atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano/Mês Atual'
+		dataType: string
+		lineageTag: a34cc353-f1b5-4a19-b42e-f3cca1112130
+		summarizeBy: none
+		sourceColumn: Ano/Mês Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Atual'
+		dataType: string
+		lineageTag: 607e1e7e-3614-4180-95b4-3a90036a9472
+		summarizeBy: none
+		sourceColumn: Dia Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas
+		dataType: int64
+		formatString: 0
+		lineageTag: 1498e3a4-2461-4e8c-a835-f80c613b8986
+		summarizeBy: sum
+		sourceColumn: Horas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Tempo Mês' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				// 1. Datas de 01/01/2018 até o último dia do ano atual + 3 anos
+				DataInicio = #date(2018, 1, 1),
+				DataFim = Date.EndOfYear(Date.AddYears(DateTime.Date(DateTime.LocalNow()), 3)),
+				QuantidadeDias = Duration.Days(DataFim - DataInicio) + 1,
+				ListaDatas = List.Dates(DataInicio, QuantidadeDias, #duration(1, 0, 0, 0)),
+				
+				// 2. Converte lista em tabela base
+				TabelaBase = Table.FromList(ListaDatas, Splitter.SplitByNothing(), {"Data"}),
+				#"Tipo Alterado_Data" = Table.TransformColumnTypes(TabelaBase,{{"Data", type date}}),
+				
+				// 3. Identificadores, Chaves e Anos
+				#"TEMPO_ID Adicionado" = Table.AddColumn(#"Tipo Alterado_Data", "TEMPO_ID", each Number.From(Date.ToText([Data], "yyyyMMdd")), Int64.Type),
+				#"Ano Adicionado" = Table.AddColumn(#"TEMPO_ID Adicionado", "Ano", each Date.ToText([Data], "yyyy"), type text), // Ajustado para Texto
+				#"#Ano Adicionado" = Table.AddColumn(#"Ano Adicionado", "#Ano", each Date.Year([Data]), Int64.Type),
+				
+				// 4. Estruturas de Períodos (Semestre, Trimestre, Bimestre)
+				#"Semestre Adicionado" = Table.AddColumn(#"#Ano Adicionado", "Semestre", each if Date.Month([Data]) <= 6 then "1º SEMESTRE" else "2º SEMESTRE", type text),
+				#"#Trimestre Adicionado" = Table.AddColumn(#"Semestre Adicionado", "#Trimestre", each Number.RoundUp(Date.Month([Data]) / 3), Int64.Type),
+				#"Trimestre Adicionado" = Table.AddColumn(#"#Trimestre Adicionado", "Trimestre", each Text.From([#"#Trimestre"]) & "º TRIMESTRE", type text),
+				#"Bimestre Adicionado" = Table.AddColumn(#"Trimestre Adicionado", "Bimestre", each Text.From(Number.RoundUp(Date.Month([Data]) / 2)) & "º BIMESTRE", type text),
+				
+				// 5. Meses (Numéricos, Chaves e Textos)
+				#"#Mês Adicionado" = Table.AddColumn(#"Bimestre Adicionado", "#Mês", each Date.Month([Data]), Int64.Type),
+				#"#Ano/Mês Adicionado" = Table.AddColumn(#"#Mês Adicionado", "#Ano/Mês", each Date.ToText([Data], "yyyyMM"), type text),
+				#"MESKEY Adicionado" = Table.AddColumn(#"#Ano/Mês Adicionado", "MESKEY", each Date.ToText([Data], "yyyyMM"), type text), // Ajustado para Texto
+				
+				#"Mês US Adicionado" = Table.AddColumn(#"MESKEY Adicionado", "Mês US", each Text.Upper(Date.MonthName([Data], "en-US")), type text),
+				#"Mês Adicionado" = Table.AddColumn(#"Mês US Adicionado", "Mês", each Text.Upper(Date.MonthName([Data], "pt-BR")), type text),
+				#"Mes BR Adicionado" = Table.AddColumn(#"Mês Adicionado", "Mes BR", each Text.PadStart(Text.From(Date.Month([Data])), 2, "0") & "-" & [Mês], type text),
+				
+				// 6. Combinações e Formatações de Mês/Ano
+				#"Mês Ano Adicionado" = Table.AddColumn(#"Mes BR Adicionado", "Mês Ano", each Date.ToText([Data], "MM/yyyy"), type text),
+				#"Mês Ano Abrev US Adicionado" = Table.AddColumn(#"Mês Ano Adicionado", "Mês Ano Abrev US", each Text.Upper(Date.ToText([Data], "MMM/yyyy", "en-US")), type text),
+				#"Mês Ano Abrev BR Adicionado" = Table.AddColumn(#"Mês Ano Abrev US Adicionado", "Mês Ano Abrev BR", each Text.Upper(Date.ToText([Data], "MMM/yyyy", "pt-BR")), type text),
+				#"Mês Ano US Adicionado" = Table.AddColumn(#"Mês Ano Abrev BR Adicionado", "Mês Ano US", each [Mês US] & "/" & Text.From(Date.Year([Data])), type text),
+				#"Mês Ano BR Adicionado" = Table.AddColumn(#"Mês Ano US Adicionado", "Mês Ano BR", each [Mês] & "/" & Text.From(Date.Year([Data])), type text),
+				#"Mês Ano Abrev US YY Adicionado" = Table.AddColumn(#"Mês Ano BR Adicionado", "Mês Ano Abrev US YY", each Text.Upper(Date.ToText([Data], "MMM/yy", "en-US")), type text),
+				#"Mês Ano Abrev BR YY Adicionado" = Table.AddColumn(#"Mês Ano Abrev US YY Adicionado", "Mês Ano Abrev BR YY", each Text.Upper(Date.ToText([Data], "MMM/yy", "pt-BR")), type text),
+				
+				// 7. Semanas e Detalhes do Dia
+				#"Semana Mês Adicionado" = Table.AddColumn(#"Mês Ano Abrev BR YY Adicionado", "Semana Mês", each Text.From(Date.WeekOfMonth([Data])) & "ª SEMANA", type text),
+				#"#Semana Ano Adicionado" = Table.AddColumn(#"Semana Mês Adicionado", "#Semana Ano", each Date.WeekOfYear([Data]), Int64.Type),
+				#"Semana Ano Adicionado" = Table.AddColumn(#"#Semana Ano Adicionado", "Semana Ano", each Text.PadStart(Text.From([#"#Semana Ano"]), 2, "0") & "ª SEMANA", type text),
+				#"Semana Ano Seg Dom Adicionado" = Table.AddColumn(#"Semana Ano Adicionado", "Semana Ano Seg Dom", each Text.PadStart(Text.From(Date.WeekOfYear([Data], Day.Monday)), 2, "0") & "ª SEMANA", type text),
+				#"#Semana Ano Seg Dom Adicionado" = Table.AddColumn(#"Semana Ano Seg Dom Adicionado", "#Semana Ano Seg Dom", each Text.PadStart(Text.From(Date.WeekOfYear([Data], Day.Monday)), 2, "0"), type text),
+				
+				#"Dia Adicionado" = Table.AddColumn(#"#Semana Ano Seg Dom Adicionado", "Dia", each Date.ToText([Data], "dd/MM/yyyy"), type text), // Ajustado para Texto formatado
+				#"Dia Semana US Adicionado" = Table.AddColumn(#"Dia Adicionado", "Dia Semana US", each Text.Upper(Date.DayOfWeekName([Data], "en-US")), type text),
+				#"Dia Semana BR Adicionado" = Table.AddColumn(#"Dia Semana US Adicionado", "Dia Semana BR", each Text.Upper(Date.DayOfWeekName([Data], "pt-BR")), type text),
+				#"Dia Extenso US Adicionado" = Table.AddColumn(#"Dia Semana BR Adicionado", "Dia Extenso US", each Date.ToText([Data], "ddd dd MMM yy", "en-US"), type text),
+				#"Dezena Mês Adicionado" = Table.AddColumn(#"Dia Extenso US Adicionado", "Dezena Mês", each Text.From(Number.RoundUp(Date.Day([Data]) / 10)) & "ª DEZENA", type text),
+				#"Quinzena Mês Adicionado" = Table.AddColumn(#"Dezena Mês Adicionado", "Quinzena Mês", each if Date.Day([Data]) <= 15 then "1ª QUINZENA" else "2ª QUINZENA", type text),
+				
+				// 8. Colunas de Inteligência de Período Passado (Formato YYYYMMDD para chaves de banco)
+				#"PRIOR_MONTH Adicionado" = Table.AddColumn(#"Quinzena Mês Adicionado", "PRIOR_MONTH", each Number.From(Date.ToText(Date.AddMonths(Date.StartOfMonth([Data]), -1), "yyyyMMdd")), Int64.Type),
+				#"PRIOR_YEAR Adicionado" = Table.AddColumn(#"PRIOR_MONTH Adicionado", "PRIOR_YEAR", each Number.From(Date.ToText(Date.AddYears(Date.StartOfYear([Data]), -1), "yyyyMMdd")), Int64.Type),
+				#"YTD_START Adicionado" = Table.AddColumn(#"PRIOR_YEAR Adicionado", "YTD_START", each Number.From(Date.ToText(Date.StartOfYear([Data]), "yyyyMMdd")), Int64.Type),
+				#"PYTD_START Adicionado" = Table.AddColumn(#"YTD_START Adicionado", "PYTD_START", each Number.From(Date.ToText(Date.AddYears(Date.StartOfYear([Data]), -1), "yyyyMMdd")), Int64.Type),
+				
+				// 9. Flags Dinâmicas de Tempo
+				DataHoje = Date.From(DateTime.LocalNow()),
+				AnoHoje = Date.Year(DataHoje),
+				MesHoje = Date.Month(DataHoje),
+				AnoMesHoje = Date.ToText(DataHoje, "yyyyMM"),
+				
+				#"Ano Atual Adicionado" = Table.AddColumn(#"PYTD_START Adicionado", "Ano Atual", each if Date.Year([Data]) = AnoHoje then "Ano Atual" else null, type text),
+				#"Mês atual Adicionado" = Table.AddColumn(#"Ano Atual Adicionado", "Mês atual", each if Date.Month([Data]) = MesHoje and Date.Year([Data]) = AnoHoje then "Mês Atual" else null, type text),
+				#"Ano/Mês Atual Adicionado" = Table.AddColumn(#"Mês atual Adicionado", "Ano/Mês Atual", each if Date.ToText([Data], "yyyyMM") = AnoMesHoje then "Ano e Mês Atual" else null, type text),
+				#"Dia Atual Adicionado" = Table.AddColumn(#"Ano/Mês Atual Adicionado", "Dia Atual", each if [Data] = DataHoje then "Dia Atual" else null, type text),
+				
+				// 10. Atributo final de Horas
+				#"Horas Adicionado" = Table.AddColumn(#"Dia Atual Adicionado", "Horas", each 24, Int64.Type)
+				in
+				#"Horas Adicionado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

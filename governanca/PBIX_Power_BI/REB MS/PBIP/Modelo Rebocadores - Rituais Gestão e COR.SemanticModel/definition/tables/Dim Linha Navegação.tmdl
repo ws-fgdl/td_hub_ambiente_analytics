@@ -1,0 +1,42 @@
+table 'Dim Linha Navegação'
+	lineageTag: b84d92f9-9dfa-4c7c-af9c-6b3cd1ac82e8
+
+	column LINHA_NAVEGAÇÃO
+		dataType: string
+		lineageTag: 812bad5f-f5be-4285-a9c8-2869e1894a27
+		summarizeBy: none
+		sourceColumn: LINHA_NAVEGAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_DWTPLNAVEG
+		dataType: int64
+		formatString: 0
+		lineageTag: 992aceff-7500-46b5-9312-9d9d418900a6
+		summarizeBy: none
+		sourceColumn: ID_DWTPLNAVEG
+
+		annotation SummarizationSetBy = Automatic
+
+	column IND_TIPO_LINHA_NAVEG
+		dataType: string
+		lineageTag: 90a7b533-76d6-448d-8861-df05af1524a5
+		summarizeBy: none
+		sourceColumn: IND_TIPO_LINHA_NAVEG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Linha Navegação' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Linha_Navegação.DSC_IND_TIPO_LINHA_NAVEG AS Linha_Navegação, #(lf)    Dim_Linha_Navegação.ID_DWTPLNAVEG AS ID_DWTPLNAVEG, #(lf)    Dim_Linha_Navegação.IND_TIPO_LINHA_NAVEG AS IND_TIPO_LINHA_NAVEG#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_TRAD_TP_LINHA_NAVEG Dim_Linha_Navegação", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID_DWTPLNAVEG", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

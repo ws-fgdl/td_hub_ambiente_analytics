@@ -1,0 +1,42 @@
+table 'Dim Divisão Comercial'
+	lineageTag: 0c5972b3-3333-412e-b4c5-3fc33ebe9f09
+
+	column DIVISÃO_COMERCIAL
+		dataType: string
+		lineageTag: eae7c48a-9683-4b08-ae00-a01325c4e28c
+		summarizeBy: none
+		sourceColumn: DIVISÃO_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIV_COMERCIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e64773ec-02e2-4f95-8fef-c89ae1f0e6f1
+		summarizeBy: none
+		sourceColumn: DIV_COMERCIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIV_COMERCIAL_ID
+		dataType: string
+		lineageTag: 2413759a-b877-4b49-83d9-5822980b6487
+		summarizeBy: none
+		sourceColumn: DIV_COMERCIAL_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Divisão Comercial' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Divisão_Comercial.DIV_COMERCIAL AS Divisão_Comercial, #(lf)    Dim_Divisão_Comercial.DIV_COMERCIAL_SEQ_ID AS DIV_COMERCIAL_SEQ_ID, #(lf)    Dim_Divisão_Comercial.DIV_COMERCIAL_ID AS DIV_COMERCIAL_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_DIV_COMERC Dim_Divisão_Comercial ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DIV_COMERCIAL_SEQ_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

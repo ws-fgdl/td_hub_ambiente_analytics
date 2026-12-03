@@ -1,0 +1,116 @@
+table BI_CTA
+	lineageTag: 699c0de5-cd5f-4140-8136-117e67ea2f25
+
+	column COD_CTA
+		dataType: string
+		lineageTag: e5706d18-b5d6-472f-9f53-2e5a51f29efc
+		summarizeBy: none
+		sourceColumn: COD_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CTA
+		dataType: string
+		lineageTag: f33f5378-fd95-436e-822b-8925725a8f62
+		summarizeBy: none
+		sourceColumn: DSC_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REDZ
+		dataType: string
+		lineageTag: 0a664e4c-b415-4455-8dc6-cb1f2ea08f0e
+		summarizeBy: none
+		sourceColumn: COD_REDZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_CTA
+		dataType: string
+		lineageTag: 48e30bb5-0331-4aea-93b8-d2458ed9d387
+		summarizeBy: none
+		sourceColumn: TIPO_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLNCTA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 84d92a15-b409-43d8-a0f1-ac660f62793b
+		summarizeBy: none
+		sourceColumn: PLNCTA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_BLOQ
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3da0098-ef5e-4e0c-9378-460c7fe6ab9e
+		summarizeBy: none
+		sourceColumn: DT_BLOQ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FLG_CRED_DEBT
+		dataType: string
+		lineageTag: 93950e4c-4575-436b-87ce-31f654cd6533
+		summarizeBy: none
+		sourceColumn: FLG_CRED_DEBT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_INV_SINAL
+		dataType: string
+		lineageTag: ad548702-aa98-4481-94b0-b737403848cf
+		summarizeBy: none
+		sourceColumn: FLG_INV_SINAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TPO_OPER
+		dataType: string
+		lineageTag: 6d0e14cd-e45e-4197-898c-b19bb928675a
+		summarizeBy: none
+		sourceColumn: TPO_OPER
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_QTD_LINHA
+		dataType: string
+		lineageTag: 6b9ae29b-1db5-4e17-854c-7e3918119d05
+		summarizeBy: none
+		sourceColumn: FLG_QTD_LINHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_LINHA
+		dataType: int64
+		formatString: 0
+		lineageTag: 3097decd-6b36-47b6-a627-1d3c392bb20b
+		summarizeBy: none
+		sourceColumn: QTD_LINHA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_CTA = m
+		mode: import
+		queryGroup: Compartilhado
+		source = ```
+				/* A tabela BI_CTA possui linhas com COD_CTA duplicado, desta forma o Power BI só permite fazer relacionamento muitos-para-muitos, 
+				   o que não fica legal. Dessa forma, removemos a colun CTA_ID e removemos as linhas duplicadas, dessa forma ficaremos com registros únicos
+				   e conseguiremos fazer o relacionamento com a tabela FMR (admbsin2.VBI_FMR01). Caso precisa da coluna CTA_ID em algum relatório, podemos 
+				   pensar em outra solução futuramente. Guardamos a tabela BI_CTA_ORIGINAL de qualquer forma. */
+				let
+				    Fonte = BI_CTA_ORIGINAL,
+				    #"Colunas Removidas" = Table.RemoveColumns(Fonte,{"CTA_ID"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"COD_CTA"})
+				in
+				    #"Duplicatas Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,60 @@
+table 'Dim Dono Manobra'
+	lineageTag: ad8713dc-56e7-4385-8679-4eeae68c7818
+
+	column DONO_MANOBRA
+		dataType: string
+		lineageTag: f0ec708d-46d2-4479-a127-5eba7ece9415
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_ANÁLISE_DONO_MANOBRA
+		dataType: string
+		lineageTag: 7b643210-4ffd-415d-9011-ae1f62e2529e
+		summarizeBy: none
+		sourceColumn: GRUPO_ANÁLISE_DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 54fba7fa-0a0b-4b2d-bb28-b652fa22acac
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ca689d7f-d66d-46c5-ba31-98ea34e13111
+		summarizeBy: count
+		sourceColumn: DONO_MANOBRA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA_ID_SEQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e0c4933-05ed-4183-98df-850ffe7c6aa1
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_ID_SEQ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Dono Manobra' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)Dim_Dono_Manobra0 AS #(lf)    (#(lf)    SELECT#(lf)        Dim_Dono_Manobra.DONO_MANOBRA AS DONO_MANOBRA, #(lf)        CASE #(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    40, #(lf)                    49, #(lf)                    131 )#(lf)                THEN#(lf)                    '1-WS'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    39, #(lf)                    43, #(lf)                    101, #(lf)                    99, #(lf)                    44, #(lf)                    62 )#(lf)                THEN#(lf)                    '2-SVITZER'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    71, #(lf)                    98, #(lf)                    67 )#(lf)                THEN#(lf)                    '3-SAAM'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    97, #(lf)                    41 )#(lf)                THEN#(lf)                    '4-SULNORTE'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    42, #(lf)                    63 )#(lf)                THEN#(lf)                    '5-CAMORIM'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    48, #(lf)                    46 )#(lf)                THEN#(lf)                    '6-VALE'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    95, #(lf)                    59 )#(lf)                THEN#(lf)                    '7-BRASIMAR'#(lf)            WHEN #(lf)                Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID IN ( #(lf)                    73 )#(lf)                THEN#(lf)                    '8-SEAPORT'#(lf)            ELSE '9-DEMAIS'#(lf)        END AS ""Grupo Análise Dono Manobra"", #(lf)        Dim_Dono_Manobra.DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)        Dim_Dono_Manobra.DONO_MANOBRA_ID AS DONO_MANOBRA_ID, #(lf)        Dim_Dono_Manobra.GRUPO_DONO_MANOBRA_ID_SEQ AS GRUPO_DONO_MANOBRA_ID_SEQ#(lf)    FROM#(lf)         ADMBIRB.RL_DW_DIM_DONO_MANOBRA Dim_Dono_Manobra#(lf)    )#(lf)SELECT#(lf)    Dim_Dono_Manobra0.DONO_MANOBRA AS Dono_Manobra, #(lf)    Dim_Dono_Manobra0.""Grupo Análise Dono Manobra"" AS Grupo_Análise_Dono_Manobra, #(lf)    Dim_Dono_Manobra0.DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)    Dim_Dono_Manobra0.DONO_MANOBRA_ID AS DONO_MANOBRA_ID, #(lf)    Dim_Dono_Manobra0.GRUPO_DONO_MANOBRA_ID_SEQ AS GRUPO_DONO_MANOBRA_ID_SEQ#(lf)FROM#(lf)    Dim_Dono_Manobra0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DONO_MANOBRA_SEQ_ID", Int64.Type}, {"DONO_MANOBRA_ID", Int64.Type}, {"GRUPO_DONO_MANOBRA_ID_SEQ", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

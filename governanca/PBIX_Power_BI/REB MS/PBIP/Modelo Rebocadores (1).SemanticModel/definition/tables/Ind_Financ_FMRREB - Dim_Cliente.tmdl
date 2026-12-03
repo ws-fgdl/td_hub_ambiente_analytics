@@ -1,0 +1,41 @@
+table 'Ind_Financ_FMRREB - Dim_Cliente'
+	lineageTag: d5ffadf3-7f98-4fa4-9f9d-1b850920354c
+
+	column COD_CLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 47822cef-0bca-406a-9ec7-b50453bfdc8d
+		summarizeBy: none
+		sourceColumn: COD_CLIENTE
+
+		annotation SummarizationSetBy = User
+
+	column NOME_FANTASIA
+		dataType: string
+		lineageTag: f1c2447e-eb4f-44f0-9ab3-2949318fb9f6
+		summarizeBy: none
+		sourceColumn: NOME_FANTASIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAZAO_SOCIAL
+		dataType: string
+		lineageTag: 584442cc-d9e3-446e-a5c0-7f9d764b79ab
+		summarizeBy: none
+		sourceColumn: RAZAO_SOCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Cliente' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_CLI_GER.COD_EMPPRCCMR_CO AS Cod_Cliente, #(lf)    BI_CLI_GER.NOME_FANT AS Nome_Fantasia, #(lf)    BI_CLI_GER.RAZAO_SOCIAL AS Razao_Social#(lf)FROM#(lf)    ADMBSIN2.BI_CLI_GER BI_CLI_GER ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

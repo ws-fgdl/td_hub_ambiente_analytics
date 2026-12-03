@@ -1,0 +1,63 @@
+table 'Ind_Financ_FMRREB - Medidas_Painel_Headcount_Reb'
+	lineageTag: e0b85a81-8cfb-4d56-94f7-ffa17b3100d1
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: f83e4499-4cfe-4ae1-af03-b31338f5a4b9
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: e34487be-50cb-4aaf-a3d4-a9cce5f97a3e
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column CLASSIFICAÇÃO_HEADCOUNT
+		dataType: string
+		lineageTag: 43a200bf-d42f-47e1-a5d1-f4ac9178275a
+		summarizeBy: none
+		sourceColumn: CLASSIFICAÇÃO_HEADCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_CONTAB_ORÇADO_HEADCOUNT
+		dataType: double
+		lineageTag: ef7ef0df-4155-405d-8b04-cc07860387f0
+		summarizeBy: sum
+		sourceColumn: VALOR_CONTAB_ORÇADO_HEADCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_CONTAB_REAL_HEADCOUNT
+		dataType: double
+		lineageTag: 8c7c1cbe-9909-45c2-b73f-a16b12e90574
+		summarizeBy: sum
+		sourceColumn: VALOR_CONTAB_REAL_HEADCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Ind_Financ_FMRREB - Medidas_Painel_Headcount_Reb' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    HEADCOUNT_REBOCADORES.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    HEADCOUNT_REBOCADORES.TEMPO_ID AS Cod_Tempo, #(lf)    HEADCOUNT_REBOCADORES.CLASSIFICACAO_HEADCOUNT AS Classificação_HeadCount, #(lf)    HEADCOUNT_REBOCADORES.CONTABILIZADO_ORC AS Valor_Contab_Orçado_HeadCount, #(lf)    HEADCOUNT_REBOCADORES.CONTABILIZADO_REAL AS Valor_Contab_Real_HeadCount#(lf)FROM#(lf)    (#(lf)     Select #(lf)#(tab) SUM(R.VLR_CONTAB_REAL) contabilizado_real,#(lf)                 SUM(R.VLR_CONTAB_ORC) contabilizado_orc, #(lf)         R.NM_UNIDADE_ADMNT,#(lf)          decode(R.COD_DEPTO_PAI,#(lf)                 145,#(lf)                 'Terra',#(lf)                 134,#(lf)                 'Terra',#(lf)                 142,#(lf)                 'Terra',#(lf)                 'Tripulação') Classificacao_Headcount,#(lf)          R.tempo_id#(lf)From #(lf)#(tab)ADMBIRB.RL_DW_HEADCOUNT_REB R#(lf)  GROUP BY R.NM_UNIDADE_ADMNT,#(lf)                    decode(R.COD_DEPTO_PAI,#(lf)                           145,#(lf)                           'Terra',#(lf)                           134,#(lf)                           'Terra',#(lf)                           142,#(lf)                           'Terra',#(lf)                           'Tripulação')  ,#(lf)                    R.tempo_id #(lf)    ) HEADCOUNT_REBOCADORES ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_FILIAL", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,159 @@
+table 'Rebocadores Novo - EXT_DIM_TEMPO'
+	lineageTag: 4e1121be-8b58-49e3-aa5d-8286ab2b03e5
+
+	column Ano
+		dataType: string
+		lineageTag: 1c50b47c-f559-4ca0-993f-78354cf7577b
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMESTRE
+		dataType: string
+		lineageTag: 6af0c614-1b03-4668-8b25-21ab1e513bc6
+		summarizeBy: none
+		sourceColumn: SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO
+		dataType: string
+		lineageTag: a10addd5-2636-4da9-973c-0d84be7cf6b9
+		summarizeBy: none
+		sourceColumn: MESANO
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_US
+		dataType: string
+		lineageTag: 082586b4-7170-4cd8-bb65-2915231967a7
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_US
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_BR
+		dataType: string
+		lineageTag: 025bc3c2-6696-4a84-bc6f-fc2be3ed7a5e
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_BR
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_COMP_US
+		dataType: string
+		lineageTag: cb07a3c1-ecc8-4ec6-87ba-bcf9d49b01b3
+		summarizeBy: none
+		sourceColumn: MESANO_COMP_US
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competência
+		dataType: string
+		lineageTag: eb07c47e-9797-4802-84d8-5348e7cbfb20
+		summarizeBy: none
+		sourceColumn: Competência
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_US_YY
+		dataType: string
+		lineageTag: a08b908a-c750-43b5-b11b-8cd1250c45af
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_US_YY
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MESANO_ABREV_BR_YY
+		dataType: string
+		lineageTag: 8bf4c3dd-b045-4193-be1a-d073f57ef2be
+		summarizeBy: none
+		sourceColumn: MESANO_ABREV_BR_YY
+		sortByColumn: TEMPO_ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: efcd7f34-5fa9-453f-8949-181bdcd68247
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES
+		dataType: string
+		lineageTag: 716d5400-cd0c-456c-9461-2c533dae1da6
+		summarizeBy: none
+		sourceColumn: DESC_MES
+		sortByColumn: MES_NUM
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_NUM
+		dataType: int64
+		formatString: 0
+		lineageTag: cece9cf8-6a94-424a-a403-25569c462463
+		summarizeBy: none
+		sourceColumn: MES_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE
+		dataType: string
+		lineageTag: b17cb90f-a67c-468a-8bda-5f62955e4b70
+		summarizeBy: none
+		sourceColumn: TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIMESTRE
+		dataType: string
+		lineageTag: bede80d6-f8b1-47c1-bf77-155ea57296ba
+		summarizeBy: none
+		sourceColumn: BIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_TEMPO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)DISTINCT#(lf)#(tab)DW_TEMPO.ANO,#(lf)#(tab)DW_TEMPO.SEMESTRE,#(lf)#(tab)DW_TEMPO.TRIMESTRE,#(lf)#(tab)DW_TEMPO.BIMESTRE,#(lf)#(tab)DW_TEMPO.MESANO,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_US,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_BR,#(lf)#(tab)DW_TEMPO.MESANO_COMP_US,#(lf)#(tab)DW_TEMPO.MESANO_COMP_BR,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_US_YY,#(lf)#(tab)DW_TEMPO.MESANO_ABREV_BR_YY,#(lf)#(tab)TO_CHAR(DW_TEMPO.ANO) || SUBSTR(DW_TEMPO.MESANO,1,2) || '01' AS TEMPO_ID#(lf)#(tab),case substr(TEMPO_ID ,5,2) #(lf)when '01'  then 'Janeiro'#(lf)when '02'  then 'Fevereiro'#(lf)when '03'  then 'Março'#(lf)when '04'  then 'Abril'#(lf)when '05'  then 'Maio'#(lf)when '06'  then 'Junho'#(lf)when '07'  then 'Julho'#(lf)when '08'  then 'Agosto'#(lf)when '09'  then 'Setembro'#(lf)when '10'  then 'Outubro'#(lf)when '11'  then 'Novembro'#(lf)when '12'  then 'Dezembro'#(lf)else#(lf)('xxxxx')#(lf)end DESC_MES#(lf),substr(TEMPO_ID ,5,2) MES_NUM#(lf)from #(lf)#(tab)ADMBSIN2.DW_TEMPO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0), HierarchicalNavigation=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TEMPO_ID", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"ANO", "Ano"}, {"MESANO_COMP_BR", "Competência"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"MES_NUM", Int64.Type}}),
+				    FiltroProblemasBimestreTrimestre = Table.SelectRows(#"Tipo Alterado1", each [TEMPO_ID] < 20580101),
+				    #"Duplicatas Removidas" = Table.Distinct(FiltroProblemasBimestreTrimestre)
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

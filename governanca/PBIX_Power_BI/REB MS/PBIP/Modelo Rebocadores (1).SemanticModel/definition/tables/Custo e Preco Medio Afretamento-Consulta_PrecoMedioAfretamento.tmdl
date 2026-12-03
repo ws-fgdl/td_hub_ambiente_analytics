@@ -1,0 +1,181 @@
+table 'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'
+	lineageTag: 5a9dc48a-5e0a-424d-b63e-6349cf93f8f7
+
+	measure VAL_PRECO = abs(divide(sum('Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'[VAL_RECEITA]), sum('Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'[VOLUME])))
+		lineageTag: f8c798a3-3e5e-4f37-ae86-b19dc73e5aed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VAL_MEDIA_PRECO = calculate([VAL_PRECO], 'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'[TIPO] = "Realizado")
+		lineageTag: 00d7bd9d-3736-48ef-a2de-f79cae4308ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VAL_PRECO_13 = ```
+			CALCULATE([VAL_PRECO],
+			          FILTER('Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento',
+					         'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'[COMPETENCIA] <= selectedvalue('Custo e Preco Medio Afretamento-Competencia'[COMPETENCIA]) &&
+					         'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'[ANOMES] >= selectedvalue('Custo e Preco Medio Afretamento-Competencia'[COMPETENCIA_ANO_MES_13])
+							 )
+				     )
+			
+			```
+		formatString: #,0
+		lineageTag: 55f08428-2560-45b5-a215-22a487bf0e63
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VAL_MEDIA_PRECO_13 = ```
+			
+			VAR __table =
+			ADDCOLUMNS(
+			    SUMMARIZE(
+			        'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento',
+			        'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento'[ANOMES]
+			    ),
+			    "@VAR_VAL_PRECO", [VAL_PRECO_13]
+			)
+			RETURN
+			averagex(__table, [@VAR_VAL_PRECO])		 
+			
+			```
+		formatString: #,0
+		lineageTag: a03ed537-38a3-4bb9-8db5-e0cf75396889
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column FILIAL
+		dataType: string
+		lineageTag: ab47cf4e-f443-4139-8e50-8e954ba7a0e4
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VOLUME
+		dataType: double
+		lineageTag: 4fca4943-1f92-441a-b9be-f52b1266441e
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANOMES
+		dataType: int64
+		formatString: 0
+		lineageTag: 8045878e-47de-4a8d-a502-bd417a3fef30
+		summarizeBy: none
+		sourceColumn: ANOMES
+
+		annotation SummarizationSetBy = User
+
+	column DISPLAY_ANOMES
+		dataType: string
+		lineageTag: ee28ea53-7908-4980-b606-e03660ebec57
+		summarizeBy: none
+		sourceColumn: DISPLAY_ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: 75e69703-3268-4455-893a-c807438287e7
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: 60ccf2db-4eba-4da8-a28b-599794201456
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_RECEITA_ORC
+		dataType: double
+		lineageTag: bb76758e-6596-4b56-a9c7-0916b7bf49be
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_RECEITA_REAL
+		dataType: double
+		lineageTag: f6ec29b4-b884-43a9-b2c0-fcd4beafbee2
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OPERADOR
+		dataType: string
+		lineageTag: 2f460cd7-599a-4873-8ed4-0a43f79661f7
+		summarizeBy: none
+		sourceColumn: OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_TUG
+		dataType: string
+		lineageTag: 0f3e56cf-7f10-4927-ae51-8659e33ccb47
+		summarizeBy: none
+		sourceColumn: CLIENTE_TUG
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_LABEL
+		dataType: string
+		lineageTag: d98f1767-b4de-4887-b334-c03571b25935
+		summarizeBy: none
+		sourceColumn: TIPO_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_RECEITA
+		dataType: double
+		lineageTag: 6464d915-7fc8-478f-a653-7722db695878
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a67f6ab-f3f9-474e-b3b9-127c974a3d7f
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Custo e Preco Medio Afretamento-Consulta_PrecoMedioAfretamento' = m
+		mode: import
+		queryGroup: 'Custo e Preco Medio Afretamento'
+		source =
+				let
+				    Fonte = Table.Combine({#"Custo e Preco Medio Afretamento-Consulta_Receita_Volume_Afretamento_Realizado", #"Custo e Preco Medio Afretamento-Consulta_Receita_Volume_Afretamento_Orcado"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(Fonte, "TIPO_LABEL", each if [TIPO] = "Orçado" then "Afretamento/Volume - Orçado" else "Afretamento/Volume - Real"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"TIPO_LABEL", type text}}),
+				    #"Adição Inserida" = Table.AddColumn(#"Tipo Alterado", "Adição", each [VAL_RECEITA_ORC] + [VAL_RECEITA_REAL], type number),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Adição Inserida",{{"Adição", "VAL_RECEITA"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "COMPETENCIA", each #date(Number.From(Text.Start(Number.ToText([ANOMES]),4)), Number.From(Text.End(Number.ToText([ANOMES]),2)), 1)),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"COMPETENCIA", type date}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,25 @@
+table 'Percentual SAC SAP SGQ - Ano'
+	lineageTag: db1de5a6-7179-445f-874e-30de49675740
+
+	column ANO_PRAZO_IMPLEM_APROV
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 649291dc-43e4-4d05-b6cf-58675b68fb26
+		summarizeBy: none
+		sourceColumn: ANO_PRAZO_IMPLEM_APROV
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Percentual SAC SAP SGQ - Ano' = m
+		mode: directQuery
+		queryGroup: Compartilhado
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="#(lf)    SELECT DISTINCT #(lf)        to_char(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYY') AS ANO_PRAZO_IMPLEM_APROV #(lf)    FROM#(lf)        ADMREBL.RL_VW_INDIC_PROCESS_SAC_SAP RL_VW_INDIC_PROCESS_SAC_SAP#(lf) where  to_char(RL_VW_INDIC_PROCESS_SAC_SAP.PRAZO_IMPLEM_APROV, 'YYYY') >= '2018'#(lf)    order by 1", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 5, 0)])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

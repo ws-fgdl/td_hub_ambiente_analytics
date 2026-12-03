@@ -1,0 +1,296 @@
+table 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'
+	lineageTag: 0d2178cd-f665-42eb-a6f8-c4ba4b038872
+
+	measure 'Perc Afretado' = divide( sum('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[Vol WS Afretada]) , sum('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[Vol Afret Terc]) ) * 100
+		lineageTag: 4b59f96f-a01a-45f9-9d6d-e516be3c4df4
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dif Afretado' = ```
+			/* average('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target Terc]) - [Perc Afretado] */ 
+			VAR __table =
+			ADDCOLUMNS(
+			    SUMMARIZE(
+			        'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET',
+			        'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[Periodo]
+			    ),
+			    "@VAR_VAL", if(ISBlank([Perc Afretado]) || ISBlank(average( 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target Terc] )), Blank(),  average( 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target Terc] ) - [Perc Afretado])
+			)
+			RETURN
+			averagex(__table, [@VAR_VAL])	
+			```
+		lineageTag: 155b7bdb-7d64-4854-8202-dc80d1b8a196
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vol Afret Terc target' = sum('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[Vol Afret Terc]) * (average( 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target Terc])/100)
+		lineageTag: eed7aadf-7e2d-4dd5-8c1e-7570c206a035
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ terceiros' = if(isblank([Vol Afret Terc target]), blank(), sum('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[Vol WS Afretada]) - [Vol Afret Terc target])
+		lineageTag: 88793eb0-a5fd-4aa0-9c4f-64d98331a7c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Ws Afretou' = divide(sum('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[QTD_WS_AFRETOU]) , sum('MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[TOTAL_WS_AFRETOU]) ) * 100
+		lineageTag: 1d6a7d70-777f-49c7-b7a2-e5318cccecb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dif Afret' = ```
+			/* average( 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target WS] ) - [% Ws Afretou]*/ 
+			VAR __table =
+			ADDCOLUMNS(
+			    SUMMARIZE(
+			        'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET',
+			        'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[Periodo]
+			    ),
+			    "@VAR_VAL", if(ISBlank([% Ws Afretou]) || ISBlank(average( 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target WS] )), Blank(),  average( 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET'[% Target WS] ) - [% Ws Afretou])
+			)
+			RETURN
+			averagex(__table, [@VAR_VAL])	
+			```
+		lineageTag: 7144c373-cf41-4941-afbe-5ec7d290eed9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 53d01e86-2c5a-45bc-8df4-666ba5cf95f0
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column NOME_UNIDADE_ADMNT
+		dataType: string
+		lineageTag: f629d27c-cf3f-4112-90de-316f4e413e57
+		summarizeBy: none
+		sourceColumn: NOME_UNIDADE_ADMNT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NM_EMP_PARC
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d775d69-3c54-43ca-b11d-bf5b47e5a692
+		summarizeBy: none
+		sourceColumn: NM_EMP_PARC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column TugCo
+		dataType: string
+		lineageTag: cdc71e58-4040-418e-b7de-7d9dd6492c53
+		summarizeBy: none
+		sourceColumn: TugCo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d40eefcc-a270-4e85-a618-45ef13404076
+		summarizeBy: none
+		sourceColumn: MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERCENT_WS_AFRETOU
+		dataType: string
+		lineageTag: 94898ecd-1855-41bd-8ed1-2201f06aa285
+		summarizeBy: none
+		sourceColumn: PERCENT_WS_AFRETOU
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_WS_AFRETOU
+		dataType: double
+		lineageTag: ad5e55dc-8cc6-49e9-b097-137217dd2cee
+		summarizeBy: sum
+		sourceColumn: QTD_WS_AFRETOU
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TOTAL_WS_AFRETOU
+		dataType: double
+		lineageTag: 81c69829-2854-442d-b3eb-c0af32413b47
+		summarizeBy: sum
+		sourceColumn: TOTAL_WS_AFRETOU
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PERCENT_WS_AFRETADA
+		dataType: string
+		lineageTag: e57013d4-724d-4a8e-aad8-53d4f0fde3eb
+		summarizeBy: none
+		sourceColumn: PERCENT_WS_AFRETADA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vol WS Afretada'
+		dataType: double
+		lineageTag: 15d9f58d-4944-42fa-ad00-29347bef0399
+		summarizeBy: sum
+		sourceColumn: Vol WS Afretada
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Vol Afret Terc'
+		dataType: double
+		lineageTag: 718293fc-7e9f-4087-8f50-099925db6a67
+		summarizeBy: sum
+		sourceColumn: Vol Afret Terc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Target WS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96d9b188-80cc-46b0-a0c1-8977e1b15753
+		summarizeBy: average
+		sourceColumn: % Target WS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column '% Target Terc'
+		dataType: int64
+		formatString: 0
+		lineageTag: b84c23f8-e212-4e1e-8331-0c487f1eaa3f
+		summarizeBy: average
+		sourceColumn: % Target Terc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Periodo
+		dataType: string
+		lineageTag: a2ad004b-1c33-4ee2-a0a3-7212b178bf2e
+		summarizeBy: none
+		sourceColumn: Periodo
+		sortByColumn: MES
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_NUM
+		dataType: int64
+		formatString: 0
+		lineageTag: 7515b9bb-741c-41dc-9584-3649e6ee344d
+		summarizeBy: none
+		sourceColumn: MES_NUM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: string
+		lineageTag: 92ffce9b-372e-46ac-8ed5-78078ad1aafb
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpReboc
+		dataType: string
+		lineageTag: 37138231-fed8-43ac-9c66-c34290fe7197
+		summarizeBy: none
+		sourceColumn: EmpReboc
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vol Sugest'
+		dataType: double
+		lineageTag: 0f7e0c98-3971-4f4f-bb87-411f3ea89460
+		summarizeBy: sum
+		sourceColumn: Vol Sugest
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Δ WS'
+		dataType: double
+		lineageTag: a8e5680f-e867-4041-8a70-6108e3fc0d74
+		summarizeBy: sum
+		sourceColumn: Δ WS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'MD_AFRETAMENTO - COR_DW_RELAT_SUGEST_AFRET' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select COR_DW_RELAT_SUGEST_AFRET.*#(lf),to_char( MES,'mm/yy') ""Periodo""#(lf) from ADMREBL.COR_DW_RELAT_SUGEST_AFRET", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DSC_EMP_PARC", "TugCo"}, {"QTD_WS_AFRETADA", "Vol WS Afretada"}, {"TOTAL_TERC_AFRETOU", "Vol Afret Terc"}, {"PERCENT_SUGEST", "% Target WS"}, {"PERCENT_AFRET_TERC", "% Target Terc"}}),
+				    #"Mês Inserido" = Table.AddColumn(#"Colunas Renomeadas", "Mês", each Date.Month([MES]), Int64.Type),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Mês Inserido",{{"Mês", "MES_NUM"}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas1", "Trimestre", each if [MES_NUM] < 4 then "Q1" else if [MES_NUM] < 7 then "Q2" else if [MES_NUM] < 10 then "Q3" else if [MES_NUM] < 13 then "Q4" else "Q0"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Trimestre", type text}}),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Tipo Alterado1", "Personalizar", each if [TugCo] = null then "Outras" else [TugCo]),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Coluna Condicional Adicionada1",{{"Personalizar", "EmpReboc"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas2",{{"EmpReboc", type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado2", "Vol Sugest", each [TOTAL_WS_AFRETOU] * ([#"% Target WS"] / 100)),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Vol Sugest", type number}}),
+				    #"Subtração Inserida" = Table.AddColumn(#"Tipo Alterado3", "Subtração", each [QTD_WS_AFRETOU] - [Vol Sugest], type number),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Subtração Inserida",{{"Subtração", "Δ WS"}})
+				in
+				    #"Colunas Renomeadas3"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

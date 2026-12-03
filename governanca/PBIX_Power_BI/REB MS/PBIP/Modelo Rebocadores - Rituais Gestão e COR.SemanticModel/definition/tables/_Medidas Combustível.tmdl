@@ -1,0 +1,218 @@
+table '_Medidas Combustível'
+	lineageTag: 34cc6395-4d10-461e-a291-b9968a7c030c
+
+	measure Slicer_Possui_Combustivel_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas Combustível' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: f39d8dbd-ed49-4969-9ce1-f30ce3ee7db1
+
+	measure 'Qtd Litros Hora Mes Total' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas Combustível'[Qtd Consumo Horas Mes]) <> 0 , DIVIDE(SUM('_Medidas Combustível'[Qtd Consumo Oleo Mes]) , SUM('_Medidas Combustível'[Qtd Consumo Horas Mes]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 412de402-214c-40cc-95cf-bbd02eefe566
+
+	measure 'Qtd Litros Hora YTD Total' = ```
+			DIVIDE(SUM('_Medidas Combustível'[Qtd Consumo Oleo YTD]) , SUM('_Medidas Combustível'[Qtd Consumo Horas YTD])) 
+			```
+		formatString: #,0.00
+		lineageTag: 35ae91dd-5bbb-4e18-9ce9-7d75f7289736
+
+	column 'Qtd Consumo Oleo Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a7c08cfe-9a4a-4eb9-a937-d72032bb43f5
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f503f2c1-ecad-42a3-930f-7692cf794656
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e2a0183c-30ff-4b06-89ee-8b41d40bf8bb
+		summarizeBy: sum
+		sourceColumn: Qtd Litros Hora Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Oleo YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4f30e27e-3ac5-4f8b-b274-12a9b49bcaa4
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8fbb8f3a-98e6-4a26-bdda-dee0fe813d5f
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 29a2580f-59d3-4f00-bf37-0aef0f1d3738
+		summarizeBy: sum
+		sourceColumn: Qtd Litros Hora YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Oleo PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a73a8ceb-18d3-464f-8558-c4ba34e21dbe
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f4fc8469-fe26-4bd8-836a-f9cf09866d55
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d09e8c34-e521-4f90-92fd-a2fc53cfe6cc
+		summarizeBy: sum
+		sourceColumn: Qtd Litros Hora PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Oleo PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 981ee485-d1b2-4a20-acb7-cd99226dfb4b
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec701da5-6a69-4ec4-8ee4-87a4ebda8d39
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af0bd060-1fb8-46ac-8013-152ad2ecbbad
+		summarizeBy: sum
+		sourceColumn: Qtd Litros Hora PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora Mes YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 01aa0089-a901-4a85-a73f-53e409bc1fe7
+		summarizeBy: sum
+		sourceColumn: Qtd Litros Hora Mes YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fdca6d4-62a8-4fa0-8b99-12a6e883c1f6
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 89d8ecdb-767f-4c73-961d-64884c90f535
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIAGEM_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e4db9427-bba5-402c-b141-9204c52e6a03
+		summarizeBy: none
+		sourceColumn: VIAGEM_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMANDANTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b0b75e67-94bd-487d-af41-a891bd39f1e4
+		summarizeBy: none
+		sourceColumn: COMANDANTE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column REBOCADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a75648cc-d018-4b31-8f89-f38b52226d98
+		summarizeBy: none
+		sourceColumn: REBOCADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6ac68449-de44-4d77-a220-4612f5ca2f64
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: 2845e61c-a50a-4e0c-b0c4-433e7d5a7f5a
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas Combustível' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    QTD_CONSUMO_OLEO AS ""Qtd Consumo Oleo Mes"", #(lf)    QTD_CONSUMO_HORAS AS ""Qtd Consumo Horas Mes"", #(lf)    QTD_LITROS_HORA AS ""Qtd Litros Hora Mes"", #(lf)    QTD_CONSUMO_OLEO_YTD AS ""Qtd Consumo Oleo YTD"", #(lf)    QTD_CONSUMO_HORAS_YTD AS ""Qtd Consumo Horas YTD"", #(lf)    QTD_LITROS_HORA_YTD AS ""Qtd Litros Hora YTD"", #(lf)    QTD_CONSUMO_OLEO_PY AS ""Qtd Consumo Oleo PY"", #(lf)    QTD_CONSUMO_HORAS_PY AS ""Qtd Consumo Horas PY"", #(lf)    QTD_LITROS_HORA_PY AS ""Qtd Litros Hora PY"", #(lf)    QTD_CONSUMO_OLEO_PYYTD AS ""Qtd Consumo Oleo PYYTD"", #(lf)    QTD_CONSUMO_HORAS_PYYTD AS ""Qtd Consumo Horas PYYTD"", #(lf)    QTD_LITROS_HORA_PYYTD AS ""Qtd Litros Hora PYYTD"", #(lf)    QTD_LITROS_HORA_MESYTD AS ""Qtd Litros Hora Mes YTD"", #(lf)    TEMPO_ID AS TEMPO_ID, #(lf)    FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)    VIAGEM_SEQ_ID AS VIAGEM_SEQ_ID, #(lf)    COMANDANTE_SEQ_ID AS COMANDANTE_SEQ_ID, #(lf)    REBOCADOR_SEQ_ID AS REBOCADOR_SEQ_ID, #(lf)    DAT_INCL AS DAT_INCL, #(lf)    USU_INCL AS USU_INCL#(lf)FROM#(lf)    ADMBIRB.RL_DW_FATO_COMBUSTIVEL22 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"REBOCADOR_SEQ_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

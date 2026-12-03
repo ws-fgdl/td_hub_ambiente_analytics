@@ -1,0 +1,228 @@
+table RL_DW_HORAS_TRABALHO
+	lineageTag: 17f0e590-7764-4feb-96a1-df36e31bd3c9
+
+	measure 'Tempo Trabalho máximo Diurno' =
+			
+			CALCULATE(MAX(RL_DW_HORAS_TRABALHO[TEMPO]), FILTER(ALL(RL_DW_HORAS_TRABALHO[HORARIO]), RL_DW_HORAS_TRABALHO[HORARIO] = "DIURNO"))
+		formatString: #,0.00
+		lineageTag: b62560d0-c0cd-472f-97ed-23efb32f8dc6
+
+	measure 'Tempo Trabalho máximo Noturno' =
+			
+			CALCULATE(MAX(RL_DW_HORAS_TRABALHO[TEMPO]), FILTER(ALL(RL_DW_HORAS_TRABALHO[HORARIO]), RL_DW_HORAS_TRABALHO[HORARIO] = "NOTURNO"))
+		formatString: #,0.00
+		lineageTag: 07706133-49b5-423f-b0e3-30340d784e59
+
+	measure 'Troca Tip' =
+			
+			// Opção #1: todos os dias do mês aparecem no gráfico, mesmo que estejam zerados
+			// IF ( SELECTEDVALUE(RL_DW_HORAS_TRABALHO[TIPO]) IN {"TROCA CHMQ", "TROCA CMDT"}, 1 , 0 )
+			
+			// Opção #2: aparecem no gráfico somente os dias que possuem valor
+			IF ( SELECTEDVALUE(RL_DW_HORAS_TRABALHO[TIPO]) IN {"TROCA CHMQ", "TROCA CMDT"}
+			   , 1
+			   , IF ( SUM(RL_DW_HORAS_TRABALHO[TEMPO]) <> 0
+			        , 0
+			        , BLANK()
+			        )
+			   )
+		formatString: 0
+		lineageTag: ec98edd9-95ca-4aca-a7e4-3d19a39bfad2
+
+	measure 'Tempo Trabalho médio em minutos' = AVERAGE(RL_DW_HORAS_TRABALHO[TEMPO]) * 60
+		formatString: #,0.00
+		lineageTag: a69987d6-ccd2-4015-a445-d60f33caeae5
+
+	measure 'Qtd Tempo Trabalho entre 4h e 6h' = COUNTX(RL_DW_HORAS_TRABALHO, IF(AND(RL_DW_HORAS_TRABALHO[TEMPO] >= 4, RL_DW_HORAS_TRABALHO[TEMPO] < 6), 1, BLANK()))
+		formatString: 0
+		lineageTag: 4f50166d-e12c-4520-aad1-3c7920bba6cd
+
+	measure 'Qtd Tempo Trabalho maior 6h' = COUNTX(RL_DW_HORAS_TRABALHO, IF(RL_DW_HORAS_TRABALHO[TEMPO] >= 6, 1, BLANK()))
+		formatString: 0
+		lineageTag: 3ec6b847-5930-4b20-a705-fb7381fc3c4b
+
+	measure 'Qtd Tempo Trabalho menor 4h' = COUNTX(RL_DW_HORAS_TRABALHO, IF(RL_DW_HORAS_TRABALHO[TEMPO] < 4, 1, BLANK()))
+		formatString: 0
+		lineageTag: c30d7d84-38cd-43ea-9fe1-d0ff69bfb9a5
+
+	measure 'Tempo trabalho total formatado' =
+			
+			VAR _Sum = SUM(RL_DW_HORAS_TRABALHO[TEMPO_CALCULADO_H])
+			VAR _Result =
+			IF ( ISBLANK(_Sum)
+			   , BLANK()
+			   , VAR _TotalSeconds = _Sum * 3600
+			     VAR _DayPart   = INT ( _TotalSeconds / 86400 )
+			     VAR _HourPart  = MOD ( INT ( _TotalSeconds / 3600 ), 24 )
+			     VAR _MinPart   = MOD ( INT ( _TotalSeconds / 60 ), 60 )
+			     VAR _SecPart   = INT( MOD( _TotalSeconds, 60 ) )
+			     VAR _Txt = FORMAT(_DayPart, "#,##0") & " " & FORMAT(_HourPart, "00") & ":" & FORMAT(_MinPart, "00") & ":" & FORMAT(_SecPart, "00")
+			     RETURN _Txt
+			   )
+			RETURN _Result
+		lineageTag: 90ac360f-3e40-47a3-9336-ffe634d8f31a
+
+	column DWHRTRB_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fdfa969f-19a7-43ce-8848-5fa415b205a8
+		summarizeBy: none
+		sourceColumn: DWHRTRB_ID
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: 82ac38a5-fd21-4f05-951f-6f9ecbb4472a
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column REBOCADOR
+		dataType: string
+		lineageTag: 6f4e4ffc-77c7-45c2-8d52-87c5ee08655d
+		summarizeBy: none
+		sourceColumn: REBOCADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 30da9cdb-c206-4719-8979-76a02d55faf0
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column TIPO
+		dataType: string
+		lineageTag: 56b81f2c-acce-495a-8000-b200f750bbcb
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORARIO
+		dataType: string
+		lineageTag: ff64bb33-eb21-4bab-9592-2b9ed9b25003
+		summarizeBy: none
+		sourceColumn: HORARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EVENTO
+		dataType: double
+		lineageTag: 700cbd6a-70d2-444f-90e4-98e1f18326c2
+		summarizeBy: sum
+		sourceColumn: EVENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EMB_UTL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f677c0b-4beb-4366-bdaa-e30b7cce1239
+		summarizeBy: none
+		sourceColumn: EMB_UTL_ID
+
+		annotation SummarizationSetBy = User
+
+	column DT_INICIO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4f158fa0-743a-484d-969a-cadd1db894ad
+		summarizeBy: none
+		sourceColumn: DT_INICIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_FIM
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9c10bf96-caa9-45ae-a4b6-0f0b9da78d4e
+		summarizeBy: none
+		sourceColumn: DT_FIM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO
+		dataType: double
+		lineageTag: 955f63ca-d529-486c-8add-d277911d12e2
+		summarizeBy: sum
+		sourceColumn: TEMPO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MES_ANO
+		dataType: string
+		lineageTag: 2573c6fe-b9b4-4bcd-a4c0-0e0a394e5c20
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_MES
+		dataType: string
+		lineageTag: 1ab12f32-c0c5-4752-a8bd-25c663d6e6a4
+		summarizeBy: none
+		sourceColumn: DIA_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_USU_INCL
+		dataType: string
+		lineageTag: d14a154e-7d38-4360-9015-88f333d83c21
+		summarizeBy: none
+		sourceColumn: NOM_USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aac929da-7c68-4e6f-b77c-96021b1770a1
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_CALCULADO_H
+		dataType: double
+		lineageTag: 26ea27f7-149e-4abf-8f3c-7fbe59f481a8
+		summarizeBy: sum
+		sourceColumn: TEMPO_CALCULADO_H
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_MINUTOS
+		dataType: double
+		lineageTag: 2d7da766-2df2-4296-b1f9-1a86308c3686
+		summarizeBy: sum
+		sourceColumn: TEMPO_MINUTOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition RL_DW_HORAS_TRABALHO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   RL_DW_HORAS_TRABALHO.*#(lf), (DT_FIM - DT_INICIO) * 24 TEMPO_CALCULADO_H  #(lf), TEMPO * 60 TEMPO_MINUTOS #(lf)from  ADMBIRB.RL_DW_HORAS_TRABALHO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DWHRTRB_ID", Int64.Type}, {"TEMPO_ID", Int64.Type}, {"EMB_UTL_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

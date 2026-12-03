@@ -1,0 +1,34 @@
+table 'Dim Rebocadores'
+	lineageTag: b9b19bfb-6b34-469d-86c6-447126516bd0
+
+	column REBOCADOR
+		dataType: string
+		lineageTag: 415d41be-ece8-49ca-84b9-599020417da9
+		summarizeBy: none
+		sourceColumn: REBOCADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column REBOCADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2afd02e6-99bf-4244-925f-17fb80b4ffa3
+		summarizeBy: none
+		sourceColumn: REBOCADOR_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Rebocadores' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Rebocadores.REBOCADOR AS Rebocador, #(lf)    Dim_Rebocadores.REBOCADOR_SEQ_ID AS REBOCADOR_SEQ_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_REBOCADORES Dim_Rebocadores ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"REBOCADOR_SEQ_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

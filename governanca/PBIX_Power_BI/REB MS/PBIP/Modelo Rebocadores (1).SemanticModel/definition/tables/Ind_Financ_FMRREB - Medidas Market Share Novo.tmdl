@@ -1,0 +1,126 @@
+table 'Ind_Financ_FMRREB - Medidas Market Share Novo'
+	lineageTag: eed442d7-d5a3-493b-a9e1-99a3cec6ee01
+
+	column COD_EMBARCACAO
+		dataType: int64
+		formatString: 0
+		lineageTag: d3b9c445-447f-453b-a114-b9751f7d262b
+		summarizeBy: none
+		sourceColumn: COD_EMBARCACAO
+
+		annotation SummarizationSetBy = User
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: bb4569b1-7a48-43ef-81c1-72d5963c8159
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_GRUPO_EMP_OPER
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d2963be-43fb-4b97-aa7f-caf6643abe33
+		summarizeBy: none
+		sourceColumn: COD_GRUPO_EMP_OPER
+
+		annotation SummarizationSetBy = User
+
+	column COD_NAVIO
+		dataType: int64
+		formatString: 0
+		lineageTag: c49ab23e-c606-486d-bb58-29664f4871d3
+		summarizeBy: none
+		sourceColumn: COD_NAVIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_NEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: bd5bf4e2-d3bb-4cf9-bdfe-6719c59e9481
+		summarizeBy: none
+		sourceColumn: COD_NEGOCIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_PORTO
+		dataType: string
+		lineageTag: 54faac74-dbdf-4bdc-ab88-dc085f65c11e
+		summarizeBy: none
+		sourceColumn: COD_PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c0e9984-37b9-4f95-b4b0-193e1faf98a3
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TIPO_SERVICO
+		dataType: int64
+		formatString: 0
+		lineageTag: 6196be65-2900-48ec-a564-92a178c48430
+		summarizeBy: none
+		sourceColumn: COD_TIPO_SERVICO
+
+		annotation SummarizationSetBy = User
+
+	column DWT
+		dataType: int64
+		formatString: 0
+		lineageTag: 66962124-1178-4bff-a390-6b66eb35ebf4
+		summarizeBy: sum
+		sourceColumn: DWT
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_MANOBRAS
+		dataType: int64
+		formatString: 0
+		lineageTag: 083cc60b-c242-416f-bcb2-23ada19d5b78
+		summarizeBy: sum
+		sourceColumn: QTD_MANOBRAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_MANOBRAS
+		dataType: double
+		lineageTag: c6ddc064-df6b-4ce8-a0fc-2858c399014b
+		summarizeBy: sum
+		sourceColumn: VALOR_MANOBRAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: bf742786-7869-4ff2-9532-73f73c1e115a
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Medidas Market Share Novo' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_DW_MARKET_SHARE.EMB_ID AS Cod_Embarcacao, #(lf)    RL_DW_MARKET_SHARE.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_DW_MARKET_SHARE.NM_GRUPO_EMP_OPER AS Cod_Grupo_Emp_Oper, #(lf)    RL_DW_MARKET_SHARE.RLNVO_ID AS Cod_Navio, #(lf)    RL_DW_MARKET_SHARE.NEGC_ID AS Cod_Negocio, #(lf)    RL_DW_MARKET_SHARE.CD_PORTO AS Cod_Porto, #(lf)    RL_DW_MARKET_SHARE.TEMPO_ID AS Cod_Tempo, #(lf)    RL_DW_MARKET_SHARE.TPOSRV_ID AS Cod_Tipo_Servico, #(lf)    RL_DW_MARKET_SHARE.DWT AS DWT, #(lf)    RL_DW_MARKET_SHARE.QTD_MANOB AS Qtd_Manobras, #(lf)    RL_DW_MARKET_SHARE.VALOR AS Valor_Manobras#(lf)FROM#(lf)    (#(lf)    Select #(lf)#(tab)* #(lf)From #(lf)#(tab)ADMBIRB.RL_DW_MARKET_SHARE RL_DW_MARKET_SHARE#(lf)Where RL_DW_MARKET_SHARE.Qtd_Manob >0#(lf)    ) RL_DW_MARKET_SHARE ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_FILIAL", Int64.Type}, {"COD_GRUPO_EMP_OPER", Int64.Type}, {"COD_NAVIO", Int64.Type}, {"COD_NEGOCIO", Int64.Type}, {"COD_TIPO_SERVICO", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "ChaveNmNegcSemDuplicados", each Number.ToText([COD_NEGOCIO]) &"#"& "9999999"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"ChaveNmNegcSemDuplicados", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

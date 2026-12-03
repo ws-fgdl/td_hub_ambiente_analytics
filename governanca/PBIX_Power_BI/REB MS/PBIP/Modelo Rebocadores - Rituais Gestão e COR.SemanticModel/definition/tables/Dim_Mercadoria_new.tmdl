@@ -1,0 +1,76 @@
+table Dim_Mercadoria_new
+	lineageTag: 5697dd7c-c8f8-4737-b232-9c5d5432d101
+
+	column LINEUP_MERC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7103adfe-ac7f-4219-b683-1a9a4a0a287b
+		summarizeBy: none
+		sourceColumn: LINEUP_MERC_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_MERC
+		dataType: string
+		lineageTag: ff739961-e2b3-4c88-8b6a-c77bc91e818f
+		summarizeBy: none
+		sourceColumn: DSC_MERC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_MERC_INGLES
+		dataType: string
+		lineageTag: 417c9bd9-6991-4063-921c-73a5a6043afd
+		summarizeBy: none
+		sourceColumn: DSC_MERC_INGLES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CATEG
+		dataType: string
+		lineageTag: 95ade4d3-cdf6-43cf-9d22-4660b020ee52
+		summarizeBy: none
+		sourceColumn: DSC_CATEG
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CATEG_INGLES
+		dataType: string
+		lineageTag: 31a93a13-a5c1-4d38-94f7-cce04b879248
+		summarizeBy: none
+		sourceColumn: DSC_CATEG_INGLES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_AGRUPAMENTO
+		dataType: string
+		lineageTag: 29126f04-b1c1-4c3a-af58-803811f77a94
+		summarizeBy: none
+		sourceColumn: DSC_AGRUPAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_AGRUPAMENTO_INGLES
+		dataType: string
+		lineageTag: d2bce10f-38f6-4c80-a556-f046b26154d6
+		summarizeBy: none
+		sourceColumn: DSC_AGRUPAMENTO_INGLES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Mercadoria_new = m
+		mode: import
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"8998cfa8-15e3-42cd-9442-ffb28791c541" = Workspaces{[workspaceId="8998cfa8-15e3-42cd-9442-ffb28791c541"]}[Data],
+				    #"eda898e2-5147-4e3a-be4e-a26d9c44dbc7" = #"8998cfa8-15e3-42cd-9442-ffb28791c541"{[dataflowId="eda898e2-5147-4e3a-be4e-a26d9c44dbc7"]}[Data],
+				    db_rl_lineup_merc_ = #"eda898e2-5147-4e3a-be4e-a26d9c44dbc7"{[entity="db_rl_lineup_merc",version=""]}[Data]
+				in
+				    db_rl_lineup_merc_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

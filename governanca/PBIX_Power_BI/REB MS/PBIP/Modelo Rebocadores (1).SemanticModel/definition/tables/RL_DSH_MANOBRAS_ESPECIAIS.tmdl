@@ -1,0 +1,76 @@
+table RL_DSH_MANOBRAS_ESPECIAIS
+	lineageTag: fa047f75-f501-45db-a620-d2760b2d5ddb
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: fb527219-88d6-4658-bbee-3e02336710bd
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column MES_ANO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f58d9ba2-0dff-40d1-8d59-48bfd5932bf8
+		summarizeBy: none
+		sourceColumn: MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VALOR_ORCADO
+		dataType: double
+		lineageTag: 1316db8d-d395-4182-aa7c-cb5e33133793
+		summarizeBy: sum
+		sourceColumn: VALOR_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_REALIZADO
+		dataType: double
+		lineageTag: b5304c63-de05-4104-b93a-6a1458b28a27
+		summarizeBy: sum
+		sourceColumn: VALOR_REALIZADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 532b8202-4460-4119-8371-7a17f750e11b
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	column 'VALOR_REALIZADO R$'
+		dataType: double
+		lineageTag: 9f58d8da-6fef-4f53-9f9b-b6e7a92799c0
+		summarizeBy: sum
+		sourceColumn: VALOR_REALIZADO R$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition RL_DSH_MANOBRAS_ESPECIAIS = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select   M.* #(lf),TO_CHAR(M.MES_ANO    ,'YYYYMM') || '01' TEMPO_ID #(lf),M.VALOR_REALIZADO * BI_DOLAR_MEDIO.VALOR_REAL ""VALOR_REALIZADO R$""#(lf) from  ADMBIRB.RL_DSH_MANOBRAS_ESPECIAIS M#(lf) INNER JOIN admbsin2.BI_DOLAR_MEDIO ON TO_CHAR(M.MES_ANO    ,'YYYYMM') || '01' = BI_DOLAR_MEDIO.TEMPO_ID ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"MES_ANO", type date}, {"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

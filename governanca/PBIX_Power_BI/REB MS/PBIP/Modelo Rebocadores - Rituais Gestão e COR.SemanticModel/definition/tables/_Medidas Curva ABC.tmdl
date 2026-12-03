@@ -1,0 +1,192 @@
+table '_Medidas Curva ABC'
+	lineageTag: 8ff54876-013b-40ca-aa26-d30e90194f62
+
+	measure ReceitaBruta_USD_FMR = SUM('Dim_CurvaABC'[USD_FMR_RECEITA_BRUTA])
+		lineageTag: 6e45fff8-bada-48c2-befa-ea82503f3695
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ReceitaBruta_USD_FMR_YTD =
+			
+			CALCULATE(
+			    [ReceitaBruta_USD_FMR],
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+		lineageTag: 1cf082b3-8cd9-483a-b471-0a5aa6980034
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ReceitaBruta_USD_FMR_PYTD = ```
+			
+			COALESCE(
+			    CALCULATE(
+			        [ReceitaBruta_USD_FMR_YTD], 
+			        SAMEPERIODLASTYEAR('_Tempo Mês'[Data])
+			    ),
+			    0 //Substitui valores vazios por 0
+			)
+			
+			// CALCULATE(
+			//     [ReceitaBruta_USD_FMR_YTD], 
+			//     SAMEPERIODLASTYEAR('_Tempo Mês'[Data])
+			// )
+			```
+		lineageTag: de244acf-fca0-432c-a8c6-72087cf523a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Δ_YTD_ABC =
+			
+			VAR YTD_ATUAL = [ReceitaBruta_USD_FMR_YTD]
+			VAR PYTD_ANTERIOR = [ReceitaBruta_USD_FMR_PYTD]
+			
+			RETURN
+			IF(
+			    ABS(PYTD_ANTERIOR) < 1, // Se o ano passado for menor que 1 dólar
+			    1,              // Retorna vazio ou 1 (100%) para não poluir
+			    DIVIDE(YTD_ATUAL - PYTD_ANTERIOR, ABS(PYTD_ANTERIOR))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 831bacfa-6639-400b-ba20-c790a582636b
+
+	measure Volume_Cubo = SUM('Dim_CurvaABC'[VOLUME])
+		lineageTag: 64fef629-4019-4b77-86ff-484c098a6413
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Volume_Cubo_YTD =
+			
+			CALCULATE(
+			    [Volume_Cubo],
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+		lineageTag: 4fc89e02-9b47-43f1-b909-31c914c4cbc5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Volume_Cubo_PYTD = ```
+			
+			CALCULATE(
+			    [Volume_Cubo_YTD], 
+			    SAMEPERIODLASTYEAR('_Tempo Mês'[Data])
+			)
+			```
+		lineageTag: 25f94e20-9c9b-4339-a483-e11915fe6337
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cumulative_Value = ```
+			
+			VAR CurrentRev = [ReceitaBruta_USD_FMR_YTD]
+			VAR CurrentGroup = SELECTEDVALUE('Dim_CurvaABC'[GRUPO_CLIENTE_AJUSTADO])
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentRev),
+			    BLANK(),
+			    CALCULATE(
+			        [ReceitaBruta_USD_FMR_YTD],
+			        FILTER(
+			            ALL('Dim_CurvaABC'[GRUPO_CLIENTE_AJUSTADO]),
+			            [ReceitaBruta_USD_FMR_YTD] > CurrentRev || 
+			            ([ReceitaBruta_USD_FMR_YTD] = CurrentRev && 'Dim_CurvaABC'[GRUPO_CLIENTE_AJUSTADO] <= CurrentGroup)
+			        )
+			    )
+			)
+			```
+		lineageTag: 5cf8639b-2d03-4822-904f-5f7ba3aec548
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cumulative_Percentage = ```
+			
+			
+			VAR Total_Geral = 
+			    CALCULATE(
+			        [ReceitaBruta_USD_FMR_YTD], 
+			        ALL('Dim_CurvaABC'[GRUPO_CLIENTE_AJUSTADO])
+			    )
+			
+			RETURN
+			DIVIDE([Cumulative_Value], Total_Geral)
+			```
+		lineageTag: a5c9ef95-2978-43e0-bf7a-618bcb8be7d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Classificacao_ABC =
+			
+			VAR PercAcumulada = [Cumulative_Percentage]
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(PercAcumulada), BLANK(),
+			    PercAcumulada <= 0.65, "A",
+			    PercAcumulada <= 0.9, "B",
+			    "C"
+			)
+		lineageTag: c4a4d674-6ee1-434e-842c-7a71540fa464
+
+	measure Customer_Rank_YTD = ```
+			
+			IF(
+			    ISINSCOPE('Dim_CurvaABC'[GRUPO_CLIENTE_AJUSTADO]), 
+			    RANKX(
+			        ALL('Dim_CurvaABC'[GRUPO_CLIENTE_AJUSTADO]), 
+			        [ReceitaBruta_USD_FMR_YTD], 
+			        , 
+			        DESC, 
+			        Dense
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: ec7b4c4d-0dc0-48ce-9464-260fc926d3e3
+
+	measure Customer_Rank_PYTD = ```
+			
+			CALCULATE(
+			    [Customer_Rank_YTD], 
+			    SAMEPERIODLASTYEAR('_Tempo Mês'[Data])
+			)
+			```
+		formatString: 0
+		lineageTag: 352a62dc-96e8-4060-99bc-bae34c498a06
+
+	measure Portcall_Cubo = SUM('Dim_CurvaABC'[QTD_PORTCALL])
+		lineageTag: 36a052a9-5142-43bf-81ea-d764b7c36433
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Portcall_Cubo_PYTD = ```
+			
+			CALCULATE(
+			    [Portcall_Cubo_YTD], 
+			    SAMEPERIODLASTYEAR('_Tempo Mês'[Data])
+			)
+			```
+		lineageTag: 8e10a04c-80ef-4b6d-9a9f-cea746ba1b1b
+
+	measure Portcall_Cubo_YTD =
+			
+			CALCULATE(
+			    [Portcall_Cubo],
+			    DATESYTD('_Tempo Mês'[Data])
+			)
+		lineageTag: 56493fb7-3b2f-41ae-875e-2489ac697533
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition '_Medidas Curva ABC' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

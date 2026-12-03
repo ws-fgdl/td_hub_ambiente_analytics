@@ -1,0 +1,134 @@
+table BI_NEGC
+	lineageTag: 28b3473d-a3e0-49be-86fc-4255bb7c50ec
+
+	column NGC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b0e6077-99ca-4888-92f5-346ee3c91dce
+		summarizeBy: none
+		sourceColumn: NGC_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_NEGC
+		dataType: int64
+		formatString: 0
+		lineageTag: 54be5b76-4db9-4271-86d4-4f972b98e313
+		summarizeBy: none
+		sourceColumn: NM_NEGC
+
+		annotation SummarizationSetBy = User
+
+	column DAT_ALTER
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ed0d423-a158-4ec9-8fac-45e29c536165
+		summarizeBy: none
+		sourceColumn: DAT_ALTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NM_NEGC_IQ
+		dataType: int64
+		formatString: 0
+		lineageTag: f004c4fc-e2cc-40b6-89bb-fc1749bb5a51
+		summarizeBy: none
+		sourceColumn: NM_NEGC_IQ
+
+		annotation SummarizationSetBy = User
+
+	column DRT_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: df260f08-0ff4-47b5-b439-b41d5b761082
+		summarizeBy: none
+		sourceColumn: DRT_ID
+
+		annotation SummarizationSetBy = User
+
+	column DSC_NEGC
+		dataType: string
+		lineageTag: b66583df-e4fe-49ab-8e17-9e8e8b305705
+		summarizeBy: none
+		sourceColumn: DSC_NEGC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NGC_ID_NEGC
+		dataType: int64
+		formatString: 0
+		lineageTag: 05189ee8-c9f6-44fa-95db-c3a33f7e1eed
+		summarizeBy: none
+		sourceColumn: NGC_ID_NEGC
+
+		annotation SummarizationSetBy = User
+
+	column DSC_NEGC_BR
+		dataType: string
+		lineageTag: 614a86f6-6a59-45f4-943c-d95e9d5942dc
+		summarizeBy: none
+		sourceColumn: DSC_NEGC_BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CDNEGOCIO
+		dataType: int64
+		formatString: 0
+		lineageTag: 772ce730-b36f-45fc-9a87-c6cdd4f2efe4
+		summarizeBy: sum
+		sourceColumn: CDNEGOCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SEGMENTO_SAP
+		dataType: string
+		lineageTag: 60c0aa52-3ac2-4d3b-a5d8-e5115ea75441
+		summarizeBy: none
+		sourceColumn: COD_SEGMENTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_SEGMENTO_SAP
+		dataType: string
+		lineageTag: 7903d045-b30b-4108-b110-56d66d06d46f
+		summarizeBy: none
+		sourceColumn: DSC_SEGMENTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_NEGC_DEFAULT
+		dataType: string
+		lineageTag: a181afed-2662-495a-9333-007ea5a2660e
+		summarizeBy: none
+		sourceColumn: FLAG_NEGC_DEFAULT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveNmNegcSemDuplicados
+		dataType: string
+		lineageTag: 9e7ca05f-b86c-46e4-8855-870e96001a72
+		summarizeBy: none
+		sourceColumn: ChaveNmNegcSemDuplicados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_NEGC = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select  * #(lf) from  ADMBSIN2.BI_NEGC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_NEGC", Int64.Type}, {"DAT_ALTER", type date}, {"NM_NEGC_IQ", Int64.Type}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado", "ChaveNmNegcSemDuplicadosLigaMarketShare", each if [NM_NEGC_IQ] = 91 then Number.ToText([NM_NEGC_IQ]) &"#"& Number.ToText([NGC_ID]) else if [NM_NEGC_IQ] = 95 then Number.ToText([NM_NEGC_IQ]) &"#"& Number.ToText([NGC_ID]) else Number.ToText([NM_NEGC_IQ]) &"#"& "9999999"),
+				    #"Linhas Classificadas" = Table.Sort(#"Coluna Condicional Adicionada",{{"NM_NEGC", Order.Ascending}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"ChaveNmNegcSemDuplicadosLigaMarketShare", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"ChaveNmNegcSemDuplicadosLigaMarketShare", "ChaveNmNegcSemDuplicados"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

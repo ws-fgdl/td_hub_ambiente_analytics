@@ -1,0 +1,41 @@
+table RL_DW_GRUPO_PRECIFICACAO
+	lineageTag: 5721b097-102d-46c7-84e2-503d3ff43886
+
+	column GRPPRC_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b0539af-5fc3-4635-a634-eca3fab6f755
+		summarizeBy: none
+		sourceColumn: GRPPRC_ID
+
+		annotation SummarizationSetBy = User
+
+	column DSC_GRUPO
+		dataType: string
+		lineageTag: 51fe1135-aa1d-4c90-828c-b0abb9f68cd6
+		summarizeBy: none
+		sourceColumn: DSC_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TPO_MODALIDADE
+		dataType: string
+		lineageTag: f5eae08e-e9e8-4a32-bed0-67263e7e62a3
+		summarizeBy: none
+		sourceColumn: TPO_MODALIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RL_DW_GRUPO_PRECIFICACAO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DW_GRUPO_PRECIFICACAO.GRPPRC_ID,#(lf)#(tab)RL_DW_GRUPO_PRECIFICACAO.DSC_GRUPO,#(lf)#(tab)RL_DW_GRUPO_PRECIFICACAO.TPO_MODALIDADE #(lf)From #(lf)#(tab)ADMBIRB.RL_DW_GRUPO_PRECIFICACAO  RL_DW_GRUPO_PRECIFICACAO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

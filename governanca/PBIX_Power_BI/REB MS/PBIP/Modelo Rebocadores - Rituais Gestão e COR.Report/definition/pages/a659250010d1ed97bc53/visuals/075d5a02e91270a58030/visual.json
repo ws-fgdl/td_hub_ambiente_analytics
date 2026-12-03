@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "075d5a02e91270a58030",
+  "position": {
+    "x": 134.38898450946644,
+    "y": 450.53356282271943,
+    "z": 2000,
+    "height": 269.87951807228916,
+    "width": 1001.3080895008605,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas Operação Mercadoria"
+                    }
+                  },
+                  "Property": "DIV_COMERCIAL_SEQ_ID"
+                }
+              },
+              "queryRef": "_Medidas Operação Mercadoria.DIV_COMERCIAL_SEQ_ID",
+              "nativeQueryRef": "DIV_COMERCIAL_SEQ_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Comercial"
+                    }
+                  },
+                  "Property": "DSC_GRP_COMERC"
+                }
+              },
+              "queryRef": "Dim Grupo Comercial.DSC_GRP_COMERC",
+              "nativeQueryRef": "DSC_GRP_COMERC"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Orc Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Orc Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Orc Mes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas Operação Mercadoria"
+                        }
+                      },
+                      "Property": "Vl Receita Rlz Mes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(_Medidas Operação Mercadoria.Vl Receita Rlz Mes)",
+              "nativeQueryRef": "Soma de Vl Receita Rlz Mes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Cliente"
+                    }
+                  },
+                  "Property": "GRUPO_CLIENTE"
+                }
+              },
+              "queryRef": "Dim Grupo Cliente.GRUPO_CLIENTE",
+              "nativeQueryRef": "GRUPO_CLIENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Grupo Cliente"
+                    }
+                  },
+                  "Property": "TIPO_GRUPO"
+                }
+              },
+              "queryRef": "Dim Grupo Cliente.TIPO_GRUPO",
+              "nativeQueryRef": "TIPO_GRUPO"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim Grupo Comercial"
+                  }
+                },
+                "Property": "DSC_GRP_COMERC"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

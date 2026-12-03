@@ -1,0 +1,901 @@
+table '_Medidas por Filial e Mês'
+	lineageTag: d50dd5c0-0e1e-4c86-8693-27044d95e13b
+
+	measure Slicer_Possui_Medidas_por_Filial_e_Mês_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas por Filial e Mês' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: 18d815a7-ef35-4a58-ab4d-27893126cc04
+
+	measure 'Var EBITDA Mes' = ```
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]) > SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]) , ABS(DIVIDE(SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD])))
+			                    , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz MES]) , SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES])) - 1
+			                )
+			        , 0
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0486f5dd-a84f-4a31-93e4-b0a53e03f6af
+
+	measure 'Var EBITDA YTD' = ```
+			  Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) > SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) , ABS(DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD])) - 1)
+			                    , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c3dd52e6-e411-4939-b821-05efc24a592a
+
+	measure 'EBITDA por Rebocador Orc Mes' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 440b4dda-55e9-4359-916e-340e7753f9dd
+
+	measure 'EBITDA por Rebocador Rlz Mes' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 0c74ba5e-5324-47a4-9fd8-f7c9a4ccf7e6
+
+	measure 'Var EBITDA por Rebocador Mes' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            Switch(TRUE  
+			                , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]))
+			                , 0
+			            ) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , 
+			                        Switch(TRUE  
+			                            , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]))
+			                            , 0
+			                        ) > Switch(TRUE  
+			                            , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]))
+			                            , 0
+			                        )
+			                        ,
+			                            ABS(DIVIDE(Switch(TRUE  
+			                                , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]))
+			                                , 0
+			                            ) ,
+			                                Switch(TRUE  
+			                                    , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]))
+			                                    , 0
+			                                )) - 1)
+			                    , DIVIDE(Switch(TRUE  
+			                        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz MES]))
+			                        , 0
+			                    ) , 
+			                        Switch(TRUE  
+			                            , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc MES]))
+			                            , 0
+			                        )) - 1
+			                )
+			        , 0
+			    )
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1aa7d209-81a5-490e-8c45-e2532dec7f99
+
+	measure 'EBITDA por Rebocador Orc YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 21bf9946-da0c-4320-b0bb-dc0f9f3151eb
+
+	measure 'EBITDA por Rebocador Rlz YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]))
+			        , 0
+			    )
+			
+			
+			```
+		formatString: #,0.00
+		lineageTag: 146c0450-1b9c-4215-8a1a-159a09aeec96
+
+	measure 'Var EBITDA por Rebocador YTD' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            Switch(TRUE  
+			                , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]))
+			                , 0
+			            ) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , 
+			                        Switch(TRUE  
+			                            , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]))
+			                            , 0
+			                        ) > Switch(TRUE  
+			                            , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]))
+			                            , 0
+			                        )
+			                        ,
+			                            ABS(DIVIDE(Switch(TRUE  
+			                                , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]))
+			                                , 0
+			                            ) , 
+			                                Switch(TRUE  
+			                                    , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]))
+			                                    , 0
+			                                )) - 1)
+			                    , DIVIDE(Switch(TRUE  
+			                        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz YTD]))
+			                        , 0
+			                    ) , 
+			                        Switch(TRUE  
+			                            , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc YTD]))
+			                            , 0
+			                        )) - 1
+			                )
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 69232bd8-251b-43a4-b1d0-75544b6792e9
+
+	measure 'EBITDA por Rebocador Orc PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc PY]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc PY]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc PY]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: c125f3c7-d356-4c1e-bd2a-c70ab06d4c58
+
+	measure 'EBITDA por Rebocador Rlz PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz PY]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz PY]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz PY]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 276c4261-8c06-4364-bfa4-fa55cf714326
+
+	measure 'EBITDA por Rebocador Orc PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc PYYTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Orc PYYTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Orc PYYTD]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 7ce19e17-09b2-4411-bbe7-5bef4f5f3136
+
+	measure 'EBITDA por Rebocador Rlz PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz PYYTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Vl EBITDA Rlz PYYTD]) , SUM('_Medidas por Filial e Mês'[Qtd Rebocadores Rlz PYYTD]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 3b460c3a-5314-42f4-af87-1ba2329e0580
+
+	measure 'Custo Médio por Manobra Orc Mes' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado MES]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado MES]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 32058e0e-bf41-43c0-9333-7fcfb016320b
+
+	measure 'Custo Médio por Manobra Rlz Mes' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas Motivo Afretamento Detalhado'[Qtd Eventos]) <> 0 , DIVIDE(SUM('_Medidas Motivo Afretamento Detalhado'[Vl Afretamento]) , SUM('_Medidas Motivo Afretamento Detalhado'[Qtd Eventos]))
+			        , 0
+			    )
+			
+			
+			```
+		lineageTag: b944b593-9dd9-4038-9a11-b12df6d76208
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var Custo Médio Mes' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado MES]) <> 0 &&
+			            SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado MES]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado MES])) > DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado MES])) , ABS(DIVIDE((DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado MES]))) , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado MES]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado MES]))) , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc MES]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado MES]))) - 1
+			                )
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 41a8fd9c-cf93-4b2e-9970-b72acd71d623
+
+	measure 'Custo Médio por Manobra Orc YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado YTD]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 51b2e377-ad66-41b8-bb07-635088bef656
+
+	measure 'Custo Médio por Manobra Rlz YTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado YTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado YTD]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 97208f0e-7d13-4ca3-a785-56e0a801aa6a
+
+	measure 'Var Custo Médio YTD' = ```
+			
+			    Switch(TRUE  
+			        , 
+			            SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado YTD]) <> 0 &&
+			            SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado YTD]) <> 0
+			            ,
+			                Switch(TRUE  
+			                    , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado YTD])) > DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado YTD])) , ABS(DIVIDE((DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado YTD]))) , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado YTD]))) - 1)
+			                    , DIVIDE((DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado YTD]))) , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc YTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado YTD]))) - 1
+			                )
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b160b79c-71a9-4096-a527-d6ca7017f5dc
+
+	measure 'Custo Médio por Manobra Orc PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado PY]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc PY]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado PY]))
+			        , 0
+			    )
+			
+			
+			```
+		formatString: #,0.00
+		lineageTag: 300ac942-9821-4afe-a476-7d050e361488
+
+	measure 'Custo Médio por Manobra Rlz PY' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado PY]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz PY]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado PY]))
+			        , 0
+			    )
+			    
+			
+			```
+		formatString: #,0.00
+		lineageTag: 92853ce8-1043-449c-8ab5-8500cdca00be
+
+	measure 'Custo Médio por Manobra Orc PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado PYYTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Orc PYYTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Orcado PYYTD]))
+			        , 0
+			    )
+			
+			
+			```
+		formatString: #,0.00
+		lineageTag: 4ede7234-2f2d-4f98-ad1a-be2117fdb287
+
+	measure 'Custo Médio por Manobra Rlz PYYTD' = ```
+			
+			    Switch(TRUE  
+			        , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado PYYTD]) <> 0 , DIVIDE(SUM('_Medidas por Filial e Mês'[Custo Combustível Rlz PYYTD]) , SUM('_Medidas por Filial e Mês'[Qtd Manobra Realizado PYYTD]))
+			        , 0
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: d4648db1-a714-441e-830f-3648379552fc
+
+	column 'Qtd Consumo Oleo'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af7a830d-eca2-458e-82eb-21618885a798
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b8d32684-357a-4b3e-9b4d-5ed41b580cfe
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fd79e030-bbad-4e8c-bafc-df693f588a7e
+		summarizeBy: average
+		sourceColumn: Qtd Litros Hora
+
+		annotation SummarizationSetBy = User
+
+	column 'Qtd Consumo Oleo YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 537f15dd-81f2-49c2-a7c0-433efbd22d73
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4398eb1d-fd5e-449c-868d-cffae0cbf4df
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6bc22495-bb91-400b-949f-65aedb16830d
+		summarizeBy: average
+		sourceColumn: Qtd Litros Hora YTD
+
+		annotation SummarizationSetBy = User
+
+	column 'Qtd Litros Hora Mes YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 216076da-1f05-465f-9061-0d961d203318
+		summarizeBy: max
+		sourceColumn: Qtd Litros Hora Mes YTD
+
+		annotation SummarizationSetBy = User
+
+	column 'Qtd Consumo Oleo PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6d84dca5-e048-436e-b234-93be269b5b51
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 43cd88c4-6c12-4f8d-a3c7-a082c33a4f43
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af46889d-5c6d-4547-80f4-3b1ac07515a8
+		summarizeBy: average
+		sourceColumn: Qtd Litros Hora PY
+
+		annotation SummarizationSetBy = User
+
+	column 'Qtd Consumo Oleo PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 584f1f74-e778-4ad5-ad60-a62fb8dacf88
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Oleo PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Consumo Horas PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0c454bd5-dd9e-4855-af2f-8a9793a9d685
+		summarizeBy: sum
+		sourceColumn: Qtd Consumo Horas PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Litros Hora PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f41354fb-89d0-4b81-b061-3b641a3db122
+		summarizeBy: average
+		sourceColumn: Qtd Litros Hora PYYTD
+
+		annotation SummarizationSetBy = User
+
+	column 'Qtd Rebocadores Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 90fd39ab-6e51-4617-a298-a5df2f795e37
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a5c00796-46fd-488f-ab4e-0ec9c1033216
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a2639e1a-03ad-426e-81df-14acf1bba2e6
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8c651018-c7d6-4b76-9066-aeb20db908c9
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c4b7c89-a47f-445d-809a-e1e5eccda8de
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e61196b7-21f2-470f-a198-e284a4336276
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 05a3d55d-db22-435d-b91a-8dbe6df07ae1
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Rebocadores Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec1a70d5-878c-40e5-a138-4bdebc6bafbc
+		summarizeBy: sum
+		sourceColumn: Qtd Rebocadores Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 542dddda-75bf-4d05-9959-c6c9ed1c10cd
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7e8cbe7a-1a01-4fb5-8e6d-e86e400f6b0e
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a7bf593d-ecc5-4222-a4f1-e9e7aa36e2c1
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b34f5146-6da3-484e-bc88-c87e9b30e26f
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 491504cd-6b0f-4583-9c88-96961247e8bc
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 930c5700-b652-424b-adf8-91f14fca50d1
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fa71a1bf-2b02-45bb-ba6c-8fd86bb828a8
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 510e723d-4594-4a00-9a95-973b1744507b
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Orcado Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9455cfc8-8b4b-444c-9628-c627eae3dc87
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Orcado Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Realizado Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8876c2dc-6e69-4890-b9d0-89a4d6828a27
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Realizado Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e3fc39f8-b55e-4c3f-908e-4917032826ed
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a7c58690-44f5-47ea-9227-853a1df3d17b
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Orcado YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 95cac88c-1f7a-45ef-97bb-1444affaa913
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Orcado YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Realizado YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c97650b8-a3da-4db7-95f2-6acf930ddbd4
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Realizado YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d879ef3-6aac-430e-903a-3f1374aed1d0
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f827e688-4823-427d-ae30-645df391dbcc
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Orcado PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cf311d14-721f-46c2-860f-c2894583931c
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Orcado PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Realizado PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 85aac297-a405-4f5f-a9fd-355b70ce70f2
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Realizado PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 23a4a69f-1044-4755-8d5e-0a9371322140
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9ab190ed-1ff5-42b1-9154-e27347ffd7aa
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Orcado PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8992cb38-5e65-4937-b326-587683e8991d
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Orcado PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd Manobra Realizado PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ba99c71-e242-4c81-8c20-f2ef96981042
+		summarizeBy: sum
+		sourceColumn: Qtd Manobra Realizado PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8e1c7913-84bb-4f5c-9db8-80ad70fa0ccc
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fb4d3784-e062-4c81-8cc7-adf72acb3c22
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5088c80f-29e3-49c9-b1f6-26328116a158
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d01c1fa6-d2a4-440f-a797-37d2d8d0d5ca
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column 'Vl EBITDA Orc exc VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cc6a893e-f528-4690-b453-c6402e2fc900
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc exc VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc exc VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 08b4a020-e748-4744-81b1-df6df8dd951e
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc exc VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 26f13f08-8d9a-4ed9-83d1-65cd9549b883
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl EBITDA Orc exc VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 443bb589-99d0-448c-9730-8e951927cb2f
+		summarizeBy: sum
+		sourceColumn: Vl EBITDA Orc exc VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc exc.VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 53a80b46-a9cd-40d2-9498-0f687655c62e
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc exc.VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc exc.VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 816e1bc5-f2c6-4243-856e-a9d6223d2a6f
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc exc.VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc exc.VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5ea68400-3017-4c91-878d-37abae346366
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc exc.VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Combustível Orc exc.VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 41bfa658-a164-454d-aa69-29e5e7eb6308
+		summarizeBy: sum
+		sourceColumn: Custo Combustível Orc exc.VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 73aef7e4-fbe4-4992-ba78-173cde216ef1
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 449185fd-70dd-4347-b61f-a3fb13a0cb15
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2cb7c420-75ad-446e-a722-4ae663c0bf10
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: c862f50a-e20e-44a6-a27c-3ad1a28f391f
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas por Filial e Mês' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    QTD_CONSUMO_OLEO AS ""Qtd Consumo Oleo"", #(lf)    QTD_CONSUMO_HORAS AS ""Qtd Consumo Horas"", #(lf)    QTD_LITROS_HORA AS ""Qtd Litros Hora"", #(lf)    QTD_CONSUMO_OLEO_YTD AS ""Qtd Consumo Oleo YTD"", #(lf)    QTD_CONSUMO_HORAS_YTD AS ""Qtd Consumo Horas YTD"", #(lf)    QTD_LITROS_HORA_YTD AS ""Qtd Litros Hora YTD"", #(lf)    QTD_LITROS_HORA_MESYTD AS ""Qtd Litros Hora Mes YTD"", #(lf)    QTD_CONSUMO_OLEO_PY AS ""Qtd Consumo Oleo PY"", #(lf)    QTD_CONSUMO_HORAS_PY AS ""Qtd Consumo Horas PY"", #(lf)    QTD_LITROS_HORA_PY AS ""Qtd Litros Hora PY"", #(lf)    QTD_CONSUMO_OLEO_PYYTD AS ""Qtd Consumo Oleo PYYTD"", #(lf)    QTD_CONSUMO_HORAS_PYYTD AS ""Qtd Consumo Horas PYYTD"", #(lf)    QTD_LITROS_HORA_PYYTD AS ""Qtd Litros Hora PYYTD"", #(lf)    QTD_REBOCADORES_ORCADO_MES AS ""Qtd Rebocadores Orc Mes"", #(lf)    QTD_REBOCADORES_REALIZADO_MES AS ""Qtd Rebocadores Rlz Mes"", #(lf)    QTD_REBOCADORES_ORCADO_YTD AS ""Qtd Rebocadores Orc YTD"", #(lf)    QTD_REBOCADORES_REALIZADO_YTD AS ""Qtd Rebocadores Rlz YTD"", #(lf)    QTD_REBOCADORES_ORCADO_PY AS ""Qtd Rebocadores Orc PY"", #(lf)    QTD_REBOCADORES_REALIZADO_PY AS ""Qtd Rebocadores Rlz PY"", #(lf)    QTD_REBOCADORES_ORCADO_PYYTD AS ""Qtd Rebocadores Orc PYYTD"", #(lf)    QTD_REBOCADORES_REALIZAD_PYYTD AS ""Qtd Rebocadores Rlz PYYTD"", #(lf)    VL_EBITDA_ORCADO_MES AS ""Vl EBITDA Orc Mes"", #(lf)    VL_EBITDA_REALIZADO_MES AS ""Vl EBITDA Rlz Mes"", #(lf)    VL_EBITDA_ORCADO_YTD AS ""Vl EBITDA Orc YTD"", #(lf)    VL_EBITDA_REALIZADO_YTD AS ""Vl EBITDA Rlz YTD"", #(lf)    VL_EBITDA_ORCADO_PY AS ""Vl EBITDA Orc PY"", #(lf)    VL_EBITDA_REALIZADO_PY AS ""Vl EBITDA Rlz PY"", #(lf)    VL_EBITDA_ORCADO_PYYTD AS ""Vl EBITDA Orc PYYTD"", #(lf)    VL_EBITDA_REALIZADO_PYYTD AS ""Vl EBITDA Rlz PYYTD"", #(lf)    QTD_MANOBRA_ORCADO_MES AS ""Qtd Manobra Orcado Mes"", #(lf)    QTD_MANOBRA_REALIZADO_MES AS ""Qtd Manobra Realizado Mes"", #(lf)    CUSTO_COMBUSTIVEL_ORC_MES AS ""Custo Combustível Orc Mes"", #(lf)    CUSTO_COMBUSTIVEL_RLZ_MES AS ""Custo Combustível Rlz Mes"", #(lf)    QTD_MANOBRA_ORCADO_YTD AS ""Qtd Manobra Orcado YTD"", #(lf)    QTD_MANOBRA_REALIZADO_YTD AS ""Qtd Manobra Realizado YTD"", #(lf)    CUSTO_COMBUSTIVEL_ORC_YTD AS ""Custo Combustível Orc YTD"", #(lf)    CUSTO_COMBUSTIVEL_RLZ_YTD AS ""Custo Combustível Rlz YTD"", #(lf)    QTD_MANOBRA_ORCADO_PY AS ""Qtd Manobra Orcado PY"", #(lf)    QTD_MANOBRA_REALIZADO_PY AS ""Qtd Manobra Realizado PY"", #(lf)    CUSTO_COMBUSTIVEL_ORC_PY AS ""Custo Combustível Orc PY"", #(lf)    CUSTO_COMBUSTIVEL_RLZ_PY AS ""Custo Combustível Rlz PY"", #(lf)    QTD_MANOBRA_ORCADO_PYYTD AS ""Qtd Manobra Orcado PYYTD"", #(lf)    QTD_MANOBRA_REALIZADO_PYYTD AS ""Qtd Manobra Realizado PYYTD"", #(lf)    CUSTO_COMBUSTIVEL_ORC_PYYTD AS ""Custo Combustível Orc PYYTD"", #(lf)    CUSTO_COMBUSTIVEL_RLZ_PYYTD AS ""Custo Combustível Rlz PYYTD"", #(lf)    USD_MEDIO_RLZ AS ""Dolar Médio Real"", #(lf)    USD_MEDIO_ORC AS ""Dolar Médio Orçamento"", #(lf)    VL_EBITDA_ORCADO_EXVC_MES AS ""Vl EBITDA Orc exc VC Mes"", #(lf)    VL_EBITDA_ORCADO_EXVC_YTD AS ""Vl EBITDA Orc exc VC YTD"", #(lf)    VL_EBITDA_ORCADO_EXVC_PY AS ""Vl EBITDA Orc exc VC PY"", #(lf)    VL_EBITDA_ORCADO_EXVC_PYTD AS ""Vl EBITDA Orc exc VC PYYTD"", #(lf)    CUSTO_COMB_ORC_EXVC_MES AS ""Custo Combustível Orc exc.VC Mes"", #(lf)    CUSTO_COMB_ORC_EXVC_YTD AS ""Custo Combustível Orc exc.VC YTD"", #(lf)    CUSTO_COMB_ORC_EXVC_PY AS ""Custo Combustível Orc exc.VC PY"", #(lf)    CUSTO_COMB_ORC_EXVC_PYTD AS ""Custo Combustível Orc exc.VC PYYTD"", #(lf)    TEMPO_ID AS TEMPO_ID, #(lf)    FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)    DAT_INCL AS DAT_INCL, #(lf)    USU_INCL AS USU_INCL#(lf)FROM#(lf)    ADMBIRB.RL_DW_FATO_IND_FILIAL_MES2", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

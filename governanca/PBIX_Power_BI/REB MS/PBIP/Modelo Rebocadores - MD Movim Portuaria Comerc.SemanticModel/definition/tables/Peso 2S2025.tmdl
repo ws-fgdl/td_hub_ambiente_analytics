@@ -1,0 +1,52 @@
+table 'Peso 2S2025'
+	excludeFromModelRefresh
+	lineageTag: 4b308a4a-8da6-41da-be93-10d584cd8c71
+
+	column DONA_MANOBRA
+		dataType: string
+		lineageTag: 8de1d849-6b6f-4c24-ada7-d38f66f3852d
+		summarizeBy: none
+		sourceColumn: DONA_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: string
+		lineageTag: f2f978bb-6fb1-49a1-88a1-973ee02c75ff
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2a66740f-1b1c-417f-b6ee-09a3f26ef375
+		summarizeBy: none
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+	column TUGCO-FILIAL
+		dataType: string
+		lineageTag: 970ddc4f-ac3f-4265-85fa-c230c1c434bc
+		summarizeBy: none
+		sourceColumn: TUGCO-FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Peso 2S2025' = m
+		mode: import
+		source =
+				let
+				    Fonte = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1XI_mX9LImXbDjdxt1heoYz-wIlvJu6lrQwYg0nUBf84/edit?usp=sharing"),
+				    #"Tabela Dona Manobra_Table" = Fonte{[name="Tabela Dona Manobra",ItemKind="Table"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tabela Dona Manobra_Table", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"DONA_MANOBRA", type text}, {"FILIAL", type text}, {"Peso", type number}, {"TUGCO-FILIAL", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

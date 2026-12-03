@@ -1,0 +1,52 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_DONO_MANOBRA'
+	lineageTag: 6853eac3-cc9f-460e-861d-98b80602716a
+
+	column DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b035e6c-4566-4354-bd33-1b6668550427
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column DONO_MANOBRA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 727ffd68-6781-4dee-ad89-11c252e9e7f4
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_ID
+
+		annotation SummarizationSetBy = User
+
+	column DONO_MANOBRA
+		dataType: string
+		lineageTag: 8473a866-2fcd-474c-9847-409c807bbb11
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA_ID_SEQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a867b46-4a04-4824-b9a2-58cfd8aa0fd9
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_ID_SEQ
+
+		annotation SummarizationSetBy = User
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_DONO_MANOBRA' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select * from #(lf)#(tab)ADMBIRB.RL_DW_DIM_DONO_MANOBRA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DONO_MANOBRA_SEQ_ID", Int64.Type}, {"DONO_MANOBRA_ID", Int64.Type}, {"GRUPO_DONO_MANOBRA_ID_SEQ", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

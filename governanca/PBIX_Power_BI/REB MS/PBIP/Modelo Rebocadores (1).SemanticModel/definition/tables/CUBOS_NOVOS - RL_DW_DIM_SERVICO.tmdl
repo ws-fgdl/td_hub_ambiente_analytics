@@ -1,0 +1,43 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_SERVICO'
+	lineageTag: 8e912943-f338-4d1c-bdd8-bef5c1510490
+
+	column SERVICO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f6d6bba5-1c25-4246-98b1-f8d90b3df9a3
+		summarizeBy: none
+		sourceColumn: SERVICO_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column SERVICO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c29a685d-1639-47ff-86e8-aa0f2383319f
+		summarizeBy: none
+		sourceColumn: SERVICO_ID
+
+		annotation SummarizationSetBy = User
+
+	column SERVICO
+		dataType: string
+		lineageTag: 4c86c4ec-97ec-4e71-845b-fe9aa6a651c6
+		summarizeBy: none
+		sourceColumn: SERVICO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_SERVICO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_SERVICO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"SERVICO_SEQ_ID", Int64.Type}, {"SERVICO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

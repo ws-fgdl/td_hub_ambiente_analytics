@@ -1,0 +1,1337 @@
+table 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'
+	lineageTag: c19dff84-99a1-4a1a-8ed7-dbde5567c590
+
+	measure Média =
+			if(max(_Tempo[Data]) < today(),
+			        CALCULATE(SUM('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME]))
+			                / [qtd_dia_calendario],
+			               CALCULATE(SUM('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME]))
+			                / [QTD_dias_ate_hoje] )
+		lineageTag: c7259968-8d88-4a2a-a9ac-6c380d3a46df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Média PY' = divide([Volume PY] , [qtd_dia_calendario_py] )
+		lineageTag: 1282f11a-fa89-4c3f-812b-d4098a9ebb7c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Media_Semana = divide(sum('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[VOLUME] ) , [Ult_semana])
+		lineageTag: f2cb772d-bb2b-4d3c-8c9b-60e8882ac533
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_dias_mes = value( format (eomonth(max ( 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[DT_HR_OPER] ), 0) , "dd"))
+		lineageTag: af529b93-0ed9-4180-bced-8bb09afe8605
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Ult_dia = if(ISBLANK([Ult_dia3]), 0, value(format([Ult_dia3], "dd")))
+		lineageTag: f0dd19f5-03b7-4086-9c14-7c107465c727
+
+	measure Ult_dia3 = max('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[DT_HR_OPER])
+		formatString: General Date
+		lineageTag: 2fd6a6f4-266e-430f-84a7-24b0efdc2f49
+
+	measure Ult_semana = count('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Semana])
+		formatString: 0
+		lineageTag: 859644c7-edd5-42ee-8d6c-71c70dcc85eb
+
+	measure 'Vol Proj' = 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Média] * [ultm_dia_calendario]
+		lineageTag: 608bde8d-4754-4c08-88e4-c47faed84be2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vol Proj PY' = 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Média PY] * [Qtd_dias_mes]
+		lineageTag: 9d1c3a35-6f7e-4c46-b761-cb9a678fbbec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume PY' = calculate(sum('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[VOLUME]), DATEADD(_Tempo[Data], -1, YEAR))
+		lineageTag: 5de90dbe-087b-4c12-9bcd-4110feefd1ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Contagem distinta Navios' = calculate(DISTINCTCOUNT('CUBOS_NOVOS - RL_DW_DIM_NAVIO'[NAVIO]), NOT ISBLANK('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[VOLUME]))
+		formatString: 0
+		lineageTag: 6e83cee6-f1cf-4bc7-9a0d-1478b2a42fc5
+
+	measure 'Meses oper Selecionados' =
+			
+			var _tabela = CALCULATETABLE('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC')
+			var _tabeladeduplicada = SUMMARIZE (
+			    _tabela,
+			    'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Mês])
+			var _Itens = CONCATENATEX(_tabeladeduplicada, 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Mês],/*UNICHAR(10)*/";", 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Mês])
+			
+			return _Itens
+		lineageTag: 9f0d44b3-d169-4765-96c4-8b2701569bfd
+
+	measure 'Ult_dia PY' = ```
+			
+			var ano = max('_Tempo'[#Ano])
+			var Ult_diaPY = calculate(max('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[DT_HR_OPER]), DATEADD('_Tempo'[Data], -1, YEAR))
+			return 
+			if(ISBLANK(Ult_diaPY), 0, value(format(Ult_diaPY, "dd")))
+			
+			```
+		lineageTag: ec401d56-5816-4ea8-a83f-385ca7734128
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vol. Proj' = 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[Média] * [ultm_dia_calendario]
+		lineageTag: 8f88b20b-77ed-46c6-a713-0fbe4827e4c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ultm_dia_calendario = DISTINCTCOUNT(_Tempo[Data])
+		formatString: 0
+		lineageTag: cc6f5f6f-938a-4ce8-941f-92cca1f9c544
+
+	measure qtd_dia_calendario = DISTINCTCOUNT(_Tempo[Dia Mês])
+		formatString: 0
+		lineageTag: 0cc7f607-1477-46b7-b08f-665af0df3dfd
+
+	measure QTD_dias_ate_hoje = ```
+			
+			VAR ANO_MINIMO = MIN(_Tempo[#Ano/Mês])
+			return calculate(count(_Tempo[Data]), _Tempo[#Ano/Mês] >= ANO_MINIMO, _Tempo[Data] < today()) 
+			```
+		formatString: 0
+		lineageTag: 68958f38-154f-4866-b53e-625c6bb0fac6
+
+	measure qtd_dia_calendario_py = CALCULATE(DISTINCTCOUNT(_Tempo[Data]),DATEADD(_Tempo[Data], -1, YEAR))
+		formatString: 0
+		lineageTag: eed3ea3d-782c-4ebb-9074-08d472ec8d3e
+
+	column ORIGEM
+		dataType: string
+		lineageTag: ee692e53-5e13-4d21-969b-9c13eeeec709
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bff94f2-3f87-46f2-a8ea-3dc21b26431c
+		summarizeBy: none
+		sourceColumn: ORIGEM_ID
+
+		annotation SummarizationSetBy = User
+
+	column FTR_ID
+		dataType: string
+		lineageTag: 6220502c-4a8a-4ab3-a2c2-70dc00d41909
+		summarizeBy: none
+		sourceColumn: FTR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_FATURAMENTO
+		dataType: string
+		lineageTag: e5d8ec09-2411-4485-8150-ae0005e85e6b
+		summarizeBy: none
+		sourceColumn: TIPO_FATURAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_DOC
+		dataType: string
+		lineageTag: 03636e04-1c34-4b15-8bf3-b9cf7c3690af
+		summarizeBy: none
+		sourceColumn: TIPO_DOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_DOC
+		dataType: string
+		lineageTag: fdddd75e-4f33-4d5e-94b2-056a9f80271d
+		summarizeBy: none
+		sourceColumn: NUM_DOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b0c0f1ff-6a72-4110-beee-381dec0301bb
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EMISSAO
+		dataType: string
+		lineageTag: 4027224c-b59c-487a-a00e-6d70d5c3ed9c
+		summarizeBy: none
+		sourceColumn: EMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_HR_OPER
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 254f31ce-2343-42cd-9817-64afb1183be6
+		summarizeBy: none
+		sourceColumn: DT_HR_OPER
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 83cdd5b3-b6f2-41e9-9ba0-0667839f7ad1
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column PORTO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d205d96-6741-490a-9cc8-bf8b55b2f4f3
+		summarizeBy: none
+		sourceColumn: PORTO_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column DIV_COMERCIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 895ceeb6-d2af-4226-9c82-a89beeb471cf
+		summarizeBy: none
+		sourceColumn: DIV_COMERCIAL_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column LOCAL_PORTO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 93bd1230-3727-4cf5-b31c-5bb7c4ec8ebd
+		summarizeBy: none
+		sourceColumn: LOCAL_PORTO_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column EMB_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c6949e9b-971d-4808-9b8b-4d8ad85c4e41
+		summarizeBy: none
+		sourceColumn: EMB_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column NAVIO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cc4a48bf-3104-4ee0-9bfb-0727977f36d7
+		summarizeBy: none
+		sourceColumn: NAVIO_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column SERVICO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c38dec2a-2804-4938-bc62-a7a402a1a1b1
+		summarizeBy: none
+		sourceColumn: SERVICO_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9675da63-c841-48e6-ba30-e616175fb8a8
+		summarizeBy: none
+		sourceColumn: MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e20ed27-8ea8-4d7d-adb5-5df13c617848
+		summarizeBy: none
+		sourceColumn: CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ad7e511-d077-48c6-a4c3-f1d8992a2690
+		summarizeBy: none
+		sourceColumn: OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 42147d5d-b831-4143-b080-50ec44e73bbf
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column OPER_ESPECIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cb9ee7db-c94a-4fa0-af02-b8d74e92f12b
+		summarizeBy: none
+		sourceColumn: OPER_ESPECIAL_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column FAIXA_DWT
+		dataType: string
+		lineageTag: ca5c4bab-d7f0-4444-9ecc-f9acb333acb9
+		summarizeBy: none
+		sourceColumn: FAIXA_DWT
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_REAL
+		dataType: double
+		lineageTag: d6b38815-4886-49a5-acbe-8997cee5df66
+		summarizeBy: sum
+		sourceColumn: VALOR_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_DOLAR_FMR
+		dataType: double
+		lineageTag: 4247b737-9b01-44c4-a17e-3f6d8abb71c6
+		summarizeBy: sum
+		sourceColumn: VALOR_DOLAR_FMR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_DOLAR_PTAX
+		dataType: double
+		lineageTag: 0fea1705-979f-4dc4-b28c-5f78be14adbb
+		summarizeBy: sum
+		sourceColumn: VALOR_DOLAR_PTAX
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VOLUME
+		dataType: double
+		lineageTag: 17878acc-9af1-498b-a951-8a469a64bd11
+		summarizeBy: sum
+		sourceColumn: VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_MANOBRA
+		dataType: double
+		lineageTag: 5fb816b7-5bf3-42c0-ba28-a3b7809e74c7
+		summarizeBy: sum
+		sourceColumn: QTD_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FATOR
+		dataType: double
+		lineageTag: c47f0c1e-bccb-4cd8-9a51-f070af6bb881
+		summarizeBy: sum
+		sourceColumn: FATOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FATOR_VOLUME
+		dataType: double
+		lineageTag: 7bcd1cbb-5ca9-4cfd-a580-04a642d19254
+		summarizeBy: sum
+		sourceColumn: FATOR_VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GRUPO_CLIENTE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: bbe6c2f6-d2d1-46b8-aa1e-f6c303447f15
+		summarizeBy: none
+		sourceColumn: GRUPO_CLIENTE_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_OPERADOR_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 34ff1fb6-7d86-46c9-922f-30a2b858479d
+		summarizeBy: none
+		sourceColumn: GRUPO_OPERADOR_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 387090b1-99ed-44af-be9e-70d156d4b7bb
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRP_COMERC_ID_MOVIM_PORT
+		dataType: int64
+		formatString: 0
+		lineageTag: dac1f480-b591-4c9c-a156-b74605ae80c4
+		summarizeBy: none
+		sourceColumn: GRP_COMERC_ID_MOVIM_PORT
+
+		annotation SummarizationSetBy = User
+
+	column BRL_NF
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 65469c69-c4c5-4922-bdc7-95ada6eea260
+		summarizeBy: sum
+		sourceColumn: BRL_NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_REC
+		dataType: double
+		displayFolder: BRL
+		lineageTag: b5340d2d-0527-411c-9e9c-dfd822314d49
+		summarizeBy: sum
+		sourceColumn: BRL_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_INV
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 521bbce4-685d-4f84-85a3-cab72af75fba
+		summarizeBy: sum
+		sourceColumn: BRL_INV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO_NF
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 26bb4ae5-ce0d-47a5-a616-5f14bbe75628
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO_NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO_REC
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 7ccf473c-75ef-4bb6-80c5-72f7ebad92d4
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO_INV
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 8f196f27-55b9-4304-a6fe-51900bbdef5a
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO_INV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NF_CANCELADA
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 16ccc5f9-c611-44fa-a9e6-a3fecb7385cf
+		summarizeBy: sum
+		sourceColumn: BRL_NF_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_REC_CANCELADO
+		dataType: double
+		displayFolder: BRL
+		lineageTag: e807ed7d-1caf-4111-a0e1-96e2b62571e0
+		summarizeBy: sum
+		sourceColumn: BRL_REC_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_INV_CANCELADA
+		dataType: double
+		displayFolder: BRL
+		lineageTag: a383f29c-f723-400b-a386-1e7f7ed09f22
+		summarizeBy: sum
+		sourceColumn: BRL_INV_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO_NF_CANCELADA
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 575f7309-7951-492a-b64b-a6b0901d97c6
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO_NF_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO_REC_CANCELADO
+		dataType: double
+		displayFolder: BRL
+		lineageTag: bc059d97-6656-435a-8464-03a2db4a9c0c
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO_REC_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO_INV_CANCELADA
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 491aa710-b036-40f4-b629-14ed7113f5f0
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO_INV_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_PROVISAO
+		dataType: double
+		displayFolder: BRL
+		lineageTag: 97db4392-89fb-475d-af97-41ca9a57fbcf
+		summarizeBy: sum
+		sourceColumn: BRL_PROVISAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_REVERSAO
+		dataType: double
+		displayFolder: BRL
+		lineageTag: ec008128-0149-4559-b05c-d8c8446c3f14
+		summarizeBy: sum
+		sourceColumn: BRL_REVERSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_FATURAMENTO_BRUTO
+		dataType: double
+		displayFolder: BRL Consolidado
+		lineageTag: dfe32330-afb6-4f72-9396-30ab506894fc
+		summarizeBy: sum
+		sourceColumn: BRL_FATURAMENTO_BRUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_NOTA_DESCONTO
+		dataType: double
+		displayFolder: BRL Consolidado
+		lineageTag: 2b34808b-650a-4933-918f-8fb443121ba7
+		summarizeBy: sum
+		sourceColumn: BRL_NOTA_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_CANCELAMENTO_FATURAMENTO
+		dataType: double
+		displayFolder: BRL Consolidado
+		lineageTag: 06912768-74e5-4b47-9288-f3fce9aa4cdd
+		summarizeBy: sum
+		sourceColumn: BRL_CANCELAMENTO_FATURAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_CANCELAMENTO_NOTA_DESCONTO
+		dataType: double
+		displayFolder: BRL Consolidado
+		lineageTag: c5524176-8226-411d-a631-e27571b4b984
+		summarizeBy: sum
+		sourceColumn: BRL_CANCELAMENTO_NOTA_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+		dataType: double
+		displayFolder: BRL Consolidado
+		lineageTag: a792f4e7-1e51-4dae-bb21-e2b4534afeb5
+		summarizeBy: sum
+		sourceColumn: BRL_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BRL_RECEITA_BRUTA
+		dataType: double
+		displayFolder: BRL Consolidado
+		lineageTag: a73199a4-7069-4ec6-8fe4-ec282ba0ba6b
+		summarizeBy: sum
+		sourceColumn: BRL_RECEITA_BRUTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NF
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 7d923a74-c0ef-4a6e-8258-39a6f37d2946
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_REC
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: b7df689e-f6ae-4056-abb7-0ed84a750192
+		summarizeBy: sum
+		sourceColumn: USD_FMR_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_INV
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 445c1fd9-d090-41f9-b91a-deb23c2d6924
+		summarizeBy: sum
+		sourceColumn: USD_FMR_INV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO_NF
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: fca6cfbf-9710-4848-889c-9c7140898e1e
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO_NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO_REC
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 3f54ee37-3a17-48ea-894f-c1d062aca606
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO_INV
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 6974b4a2-1fab-4b0a-8fda-1f458282fa67
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO_INV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NF_CANCELADA
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 1ab625b9-035e-4a26-8ef5-62bccd2c04e7
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NF_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_REC_CANCELADO
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: cd4ed218-cff2-4e34-877b-8ea8ee0ee274
+		summarizeBy: sum
+		sourceColumn: USD_FMR_REC_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_INV_CANCELADA
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 7a0a29f9-be16-4c0f-982b-3d7f68aac5ba
+		summarizeBy: sum
+		sourceColumn: USD_FMR_INV_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO_NF_CANCELADA
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 543e2180-297d-4f48-be22-d8e881451a2e
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO_NF_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO_REC_CANCELADO
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 3c32d49c-d8f6-4cf1-843f-5c885ebc1393
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO_REC_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO_INV_CANCELADA
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: c73a02cb-5b6a-4561-bc5b-6ab854323050
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO_INV_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_PROVISAO
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 5f8567f4-ac31-4087-ab58-cd18bd64e080
+		summarizeBy: sum
+		sourceColumn: USD_FMR_PROVISAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_REVERSAO
+		dataType: double
+		displayFolder: USD FMR
+		lineageTag: 9fc1c544-ae4e-41fd-8624-3984b919300c
+		summarizeBy: sum
+		sourceColumn: USD_FMR_REVERSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_FATURAMENTO_BRUTO
+		dataType: double
+		displayFolder: USD FMR Consolidado
+		lineageTag: 51a78b2a-1067-4541-a9c4-9c8aecb4986f
+		summarizeBy: sum
+		sourceColumn: USD_FMR_FATURAMENTO_BRUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_NOTA_DESCONTO
+		dataType: double
+		displayFolder: USD FMR Consolidado
+		lineageTag: f4c85844-503a-4373-a82e-da4116d0f8d7
+		summarizeBy: sum
+		sourceColumn: USD_FMR_NOTA_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_CANCELAMENTO_FATURAMENTO
+		dataType: double
+		displayFolder: USD FMR Consolidado
+		lineageTag: 87368abe-849c-44e4-8829-f45f1a74deb8
+		summarizeBy: sum
+		sourceColumn: USD_FMR_CANCELAMENTO_FATURAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_CANCELAMENTO_NOTA_DESCONTO
+		dataType: double
+		displayFolder: USD FMR Consolidado
+		lineageTag: 358f15dd-4bce-48ff-b482-4b3ed40006fb
+		summarizeBy: sum
+		sourceColumn: USD_FMR_CANCELAMENTO_NOTA_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+		dataType: double
+		displayFolder: USD FMR Consolidado
+		lineageTag: feac9824-2b4d-4f1b-8387-469a3adbcc6b
+		summarizeBy: sum
+		sourceColumn: USD_FMR_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_FMR_RECEITA_BRUTA
+		dataType: double
+		displayFolder: USD FMR Consolidado
+		lineageTag: ed2c964c-7bf4-4109-ac2f-083444b304ec
+		summarizeBy: sum
+		sourceColumn: USD_FMR_RECEITA_BRUTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NF
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 67a7a23b-8ece-4b9f-8765-14289ab6dca5
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_REC
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 60cbd606-1846-4d3b-a20b-af8b88c7f54e
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_INV
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 3bfa094d-4a89-4cf6-8395-38524e3d3a33
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_INV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO_NF
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: ca50585e-97ad-4382-988e-842993e100f8
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO_NF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO_REC
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 9e34449e-e56e-4051-99f0-f1c49601cf8c
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO_INV
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 72a472bb-18d9-4c6e-994c-a67f3ebae5c6
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO_INV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NF_CANCELADA
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: b1f923d4-1d71-4e8d-8a6a-aec468913b1f
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NF_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_REC_CANCELADO
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: d612aab4-58ac-4499-9ff8-0fd1ca891891
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_REC_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_INV_CANCELADA
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 9232cf6e-74c2-42d6-9551-8849d2fde298
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_INV_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO_NF_CANCELADA
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 1e87b952-f850-4f1c-bed3-118e0eaff64e
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO_NF_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO_REC_CANCELADO
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: cf890a1a-c8c6-4fe1-9ce1-584e51dbf817
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO_REC_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO_INV_CANCELADA
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 5899bd29-1394-4d57-909d-1abc204930ee
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO_INV_CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_PROVISAO
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: e3ba7e53-fbd0-4ecf-904c-5a7a547e89d3
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_PROVISAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_REVERSAO
+		dataType: double
+		displayFolder: USD PTAX
+		lineageTag: 5e0cc8f7-0588-49fb-9072-be4c18dd6581
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_REVERSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_FATURAMENTO_BRUTO
+		dataType: double
+		displayFolder: USD PTAX Consolidado
+		lineageTag: 37de0351-b38a-48af-a454-6e821f91fd92
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_FATURAMENTO_BRUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_NOTA_DESCONTO
+		dataType: double
+		displayFolder: USD PTAX Consolidado
+		lineageTag: efc50150-2035-43b8-b583-6ff6e712e3b0
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_NOTA_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_CANCELAMENTO_FATURAMENTO
+		dataType: double
+		displayFolder: USD PTAX Consolidado
+		lineageTag: ab79dca1-3588-435f-b741-8f74b1c80579
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_CANCELAMENTO_FATURAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_CANCELAMENTO_NOTA_DESCONTO
+		dataType: double
+		displayFolder: USD PTAX Consolidado
+		lineageTag: 8cd6cb28-0805-422e-a93c-0ea934c7ed36
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_CANCELAMENTO_NOTA_DESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+		dataType: double
+		displayFolder: USD PTAX Consolidado
+		lineageTag: 94abdc23-cee5-4e98-a009-8dd1a6aabf31
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_RECEITA_BRUTA_LIQUIDA_DESCONTOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USD_PTAX_RECEITA_BRUTA
+		dataType: double
+		displayFolder: USD PTAX Consolidado
+		lineageTag: 5038fc32-a2ae-4ea4-97d5-f5f4f628c079
+		summarizeBy: sum
+		sourceColumn: USD_PTAX_RECEITA_BRUTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IND_TIPO_ACORDO
+		dataType: string
+		lineageTag: 1d37ca52-31ef-4de6-9e14-0b9b11a658ac
+		summarizeBy: none
+		sourceColumn: IND_TIPO_ACORDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_IND_TIPO_ACORDO
+		dataType: string
+		lineageTag: 90e20a34-5d66-4ad1-b09f-ea6a85b959e4
+		summarizeBy: none
+		sourceColumn: DSC_IND_TIPO_ACORDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_CLIENTE =
+			if(Isblank('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[GRUPO_CLIENTE_SEQ_ID])
+							  ,LOOKUPVALUE('CUBOS_NOVOS - RL_DW_DIM_CLIENTE'[CLIENTE], 'CUBOS_NOVOS - RL_DW_DIM_CLIENTE'[CLIENTE_SEQ_ID], 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[CLIENTE_SEQ_ID])
+							  ,LOOKUPVALUE('CUBOS_NOVOS - RL_DW_DIM_GRUPO_CLIENTE'[GRUPO_CLIENTE], 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_CLIENTE'[GRUPO_CLIENTE_SEQ_ID], 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[GRUPO_CLIENTE_SEQ_ID])
+							  )
+		lineageTag: c6cfb90c-8f87-4857-8bd2-faff83887bfd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_OPERADOR =
+			if(Isblank('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[GRUPO_OPERADOR_SEQ_ID])
+							  ,LOOKUPVALUE('CUBOS_NOVOS - RL_DW_DIM_OPERADOR'[OPERADOR], 'CUBOS_NOVOS - RL_DW_DIM_OPERADOR'[OPERADOR_SEQ_ID], 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[OPERADOR_SEQ_ID])
+							  ,LOOKUPVALUE('CUBOS_NOVOS - RL_DW_DIM_GRUPO_OPERADOR'[GRUPO_OPERADOR], 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_OPERADOR'[GRUPO_OPERADOR_SEQ_ID], 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[GRUPO_OPERADOR_SEQ_ID])
+							  )
+		displayFolder: BRL Consolidado
+		lineageTag: cc546bbe-dacc-4773-9d83-348b7a11fb5f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA =
+			if(Isblank('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[GRUPO_DONO_MANOBRA_SEQ_ID])
+							  ,LOOKUPVALUE('CUBOS_NOVOS - RL_DW_DIM_DONO_MANOBRA'[DONO_MANOBRA], 'CUBOS_NOVOS - RL_DW_DIM_DONO_MANOBRA'[DONO_MANOBRA_SEQ_ID], 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[DONO_MANOBRA_SEQ_ID])
+							  ,LOOKUPVALUE('CUBOS_NOVOS - RL_DW_DIM_GRUPO_DONO_MANOBRA'[GRUPO_DONO_MANOBRA], 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_DONO_MANOBRA'[GRUPO_DONO_MANOBRA_SEQ_ID], 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[GRUPO_DONO_MANOBRA_SEQ_ID])
+							  )
+		lineageTag: 98d39198-5e7d-45a1-b21c-79b482ccea9c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME'
+		dataType: double
+		lineageTag: 2addb397-8f89-4e21-b5d2-5a2f9f790475
+		summarizeBy: sum
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME_ORIGINAL'
+		dataType: double
+		lineageTag: aa5f9332-73b0-4af9-90b3-edf902f3b746
+		summarizeBy: sum
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME_ORIGINAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL'
+		dataType: string
+		lineageTag: c0369fd7-141b-415a-8f82-28d585d826b1
+		summarizeBy: none
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RL_DW_FATO_CUBO_REBOC_VOLUME.FILTRO SOMENTE VOLUME'
+		dataType: string
+		lineageTag: 0633199f-eaa0-4804-b86e-ef4221146fec
+		summarizeBy: none
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_VOLUME.FILTRO SOMENTE VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RL_DW_FATO_CUBO_REBOC_MANOBRA.FILTRO SOMENTE VOLUME'
+		dataType: string
+		lineageTag: 0de32c3a-ca98-4804-862f-c856629a1bc2
+		summarizeBy: none
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_MANOBRA.FILTRO SOMENTE VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.FILTRO PRECO_MEDIO'
+		dataType: string
+		lineageTag: 71e00bd0-b4b4-44d5-9d7a-82ab87a47477
+		summarizeBy: none
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.FILTRO PRECO_MEDIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RL_DW_FATO_CUBO_REBOC_MANOBRA.QTD_MANOBRA'
+		dataType: double
+		lineageTag: 8aa86b37-44be-4c9d-be83-490d89380384
+		summarizeBy: sum
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_MANOBRA.QTD_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RL_DW_FATO_CUBO_REBOC_MANOBRA.QTD_MANOBRA_ORIGINAL'
+		dataType: double
+		lineageTag: 01a1ce26-5018-46a4-86c3-fd1ed89194f5
+		summarizeBy: sum
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_MANOBRA.QTD_MANOBRA_ORIGINAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.VOLUME'
+		dataType: double
+		lineageTag: 7f40e047-9844-4e0f-a127-930802b6c8d9
+		summarizeBy: sum
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.VOLUME_ORIGINAL'
+		dataType: double
+		lineageTag: 9fcff9e1-bdcf-4006-bc5b-e729a9c2fca7
+		summarizeBy: sum
+		sourceColumn: RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.VOLUME_ORIGINAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Semana = format('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[DT_HR_OPER],"ww")
+		lineageTag: 1dc1acf9-a8f0-4918-bfce-14ad118d12fe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Wilson Sons' =
+			if ( CONTAINSSTRING(UPPER([GRUPO_OPERADOR]), "WILSON") || CONTAINSSTRING(UPPER([GRUPO_DONO_MANOBRA]) , "WILSON") ,
+			 "VOLUME WILSON SONS"
+			,
+			 "VOLUME DEMAIS TUGCO" )
+		lineageTag: 1be02a8a-1811-41a3-b318-8441f45de537
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_OPER
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 833d0453-4038-43ff-bbcd-677f92f24117
+		summarizeBy: none
+		sourceColumn: DT_OPER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NAVIO
+		dataType: string
+		lineageTag: 0b68e105-339b-45a2-a8ec-9d2bf3a6b795
+		summarizeBy: none
+		sourceColumn: NAVIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		dataType: string
+		lineageTag: 3ff0557e-7162-4909-bb14-132c2ff10fec
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 36eed816-d555-404c-9059-9735905fae1a
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: MM
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANOMES
+		dataType: string
+		lineageTag: a6189a72-f461-4a6b-bc48-3ee994eec9d8
+		summarizeBy: none
+		sourceColumn: ANOMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column MM
+		dataType: string
+		lineageTag: f25ab578-8e33-4c88-a8ab-0d0890420735
+		summarizeBy: none
+		sourceColumn: MM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DONO_MANOBRA
+		dataType: string
+		lineageTag: b3b96224-d703-4660-b3a2-53dde7e494f2
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILTRO_COM_SEM_PETROBRAS_GUIAIBA
+		dataType: string
+		lineageTag: e8c92497-8d32-4bb1-a4ee-ae443e982fde
+		summarizeBy: none
+		sourceColumn: FILTRO_COM_SEM_PETROBRAS_GUIAIBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VOLUME_MKS_OPERACIONAL_FILTRO
+		dataType: double
+		lineageTag: fcda0c51-0b62-49be-ba51-9af694adad37
+		summarizeBy: sum
+		sourceColumn: VOLUME_MKS_OPERACIONAL_FILTRO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DONO_MANOBRA_CARTEIRA
+		dataType: string
+		lineageTag: 6c492604-479f-4b57-b476-b1a3da340db4
+		summarizeBy: none
+		sourceColumn: DONO_MANOBRA_CARTEIRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAno = FORMAT('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[COMPETENCIA], "MMM/yyyy")
+		lineageTag: 06b3c2cc-ad0e-4add-b966-487f6369c0c3
+		summarizeBy: none
+		sortByColumn: 'AnoMes Competencia'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AnoMes Competencia' = FORMAT('CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC'[COMPETENCIA], "yyyyMM")
+		lineageTag: 5ecc0aaa-9dc9-4c6a-b2aa-95f5ca6f6f43
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_FATO_CUBO_REBOC' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT Q2.*#(lf),CASE WHEN (FILTRO_COM_SEM_PETROBRAS_GUIAIBA =  'SEM PETROBRAS E GUAIBA' ) THEN#(lf)   (#(lf)   CASE WHEN  ( ""RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL"" = 'N') THEN#(lf)        (""RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME"" )#(lf)   ELSE #(lf)        ( 0)#(lf)   END #(lf)   )#(lf)#(tab)ELSE#(lf)#(tab)   (#(lf)#(tab)#(tab) CASE WHEN (FILTRO_COM_SEM_PETROBRAS_GUIAIBA =  'COM PETROBRAS E GUAIBA' ) THEN#(lf)#(tab)#(tab) (#(lf)#(tab)#(tab)#(tab)  CASE WHEN ( ""RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL"" in ('N','S')) THEN#(lf)#(tab)#(tab)#(tab)#(tab)   (""RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME"" )#(lf)#(tab)#(tab)#(tab)   ELSE #(lf)#(tab)#(tab)#(tab)#(tab)#(tab)( 0)#(lf)#(tab)#(tab)#(tab)   END #(lf)#(tab)#(tab)  )#(lf)#(tab)#(tab)  ELSE (0)#(lf)#(tab)#(tab)  END #(lf)#(tab)   )#(lf)#(tab) END VOLUME_MKS_OPERACIONAL_FILTRO#(lf),CASE WHEN (DONO_MANOBRA LIKE 'SAVEIROS%' OR#(lf)      DONO_MANOBRA LIKE '%BAIA DE SAO MARCOS' OR#(lf)      REPLACE(DONO_MANOBRA,'Ç','C') LIKE 'WILSON SONS SERVICOS MARITIMOS%'#(lf)    ) THEN ( '1-WS' )#(lf)      WHEN (DONO_MANOBRA LIKE '%SVITZER%' OR #(lf)        DONO_MANOBRA LIKE 'ZPORT OPERA%' OR#(lf)        DONO_MANOBRA LIKE 'ALIANCA NAVEGACAO E LOGISTICA LTDA'#(lf)        ) THEN ( '2-SVITZER')#(lf)      WHEN (DONO_MANOBRA LIKE 'SAAM%' OR#(lf)          DONO_MANOBRA LIKE 'TUGBRASIL%' ) THEN ( '3-SAAM' )#(lf)      WHEN (DONO_MANOBRA LIKE 'SULNORTE%') THEN ( '4-SULNORTE' ) #(lf)      WHEN (DONO_MANOBRA LIKE 'CAMORIM%' or DONO_MANOBRA LIKE 'STARNAV%') THEN ( '5-CAMORIM' )#(lf)      WHEN (DONO_MANOBRA LIKE '%VALE%') THEN ( '6-VALE' )#(lf)      WHEN (DONO_MANOBRA LIKE '%BRASIMAR%') THEN ( '7-BRASIMAR' )#(lf)      WHEN (DONO_MANOBRA LIKE '%SEAPORT%') THEN ( '8-SEAPORT' )#(lf)      ELSE ( '9-DEMAIS' )#(lf)   END DONO_MANOBRA_CARTEIRA#(lf)FROM#(lf)(#(lf)SELECT Q.* #(lf),CASE WHEN ( ""RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL"" = 'N') THEN#(lf)    ( 'SEM PETROBRAS E GUAIBA' )#(lf)#(tab)ELSE #(lf)#(tab)   (#(lf)#(tab)#(tab)  CASE WHEN ( ""RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL"" in ( 'N','S') ) THEN#(lf)#(tab)#(tab)#(tab)#(tab)( 'COM PETROBRAS E GUAIBA' )#(lf)#(tab)#(tab)  ELSE#(lf)#(tab)#(tab)#(tab)#(tab) ('0')#(lf)#(tab)#(tab)  END#(lf)#(tab)   )#(lf)#(tab)END FILTRO_COM_SEM_PETROBRAS_GUIAIBA#(lf)FROM#(lf)(#(lf) SELECT #(lf)    RL_DW_FATO_CUBO_REBOC0.ORIGEM AS ORIGEM, #(lf)    RL_DW_FATO_CUBO_REBOC0.ORIGEM_ID AS ORIGEM_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.FTR_ID AS FTR_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.TIPO_FATURAMENTO AS TIPO_FATURAMENTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.TIPO_DOC AS TIPO_DOC, #(lf)    RL_DW_FATO_CUBO_REBOC0.NUM_DOC AS NUM_DOC, #(lf)    RL_DW_FATO_CUBO_REBOC0.COMPETENCIA AS COMPETENCIA, #(lf)    RL_DW_FATO_CUBO_REBOC0.EMISSAO AS EMISSAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.DT_HR_OPER AS DT_HR_OPER, #(lf)    RL_DW_FATO_CUBO_REBOC0.FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.PORTO_SEQ_ID AS PORTO_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.DIV_COMERCIAL_SEQ_ID AS DIV_COMERCIAL_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.LOCAL_PORTO_SEQ_ID AS LOCAL_PORTO_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.EMB_SEQ_ID AS EMB_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.NAVIO_SEQ_ID AS NAVIO_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.SERVICO_SEQ_ID AS SERVICO_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.MANOBRA_SEQ_ID AS MANOBRA_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.CLIENTE_SEQ_ID AS CLIENTE_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.OPER_ESPECIAL_SEQ_ID AS OPER_ESPECIAL_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.FAIXA_DWT AS FAIXA_DWT, #(lf)    RL_DW_FATO_CUBO_REBOC0.VALOR_REAL AS VALOR_REAL, #(lf)    RL_DW_FATO_CUBO_REBOC0.VALOR_DOLAR_FMR AS VALOR_DOLAR_FMR, #(lf)    RL_DW_FATO_CUBO_REBOC0.VALOR_DOLAR_PTAX AS VALOR_DOLAR_PTAX, #(lf)    RL_DW_FATO_CUBO_REBOC0.VOLUME AS VOLUME, #(lf)    RL_DW_FATO_CUBO_REBOC0.QTD_MANOBRA AS QTD_MANOBRA, #(lf)    RL_DW_FATO_CUBO_REBOC0.FATOR AS FATOR, #(lf)    RL_DW_FATO_CUBO_REBOC0.FATOR_VOLUME AS FATOR_VOLUME, #(lf)    RL_DW_FATO_CUBO_REBOC0.GRUPO_CLIENTE_SEQ_ID AS GRUPO_CLIENTE_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.GRUPO_OPERADOR_SEQ_ID AS GRUPO_OPERADOR_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.GRUPO_DONO_MANOBRA_SEQ_ID AS GRUPO_DONO_MANOBRA_SEQ_ID, #(lf)    RL_DW_FATO_CUBO_REBOC0.GRP_COMERC_ID_MOVIM_PORT AS GRP_COMERC_ID_MOVIM_PORT, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NF AS BRL_NF, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_REC AS BRL_REC, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_INV AS BRL_INV, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NOTA_DESCONTO_NF AS BRL_NOTA_DESCONTO_NF, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NOTA_DESCONTO_REC AS BRL_NOTA_DESCONTO_REC, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NOTA_DESCONTO_INV AS BRL_NOTA_DESCONTO_INV, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NF_CANCELADA AS BRL_NF_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_REC_CANCELADO AS BRL_REC_CANCELADO, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_INV_CANCELADA AS BRL_INV_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NOTA_DESCONTO_NF_CANCELADA AS BRL_NOTA_DESCONTO_NF_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.C1 AS ""BRL_NOTA_DESCONTO_REC_CANCELADO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C45 AS ""BRL_NOTA_DESCONTO_INV_CANCELADA"", #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_PROVISAO AS BRL_PROVISAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_REVERSAO AS BRL_REVERSAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_FATURAMENTO_BRUTO AS BRL_FATURAMENTO_BRUTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_NOTA_DESCONTO AS BRL_NOTA_DESCONTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_CANCELAMENTO_FATURAMENTO AS BRL_CANCELAMENTO_FATURAMENTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_CANCELAMENTO_NOTA_DESCONTO AS BRL_CANCELAMENTO_NOTA_DESCONTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.C47 AS ""BRL_RECEITA_BRUTA_LIQUIDA_DESCONTOS"", #(lf)    RL_DW_FATO_CUBO_REBOC0.BRL_RECEITA_BRUTA AS BRL_RECEITA_BRUTA, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_NF AS USD_FMR_NF, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_REC AS USD_FMR_REC, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_INV AS USD_FMR_INV, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_NOTA_DESCONTO_NF AS USD_FMR_NOTA_DESCONTO_NF, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_NOTA_DESCONTO_REC AS USD_FMR_NOTA_DESCONTO_REC, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_NOTA_DESCONTO_INV AS USD_FMR_NOTA_DESCONTO_INV, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_NF_CANCELADA AS USD_FMR_NF_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_REC_CANCELADO AS USD_FMR_REC_CANCELADO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_INV_CANCELADA AS USD_FMR_INV_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.C55 AS ""USD_FMR_NOTA_DESCONTO_NF_CANCELADA"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C67 AS ""USD_FMR_NOTA_DESCONTO_REC_CANCELADO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C69 AS ""USD_FMR_NOTA_DESCONTO_INV_CANCELADA"", #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_PROVISAO AS USD_FMR_PROVISAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_REVERSAO AS USD_FMR_REVERSAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_FATURAMENTO_BRUTO AS USD_FMR_FATURAMENTO_BRUTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_NOTA_DESCONTO AS USD_FMR_NOTA_DESCONTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.C71 AS ""USD_FMR_CANCELAMENTO_FATURAMENTO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C77 AS ""USD_FMR_CANCELAMENTO_NOTA_DESCONTO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C79 AS ""USD_FMR_RECEITA_BRUTA_LIQUIDA_DESCONTOS"", #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_FMR_RECEITA_BRUTA AS USD_FMR_RECEITA_BRUTA,#(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_NF AS USD_PTAX_NF, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_REC AS USD_PTAX_REC, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_INV AS USD_PTAX_INV, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_NOTA_DESCONTO_NF AS USD_PTAX_NOTA_DESCONTO_NF, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_NOTA_DESCONTO_REC AS USD_PTAX_NOTA_DESCONTO_REC, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_NOTA_DESCONTO_INV AS USD_PTAX_NOTA_DESCONTO_INV, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_NF_CANCELADA AS USD_PTAX_NF_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_REC_CANCELADO AS USD_PTAX_REC_CANCELADO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_INV_CANCELADA AS USD_PTAX_INV_CANCELADA, #(lf)    RL_DW_FATO_CUBO_REBOC0.C81 AS ""USD_PTAX_NOTA_DESCONTO_NF_CANCELADA"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C93 AS ""USD_PTAX_NOTA_DESCONTO_REC_CANCELADO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C95 AS ""USD_PTAX_NOTA_DESCONTO_INV_CANCELADA"", #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_PROVISAO AS USD_PTAX_PROVISAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_REVERSAO AS USD_PTAX_REVERSAO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_FATURAMENTO_BRUTO AS USD_PTAX_FATURAMENTO_BRUTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_NOTA_DESCONTO AS USD_PTAX_NOTA_DESCONTO, #(lf)    RL_DW_FATO_CUBO_REBOC0.C97 AS ""USD_PTAX_CANCELAMENTO_FATURAMENTO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C103 AS ""USD_PTAX_CANCELAMENTO_NOTA_DESCONTO"", #(lf)    RL_DW_FATO_CUBO_REBOC0.C105 AS ""USD_PTAX_RECEITA_BRUTA_LIQUIDA_DESCONTOS"", #(lf)    RL_DW_FATO_CUBO_REBOC0.USD_PTAX_RECEITA_BRUTA AS USD_PTAX_RECEITA_BRUTA, #(lf)    RL_DW_FATO_CUBO_REBOC0.IND_TIPO_ACORDO AS IND_TIPO_ACORDO, #(lf)    RL_DW_FATO_CUBO_REBOC0.DSC_IND_TIPO_ACORDO AS DSC_IND_TIPO_ACORDO#(lf),VOLUME * FATOR_VOLUME ""RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME""#(lf),VOLUME ""RL_DW_FATO_CUBO_REBOC_VOLUME.VOLUME_ORIGINAL""#(lf),CASE #(lf)WHEN ((RL_DW_FATO_CUBO_REBOC0.COMPETENCIA  <= to_date ( '01/04/2023','dd/mm/yyyy' ) and#(lf)       RL_DW_DIM_FILIAL.FILIAL_ID  = 31  and  #(lf)       RL_DW_DIM_GRUPO_OPERADOR.GRUPO_OPERADOR_ID  = 80 and #(lf)        ( RL_DW_DIM_GRUPO_DONO_MANOBRA.GRUPO_DONO_MANOBRA_ID  = 25 or #(lf)          RL_DW_DIM_DONO_MANOBRA.DONO_MANOBRA_ID = 196034  ) #(lf)       ) OR#(lf)      (RL_DW_FATO_CUBO_REBOC0.COMPETENCIA  >=  to_date ( '01/05/2023','dd/mm/yyyy' )  and#(lf)       RL_DW_DIM_FILIAL.FILIAL_ID  = 31  and  #(lf)       RL_DW_FATO_CUBO_REBOC0.GRP_COMERC_ID_MOVIM_PORT = 41#(lf)      ))#(lf)    THEN 'S'#(lf)     WHEN RL_DW_DIM_LOCAL_PORTO.LOCAL_PORTO_ID  = 19 THEN 'S'#(lf)     WHEN RL_DW_DIM_PORTO.PORTO_ID  = 'BR259' THEN 'S'#(lf)     WHEN RL_DW_DIM_PORTO.PORTO_ID  = 'BR274' and  #(lf)          RL_DW_FATO_CUBO_REBOC0.GRP_COMERC_ID_MOVIM_PORT = 41  THEN 'S'#(lf)    ELSE 'N' END ""RL_DW_FATO_CUBO_REBOC_VOLUME.IND_EXPURGA_MKS_OPERACIONAL"" #(lf),case when VOLUME is null then 'Não' else 'Sim' end ""RL_DW_FATO_CUBO_REBOC_VOLUME.FILTRO SOMENTE VOLUME""#(lf),case when QTD_MANOBRA is null then 'Não' else 'Sim' end ""RL_DW_FATO_CUBO_REBOC_MANOBRA.FILTRO SOMENTE VOLUME""#(lf),case when VOLUME is not null AND #(lf)           RL_DW_DIM_OPER_ESPECIAL.OPER_ESPECIAL is null /*DESCONSIDERAR OPERAÇÃO ESPECIAL*/ AND#(lf)           RL_DW_DIM_FILIAL.FILIAL_ID <> 1 /*DESCONSIDERAR MATRIZ*/ AND #(lf)           (RL_DW_DIM_DONO_MANOBRA.DONO_MANOBRA_ID  in (23,24,13517,13341) OR #(lf)            RL_DW_DIM_OPERADOR.OPERADOR_ID IN (23,24,13517,13341) ) /*SOMENTE_DONA_OU_OPERADOR_WS*/ #(lf)      then 'Sim' else 'Não' end ""RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.FILTRO PRECO_MEDIO""#(lf),QTD_MANOBRA * FATOR_VOLUME ""RL_DW_FATO_CUBO_REBOC_MANOBRA.QTD_MANOBRA""#(lf),QTD_MANOBRA ""RL_DW_FATO_CUBO_REBOC_MANOBRA.QTD_MANOBRA_ORIGINAL""#(lf),case when ((RL_DW_DIM_DONO_MANOBRA.DONO_MANOBRA_ID IN (23,24,13517,13341)) OR (RL_DW_DIM_OPERADOR.OPERADOR_ID IN (23,24,13517,13341))) THEN#(lf)(VOLUME * FATOR_VOLUME)#(lf)ELSE#(lf)(0) end ""RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.VOLUME""#(lf),VOLUME ""RL_DW_FATO_CUBO_REBOC_PRECO_MEDIO.VOLUME_ORIGINAL""#(lf), trunc(   RL_DW_FATO_CUBO_REBOC0.DT_HR_OPER) AS DT_OPER  #(lf), RL_DW_DIM_NAVIO.NAVIO #(lf), to_char(   RL_DW_FATO_CUBO_REBOC0.DT_HR_OPER , 'YYYY') Ano#(lf), to_char(   RL_DW_FATO_CUBO_REBOC0.DT_HR_OPER , 'Mon', 'NLS_DATE_LANGUAGE = ''BRAZILIAN PORTUGUESE''') ""Mês"" #(lf), to_char(   RL_DW_FATO_CUBO_REBOC0.DT_HR_OPER , 'YYYYMM') AnoMes #(lf), to_char(   RL_DW_FATO_CUBO_REBOC0.DT_HR_OPER , 'MM') mm #(lf),RL_DW_DIM_DONO_MANOBRA.DONO_MANOBRA #(lf) FROM#(lf)    (#(lf)    SELECT#(lf)        RL_DW_FATO_CUBO_REBOC.ORIGEM AS ORIGEM, #(lf)        RL_DW_FATO_CUBO_REBOC.ORIGEM_ID AS ORIGEM_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.FTR_ID AS FTR_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.TIPO_FATURAMENTO AS TIPO_FATURAMENTO, #(lf)        RL_DW_FATO_CUBO_REBOC.TIPO_DOC AS TIPO_DOC, #(lf)        RL_DW_FATO_CUBO_REBOC.NUM_DOC AS NUM_DOC, #(lf)        RL_DW_FATO_CUBO_REBOC.COMPETENCIA AS COMPETENCIA, #(lf)        RL_DW_FATO_CUBO_REBOC.EMISSAO AS EMISSAO, #(lf)        RL_DW_FATO_CUBO_REBOC.DT_HR_OPER AS DT_HR_OPER, #(lf)        RL_DW_FATO_CUBO_REBOC.FILIAL_SEQ_ID AS FILIAL_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.PORTO_SEQ_ID AS PORTO_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.DIV_COMERCIAL_SEQ_ID AS DIV_COMERCIAL_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.LOCAL_PORTO_SEQ_ID AS LOCAL_PORTO_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.EMB_SEQ_ID AS EMB_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.NAVIO_SEQ_ID AS NAVIO_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.SERVICO_SEQ_ID AS SERVICO_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.MANOBRA_SEQ_ID AS MANOBRA_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.CLIENTE_SEQ_ID AS CLIENTE_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.OPERADOR_SEQ_ID AS OPERADOR_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.DONO_MANOBRA_SEQ_ID AS DONO_MANOBRA_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.OPER_ESPECIAL_SEQ_ID AS OPER_ESPECIAL_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.FAIXA_DWT AS FAIXA_DWT, #(lf)        RL_DW_FATO_CUBO_REBOC.VALOR_REAL AS VALOR_REAL, #(lf)        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR AS VALOR_DOLAR_FMR, #(lf)        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX AS VALOR_DOLAR_PTAX, #(lf)        RL_DW_FATO_CUBO_REBOC.VOLUME AS VOLUME, #(lf)        RL_DW_FATO_CUBO_REBOC.QTD_MANOBRA AS QTD_MANOBRA, #(lf)        RL_DW_FATO_CUBO_REBOC.FATOR AS FATOR, #(lf)        RL_DW_FATO_CUBO_REBOC.FATOR_VOLUME AS FATOR_VOLUME, #(lf)        RL_DW_FATO_CUBO_REBOC.GRUPO_CLIENTE_SEQ_ID AS GRUPO_CLIENTE_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.GRUPO_OPERADOR_SEQ_ID AS GRUPO_OPERADOR_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.GRUPO_DONO_MANOBRA_SEQ_ID AS GRUPO_DONO_MANOBRA_SEQ_ID, #(lf)        RL_DW_FATO_CUBO_REBOC.GRP_COMERC_ID_MOVIM_PORT AS GRP_COMERC_ID_MOVIM_PORT, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NF, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_REC, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_INV, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NOTA_DESCONTO_NF, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NOTA_DESCONTO_REC, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NOTA_DESCONTO_INV, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NF_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_REC_CANCELADO, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_INV_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NOTA_DESCONTO_NF_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C1, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C45, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_PROVISAO, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_REVERSAO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_FATURAMENTO_BRUTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_NOTA_DESCONTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_CANCELAMENTO_FATURAMENTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS BRL_CANCELAMENTO_NOTA_DESCONTO, #(lf)        ((((((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2))) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2))) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) AS C47, #(lf)        ((((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_REAL * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) AS BRL_RECEITA_BRUTA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_NF, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_REC, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_INV, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_NOTA_DESCONTO_NF, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_NOTA_DESCONTO_REC, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_NOTA_DESCONTO_INV, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_NF_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_REC_CANCELADO, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_INV_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C55, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C67, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C69, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_PROVISAO, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_REVERSAO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_FATURAMENTO_BRUTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_FMR_NOTA_DESCONTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C71, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C77, #(lf)        ((((((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2))) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2))) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) AS C79, #(lf)        ((((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) AS USD_FMR_RECEITA_BRUTA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_NF, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_REC, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_INV, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_NOTA_DESCONTO_NF, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_NOTA_DESCONTO_REC, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_NOTA_DESCONTO_INV, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_NF_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_REC_CANCELADO, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_INV_CANCELADA, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C81, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C93, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C95, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_PROVISAO, #(lf)        ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_REVERSAO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_FATURAMENTO_BRUTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS USD_PTAX_NOTA_DESCONTO, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C97, #(lf)        (ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) AS C103, #(lf)        ((((((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV -'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2))) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2))) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - REC - CANCELADO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NOTA DESCONTO - INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) AS C105, #(lf)        ((((ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV -' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - TCP'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'PROVISAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REVERSAO' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ((ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'NF - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2) + ROUND(#(lf)            CASE #(lf)                WHEN #(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - CANCELADO' OR#(lf)                    RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'REC - TCP - CANCELADO'#(lf)                    THEN#(lf)                        RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) + ROUND(#(lf)            CASE #(lf)                WHEN RL_DW_FATO_CUBO_REBOC.TIPO_DOC = 'INV - CANCELADA' THEN RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX * RL_DW_FATO_CUBO_REBOC.FATOR#(lf)                ELSE 0#(lf)            END, 2)) AS USD_PTAX_RECEITA_BRUTA, #(lf)        RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO AS IND_TIPO_ACORDO, #(lf)        CASE #(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'L' THEN 'Liner'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'T' THEN 'Tramp com contrato'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'TS' THEN 'Tramp sem contrato'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'A' THEN 'Agência'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'I' THEN 'Interfaturamento'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'P' THEN 'Petrobras'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'PTCP' THEN 'Petrobras TCP'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'CONS' THEN 'Consórcio'#(lf)            WHEN RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO = 'TA' THEN 'Tramp e Agência'#(lf)            ELSE 'NAO DEFINIDO'#(lf)        END AS DSC_IND_TIPO_ACORDO#(lf)    FROM#(lf)        (#(lf)        SELECT#(lf)            RL_DW_FATO_CUBO_REBOC.ORIGEM, #(lf)            RL_DW_FATO_CUBO_REBOC.ORIGEM_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.FTR_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.TIPO_FATURAMENTO, #(lf)            RL_DW_FATO_CUBO_REBOC.TIPO_DOC, #(lf)            RL_DW_FATO_CUBO_REBOC.NUM_DOC, #(lf)            RL_DW_FATO_CUBO_REBOC.COMPETENCIA, #(lf)            RL_DW_FATO_CUBO_REBOC.EMISSAO, #(lf)            RL_DW_FATO_CUBO_REBOC.DT_HR_OPER, #(lf)            RL_DW_FATO_CUBO_REBOC.FILIAL_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.PORTO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.LOCAL_PORTO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.EMB_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.NAVIO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.SERVICO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.MANOBRA_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.CLIENTE_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.OPERADOR_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.DONO_MANOBRA_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.OPER_ESPECIAL_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.VALOR_REAL, #(lf)            RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_FMR, #(lf)            RL_DW_FATO_CUBO_REBOC.VALOR_DOLAR_PTAX, #(lf)            RL_DW_FATO_CUBO_REBOC.VOLUME, #(lf)            RL_DW_FATO_CUBO_REBOC.QTD_MANOBRA, #(lf)            RL_DW_FATO_CUBO_REBOC.FATOR, #(lf)            RL_DW_FATO_CUBO_REBOC.GRUPO_CLIENTE_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.GRUPO_OPERADOR_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.GRUPO_DONO_MANOBRA_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.DIV_COMERCIAL_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC.FAIXA_DWT, #(lf)            RL_DW_FATO_CUBO_REBOC.FATOR_VOLUME, #(lf)            RL_DW_FATO_CUBO_REBOC.GRP_COMERC_ID_MOVIM_PORT, #(lf)            RL_DW_FATO_CUBO_REBOC.IND_TIPO_ACORDO#(lf)        FROM#(lf)            ADMBIRB.RL_DW_FATO_CUBO_REBOC RL_DW_FATO_CUBO_REBOC#(lf)        #(lf)        UNION ALL#(lf)        #(lf)        SELECT#(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.ORIGEM, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.ORIGEM_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.FTR_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.TIPO_FATURAMENTO, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.TIPO_DOC, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.NUM_DOC, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.COMPETENCIA, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.EMISSAO, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.DT_HR_OPER, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.FILIAL_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.PORTO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.LOCAL_PORTO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.EMB_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.NAVIO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.SERVICO_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.MANOBRA_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.CLIENTE_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.OPERADOR_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.DONO_MANOBRA_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.OPER_ESPECIAL_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.VALOR_REAL, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.VALOR_DOLAR_FMR, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.VALOR_DOLAR_PTAX, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.VOLUME, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.QTD_MANOBRA, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.FATOR, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.GRUPO_CLIENTE_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.GRUPO_OPERADOR_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.GRUPO_DONO_MANOBRA_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.DIV_COMERCIAL_SEQ_ID, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.FAIXA_DWT, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.FATOR_VOLUME, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.GRP_COMERC_ID_MOVIM_PORT, #(lf)            RL_DW_FATO_CUBO_REBOC_AJUST.IND_TIPO_ACORDO#(lf)        FROM#(lf)            ADMBIRB.RL_DW_FATO_CUBO_REBOC_AJUST RL_DW_FATO_CUBO_REBOC_AJUST#(lf)        ) RL_DW_FATO_CUBO_REBOC#(lf)    ) RL_DW_FATO_CUBO_REBOC0 #(lf)#(tab)INNER JOIN ADMBIRB.RL_DW_DIM_FILIAL ON RL_DW_DIM_FILIAL.FILIAL_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.FILIAL_SEQ_ID #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_GRUPO_OPERADOR ON RL_DW_DIM_GRUPO_OPERADOR.GRUPO_OPERADOR_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.GRUPO_OPERADOR_SEQ_ID #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_GRUPO_DONO_MANOBRA ON RL_DW_DIM_GRUPO_DONO_MANOBRA.GRUPO_DONO_MANOBRA_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.GRUPO_DONO_MANOBRA_SEQ_ID #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_DONO_MANOBRA ON RL_DW_DIM_DONO_MANOBRA.DONO_MANOBRA_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.DONO_MANOBRA_SEQ_ID #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_LOCAL_PORTO ON RL_DW_DIM_LOCAL_PORTO.LOCAL_PORTO_SEQ_ID  = RL_DW_FATO_CUBO_REBOC0.LOCAL_PORTO_SEQ_ID  #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_PORTO ON RL_DW_DIM_PORTO.PORTO_SEQ_ID  = RL_DW_FATO_CUBO_REBOC0.PORTO_SEQ_ID  #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_OPERADOR ON RL_DW_DIM_OPERADOR.OPERADOR_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.OPERADOR_SEQ_ID #(lf)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_OPER_ESPECIAL ON RL_DW_DIM_OPER_ESPECIAL.OPER_ESPECIAL_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.OPER_ESPECIAL_SEQ_ID #(lf)#(tab)#(tab)LEFT OUTER JOIN ADMBIRB.RL_DW_DIM_NAVIO ON RL_DW_DIM_NAVIO.NAVIO_SEQ_ID = RL_DW_FATO_CUBO_REBOC0.NAVIO_SEQ_ID #(lf)) Q#(lf)) Q2 #(lf)", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ORIGEM_ID", Int64.Type}, {"COMPETENCIA", type date}, {"FILIAL_SEQ_ID", Int64.Type}, {"PORTO_SEQ_ID", Int64.Type}, {"DIV_COMERCIAL_SEQ_ID", Int64.Type}, {"LOCAL_PORTO_SEQ_ID", Int64.Type}, {"EMB_SEQ_ID", Int64.Type}, {"NAVIO_SEQ_ID", Int64.Type}, {"SERVICO_SEQ_ID", Int64.Type}, {"MANOBRA_SEQ_ID", Int64.Type}, {"CLIENTE_SEQ_ID", Int64.Type}, {"OPERADOR_SEQ_ID", Int64.Type}, {"DONO_MANOBRA_SEQ_ID", Int64.Type}, {"OPER_ESPECIAL_SEQ_ID", Int64.Type}, {"GRUPO_CLIENTE_SEQ_ID", Int64.Type}, {"GRUPO_OPERADOR_SEQ_ID", Int64.Type}, {"GRUPO_DONO_MANOBRA_SEQ_ID", Int64.Type}, {"GRP_COMERC_ID_MOVIM_PORT", Int64.Type}, {"DT_OPER", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

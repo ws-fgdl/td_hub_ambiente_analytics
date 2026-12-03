@@ -1,0 +1,160 @@
+table 'DADOS SPO - RL_DW_VOLUME_RECEITA_ORC'
+	lineageTag: 5783b6db-1743-4e54-81c1-5bf56903bd6a
+
+	column ORIGEM
+		dataType: string
+		lineageTag: 5fa40c97-bd80-42e3-a7c0-557e0f173333
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNDADMGRP_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c810bfbc-5dc3-42c8-b356-74cc98cbe044
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID
+
+		annotation SummarizationSetBy = User
+
+	column NM_UNIDADE_ADMNT_GRUPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 5130e868-8684-45b1-8929-ce412c1abbb1
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: 2e38108c-9f19-4f39-902e-094dc0898c28
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_UNIDADE_ADMNT_GRUPO
+		dataType: string
+		lineageTag: 6de860c6-fb46-4d2b-86eb-146e58431f78
+		summarizeBy: none
+		sourceColumn: DSC_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_DIVISAO_SAP
+		dataType: string
+		lineageTag: bb1874e1-359f-4c72-b5e3-d73ba8c07682
+		summarizeBy: none
+		sourceColumn: COD_DIVISAO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_DIVISAO_SAP
+		dataType: string
+		lineageTag: 283c12b7-0216-4a4c-b72d-d3f601bdcf67
+		summarizeBy: none
+		sourceColumn: DSC_DIVISAO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO_MES
+		dataType: string
+		lineageTag: 8102c9bc-fd1e-4c8b-bf4b-4e9f2b272f2c
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO_MES_13
+		dataType: string
+		lineageTag: 02d64f7d-37c4-48c8-add4-1f0faa251029
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_MES_13
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO
+		dataType: string
+		lineageTag: c6ff84ef-9bd0-438a-8bf9-d7302585c05f
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_ANO_ANT
+		dataType: string
+		lineageTag: c7644a7e-76a7-4f63-8d89-4a977351774b
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_ANO_ANT
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_LABEL
+		dataType: string
+		lineageTag: c09ca7d3-e752-42ee-abe5-9973e2e036fe
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_MES
+		dataType: string
+		lineageTag: 3172725f-e8ce-4719-b260-ac6f2b0201df
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPETENCIA_MESNUM
+		dataType: int64
+		formatString: 0
+		lineageTag: 31a241b1-b9af-4c36-b428-eabd84132354
+		summarizeBy: none
+		sourceColumn: COMPETENCIA_MESNUM
+
+		annotation SummarizationSetBy = User
+
+	column DSC_CLASSIF_CLIENTE
+		dataType: string
+		lineageTag: fc514eab-c2ba-4e13-8586-d741a6848426
+		summarizeBy: none
+		sourceColumn: DSC_CLASSIF_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_VOLUME_ORCADO
+		dataType: double
+		lineageTag: 63b5fcd6-83ed-43f3-9651-ba1f993c6f24
+		summarizeBy: sum
+		sourceColumn: QTD_VOLUME_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_RECEITA_ORCADO
+		dataType: double
+		lineageTag: f00807bf-934b-471d-bdcf-4bc6e14061e3
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_ORCADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DADOS SPO - RL_DW_VOLUME_RECEITA_ORC' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.ORIGEM,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.UNDADMGRP_ID,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.NM_UNIDADE_ADMNT_GRUPO,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.FILIAL,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.DSC_UNIDADE_ADMNT_GRUPO,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COD_DIVISAO_SAP,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.DSC_DIVISAO_SAP,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO_MES,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO_MES_13,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_ANO_ANT,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_LABEL,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_MES,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.COMPETENCIA_MESNUM,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.DSC_CLASSIF_CLIENTE,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.QTD_VOLUME_ORCADO,#(lf)#(tab)RL_DW_VOLUME_RECEITA_ORC.VAL_RECEITA_ORCADO #(lf)From #(lf)#(tab)ADMBIRB.RL_DW_VOLUME_RECEITA_ORC RL_DW_VOLUME_RECEITA_ORC#(lf)", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT_GRUPO", Int64.Type}, {"COMPETENCIA_MESNUM", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

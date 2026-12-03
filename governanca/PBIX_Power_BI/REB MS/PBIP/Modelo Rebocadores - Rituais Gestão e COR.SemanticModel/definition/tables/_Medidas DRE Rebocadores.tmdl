@@ -1,0 +1,588 @@
+table '_Medidas DRE Rebocadores'
+	lineageTag: eaa81380-10ab-48d9-9a59-d4ed6bb799d1
+
+	measure Slicer_Possui_DRE_Rebocadores_Sim_Não = ```
+			
+						var retorno = INT(NOT ISEMPTY ( '_Medidas DRE Rebocadores' ))
+						return if(retorno = 1, "Sim", "Não")
+			```
+		lineageTag: 56135c32-c47e-4237-bfd3-e273d71c4905
+
+	measure 'Margem Ebitda Rlz Mes' = if(  sum('_Medidas DRE Rebocadores'[Receita Líquida Rlz Mes])     <> 0 , sum('_Medidas DRE Rebocadores'[Ebitda Rlz Mes])  / sum('_Medidas DRE Rebocadores'[Receita Líquida Rlz Mes]), Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 523b2f02-0c77-422e-8f44-62f309a3199b
+
+	measure 'Margem Ebitda Orc Mes' = if( sum('_Medidas DRE Rebocadores'[Receita Líquida Orc Mes])   <> 0 , sum('_Medidas DRE Rebocadores'[Ebitda Orc Mes])  / sum('_Medidas DRE Rebocadores'[Receita Líquida Orc Mes]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: de4f7b10-a433-473b-bb76-b63a37dab111
+
+	measure 'Margem Ebitda Orc ex VC Mes' = if( sum('_Medidas DRE Rebocadores'[Receita Líquida Orc ex VC Mes])   <> 0 , sum('_Medidas DRE Rebocadores'[Ebitda Orc ex VC Mes])  / sum('_Medidas DRE Rebocadores'[Receita Líquida Orc ex VC Mes]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c4e33a78-0c7e-49c8-afde-e5a36bc01404
+
+	measure 'Margem Ebitda Rlz YTD' = if( sum('_Medidas DRE Rebocadores'[Receita Líquida Rlz YTD])   <> 0 , sum('_Medidas DRE Rebocadores'[Ebitda Rlz YTD])  / sum('_Medidas DRE Rebocadores'[Receita Líquida Rlz YTD]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cff71909-0fb6-4277-b52a-b3ff42f4621a
+
+	measure 'Margem Ebitda Orc YTD' = if( sum('_Medidas DRE Rebocadores'[Receita Líquida Orc YTD])   <> 0 , sum('_Medidas DRE Rebocadores'[Ebitda Orc YTD])  / sum('_Medidas DRE Rebocadores'[Receita Líquida Orc YTD]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f9b2ab9-f520-449a-aa20-444b275b1901
+
+	measure 'Margem Ebitda Orc ex VC YTD' = if( sum('_Medidas DRE Rebocadores'[Receita Líquida Orc ex VC YTD])   <> 0 , sum('_Medidas DRE Rebocadores'[Ebitda Orc ex VC YTD])  / sum('_Medidas DRE Rebocadores'[Receita Líquida Orc ex VC YTD]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4cd6e2cd-6be0-4bbc-af4f-cba0ed37d49e
+
+	measure 'Dedução de Receita Rlz Mes' = if( sum('_Medidas DRE Rebocadores'[Impostos Efetivos Rlz Mes])   <> 0 , sum('_Medidas DRE Rebocadores'[Receita Bruta Rlz Mes])  / sum('_Medidas DRE Rebocadores'[Impostos Efetivos Rlz Mes]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fc14d8d6-c79c-47b1-9a35-f5659cf57714
+
+	measure 'Dedução de Receita Orc Mes' = if( sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc Mes])   <> 0 , sum('_Medidas DRE Rebocadores'[Receita Bruta Orc Mes])  / sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc Mes]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 17014838-c4c0-4136-8827-36b0a51fde94
+
+	measure 'Dedução de Receita Orc ex VC Mes' = if( sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc ex.VC Mes])   <> 0 , sum('_Medidas DRE Rebocadores'[Receita Bruta Orc ex VC Mes])  / sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc ex.VC Mes]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: db683923-0957-4737-ad7c-064b5b08332d
+
+	measure 'Dedução de Receita Rlz YTD' = if( sum('_Medidas DRE Rebocadores'[Impostos Efetivos Rlz YTD])   <> 0 , sum('_Medidas DRE Rebocadores'[Receita Bruta Rlz YTD])  / sum('_Medidas DRE Rebocadores'[Impostos Efetivos Rlz YTD]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 46c304fe-def9-4e64-85ed-790a99b4f4f0
+
+	measure 'Dedução de Receita Orc YTD' = if( sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc YTD])   <> 0 , sum('_Medidas DRE Rebocadores'[Receita Bruta Orc YTD])  / sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc YTD]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 418f6f74-8b39-4f7f-81b3-c3849c81ce1a
+
+	measure 'Dedução de Receita Orc ex VC YTD' = if( sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc ex.VC YTD])   <> 0 , sum('_Medidas DRE Rebocadores'[Receita Bruta Orc ex VC YTD])  / sum('_Medidas DRE Rebocadores'[Impostos Efetivos Orc ex.VC YTD]) , Blank())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f2960008-3882-4472-a357-b970afe16756
+
+	measure 'Var DRE Mes' = ```
+			
+			        if( 
+			        SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes]) <> 0
+			        ,
+			                SWITCH (TRUE, 
+			                        SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes]) && MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 
+			                            9, 
+			                            3, 
+			                            209, 
+			                            10, 
+			                            16, 
+			                            1, 
+			                            207 }
+			                        ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes])) - 1)
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) < SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 
+			                            9, 
+			                            3, 
+			                            209, 
+			                            10, 
+			                            16, 
+			                            1, 
+			                            207 } )
+			                        ,if(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes])) - 1 > 0 
+									    ,(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes])) - 1) * -1
+			                            ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes])) - 1
+			                            )
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 
+			                            9, 
+			                            3, 
+			                            209, 
+			                            10, 
+			                            16, 
+			                            1, 
+			                            207 } )
+			                        ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes])) - 1)
+			                        ,/*ELSE*/ DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc Mes])) - 1
+			                )/* fim switch */
+			        ,0
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2f3c9361-29d3-482f-8864-650d4e75e57f
+
+	measure 'Var DRE YTD' = ```
+			
+			    if( 
+			        SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD]) <> 0
+			        ,
+			                SWITCH (TRUE  
+			                    ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD]) && MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 }
+			                        ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD])) - 1)
+			                    ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) < SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 } )
+			                        ,if(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD])) - 1 > 0 
+									    ,(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD])) - 1) * -1
+			                            ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD])) - 1
+			                            )
+			                    ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 } )
+			                        ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD])) - 1)
+			                    ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc YTD])) - 1
+			                )
+			        , 0
+			    )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: eb224424-add1-450f-bc9d-0021b9ff4cae
+
+	measure 'Var DRE exc VC Mes' = ```
+			
+			    if( 
+			        SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes]) <> 0
+			        ,
+			                SWITCH (TRUE   
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes]) && MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 }
+			                            ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes])) - 1)
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) < SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 } )
+			                            ,if(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes])) - 1 > 0 
+										    ,(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes])) - 1) * -1
+			                                ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes])) - 1
+			                               )
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 } )
+			                            ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes])) - 1)
+			                        ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz Mes]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC Mes])) - 1
+			                )
+			        ,0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f38ccc8-577b-4cc5-9f12-929b985aae8c
+
+	measure 'Var DRE exc VC YTD' = ```
+			
+			    if( 
+			        SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD]) <> 0
+			        ,
+			                SWITCH (TRUE  
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD]) && MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 }
+			                            ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD])) - 1)
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) < SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 } )
+			                            ,if(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD])) - 1 > 0 
+										    ,(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD])) - 1) * -1
+			                                ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD])) - 1
+			                               )
+			                        ,SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) > SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD]) && NOT ( MIN('_Medidas DRE Rebocadores'[LINHA_DRE_SEQ_ID]) IN { 9, 3, 209, 10, 16, 1, 207 } )
+			                            ,ABS(DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD])) - 1)
+			                        ,DIVIDE(SUM('_Medidas DRE Rebocadores'[Vl DRE Rlz YTD]) , SUM('_Medidas DRE Rebocadores'[Vl DRE Orc exc VC YTD])) - 1
+			                )
+			        , 0
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 28e1e758-1b99-4cbe-8a40-1c8225a13bef
+
+	column 'Vl DRE Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e2d13221-864f-4fc5-8d5f-402233d33372
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fd2ead3f-4549-43ce-857c-b951e1137981
+		summarizeBy: sum
+		sourceColumn: Vl DRE Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1eb1d8a4-4547-48e9-b69d-e32cb4f3e513
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eaebccf1-7338-4662-b877-bbeda0b3facc
+		summarizeBy: sum
+		sourceColumn: Vl DRE Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Orc PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 52d115b5-8d79-4ec4-8672-574fc4017ab2
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Rlz PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 89180813-41fe-4e9b-9460-7bbfa2907777
+		summarizeBy: sum
+		sourceColumn: Vl DRE Rlz PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Orc PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 565c4b8b-0551-42d8-9ff1-315853440734
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Rlz PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec1de770-8556-4e25-aa25-4f5dd6c0f607
+		summarizeBy: sum
+		sourceColumn: Vl DRE Rlz PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dolar Médio Real'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0e9c6f26-54b0-4369-b931-15e44577c29c
+		summarizeBy: none
+		sourceColumn: Dolar Médio Real
+
+		annotation SummarizationSetBy = User
+
+	column 'Dolar Médio Orçamento'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aaff6338-0c76-47d4-a470-5691ca89477f
+		summarizeBy: none
+		sourceColumn: Dolar Médio Orçamento
+
+		annotation SummarizationSetBy = User
+
+	column 'Perc Dólar'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6067e467-4cb4-4f5d-b14a-9edd78e7bd28
+		summarizeBy: none
+		sourceColumn: Perc Dólar
+
+		annotation SummarizationSetBy = User
+
+	column 'Vl DRE Orc exc VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3355c8bd-61cc-451a-98bc-f4e586b160e4
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc exc VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Orc exc VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b7494cd-abad-478c-aa7e-b3fcb7bf5b3e
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc exc VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Orc exc VC PY'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3527e31b-19bd-4ee6-85d9-6e06f3b1dba3
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc exc VC PY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vl DRE Orc exc VC PYYTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9347c358-cab3-4b36-bf95-1204d141a323
+		summarizeBy: sum
+		sourceColumn: Vl DRE Orc exc VC PYYTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f0a53859-942e-4740-8015-b454c6324a42
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 549b533b-37c0-4fee-bc8d-9d813ac23bc2
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINHA_DRE_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cc913309-d6b7-463b-9ddb-44266b96377f
+		summarizeBy: none
+		sourceColumn: LINHA_DRE_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INCL
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 26eca9b1-0ae9-446b-951f-e02d59d472d9
+		summarizeBy: none
+		sourceColumn: DAT_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column USU_INCL
+		dataType: string
+		lineageTag: ec92c294-96c5-490d-ae04-b7d52ab07feb
+		summarizeBy: none
+		sourceColumn: USU_INCL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_DEPTO
+		dataType: string
+		lineageTag: f179a1ce-5aa4-4551-961e-3caa480447bb
+		summarizeBy: none
+		sourceColumn: COD_DEPTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Líquida Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b85efd75-5476-4ddd-929a-e9bdaf8aeced
+		summarizeBy: sum
+		sourceColumn: Receita Líquida Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Líquida Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a40a2c50-9e2e-4f29-9eae-381277bdeed2
+		summarizeBy: sum
+		sourceColumn: Receita Líquida Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Líquida Orc ex VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 99b7057b-ff30-4213-90a6-26ad0c2b6aa3
+		summarizeBy: sum
+		sourceColumn: Receita Líquida Orc ex VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Líquida Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 499f36e1-743d-4470-adca-fe8fe70b8246
+		summarizeBy: sum
+		sourceColumn: Receita Líquida Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Líquida Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 85fd53fc-2bce-41a9-8f94-88951763ff2a
+		summarizeBy: sum
+		sourceColumn: Receita Líquida Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Líquida Orc ex VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 60d71518-dcc8-412d-b968-309660223535
+		summarizeBy: sum
+		sourceColumn: Receita Líquida Orc ex VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Bruta Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eed10867-f692-4918-80f0-814368215dfe
+		summarizeBy: sum
+		sourceColumn: Receita Bruta Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Bruta Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 46123b67-2ebf-4650-8b07-e38b4f4f41b9
+		summarizeBy: sum
+		sourceColumn: Receita Bruta Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Bruta Orc ex VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e7ce297d-d1d4-43ac-899d-a781b91a6b9b
+		summarizeBy: sum
+		sourceColumn: Receita Bruta Orc ex VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Bruta Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7e1f9090-0b30-4d96-a384-2e0593143d8e
+		summarizeBy: sum
+		sourceColumn: Receita Bruta Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Bruta Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 14235ada-ee1b-4f3f-84ea-0d19712220e2
+		summarizeBy: sum
+		sourceColumn: Receita Bruta Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receita Bruta Orc ex VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 94d22922-2362-4eea-99ef-133d6a5b5a28
+		summarizeBy: sum
+		sourceColumn: Receita Bruta Orc ex VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impostos Efetivos Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c28e4964-4dfd-411a-a26d-1182670234b9
+		summarizeBy: sum
+		sourceColumn: Impostos Efetivos Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impostos Efetivos Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 25d2852c-1376-4b27-a453-b6141cf17b94
+		summarizeBy: sum
+		sourceColumn: Impostos Efetivos Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impostos Efetivos Orc ex.VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 74f82c5a-a65e-43c7-ae87-1060c97dd72d
+		summarizeBy: sum
+		sourceColumn: Impostos Efetivos Orc ex.VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impostos Efetivos Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e50ee62a-5f5a-4004-9bba-b456617d2ca4
+		summarizeBy: sum
+		sourceColumn: Impostos Efetivos Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impostos Efetivos Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bbf21477-7e43-45f8-b426-737d85159c63
+		summarizeBy: sum
+		sourceColumn: Impostos Efetivos Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impostos Efetivos Orc ex.VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 845017f5-d989-448d-b41c-56b752620590
+		summarizeBy: sum
+		sourceColumn: Impostos Efetivos Orc ex.VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ebitda Rlz Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2c2c6104-8e5d-42b4-a47d-36e7f1f6a3e4
+		summarizeBy: sum
+		sourceColumn: Ebitda Rlz Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ebitda Orc Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8950a41c-4936-4a45-845e-aac21d903663
+		summarizeBy: sum
+		sourceColumn: Ebitda Orc Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ebitda Orc ex VC Mes'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 768466f1-d28d-47a3-8b5c-fd29ba479e16
+		summarizeBy: sum
+		sourceColumn: Ebitda Orc ex VC Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ebitda Rlz YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f4999010-fc56-480e-89ee-3c5df848e121
+		summarizeBy: sum
+		sourceColumn: Ebitda Rlz YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ebitda Orc YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 15b9a34f-322e-4341-bb37-3c417a1a8473
+		summarizeBy: sum
+		sourceColumn: Ebitda Orc YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ebitda Orc ex VC YTD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8c41145c-aa06-46ac-a00a-7034e498ee82
+		summarizeBy: sum
+		sourceColumn: Ebitda Orc ex VC YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas DRE Rebocadores' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="WITH #(lf)DRE_Rebocadores AS #(lf)    (#(lf)    SELECT#(lf)        D.*, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    209, #(lf)                    10, #(lf)                    3 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS Receita_Liquida_Rlz_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    209, #(lf)                    10, #(lf)                    3 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS Receita_Liquida_Orc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    209, #(lf)                    10, #(lf)                    3 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_MES#(lf)            ELSE 0#(lf)        END AS Receita_Liquida_Orc_exvc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    209, #(lf)                    10, #(lf)                    3 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS Receita_Liquida_Rlz_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    209, #(lf)                    10, #(lf)                    3 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS  Receita_Liquida_Orc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    209, #(lf)                    10, #(lf)                    3 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_YTD#(lf)            ELSE 0#(lf)        END AS  Receita_Liquida_Orc_exvc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    9 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS  Receita_Bruta_Rlz_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    9 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS  Receita_Bruta_Orc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    9 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_MES#(lf)            ELSE 0#(lf)        END AS  Receita_Bruta_Orc_exvc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    9 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS  Receita_Bruta_Rlz_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    9 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS  Receita_Bruta_Orc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    9 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_YTD#(lf)            ELSE 0#(lf)        END AS  Receita_Bruta_Orc_exvc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    889 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS  Impostos_Efetivos_Rlz_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    889 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS Impostos_Efetivos_Orc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    889 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_MES#(lf)            ELSE 0#(lf)        END AS Impostos_Efetivos_Orc_exvc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    889 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS Impostos_Efetivos_Rlz_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    889 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS Impostos_Efetivos_Orc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    889 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_YTD#(lf)            ELSE 0#(lf)        END AS Impostos_Efetivos_Orc_exvc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    1, #(lf)                    207 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_MES#(lf)            ELSE 0#(lf)        END AS Ebitda_Rlz_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    1, #(lf)                    207 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_MES#(lf)            ELSE 0#(lf)        END AS Ebitda_Orc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    1, #(lf)                    207 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_MES#(lf)            ELSE 0#(lf)        END AS Ebitda_Orc_exvc_Mes, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    1, #(lf)                    207 )#(lf)                THEN#(lf)                    VALOR_DRE_REALIZADO_YTD#(lf)            ELSE 0#(lf)        END AS Ebitda_Rlz_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    1, #(lf)                    207 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_YTD#(lf)            ELSE 0#(lf)        END AS Ebitda_Orc_YTD, #(lf)        CASE #(lf)            WHEN #(lf)                D.LINHA_DRE_SEQ_ID IN ( #(lf)                    1, #(lf)                    207 )#(lf)                THEN#(lf)                    VALOR_DRE_ORCADO_USD_REAL_YTD#(lf)            ELSE 0#(lf)        END AS Ebitda_Orc_exvc_YTD#(lf)    FROM#(lf)        ADMBIRB.RL_DW_FATO_DRE_REBOCADORES2 D#(lf)    )#(lf)SELECT#(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_MES AS ""Vl DRE Orc Mes"", #(lf)    DRE_Rebocadores.VALOR_DRE_REALIZADO_MES AS ""Vl DRE Rlz Mes"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_YTD AS ""Vl DRE Orc YTD"", #(lf)    DRE_Rebocadores.VALOR_DRE_REALIZADO_YTD AS ""Vl DRE Rlz YTD"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_PY AS ""Vl DRE Orc PY"", #(lf)    DRE_Rebocadores.VALOR_DRE_REALIZADO_PY AS ""Vl DRE Rlz PY"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_PYYTD AS ""Vl DRE Orc PYYTD"", #(lf)    DRE_Rebocadores.VALOR_DRE_REALIZADO_PYYTD AS ""Vl DRE Rlz PYYTD"", #(lf)    DRE_Rebocadores.USD_MEDIO_RLZ AS ""Dolar Médio Real"", #(lf)    DRE_Rebocadores.USD_MEDIO_ORC AS ""Dolar Médio Orçamento"", #(lf)    DRE_Rebocadores.PERCENTUAL_PACOTE_USD AS ""Perc Dólar"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_USD_REAL_MES AS ""Vl DRE Orc exc VC Mes"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_USD_REAL_YTD AS ""Vl DRE Orc exc VC YTD"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_USD_REAL_PY AS ""Vl DRE Orc exc VC PY"", #(lf)    DRE_Rebocadores.VALOR_DRE_ORCADO_USD_REAL_PYTD AS ""Vl DRE Orc exc VC PYYTD"", #(lf)    DRE_Rebocadores.TEMPO_ID AS ""TEMPO_ID"", #(lf)    DRE_Rebocadores.FILIAL_SEQ_ID AS ""FILIAL_SEQ_ID"", #(lf)    DRE_Rebocadores.LINHA_DRE_SEQ_ID AS ""LINHA_DRE_SEQ_ID"", #(lf)    DRE_Rebocadores.DAT_INCL AS ""DAT_INCL"", #(lf)    DRE_Rebocadores.USU_INCL AS ""USU_INCL"", #(lf)    DRE_Rebocadores.COD_DEPTO AS ""COD_DEPTO"", #(lf)    DRE_Rebocadores.Receita_Liquida_Rlz_Mes AS ""Receita Líquida Rlz Mes"", #(lf)    DRE_Rebocadores.Receita_Liquida_Orc_Mes AS ""Receita Líquida Orc Mes"", #(lf)    DRE_Rebocadores.Receita_Liquida_Orc_exvc_Mes AS ""Receita Líquida Orc ex VC Mes"", #(lf)    DRE_Rebocadores.Receita_Liquida_Rlz_YTD AS ""Receita Líquida Rlz YTD"", #(lf)    DRE_Rebocadores.Receita_Liquida_Orc_YTD AS ""Receita Líquida Orc YTD"", #(lf)    DRE_Rebocadores.Receita_Liquida_Orc_exvc_YTD AS ""Receita Líquida Orc ex VC YTD"", #(lf)    DRE_Rebocadores.Receita_Bruta_Rlz_Mes AS ""Receita Bruta Rlz Mes"", #(lf)    DRE_Rebocadores.Receita_Bruta_Orc_Mes AS ""Receita Bruta Orc Mes"", #(lf)    DRE_Rebocadores.Receita_Bruta_Orc_exvc_Mes AS ""Receita Bruta Orc ex VC Mes"", #(lf)    DRE_Rebocadores.Receita_Bruta_Rlz_YTD AS ""Receita Bruta Rlz YTD"", #(lf)    DRE_Rebocadores.Receita_Bruta_Orc_YTD AS ""Receita Bruta Orc YTD"", #(lf)    DRE_Rebocadores.Receita_Bruta_Orc_exvc_YTD AS ""Receita Bruta Orc ex VC YTD"", #(lf)    DRE_Rebocadores.Impostos_Efetivos_Rlz_Mes AS ""Impostos Efetivos Rlz Mes"", #(lf)    DRE_Rebocadores.Impostos_Efetivos_Orc_Mes AS ""Impostos Efetivos Orc Mes"", #(lf)    DRE_Rebocadores.Impostos_Efetivos_Orc_exvc_Mes AS ""Impostos Efetivos Orc ex.VC Mes"", #(lf)    DRE_Rebocadores.Impostos_Efetivos_Rlz_YTD AS ""Impostos Efetivos Rlz YTD"", #(lf)    DRE_Rebocadores.Impostos_Efetivos_Orc_YTD AS ""Impostos Efetivos Orc YTD"", #(lf)    DRE_Rebocadores.Impostos_Efetivos_Orc_exvc_YTD AS ""Impostos Efetivos Orc ex.VC YTD"", #(lf)    DRE_Rebocadores.Ebitda_Rlz_Mes AS ""Ebitda Rlz Mes"", #(lf)    DRE_Rebocadores.Ebitda_Orc_Mes AS ""Ebitda Orc Mes"", #(lf)    DRE_Rebocadores.Ebitda_Orc_exvc_Mes AS ""Ebitda Orc ex VC Mes"", #(lf)    DRE_Rebocadores.Ebitda_Rlz_YTD AS ""Ebitda Rlz YTD"", #(lf)    DRE_Rebocadores.Ebitda_Orc_YTD AS ""Ebitda Orc YTD"", #(lf)    DRE_Rebocadores.Ebitda_Orc_exvc_YTD AS ""Ebitda Orc ex VC YTD""#(lf)#(lf)FROM#(lf)    DRE_Rebocadores ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

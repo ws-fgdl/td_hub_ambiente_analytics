@@ -1,0 +1,51 @@
+table 'Dim Porto'
+	lineageTag: f7b949e3-2e72-4334-924b-b41a6ca29be4
+
+	column PORTO
+		dataType: string
+		lineageTag: 0c414acb-599a-4a6c-8f28-cadfa3a60d8c
+		summarizeBy: none
+		sourceColumn: PORTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORTO_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d47d3802-74a0-4417-9671-7b3b0efe3c16
+		summarizeBy: none
+		sourceColumn: PORTO_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORTO_ID
+		dataType: string
+		lineageTag: 31a63fb0-f1f2-4309-9312-618d48b4e552
+		summarizeBy: none
+		sourceColumn: PORTO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7585bdf5-e496-4562-87bb-0107cad2f026
+		summarizeBy: count
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Porto' = m
+		mode: import
+		queryGroup: 'Rituais Gestão'
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    Dim_Porto.PORTO AS Porto, #(lf)    Dim_Porto.PORTO_SEQ_ID AS PORTO_SEQ_ID, #(lf)    Dim_Porto.PORTO_ID AS PORTO_ID, #(lf)    Dim_Porto.FILIAL_SEQ_ID AS FILIAL_SEQ_ID#(lf)FROM#(lf)     ADMBIRB.RL_DW_DIM_PORTO Dim_Porto", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"PORTO_SEQ_ID", Int64.Type}, {"FILIAL_SEQ_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

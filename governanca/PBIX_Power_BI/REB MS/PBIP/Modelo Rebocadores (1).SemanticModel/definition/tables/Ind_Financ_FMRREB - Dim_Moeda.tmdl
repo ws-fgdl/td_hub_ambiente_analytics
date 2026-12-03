@@ -1,0 +1,41 @@
+table 'Ind_Financ_FMRREB - Dim_Moeda'
+	lineageTag: adeebfd0-3875-4b38-aaf0-02539533c8de
+
+	column COD_MOEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 43942e62-f467-43bd-a60c-f9d7cef53ef5
+		summarizeBy: none
+		sourceColumn: COD_MOEDA
+
+		annotation SummarizationSetBy = User
+
+	column MOEDA
+		dataType: string
+		lineageTag: b8579f01-d9de-4db9-855b-195dd2c8af51
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MOEDA
+		dataType: string
+		lineageTag: 338e0408-9a4d-44e0-b62e-1dc3640a4fb9
+		summarizeBy: none
+		sourceColumn: DESC_MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Moeda' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_INDIC_FINANC.INDFNN_ID AS Cod_Moeda, #(lf)    BI_INDIC_FINANC.CD_INDC_FINANC AS Moeda, #(lf)    BI_INDIC_FINANC.DSC_INDC_FINANC AS Desc_Moeda#(lf)FROM#(lf)    ADMBSIN2.BI_INDIC_FINANC BI_INDIC_FINANC", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

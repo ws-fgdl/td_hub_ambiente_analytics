@@ -1,0 +1,43 @@
+table 'Ind_Financ_FMRREB - Dim_Tipo_Servico'
+	lineageTag: 34c9b6c9-0a69-4128-8bdc-9413135bdbb7
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6200dbe5-7919-4815-8c85-47645e833f6e
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_SERVICO
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c72171c-aeee-4160-a6a5-f3c6b9f6430e
+		summarizeBy: none
+		sourceColumn: COD_SERVICO
+
+		annotation SummarizationSetBy = User
+
+	column DESC_SERVICO
+		dataType: string
+		lineageTag: d989abf0-8f38-4424-96ae-3f5b1b155005
+		summarizeBy: none
+		sourceColumn: DESC_SERVICO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ind_Financ_FMRREB - Dim_Tipo_Servico' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    BI_TIPO_SERVICO0.TPOSRV_ID AS Id, #(lf)    BI_TIPO_SERVICO0.TPOSRV_RB AS Cod_Servico, #(lf)    BI_TIPO_SERVICO0.DSC AS Desc_Servico#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        BI_TIPO_SERVICO.TPOSRV_ID, #(lf)        BI_TIPO_SERVICO.TPOSRV_RB, #(lf)        BI_TIPO_SERVICO.DSC#(lf)    FROM#(lf)        ADMBSIN2.BI_TIPO_SERVICO BI_TIPO_SERVICO#(lf)    ) BI_TIPO_SERVICO0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"COD_SERVICO", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

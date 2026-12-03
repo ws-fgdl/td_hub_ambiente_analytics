@@ -1,0 +1,52 @@
+table BI_DOLAR_MEDIO
+	lineageTag: 13dea481-a5df-4420-a6a8-02db48578927
+
+	column DT_REFER
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 48ca5088-39a3-4750-b671-2092d53555db
+		summarizeBy: none
+		sourceColumn: DT_REFER
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_REAL
+		dataType: double
+		lineageTag: 98452683-664a-4427-bd88-0919b331493e
+		summarizeBy: none
+		sourceColumn: VALOR_REAL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TEMPO_ID
+		dataType: string
+		lineageTag: e994bfc2-cad4-4853-99b5-23fb2e0cdfde
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_COMPETENCIA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 19a5db00-94dc-4f0f-b155-c484467fa4ac
+		summarizeBy: none
+		sourceColumn: DT_COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_DOLAR_MEDIO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_DOLAR_MEDIO.DT_REFER,#(lf)#(tab)BI_DOLAR_MEDIO.VALOR_REAL,#(lf)#(tab)TO_CHAR(BI_DOLAR_MEDIO.DT_REFER,'YYYYMMDD') AS TEMPO_ID#(lf),trunc(DT_REFER , 'MM') dt_competencia #(lf)From #(lf)#(tab)ADMBSIN2.BI_DOLAR_MEDIO  BI_DOLAR_MEDIO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+table BI_TIPO_SERVICO
+	lineageTag: 890254ae-ef5e-4a76-b7dc-d1b1e2db7076
+
+	column TPOSRV_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b5e3c96-e043-47e0-a26c-b5cf29f84e18
+		summarizeBy: none
+		sourceColumn: TPOSRV_ID
+
+		annotation SummarizationSetBy = User
+
+	column TPOSRV_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 51f449eb-6763-4945-b9bc-c85fe7177e7d
+		summarizeBy: none
+		sourceColumn: TPOSRV_RB
+
+		annotation SummarizationSetBy = User
+
+	column DSC_TPOSRV
+		dataType: string
+		lineageTag: d26f2894-f3f8-42e1-8a06-8b2bcbda5b67
+		summarizeBy: none
+		sourceColumn: DSC_TPOSRV
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BI_TIPO_SERVICO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select  * #(lf) from  ADMBSIN2.BI_TIPO_SERVICO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"TPOSRV_ID", Int64.Type}, {"TPOSRV_RB", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DSC", "DSC_TPOSRV"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

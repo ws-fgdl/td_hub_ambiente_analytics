@@ -1,0 +1,60 @@
+table 'Ind_Financ_FMRREB - Dim_Filial'
+	lineageTag: 0fc7c73c-ad0e-4971-b394-b2ae757292af
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b767e8e7-27af-42c1-b5dd-6636e9793031
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 551b02ea-20e5-4fae-9f6d-778ab4d2f2ae
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: 1aba5b7f-8ecd-4155-bd63-e006b5d63f06
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_ATIVO
+		dataType: string
+		lineageTag: 55643617-bcbb-4696-a3f2-53edea21f494
+		summarizeBy: none
+		sourceColumn: FLAG_ATIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEM_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ece0106-0556-4acb-bad2-bb50518306ee
+		summarizeBy: none
+		sourceColumn: ORDEM_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	partition 'Ind_Financ_FMRREB - Dim_Filial' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_PARAM_FILIAL0.NUM_PARAM_FILIAL AS Id, #(lf)    RL_PARAM_FILIAL0.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_PARAM_FILIAL0.DSC_FILIAL AS Filial, #(lf)    RL_PARAM_FILIAL0.FLG_ATIVO AS Flag_Ativo, #(lf)    RL_PARAM_FILIAL0.ORDEM_PARAM_FILIAL AS Ordem_Filial#(lf)FROM#(lf)    (#(lf)    SELECT#(lf)        RL_PARAM_FILIAL.NUM_PARAM_FILIAL, #(lf)        RL_PARAM_FILIAL.NM_UNIDADE_ADMNT, #(lf)        RL_PARAM_FILIAL.DSC_FILIAL, #(lf)        RL_PARAM_FILIAL.ORDEM_PARAM_FILIAL, #(lf)        RL_PARAM_FILIAL.FLG_ATIVO#(lf)    FROM#(lf)        ADMBIRB.RL_PARAM_FILIAL RL_PARAM_FILIAL#(lf)    ) RL_PARAM_FILIAL0 ", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"ORDEM_FILIAL", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

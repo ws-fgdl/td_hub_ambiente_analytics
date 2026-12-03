@@ -1,0 +1,25 @@
+table 'Percentual SAC SAP SGQ - Tipo'
+	lineageTag: f9ca5659-d01c-4460-a901-7c5b88c2a79c
+
+	column DSC_TIPO
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: ac3371db-154a-47a4-9b37-cd313002ebbc
+		summarizeBy: none
+		sourceColumn: DSC_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Percentual SAC SAP SGQ - Tipo' = m
+		mode: directQuery
+		queryGroup: Compartilhado
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="    SELECT DISTINCT #(lf)        CASE #(lf)            WHEN RL_VW_INDIC_PROCESS_SAC_SAP.TIPO = 'I' THEN 'Implementação'#(lf)            ELSE 'Aprovação'#(lf)        END AS DSC_TIPO #(lf)    FROM#(lf)        ADMREBL.RL_VW_INDIC_PROCESS_SAC_SAP RL_VW_INDIC_PROCESS_SAC_SAP #(lf)    order by 1", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 5, 0)])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

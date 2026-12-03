@@ -1,0 +1,106 @@
+table 'Ind_Financ_FMRREB - Medidas_Oper_Especiais'
+	lineageTag: 5aa71353-27e7-4606-8442-5cbabcb921c5
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 09b522b5-721c-4d60-86df-30652e607077
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column COD_EMBARCACAO
+		dataType: int64
+		formatString: 0
+		lineageTag: 1288c5ab-33eb-4be0-8865-b8f130a96927
+		summarizeBy: none
+		sourceColumn: COD_EMBARCACAO
+
+		annotation SummarizationSetBy = User
+
+	column COD_FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ca068c5-6535-451d-9f3e-b6d3c4d92e35
+		summarizeBy: none
+		sourceColumn: COD_FILIAL
+
+		annotation SummarizationSetBy = User
+
+	column COD_GRUPO_CLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 951b4c10-a725-4823-be70-368d782392ee
+		summarizeBy: none
+		sourceColumn: COD_GRUPO_CLIENTE
+
+		annotation SummarizationSetBy = User
+
+	column COD_NAVIO
+		dataType: int64
+		formatString: 0
+		lineageTag: dc5d7b5c-5371-4ede-9099-2dddd8a1a850
+		summarizeBy: none
+		sourceColumn: COD_NAVIO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TEMPO
+		dataType: int64
+		formatString: 0
+		lineageTag: d0906d5e-8511-4093-9cbc-00244e7f06f7
+		summarizeBy: none
+		sourceColumn: COD_TEMPO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TIPO_SEVICO
+		dataType: int64
+		formatString: 0
+		lineageTag: 460e301f-4b2d-44c2-bb26-425e54f4beec
+		summarizeBy: none
+		sourceColumn: COD_TIPO_SEVICO
+
+		annotation SummarizationSetBy = User
+
+	column COD_TP_OPER_ESPECIAIS
+		dataType: string
+		lineageTag: 3c6b26be-6bd0-49e4-8c49-2c67082efca1
+		summarizeBy: none
+		sourceColumn: COD_TP_OPER_ESPECIAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_OPER_ESPECIAIS
+		dataType: string
+		lineageTag: 6874ab7a-2c91-4d18-b240-7e6d0a185973
+		summarizeBy: none
+		sourceColumn: DESC_OPER_ESPECIAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_OPER_ESPECIAIS
+		dataType: double
+		lineageTag: 8455fcac-1cd5-4c69-a7ee-ec2b670aec31
+		summarizeBy: sum
+		sourceColumn: VALOR_OPER_ESPECIAIS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Ind_Financ_FMRREB - Medidas_Oper_Especiais' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="SELECT#(lf)    RL_DW_OPER_ESPECIAIS.NM_OPER_ESPECIAIS AS Id, #(lf)    RL_DW_OPER_ESPECIAIS.EMB_ID AS Cod_Embarcacao, #(lf)    RL_DW_OPER_ESPECIAIS.NM_UNIDADE_ADMNT AS Cod_Filial, #(lf)    RL_DW_OPER_ESPECIAIS.NUM_GRUPO_CLIENTE AS Cod_Grupo_Cliente, #(lf)    RL_DW_OPER_ESPECIAIS.NAVIO_ID AS Cod_Navio, #(lf)    RL_DW_OPER_ESPECIAIS.TEMPO_ID AS Cod_Tempo, #(lf)    RL_DW_OPER_ESPECIAIS.TPOSRV_ID AS Cod_Tipo_Sevico, #(lf)    RL_DW_OPER_ESPECIAIS.TP_OPER_ESPECIAIS AS Cod_Tp_Oper_Especiais, #(lf)    DECODE(RL_DW_OPER_ESPECIAIS.TP_OPER_ESPECIAIS, 'S', 'Spot', 'C', 'Contrato') AS Desc_Oper_Especiais, #(lf)    RL_DW_OPER_ESPECIAIS.VAL_OPER_ESPECIAIS AS Valor_Oper_Especiais#(lf)FROM#(lf)    ADMBIRB.RL_DW_OPER_ESPECIAIS RL_DW_OPER_ESPECIAIS", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}, {"COD_EMBARCACAO", Int64.Type}, {"COD_FILIAL", Int64.Type}, {"COD_GRUPO_CLIENTE", Int64.Type}, {"COD_NAVIO", Int64.Type}, {"COD_TIPO_SEVICO", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

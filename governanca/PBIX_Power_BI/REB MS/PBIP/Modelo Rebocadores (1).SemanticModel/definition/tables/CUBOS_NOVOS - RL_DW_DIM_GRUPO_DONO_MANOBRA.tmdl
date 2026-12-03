@@ -1,0 +1,67 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_DONO_MANOBRA'
+	lineageTag: 4a72953d-22e8-4371-a0df-9a2c8dae22b8
+
+	column GRUPO_DONO_MANOBRA_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e8f266d-1e9a-4a97-8e00-f2b9067f28dc
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_DONO_MANOBRA_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c527985-fd9a-4181-bb8c-03b1b61ba67d
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_DONO_MANOBRA
+		dataType: string
+		lineageTag: 5899f9e5-f53a-4079-a523-40cb84d85d82
+		summarizeBy: none
+		sourceColumn: GRUPO_DONO_MANOBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA_WS = SWITCH('CUBOS_NOVOS - RL_DW_DIM_GRUPO_DONO_MANOBRA'[GRUPO_DONO_MANOBRA],"WILSON SONS", "WS","Others")
+		lineageTag: 939e2112-20d9-409b-a250-b6b27c88953d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_DONO_MANOBRA_WS_OTHERS = ```
+			
+			       SWITCH('CUBOS_NOVOS - RL_DW_DIM_GRUPO_DONO_MANOBRA'[GRUPO_DONO_MANOBRA],
+			              "WILSON SONS", "WS",
+			              "SVITZER","SVITZER",
+			              "SVITZER OCENA TOWAFE","SVITZER",
+			              "SULNORTE","SULNORTE",
+			              "SULNORTE SERVICOS MARITIMOS LTDA","SULNORTE",
+			              "VALE","VALE",
+			              "SAAM","SAAM",
+			              "SAAM SMIT TOWAGE BRASIL S.A","SAAM",
+			               "Others")
+			```
+		lineageTag: 0464027f-3a48-4345-8849-4e7aed2f06e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_GRUPO_DONO_MANOBRA' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select *  from #(lf)#(tab)ADMBIRB.RL_DW_DIM_GRUPO_DONO_MANOBRA", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"GRUPO_DONO_MANOBRA_SEQ_ID", Int64.Type}, {"GRUPO_DONO_MANOBRA_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

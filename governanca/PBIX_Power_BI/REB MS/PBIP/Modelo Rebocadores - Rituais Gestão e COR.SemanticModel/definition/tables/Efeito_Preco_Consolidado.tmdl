@@ -1,0 +1,84 @@
+table Efeito_Preco_Consolidado
+	lineageTag: f79892c1-2bc9-48f5-9c8e-b4845c008699
+
+	column Categoria
+		lineageTag: 50c40dc2-02a1-43a7-8eed-9f5f4354188e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Categoria]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		lineageTag: d97c3e61-07d4-4060-9b48-873d6965d79c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Valor]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ordem
+		formatString: 0
+		lineageTag: 4bca8956-7a33-456a-8588-887e86ac18dd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo_ID
+		dataType: string
+		lineageTag: 4859e8b3-d6a0-4e09-84ee-97c82df468d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tempo_ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial_Seq_Id
+		dataType: string
+		lineageTag: e3965d08-d459-41d3-9daf-a59b00e8603f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Filial_Seq_Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Efeito_Preco_Consolidado = calculated
+		mode: import
+		source = ```
+				
+				VAR Base = 
+				    CALCULATETABLE(
+				        SUMMARIZE(
+				            '_Medidas DRE Aberto',
+				            '_Tempo Mês'[TEMPO_ID],
+				            'Dim Filial'[FILIAL_SEQ_ID],
+				            "Price Effect", [MÊS Efeito Preço - Ex. VC],
+				            "Volume Effect", [Mês Efeito Volume],
+				            "Dolar Effect", [Mês Efeito Dólar],
+				            "Special Op. Effect", [Mês Efeito Op. Esp.],
+				            "YTD Price Effect", [YTD Efeito Preço - Ex. VC],
+				            "YTD Volume Effect", [YTD Efeito Volume],
+				            "YTD Dolar Effect", [YTD Efeito Dólar],
+				            "YTD Special Op. Effect", [YTD Efeito Op. Esp.] 
+				        ),
+				        'Dim Linha DRE Reb'[ANALISE_LINHA_DRE] = "01-Receita Bruta"
+				    )
+				RETURN
+				UNION(
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "Price Effect", "Valor", [Price Effect], "Ordem", 2),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "Volume Effect", "Valor", [Volume Effect], "Ordem", 3),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "Dolar Effect", "Valor", [Dolar Effect], "Ordem", 4),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "Special Op. Effect", "Valor", [Special Op. Effect], "Ordem", 5),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "YTD Price Effect", "Valor", [YTD Price Effect], "Ordem", 2),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "YTD Volume Effect", "Valor", [YTD Volume Effect], "Ordem", 3),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "YTD Dolar Effect", "Valor", [YTD Dolar Effect], "Ordem", 4),
+				    SELECTCOLUMNS(Base, "Tempo_ID", [TEMPO_ID],"Filial_Seq_Id",[FILIAL_SEQ_ID], "Categoria", "YTD Special Op. Effect", "Valor", [YTD Special Op. Effect], "Ordem", 5)
+				)
+				```
+
+	annotation PBI_Id = dbd9fe1818874dfbb6b4b99ad939e37f
+

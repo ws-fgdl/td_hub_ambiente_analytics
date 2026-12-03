@@ -1,0 +1,172 @@
+table 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_PRAZOFAT'
+	lineageTag: bb42afeb-a69a-4d7c-9c60-868c80af1939
+
+	column IND_REALZ_META
+		dataType: string
+		lineageTag: f4486100-0c3a-467f-88d6-c3f4256c04c5
+		summarizeBy: none
+		sourceColumn: IND_REALZ_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 61774752-4187-4afa-a89f-aa03fa999135
+		summarizeBy: count
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = User
+
+	column NOME_UNIDADE_ADMNT
+		dataType: string
+		lineageTag: 7756a12b-60a4-45f7-a98f-635f1b83fb19
+		summarizeBy: none
+		sourceColumn: NOME_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_COMPET
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7c9ecd61-bb07-4fec-985b-37fe538d62bb
+		summarizeBy: none
+		sourceColumn: DAT_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DSC_SERVICO
+		dataType: string
+		lineageTag: 90ea23ad-88a5-4e43-8f4e-ff7db2057242
+		summarizeBy: none
+		sourceColumn: DSC_SERVICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CLIENTE
+		dataType: string
+		lineageTag: 9aadde6b-8711-4efc-ab6f-fd6dd5e5e985
+		summarizeBy: none
+		sourceColumn: DSC_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_DESTINATARIO
+		dataType: string
+		lineageTag: ed28cf13-c0e4-4ff2-b209-b81c08283731
+		summarizeBy: none
+		sourceColumn: DSC_DESTINATARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NM_FTR
+		dataType: int64
+		formatString: 0
+		lineageTag: f5e4c4b9-4587-4a23-83f1-80c3e98be1c8
+		summarizeBy: count
+		sourceColumn: NM_FTR
+
+		annotation SummarizationSetBy = User
+
+	column NM_RECIBO
+		dataType: int64
+		formatString: 0
+		lineageTag: ee610733-fe9a-4584-8505-505963ade1fd
+		summarizeBy: count
+		sourceColumn: NM_RECIBO
+
+		annotation SummarizationSetBy = User
+
+	column NM_INVOICE
+		dataType: string
+		lineageTag: 4474c703-04f7-4027-b43b-274f2f04adc5
+		summarizeBy: none
+		sourceColumn: NM_INVOICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAX_DAT_ETD
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 998dbaf9-2ab4-4100-8788-103feb8d3936
+		summarizeBy: none
+		sourceColumn: MAX_DAT_ETD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_EMISS
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7a0858d8-37d7-4e9b-b1f5-1ff860f1924c
+		summarizeBy: none
+		sourceColumn: DT_EMISS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DAT_INVOICE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6d2c28b3-b7df-472d-866d-ab2005d56d28
+		summarizeBy: none
+		sourceColumn: DAT_INVOICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FTR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2979df4f-7791-42eb-a58f-e6a0516a09af
+		summarizeBy: count
+		sourceColumn: FTR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_PRAZO_FAT
+		dataType: double
+		lineageTag: a313a7ce-ff3a-424e-9080-3f98f846d602
+		summarizeBy: sum
+		sourceColumn: QTD_PRAZO_FAT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAT_ETD_NOVA_POS_CORTE
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5a6f02f1-8bbc-4e67-889c-ffcc5696ddc5
+		summarizeBy: none
+		sourceColumn: DAT_ETD_NOVA_POS_CORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column META
+		dataType: double
+		lineageTag: 260dc447-a9b5-445f-b19c-fa796708b7ae
+		summarizeBy: sum
+		sourceColumn: META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_PRAZOFAT' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select * #(lf)From #(lf)#(tab)ADMREBL.RL_VW_INDIC_PROCESS_PRAZOFAT", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT", Int64.Type}, {"DAT_COMPET", type date}, {"NM_FTR", Int64.Type}, {"NM_RECIBO", Int64.Type}, {"DT_EMISS", type date}, {"FTR_ID", Int64.Type}, {"DAT_ETD_NOVA_POS_CORTE", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

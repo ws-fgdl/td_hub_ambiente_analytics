@@ -1,0 +1,25 @@
+table 'Percentual SAC SAP SGQ - Filial'
+	lineageTag: e59251f5-a76f-459c-9ee1-273eb53a7adf
+
+	column FILIAL_AREA
+		dataType: string
+		sourceProviderType: Varchar2
+		lineageTag: 82fe3869-bcee-4e83-8c4c-96b525a2f054
+		summarizeBy: none
+		sourceColumn: FILIAL_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Percentual SAC SAP SGQ - Filial' = m
+		mode: directQuery
+		queryGroup: Compartilhado
+		source =
+				let
+				    Source = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="    SELECT DISTINCT #(lf)        RL_VW_INDIC_PROCESS_SAC_SAP.FILIAL_AREA AS FILIAL_AREA #(lf)    FROM#(lf)        ADMREBL.RL_VW_INDIC_PROCESS_SAC_SAP RL_VW_INDIC_PROCESS_SAC_SAP #(lf)    order by 1", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 5, 0)])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

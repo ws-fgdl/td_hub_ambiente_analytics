@@ -1,0 +1,173 @@
+table BI_UNIDADE_ADMNT_GRUPO
+	lineageTag: e14cfde7-08a1-464d-8048-d237d4faeac4
+
+	column UNDADMGRP_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f753e73d-7b23-464f-859b-d3fad5fc34aa
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID
+
+		annotation SummarizationSetBy = User
+
+	column UNDADMGRP_ID_UNIDADE
+		dataType: int64
+		formatString: 0
+		lineageTag: b97af54b-5ad8-4e2d-9cd5-ff180317a3e0
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID_UNIDADE
+
+		annotation SummarizationSetBy = User
+
+	column SIGLA_UNIDADE_ADMNT
+		dataType: string
+		lineageTag: 07be74d0-b492-412d-9a48-707063bc7a5b
+		summarizeBy: none
+		sourceColumn: SIGLA_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column NM_UNIDADE_ADMNT_GRUPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a9c619-fa73-438f-ba02-2ed7d4ad5475
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = User
+
+	column DSC_UNIDADE_ADMNT_GRUPO
+		dataType: string
+		lineageTag: 7f5499d2-608e-491b-84f0-361cf6b724e9
+		summarizeBy: none
+		sourceColumn: DSC_UNIDADE_ADMNT_GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_ALTER
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a8579c9-0503-47a7-8ac9-778ae1275f4b
+		summarizeBy: none
+		sourceColumn: DAT_ALTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_ENCERRAMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 052eacf4-945d-451f-b52b-fc4cc215b3aa
+		summarizeBy: none
+		sourceColumn: DAT_ENCERRAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column STE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a669b3-6127-4af2-afbf-913f99ae8ffc
+		summarizeBy: none
+		sourceColumn: STE_ID
+
+		annotation SummarizationSetBy = User
+
+	column UNDADMGRP_ID_RESPONSAVEL
+		dataType: int64
+		formatString: 0
+		lineageTag: be543019-fe5b-4372-a806-5d009ba63c93
+		summarizeBy: none
+		sourceColumn: UNDADMGRP_ID_RESPONSAVEL
+
+		annotation SummarizationSetBy = User
+
+	column ESTD_ESTD_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e02ec389-4733-4ba8-9cad-c419aae410ba
+		summarizeBy: none
+		sourceColumn: ESTD_ESTD_ID
+
+		annotation SummarizationSetBy = User
+
+	column REGIAO_REGIAO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ce8512fb-afaf-4dd5-af16-243a855280c0
+		summarizeBy: none
+		sourceColumn: REGIAO_REGIAO_ID
+
+		annotation SummarizationSetBy = User
+
+	column CDPESSOA
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ab17da5-7afa-4e19-82e1-14d5788d4ecf
+		summarizeBy: none
+		sourceColumn: CDPESSOA
+
+		annotation SummarizationSetBy = User
+
+	column DWDHO_REGIAO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c4ac35db-b9a4-470c-8df7-9788fee697ea
+		summarizeBy: none
+		sourceColumn: DWDHO_REGIAO_ID
+
+		annotation SummarizationSetBy = User
+
+	column GRUPO_EMAIL_PIS_COFINS
+		dataType: string
+		lineageTag: c7819252-08c6-4756-a0b1-668346e302e8
+		summarizeBy: none
+		sourceColumn: GRUPO_EMAIL_PIS_COFINS
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_DIVISAO_SAP
+		dataType: string
+		lineageTag: b414f197-3b29-4187-b9fe-e95ca6b15b23
+		summarizeBy: none
+		sourceColumn: COD_DIVISAO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_DIVISAO_SAP
+		dataType: string
+		lineageTag: 296ce878-2f3f-4fec-9271-2941b8c2f6ed
+		summarizeBy: none
+		sourceColumn: DSC_DIVISAO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_FILIAL_DEFAULT
+		dataType: string
+		lineageTag: fb2b0571-6280-4b37-9e12-2c5df427bd27
+		summarizeBy: none
+		sourceColumn: FLAG_FILIAL_DEFAULT
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3902acf7-6602-44d7-a6e8-935590ebe8a0
+		summarizeBy: none
+		sourceColumn: TEMPO_ID
+
+		annotation SummarizationSetBy = User
+
+	partition BI_UNIDADE_ADMNT_GRUPO = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select  A.* #(lf),TO_CHAR(DAT_ALTER , 'YYYYMM') || '01' TEMPO_ID  #(lf) from  ADMBSIN2.BI_UNIDADE_ADMNT_GRUPO A", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT_GRUPO", Int64.Type}, {"STE_ID", Int64.Type}, {"ESTD_ESTD_ID", Int64.Type}, {"REGIAO_REGIAO_ID", Int64.Type}, {"DWDHO_REGIAO_ID", Int64.Type}, {"TEMPO_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

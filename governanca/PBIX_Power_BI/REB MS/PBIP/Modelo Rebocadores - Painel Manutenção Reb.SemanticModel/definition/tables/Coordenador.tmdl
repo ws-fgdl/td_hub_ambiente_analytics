@@ -1,0 +1,37 @@
+table Coordenador
+	lineageTag: 4f244af2-a78d-4347-9d8e-0fbe377c523a
+
+	column COORDENADOR_SEQ_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0375cb61-a943-4737-a97e-84fd7c054faa
+		summarizeBy: none
+		sourceColumn: COORDENADOR_SEQ_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coordenador
+		dataType: string
+		lineageTag: 98b2cf1b-158a-4594-8489-199b95a10e97
+		summarizeBy: none
+		sourceColumn: Coordenador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Coordenador = m
+		mode: import
+		queryGroup: Ordem
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select * from admbirb.RL_DW_DIM_PM_COORDENADOR", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"COORDENADOR", "Coordenador"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

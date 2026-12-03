@@ -1,0 +1,52 @@
+table 'Rebocadores Novo - EXT_DIM_BERCO'
+	lineageTag: 3adb8b85-8234-470a-b890-f48a4087c036
+
+	column BERCO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a642db8c-b228-4791-87cd-611871bb47fd
+		summarizeBy: none
+		sourceColumn: BERCO_ID
+
+		annotation SummarizationSetBy = User
+
+	column PORTO_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 92802f98-1214-47d0-8c19-e250b952a36a
+		summarizeBy: none
+		sourceColumn: PORTO_ID
+
+		annotation SummarizationSetBy = User
+
+	column BERCO_RB
+		dataType: int64
+		formatString: 0
+		lineageTag: 058c5357-ba18-4202-a385-2a4b7e92efcc
+		summarizeBy: none
+		sourceColumn: BERCO_RB
+
+		annotation SummarizationSetBy = User
+
+	column DSC
+		dataType: string
+		lineageTag: b73d24c4-7aa4-4025-9ca7-24ea164a37a7
+		summarizeBy: none
+		sourceColumn: DSC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_BERCO' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_BERCO.BERCO_ID,#(lf)#(tab)BI_BERCO.PORTO_ID,#(lf)#(tab)BI_BERCO.BERCO_RB,#(lf)#(tab)BI_BERCO.DSC #(lf)From #(lf)#(tab)ADMBSIN2.BI_BERCO BI_BERCO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"BERCO_RB", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

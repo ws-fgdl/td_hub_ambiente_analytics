@@ -1,0 +1,107 @@
+table 'CUBOS_NOVOS - RL_DW_DIM_FILIAL'
+	lineageTag: 195ce49c-7b60-4714-9cdd-c9cd3f086992
+
+	column FILIAL_SEQ_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e5d7fff5-1c24-473f-b580-5162822d2794
+		summarizeBy: none
+		sourceColumn: FILIAL_SEQ_ID
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ef8e152a-5713-438a-88fe-11a59ef2d6aa
+		summarizeBy: none
+		sourceColumn: FILIAL_ID
+
+		annotation SummarizationSetBy = User
+
+	column FILIAL
+		dataType: string
+		lineageTag: 44815a06-91aa-4a50-9ad8-bb7a194e556a
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column LATITUDE
+		dataType: double
+		lineageTag: 51504559-6afe-4820-a248-14995a7b6c45
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: LATITUDE
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LONGITUDE
+		dataType: double
+		lineageTag: 5609052b-73bd-4946-8644-187f8d55ace3
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: LONGITUDE
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MUNICIPIO
+		dataType: string
+		lineageTag: a39a700e-f1aa-4491-afce-9dd7f9fe2ca9
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: MUNICIPIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: 07b4a2f9-2194-4a42-805c-5c95c536768d
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: 5dda2365-636d-48a8-a94f-f5ed773ebdff
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL2
+		dataType: string
+		lineageTag: 2cb8ed19-09f7-4795-8cd9-7a7ccceb777e
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL2
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL2
+		dataType: string
+		lineageTag: a008eb0d-4a7a-4293-8410-0b0409c38ab4
+		summarizeBy: none
+		sourceColumn: FILIAL2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CUBOS_NOVOS - RL_DW_DIM_FILIAL' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="select F2.*#(lf),CASE WHEN ( FILIAL  in ( 'SAO LUIS' ,'SAO LUIS - CRBSM' )) THEN    'CRBSM' #(lf)                                                            ELSE COD_REGIONAL END COD_REGIONAL2#(lf),CASE WHEN ( FILIAL in ( 'SAO LUIS' ,'SAO LUIS - CRBSM' ) ) THEN 'SAO LUIS'#(lf)                                                            ELSE FILIAL END FILIAL2#(lf)from (#(lf)   Select F.* #(lf)         ,case when ( FILIAL_ID  IN (54,59,51,61,41,53,43,31,35,37) ) THEN ( 'SUL' )#(lf)               ELSE ( 'NORTE' ) end COD_REGIONAL#(lf)     from  ADMBIRB.RL_DW_DIM_FILIAL F#(lf)) F2", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"FILIAL_SEQ_ID", Int64.Type}, {"FILIAL_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

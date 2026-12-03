@@ -1,0 +1,125 @@
+table 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_PERFATDESV'
+	lineageTag: 2459732e-0366-4dc0-af72-cf7db4bda7f0
+
+	column IND_REALZ_META
+		dataType: string
+		lineageTag: 12abbbb1-d5c8-4de3-952c-f88c4547244e
+		summarizeBy: none
+		sourceColumn: IND_REALZ_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: a03f4336-107a-4172-8333-0bb9e7001ee0
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_COMPET
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cf33b0e3-2789-49db-8ace-9c287eafe1cb
+		summarizeBy: none
+		sourceColumn: DAT_COMPET
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NOME_UNIDADE_ADMNT
+		dataType: string
+		lineageTag: 1faf38f4-e863-40a7-807c-4ce26fd25ff2
+		summarizeBy: none
+		sourceColumn: NOME_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column NM_FTR
+		dataType: int64
+		formatString: 0
+		lineageTag: 2875ec40-5234-495e-bde8-62a15765ca74
+		summarizeBy: count
+		sourceColumn: NM_FTR
+
+		annotation SummarizationSetBy = User
+
+	column NM_RECIBO
+		dataType: int64
+		formatString: 0
+		lineageTag: 21fbc493-17ec-482d-8a89-721a11bc8b12
+		summarizeBy: count
+		sourceColumn: NM_RECIBO
+
+		annotation SummarizationSetBy = User
+
+	column NM_INVOICE
+		dataType: string
+		lineageTag: 8c990c74-3cc7-4d0d-bc11-1d1fa5ee50d1
+		summarizeBy: none
+		sourceColumn: NM_INVOICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSC_CLIENTE
+		dataType: string
+		lineageTag: 4d39a5cb-d978-44f4-b93d-ae782c312a5c
+		summarizeBy: none
+		sourceColumn: DSC_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_CANCELAMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2fa40ddf-b212-4604-a39b-29e6748ebca8
+		summarizeBy: none
+		sourceColumn: DT_CANCELAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_EMISS
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2d926eb9-6e07-48e2-b171-6716404a74b8
+		summarizeBy: none
+		sourceColumn: DT_EMISS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FTR_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b81f0b7d-0c2d-4f95-b71e-c091c7dd83d4
+		summarizeBy: count
+		sourceColumn: FTR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column META
+		dataType: double
+		lineageTag: f72009f9-bf33-4319-b941-7248e7068189
+		summarizeBy: sum
+		sourceColumn: META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'INDICADOR_PROCESSO - RL_VW_INDIC_PROCESS_PERFATDESV' = m
+		mode: import
+		queryGroup: ADMREBL
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE_PRDREBOC, [Query="Select * #(lf)From #(lf)#(tab)ADMREBL.RL_VW_INDIC_PROCESS_PERFATDESV", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"DAT_COMPET", type date}, {"NM_FTR", Int64.Type}, {"NM_RECIBO", Int64.Type}, {"DT_EMISS", type date}, {"FTR_ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

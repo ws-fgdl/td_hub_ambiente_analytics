@@ -1,0 +1,35 @@
+table 'Rebocadores Novo - EXT_DIM_FILIAL'
+	lineageTag: b0d2a04e-8889-4906-9385-fe10b37a4797
+
+	column NM_UNIDADE_ADMNT
+		dataType: int64
+		formatString: 0
+		lineageTag: e839c683-09d7-4e37-8c94-892a354e7683
+		summarizeBy: none
+		sourceColumn: NM_UNIDADE_ADMNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: string
+		lineageTag: 9a6e25ed-d721-46b0-be5a-53fd946228eb
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rebocadores Novo - EXT_DIM_FILIAL' = m
+		mode: import
+		queryGroup: Compartilhado
+		source =
+				let
+				    Fonte = Oracle.Database(P_CONEXAO_ORACLE, [Query="Select #(lf)#(tab)BI_UNIDADE_ADMNT_GRUPO.NM_UNIDADE_ADMNT_GRUPO,#(lf)#(tab)BI_UNIDADE_ADMNT_GRUPO.DSC_UNIDADE_ADMNT_GRUPO #(lf)From #(lf)#(tab)ADMBSIN2.BI_UNIDADE_ADMNT_GRUPO BI_UNIDADE_ADMNT_GRUPO", CreateNavigationProperties=false, CommandTimeout=#duration(0, 0, 15, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NM_UNIDADE_ADMNT_GRUPO", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"NM_UNIDADE_ADMNT_GRUPO", "NM_UNIDADE_ADMNT"}, {"DSC_UNIDADE_ADMNT_GRUPO", "Filial"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
