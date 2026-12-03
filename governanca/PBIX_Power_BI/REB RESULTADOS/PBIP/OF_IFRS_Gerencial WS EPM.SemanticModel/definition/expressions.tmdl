@@ -1,0 +1,11 @@
+expression 'DirectQuery para AS – MS_IFRS_Gerencial_REB' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/COR%20Controladoria%20OF", "MS_IFRS_Gerencial_REB"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: 214ab5ba-7059-4319-a62d-996ab0114e22
+
+	annotation PBI_IncludeFutureArtifacts = True
+

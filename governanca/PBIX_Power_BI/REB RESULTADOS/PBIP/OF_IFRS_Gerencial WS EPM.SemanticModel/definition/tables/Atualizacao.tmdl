@@ -1,0 +1,20 @@
+table Atualizacao
+	lineageTag: 46305c24-c8a2-4fef-9533-c2abedd27d60
+	sourceLineageTag: af1a7fd7-e3f2-4a2f-ba4e-01a92a949af1
+
+	column 'Data Atualização'
+		dataType: string
+		lineageTag: f4e1aca7-7c01-4b40-8960-77b06da72999
+		sourceLineageTag: a069dddd-2294-47cb-8ebe-1e01b274dbcc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Data Atualização
+
+		annotation SummarizationSetBy = User
+
+	partition Atualizacao = entity
+		mode: directQuery
+		source
+			entityName: Atualizacao
+			expressionSource: 'DirectQuery para AS – MS_IFRS_Gerencial_REB'
+
